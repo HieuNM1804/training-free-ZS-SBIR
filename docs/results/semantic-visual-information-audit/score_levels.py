@@ -69,6 +69,10 @@ def main(split):
     vector = torch.tensor([[1., 0.]])
     rows = {name: [] for name in ARMS}
     endpoint_error = 0.
+    identity_error = 0.
+    # Standard forward error bound for two float32 positive dot products and the bank rounding.
+    unit = torch.finfo(bank.dtype).eps / 2
+    gamma = bank.shape[1] * unit / (1 - bank.shape[1] * unit)
     for i in range(0, len(q), 192):
         sl = slice(i, i+192)
         raw = q[sl] @ bank.T.contiguous()
@@ -81,9 +85,14 @@ def main(split):
         upper_scores = raw64 + update
         lower_scores = (operator @ (raw64 - upper).T.contiguous()).T + upper
         reconstructed = lower_scores + update
+        direct = (operator @ raw64.T.contiguous()).T
+        identity_error = max(identity_error, (direct - reconstructed).abs().max().item())
         endpoint_error = max(endpoint_error, (reconstructed - endpoint).abs().max().item())
-        if not torch.isfinite(reconstructed).all() or endpoint_error > 1e-6:
-            raise ValueError(f"The two-level decomposition changed the 64-NN scores by {endpoint_error}")
+        relative_bound = (2 * gamma + 2 * unit) / (1 - gamma)
+        if not torch.allclose(reconstructed, endpoint.double(), rtol=relative_bound, atol=1e-13):
+            raise ValueError(f"The original float32 endpoint exceeds the dot-product error bound: {endpoint_error}")
+        if not torch.isfinite(reconstructed).all() or identity_error > 1e-12:
+            raise ValueError(f"The float64 score identity changed by {identity_error}")
         for name, scores in zip(ARMS, (raw, upper_scores, lower_scores, endpoint), strict=True):
             rank = scores.topk(rank_count, dim=1).indices
             rows[name].append(replay(rank, query_classes[sl], photo_classes, split, vector, features))
@@ -96,7 +105,8 @@ def main(split):
                "kd_file_sha256": sha(p / "kd_eval.py"), "reference_tensor": reference["tensor_sha256"],
                "global": aggregate(rows, torch.ones_like(group, dtype=torch.bool)),
                "groups": {name: aggregate(rows, group == j) for j, name in enumerate(GROUPS)},
-               "max_score_reconstruction_error": endpoint_error, "n": len(q), "gallery": len(v)}
+               "max_error_vs_original_float32": endpoint_error, "max_error_of_float64_identity": identity_error,
+               "n": len(q), "gallery": len(v)}
     out_path = p / f"score-levels-{split}.pt"
     torch.save({"query_ids": query_ids, "original_KD": rows}, out_path)
     summary["tensor_sha256"] = sha(out_path)
