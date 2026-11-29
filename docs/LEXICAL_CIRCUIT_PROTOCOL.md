@@ -1,0 +1,13 @@
+# Forward-only lexical circuit control
+
+Hypothesis: heads that causally transmit written-word identity may interfere with sparse drawings, even without literal text in the sketch. This premise is unproven. The control is inspired by Dyslexify (https://github.com/lowlorenz/dyslexify) and has low novelty. It does not replicate the original probe-training pipeline, use published head indices from other backbones, or claim a new method.
+
+Use the existing 601 public words and exact rendered-word/permuted-word images from the preceding diagnostic. Choose 64 words by seed-42 permutation for circuit identification; remaining 537 words are held out for lexical checks. For each of 144 visual attention heads, zero that head's value-output contribution at all token positions via an activation hook, preserving the output bias and every parameter. Reuse native block-input states to execute only the suffix affected by a single-head ablation. Check this agrees with a full forward for a representative head.
+
+Public word margin is its scaled cosine against the photo text bank minus logsumexp of the other 600 names, with scale 100. Rank heads by the mean loss of this margin under ablation for real words minus that for their fixed character permutations. Select exactly four heads, with no benchmark labels involved. Select a fixed random control with the same number of heads in each layer, excluding selected heads. Do not tune count, layers, font, probability or score on SBIR.
+
+Primary: remove the four selected heads when encoding each sketch, leaving original gallery/text banks unchanged. Original and flipped sketch posteriors are averaged. Controls are native replay and matched random-head ablation. Verify selected heads reduce lexical identity on held-out rendered words more than the matched control. Each real sketch is independent.
+
+Use 768 seed-42 queries per split, full gallery, original KD evaluator. Two T4 GPUs in offline Kaggle; all numerical work there, no gradients, optimizer or training. All modules eval and parameters requires_grad false. Record parameter/source/config/evidence hashes and per-query metrics. Suffix computation is a cache optimization, not recurrence or approximation. Test direct attention reconstruction, empty intervention identity and per-query batch consistency.
+
+Advance only if selected-head removal gains at least 2 absolute mAP on both Sketchy splits and outperforms the matched control on both. Otherwise archive without TU, parameter search or fusion. A positive gate still requires independent methodological development; the ablation itself is prior art. Scope excludes gradients even for attribution and excludes trained probes or dictionaries.

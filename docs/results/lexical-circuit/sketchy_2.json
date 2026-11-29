@@ -1,0 +1,96 @@
+{
+  "split": "sketchy_2",
+  "queries": 768,
+  "gallery": 12552,
+  "baseline": {
+    "mAP": 71.63355946540833,
+    "precision": 69.61458325386047
+  },
+  "conditions": {
+    "native": {
+      "mAP": 71.62008881568909,
+      "precision": 69.60417628288269,
+      "delta_mAP": -0.013472173362970352,
+      "paired_se": 0.025386820455883488,
+      "improved": 177,
+      "harmed": 195
+    },
+    "selected": {
+      "mAP": 70.54133415222168,
+      "precision": 68.54362487792969,
+      "delta_mAP": -1.0922317504882812,
+      "paired_se": 0.6041527143544778,
+      "improved": 232,
+      "harmed": 268
+    },
+    "matched_random": {
+      "mAP": 68.83098483085632,
+      "precision": 66.7421817779541,
+      "delta_mAP": -2.802577257156372,
+      "paired_se": 0.7306075544589182,
+      "improved": 261,
+      "harmed": 280
+    }
+  },
+  "checks": {
+    "native_cache_max_error": 0.003828279674053192,
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "direct_attention_error": 1.430511474609375e-06,
+    "selection_sha256": "812ac9a31b542211a8e3831130fb404cc7d2bc386748674500b5e720ef21c198",
+    "seconds_encoding": 28.35054636001587
+  },
+  "lexical_heldout": {
+    "native": {
+      "top1": 0.942271888256073,
+      "mean_margin": 2.549628973007202
+    },
+    "selected": {
+      "top1": 0.5959031581878662,
+      "mean_margin": -1.7016109228134155
+    },
+    "matched_random": {
+      "top1": 0.9180633425712585,
+      "mean_margin": 1.905685305595398
+    }
+  },
+  "selected": [
+    [
+      8,
+      4
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      0
+    ]
+  ],
+  "matched_random": [
+    [
+      8,
+      11
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      7
+    ]
+  ],
+  "no_gradients_or_training": true,
+  "novelty": "low; circuit ablation control",
+  "evidence_sha256": "c1ab36c9a63193e13ed6658890eb84498351c185bcbe94df94fe0a991f195e55",
+  "seconds_evaluation": 1.3114604949951172
+}
