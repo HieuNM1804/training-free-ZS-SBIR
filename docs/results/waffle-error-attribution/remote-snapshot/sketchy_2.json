@@ -1,0 +1,140 @@
+{
+  "effects": {
+    "query": {
+      "query_mean": 0.5799243450164795,
+      "query_se": 0.09172043562589394,
+      "class_mean": 0.6416682600975037,
+      "class_ci95": [
+        -0.5390577912330627,
+        1.9273674488067627
+      ]
+    },
+    "gallery": {
+      "query_mean": -0.0033063783776015043,
+      "query_se": 0.05415138128136567,
+      "class_mean": 0.12293466180562973,
+      "class_ci95": [
+        -0.7726919651031494,
+        1.100542664527893
+      ]
+    },
+    "interaction": {
+      "query_mean": -0.029064079746603966,
+      "query_se": 0.042757368241750665,
+      "class_mean": -0.050896916538476944,
+      "class_ci95": [
+        -0.33886370062828064,
+        0.16636745631694794
+      ]
+    },
+    "both": {
+      "query_mean": 0.5475538969039917,
+      "query_se": 0.10332754645484026,
+      "class_mean": 0.7137058973312378,
+      "class_ci95": [
+        -0.8623961210250854,
+        2.406101942062378
+      ]
+    }
+  },
+  "groups": {
+    "name_changed": {
+      "n": 1770,
+      "fraction": 0.13943594694137573,
+      "baseline_mAP": 62.267398834228516,
+      "delta_query": 0.38953161239624023,
+      "delta_gallery": 0.04307710379362106,
+      "delta_both": 0.6061734557151794
+    },
+    "name_unchanged": {
+      "n": 10924,
+      "fraction": 0.8605640530586243,
+      "baseline_mAP": 74.3743360042572,
+      "delta_query": 0.6107734441757202,
+      "delta_gallery": -0.010821833275258541,
+      "delta_both": 0.5380558371543884
+    },
+    "baseline_ap_below_half": {
+      "n": 3319,
+      "fraction": 0.26146212220191956,
+      "baseline_mAP": 13.631540536880493,
+      "delta_query": 3.055466413497925,
+      "delta_gallery": 0.8912352919578552,
+      "delta_both": 3.691465139389038
+    },
+    "baseline_ap_at_least_half": {
+      "n": 9375,
+      "fraction": 0.7385379076004028,
+      "baseline_mAP": 93.5931146144867,
+      "delta_query": -0.29648351669311523,
+      "delta_gallery": -0.31999799609184265,
+      "delta_both": -0.5654746294021606
+    },
+    "entropy_increased": {
+      "n": 10062,
+      "fraction": 0.7926579713821411,
+      "baseline_mAP": 70.25195956230164,
+      "delta_query": 0.6162673234939575,
+      "delta_gallery": 0.1488351970911026,
+      "delta_both": 0.7243647575378418
+    },
+    "entropy_not_increased": {
+      "n": 2632,
+      "fraction": 0.20734205842018127,
+      "baseline_mAP": 81.9921612739563,
+      "delta_query": 0.4409871995449066,
+      "delta_gallery": -0.58493572473526,
+      "delta_both": -0.12838461995124817
+    }
+  },
+  "oracle": {
+    "native_or_both": {
+      "mAP": 75.17940998077393,
+      "delta_mAP": 2.4932168424129486,
+      "label_assisted_upper_bound_only": true
+    },
+    "four_fixed_readers": {
+      "mAP": 75.77500343322754,
+      "delta_mAP": 3.0888067558407784,
+      "label_assisted_upper_bound_only": true
+    }
+  },
+  "identity_max_error": 9.5367431640625e-06,
+  "limitations": "Repeatedly inspected Sketchy splits; factorial effects apply to these fixed banks only. Class intervals are macro estimates. Oracle uses evaluation labels and is not deployable.",
+  "split": "sketchy_2",
+  "queries": 12694,
+  "gallery": 12552,
+  "conditions": {
+    "query": {
+      "mAP": 73.26611876487732,
+      "precision": 71.5133547782898,
+      "delta_mAP": 0.5799243450164795,
+      "paired_se": 0.09172043562589394,
+      "improved": 4317,
+      "harmed": 3497
+    },
+    "gallery": {
+      "mAP": 72.6828932762146,
+      "precision": 71.36273384094238,
+      "delta_mAP": -0.0033063783776015043,
+      "paired_se": 0.05415138128136567,
+      "improved": 4370,
+      "harmed": 3511
+    }
+  },
+  "baseline": {
+    "mAP": 72.68620133399963,
+    "precision": 71.0932731628418
+  },
+  "both": {
+    "mAP": 73.2337474822998,
+    "precision": 71.688711643219,
+    "delta_mAP": 0.5475538969039917,
+    "paired_se": 0.10332754645484026,
+    "improved": 4649,
+    "harmed": 3419
+  },
+  "novelty": "diagnostic of prior art; not a new method",
+  "seconds": 12.708846092224121,
+  "evidence_sha256": "be7f0e7e908a619724a74c9ec571e6099a99562c6965ca4b044098fbac471aef"
+}
