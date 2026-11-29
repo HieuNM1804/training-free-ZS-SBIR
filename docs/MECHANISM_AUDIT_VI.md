@@ -42,4 +42,4 @@ GDA đã có trong lịch sử repo dưới nhánh gaussian-verification. TCA b�
 
 Đã kiểm tra 262 điều kiện có tensor AP từng truy vấn với bảng báo cáo và checksum trên Kaggle. Bản thân phép đối chiếu này kiểm chứng lưu trữ và số học của báo cáo, không chứng minh novelty, tính nhân quả hay khả năng tổng quát hóa.
 
-OTI theo Cross the Gap là đối chứng cần gradient tới input pseudo-token. [Protocol pilot](OTI_PILOT_SCOPE.md) đã được chuẩn bị và chưa thực thi vì cần quyết định ngoại lệ đối với quy tắc không gradient. Chưa có thay đổi nào ở trọng số CLIP hoặc protocol hiện hành.
+Người dùng đã bác bỏ ngoại lệ OTI: nghiêm cấm gradient và training, kể cả pseudo-token đầu vào. [Đề xuất đã đóng](OTI_PILOT_SCOPE.md) chỉ giữ làm lịch sử, chưa được triển khai hay chạy. Không còn câu hỏi phê duyệt đang chờ. Prior art forward-only được phép triển khai và phải ghi novelty thấp, cần phát triển thêm.

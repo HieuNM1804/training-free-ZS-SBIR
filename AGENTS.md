@@ -19,3 +19,7 @@ Khi một lựa chọn triển khai có thể vượt phạm vi đã thống nh�
 - Chạy thực nghiệm trên GPU Google Colab với Sketchy-Ext-1, Sketchy-Ext-2 và TU-Berlin-Ext. Máy local dùng cho mã nguồn, Git, notebook và các số liệu đã lưu. Ưu tiên thông lượng thực tế, chấp nhận sai số làm tròn nhỏ giữa các GPU.
 - Chỉ dò tham số trên hai split Sketchy. Chọn theo trung bình của mAP@all trên Ext-1 và mAP@200 trên Ext-2 với trọng số bằng nhau. Khi hòa mAP, dùng trung bình precision. Lưu cấu hình và commit đã chốt trước khi chấm TU-Berlin. TU-Berlin chỉ dùng để đo khả năng chuyển sang bộ dữ liệu khác. Nhãn và kết quả TU-Berlin không tham gia chọn phương pháp hoặc tham số.
 - Ưu tiên cơ chế có thể sử dụng giữa các miền ảnh với cùng mã nguồn và tối đa ba công trình cung cấp cơ chế chính. Báo cáo rõ các phép biến đổi hoặc tài nguyên đặc thù cho sketch trong các phương pháp đối chứng.
+
+## Người dùng xác nhận 30/11/2026
+
+Nghiêm cấm gradient và training, kể cả tối ưu pseudo-token qua CLIP đóng băng. Đề xuất OTI đã bị bác bỏ, không còn chờ duyệt. Được triển khai prior art forward-only, thích nghi cho SBIR và đánh dấu novelty thấp, cần phát triển thêm. Mọi inference, decomposition và evaluation chạy trên Kaggle offline; local chỉ đọc/sửa mã và lưu artifact.

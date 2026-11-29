@@ -1,0 +1,123 @@
+{
+  "all_checks_passed": true,
+  "verified_conditions": 35,
+  "checks": [
+    {
+      "artifact": "sketchy_1-pilot",
+      "conditions": 7,
+      "queries": 768,
+      "sha256": "0a2c1f0fb1b89c0c03ebf9e39fd1bb9d301833cbbec6f7003cb02e8f1a7c0ef5"
+    },
+    {
+      "artifact": "sketchy_1-full",
+      "conditions": 2,
+      "queries": 14179,
+      "sha256": "cddcfa55e854590617292ea9664f8974b1bbf40e63360cf10f9876796db08942"
+    },
+    {
+      "artifact": "sketchy_1-norm",
+      "conditions": 8,
+      "queries": 768,
+      "sha256": "59b9b39d01a3671370cadf4616d315557b30ff0202584daefe230a59d0de4052"
+    },
+    {
+      "artifact": "sketchy_2-pilot",
+      "conditions": 7,
+      "queries": 768,
+      "sha256": "765aa94e20f3817cce0f27482ad02a3f774cbd9f93edcd240ac404a40185cb17"
+    },
+    {
+      "artifact": "sketchy_2-full",
+      "conditions": 2,
+      "queries": 12694,
+      "sha256": "166bd630adebfcb94d4dc522312f7c27d44760b3abd3fd57adb383b9e7f775cb"
+    },
+    {
+      "artifact": "sketchy_2-norm",
+      "conditions": 8,
+      "queries": 768,
+      "sha256": "7e159be3f2ab698387389af86f2d840fe2bc0413bcf8ab0a936ed934aa2a2478"
+    },
+    {
+      "artifact": "tuberlin-full",
+      "conditions": 1,
+      "queries": 2130,
+      "sha256": "eea138d4e9a1b8a31737761a725dc4bdc72dd2d2d431793bf3ed67b1f49eebc8"
+    }
+  ],
+  "paired_uncertainty": {
+    "sketchy_1-full/words": {
+      "query_delta": 0.5642514824867249,
+      "query_ci95": [
+        0.4732570946216583,
+        0.6529096364974976
+      ],
+      "class_delta": 0.5450937747955322,
+      "class_ci95": [
+        -0.12253595143556595,
+        1.2069591283798218
+      ],
+      "improved_classes": 14,
+      "classes": 25
+    },
+    "sketchy_1-full/waffle": {
+      "query_delta": 0.6296335458755493,
+      "query_ci95": [
+        0.5427737832069397,
+        0.7153211832046509
+      ],
+      "class_delta": 0.6349007487297058,
+      "class_ci95": [
+        0.0219125896692276,
+        1.2443830966949463
+      ],
+      "improved_classes": 16,
+      "classes": 25
+    },
+    "sketchy_2-full/words": {
+      "query_delta": 0.5475538969039917,
+      "query_ci95": [
+        0.34794265031814575,
+        0.7588524222373962
+      ],
+      "class_delta": 0.7137058973312378,
+      "class_ci95": [
+        -0.89325350522995,
+        2.493673086166382
+      ],
+      "improved_classes": 11,
+      "classes": 21
+    },
+    "sketchy_2-full/waffle": {
+      "query_delta": 0.38400009274482727,
+      "query_ci95": [
+        0.2012668401002884,
+        0.5684478282928467
+      ],
+      "class_delta": 0.49813953042030334,
+      "class_ci95": [
+        -0.8868851661682129,
+        2.005324363708496
+      ],
+      "improved_classes": 11,
+      "classes": 21
+    },
+    "tuberlin-full/words": {
+      "query_delta": 1.7993497848510742,
+      "query_ci95": [
+        1.4975131750106812,
+        2.113591432571411
+      ],
+      "class_delta": 1.8153198957443237,
+      "class_ci95": [
+        0.5209061503410339,
+        3.2566146850585938
+      ],
+      "improved_classes": 23,
+      "classes": 30
+    }
+  },
+  "bootstrap_seed": 73142,
+  "replicates": 5000,
+  "limitations": "Sketchy used for selection; query intervals ignore shared subject dependence; class intervals report macro averages; TU is a reused project benchmark, not a pristine held-out dataset."
+}
