@@ -8,10 +8,11 @@ Mục tiêu vẫn đang hoạt động: một cơ chế mới cho ZS-SBIR, tuy�
 |---|---:|---:|---|
 | uCLIP adaptation: 16 stochastic visual forwards, mean posterior | -1,9648 | -1,6949 | Dừng, novelty thấp |
 | TraceCLIP contribution readout gộp toàn ảnh, thay cả hai phía | -5,7237 | -6,5861 | Dừng, novelty thấp |
+| Dictionary 601 từ được render qua visual encoder | -34,8030 | -31,1800 | Dừng, diagnostic |
 
 Cùng pilot 768 query seed 42, full gallery, CLIP ViT-B/32 hiện có. Mỗi thí nghiệm chạy song song hai GPU T4 cho hai split. Hash parameter trước/sau bất biến; eval/inference_mode và không gradients. Replay per-query AP/P sai số 0. Không đánh giá TU, không chọn cấu hình bằng oracle, không tune tiếp sau gate âm.
 
-Nguồn và kết quả chi tiết: [stochastic routing](STOCHASTIC_ROUTING_RESULTS_VI.md), [contribution readout](CONTRIBUTION_READOUT_RESULTS_VI.md). Commits local `66c02fc` và `eb719ac`; không push.
+Nguồn và kết quả chi tiết: [stochastic routing](STOCHASTIC_ROUTING_RESULTS_VI.md), [contribution readout](CONTRIBUTION_READOUT_RESULTS_VI.md), [visual word dictionary](VISUAL_WORD_DICTIONARY_RESULTS_VI.md). Commits local `66c02fc`, `eb719ac` và `da925c7`; không push. Dictionary chữ nhận dạng đúng từ top-1 khoảng 95–97% nhưng thất bại cho retrieval. Không đồng nhất OCR identity với semantic geometry phù hợp cross-domain.
 
 ## Rà lại nhánh cũ
 
