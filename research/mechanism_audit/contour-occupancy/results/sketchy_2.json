@@ -1,0 +1,56 @@
+{
+  "dataset": "sketchy_2",
+  "n_queries": 768,
+  "n_gallery": 12552,
+  "seed": 42,
+  "selection": "fixed random 768, diagnostic only",
+  "baseline": {
+    "mAP": 71.63355946540833,
+    "precision": 69.61458325386047
+  },
+  "methods": {
+    "native": {
+      "mAP": 71.62754535675049,
+      "precision": 69.61328983306885,
+      "delta_mAP": -0.006019264925271273,
+      "paired_se": 0.0027332018253895998,
+      "improved": 106,
+      "harmed": 106
+    },
+    "closed_fill": {
+      "mAP": 55.66039681434631,
+      "precision": 53.66601347923279,
+      "delta_mAP": -15.973167419433594,
+      "paired_se": 1.505199844005306,
+      "improved": 202,
+      "harmed": 407
+    },
+    "soft_fill": {
+      "mAP": 71.85749411582947,
+      "precision": 70.15625834465027,
+      "delta_mAP": 0.22393178939819336,
+      "paired_se": 0.8700170772017912,
+      "improved": 261,
+      "harmed": 272
+    },
+    "dilate": {
+      "mAP": 60.29754281044006,
+      "precision": 58.075517416000366,
+      "delta_mAP": -11.336016654968262,
+      "paired_se": 1.3499099347893497,
+      "improved": 220,
+      "harmed": 389
+    },
+    "inverse": {
+      "mAP": 68.48452687263489,
+      "precision": 66.4954423904419,
+      "delta_mAP": -3.1490390300750732,
+      "paired_se": 0.8722640238034484,
+      "improved": 251,
+      "harmed": 287
+    }
+  },
+  "native_feature_max_error": 0.0014098435640335083,
+  "seconds": 21.19986057281494,
+  "evidence_sha256": "9c595538fd782edc13ce9181a0cf437356dace6f97d2b77a73929217d8751da1"
+}
