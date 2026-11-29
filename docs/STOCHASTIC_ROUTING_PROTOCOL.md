@@ -1,0 +1,15 @@
+# Stochastic attention routing: low-novelty prior-art control
+
+The previous turn made progress through a failed SITH adaptation, dictionary controls and evaluator audits. This branch tests one forward-only mechanism, not a new contribution: average semantic evidence over stochastic attention routes within the same frozen CLIP. No gradients or training are permitted, including pseudo-token optimization.
+
+Use attention probability dropout 0.2 in all twelve visual blocks and sixteen draws. Each retained probability is divided by 0.8, as in standard attention dropout. Keep text banks, gallery and model parameters unchanged. All modules remain in evaluation mode; random masks are explicitly generated without switching the model into training mode. This differs from uCLIP's fifty passes, stochastic text tower, datasets and uncertainty/rejection evaluation. Cite it as an adapted control, not a full reproduction or a Bayesian posterior over parameters.
+
+Seed every mask from the fixed query ID, draw, view, block and seed 42. Query ordering and batching must not determine the draws. No query uses another sketch or accumulated memory. Native query readout is still the original-plus-reflected pair. Preserve the 601 public noun banks, full galleries and original KD evaluator. Labels enter only evaluation.
+
+Run the established 768-query sample per split, one split per Kaggle T4. Primary readout: average each draw's two-view semantic posterior, then dot with the original photo posterior. Report nested prefixes of 1, 4 and 16 draws as convergence diagnostics, plus a mean-embedding control. Retain per-query scores for all individual draws. The oracle that chooses each query's highest AP is explicitly label-assisted and cannot be deployed. A large oracle gap does not justify selecting random outcomes without an independent source of evidence.
+
+Numerical checks: zero-dropout identity; parameter SHA-256 before/after; no parameter gradients; all modules in eval mode; sampled batch/reordering invariance for masks and resulting outputs; Monte Carlo averaging algebra versus average raw semantic scores; per-query metric replay and source/tensor hashes. Run only in the existing offline Kaggle runtime, FP32 with TF32 disabled. Local work only edits source, transports files and stores evidence.
+
+Advance only if sixteen-draw posterior averaging improves both splits by at least two pilot mAP points and has useful computational cost. This screen does not change the final 4–5 point full-benchmark objective or the requirement for independent novelty. If it fails, retain it as a negative prior-art control and do not tune dropout probabilities or add confidence gates. Do not evaluate TU-Berlin after a failed screen.
+
+Sources: [Over the Top-1, UAI 2025](https://proceedings.mlr.press/v286/gomez25a.html) and [official MC-dropout code](https://github.com/lluisgomez/uCLIP/blob/main/eval_mscoco.py). Adversarial confidence functions in that repository use gradients and are not used here.
