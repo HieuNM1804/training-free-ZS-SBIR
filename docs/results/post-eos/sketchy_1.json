@@ -1,0 +1,53 @@
+{
+  "split": "sketchy_1",
+  "queries": 768,
+  "gallery": 17100,
+  "baseline": {
+    "mAP": 76.45912766456604,
+    "precision": 78.41405868530273
+  },
+  "conditions": {
+    "native": {
+      "mAP": 76.45823359489441,
+      "precision": 78.41276526451111,
+      "delta_mAP": -0.0008842493407428265,
+      "paired_se": 0.002356717384046603,
+      "improved": 340,
+      "harmed": 422
+    },
+    "repeated_eos": {
+      "mAP": 76.45630240440369,
+      "precision": 78.3177137374878,
+      "delta_mAP": -0.0028181225061416626,
+      "paired_se": 0.20138880927947456,
+      "improved": 451,
+      "harmed": 317
+    },
+    "padding": {
+      "mAP": 59.08587574958801,
+      "precision": 61.906248331069946,
+      "delta_mAP": -17.37324333190918,
+      "paired_se": 0.9400712657149747,
+      "improved": 103,
+      "harmed": 665
+    }
+  },
+  "checks": {
+    "drawing": {
+      "native_identity_error": 5.960464477539062e-07,
+      "causal_prefix_error": 0.0,
+      "cache_max_error": 0.0006309151649475098
+    },
+    "photo": {
+      "native_identity_error": 5.364418029785156e-07,
+      "causal_prefix_error": 0.0,
+      "cache_max_error": 0.0005282461643218994
+    },
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "seconds_encoding": 14.199970006942749
+  },
+  "no_gradients_or_training": true,
+  "novelty": "low; fixed post-EOS readout diagnostic",
+  "evidence_sha256": "b232cc375bc8b92afdb27627a9c98dc84cff2cbb39a202fbf11c954328420df1",
+  "seconds_evaluation": 8.145209074020386
+}

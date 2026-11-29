@@ -1,0 +1,9 @@
+# Fixed post-EOS semantic readout control
+
+Motivation: Padding Tone (NAACL 2025, https://aclanthology.org/2025.naacl-long.389/) studies information carried by padding tokens in text-to-image systems. This control is not a reproduction of its diffusion pipeline and does not claim novelty for reading intermediate token representations.
+
+Hypothesis: three additional EOS tokens allow a frozen causal text encoder to read the full concept prompt again, potentially providing a better shared semantic measurement for sketch and photo. This is unproven; those repeated EOS contexts were not explicitly aligned during CLIP training. Exactly three EOS tokens are appended after the original EOS, and only the last EOS representation is projected and normalized. No averaging, learned token, attention change, gradient, or parameter update is used.
+
+Use the existing 601 words, drawing template `a drawing of a {word}.` and photo template `a photo of the {word}.`. Primary replaces both text banks with the last repeated EOS readout. Negative control reads the same position with the native zero padding instead. Native replay reads the first EOS. First-EOS features must remain unchanged when later tokens are modified, as required by the causal mask. Check native forward identity, bank agreement with cached text banks, fixed-source hashes, checkpoint hash before/after, all modules eval and inference_mode.
+
+Pilot is 768 seed-42 sketches per split against the full gallery, unchanged two-view posterior mean and scale 100, canonical evaluator. All numerical operations run on offline Kaggle, using one GPU per split. A readout can advance only with at least +2 mAP on both splits and superiority to native-padding control. Otherwise archive without TU, readout-position sweeps, temperature search or fusion. Passing this gate alone would not establish the requested novel contribution or +4–5 point target.
