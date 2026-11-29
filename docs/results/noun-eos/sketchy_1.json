@@ -1,0 +1,55 @@
+{
+  "split": "sketchy_1",
+  "queries": 768,
+  "gallery": 17100,
+  "baseline": {
+    "mAP": 76.45912766456604,
+    "precision": 78.41405868530273
+  },
+  "conditions": {
+    "native": {
+      "mAP": 76.45822167396545,
+      "precision": 78.41276526451111,
+      "delta_mAP": -0.0008917071972973645,
+      "paired_se": 0.00235623479888971,
+      "improved": 340,
+      "harmed": 422
+    },
+    "noun": {
+      "mAP": 67.28107333183289,
+      "precision": 67.8346335887909,
+      "delta_mAP": -9.178044319152832,
+      "paired_se": 0.7655021595983418,
+      "improved": 213,
+      "harmed": 555
+    },
+    "all_source": {
+      "mAP": 69.68772411346436,
+      "precision": 69.39583420753479,
+      "delta_mAP": -6.771389484405518,
+      "paired_se": 0.7047565532191223,
+      "improved": 242,
+      "harmed": 526
+    }
+  },
+  "checks": {
+    "drawing": {
+      "cache_max_error": 0.0006310641765594482,
+      "noun_spans_verified": true,
+      "merged_boundary_tokens": 14
+    },
+    "photo": {
+      "cache_max_error": 0.000528186559677124,
+      "noun_spans_verified": true,
+      "merged_boundary_tokens": 14
+    },
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "attention_reconstruction_error": 1.7881393432617188e-06,
+    "additive_error": 4.76837158203125e-07,
+    "seconds_encoding": 9.625735998153687
+  },
+  "no_gradients_or_training": true,
+  "novelty": "low; raw noun-to-EOS contribution diagnostic",
+  "evidence_sha256": "710414b903bd2d8403b79fe6d368a5003ffcd8a1f4f9c46fdf35265630e7c9ff",
+  "seconds_evaluation": 8.320636749267578
+}

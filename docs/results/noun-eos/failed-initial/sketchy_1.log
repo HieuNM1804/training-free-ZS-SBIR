@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/noun-eos-contribution-control/pilot.py", line 26, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/noun-eos-contribution-control/pilot.py", line 7, in main
+    banks,checks=encode_banks();begin=time.time()
+                 ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/noun-eos-contribution-control/encode.py", line 33, in encode_banks
+    assert torch.equal(ids[j,first:int(end[j])-1],noun[1:nend])
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
