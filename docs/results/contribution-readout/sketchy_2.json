@@ -1,0 +1,54 @@
+{
+  "split": "sketchy_2",
+  "queries": 768,
+  "gallery": 12552,
+  "baseline": {
+    "mAP": 71.63355946540833,
+    "precision": 69.61458325386047
+  },
+  "conditions": {
+    "native": {
+      "mAP": 71.63105607032776,
+      "precision": 69.60091590881348,
+      "delta_mAP": -0.002503596944734454,
+      "paired_se": 0.026223179515981264,
+      "improved": 189,
+      "harmed": 249
+    },
+    "patch_both": {
+      "mAP": 65.0474488735199,
+      "precision": 63.60286474227905,
+      "delta_mAP": -6.586111545562744,
+      "paired_se": 1.0043523011698803,
+      "improved": 200,
+      "harmed": 364
+    },
+    "patch_query_only": {
+      "mAP": 66.95451140403748,
+      "precision": 65.72656035423279,
+      "delta_mAP": -4.6790547370910645,
+      "paired_se": 0.9659899912619361,
+      "improved": 228,
+      "harmed": 321
+    },
+    "patch_gallery_only": {
+      "mAP": 69.5352852344513,
+      "precision": 68.16276907920837,
+      "delta_mAP": -2.0982859134674072,
+      "paired_se": 0.5156843280183164,
+      "improved": 191,
+      "harmed": 331
+    }
+  },
+  "checks": {
+    "sketch_native_cache_max_error": 0.0038282647728919983,
+    "photo_native_cache_max_error": 0.060665249824523926,
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "decomposition_max_error": 4.76837158203125e-06,
+    "seconds_encoding": 52.09691047668457
+  },
+  "novelty": "low; pooled TraceCLIP contribution readout",
+  "no_gradients_or_training": true,
+  "seconds_evaluation": 2.404506206512451,
+  "evidence_sha256": "9bf0db7bad5a13c9892e1d279469a19f7184eab1db37a3013e12dadf26388a49"
+}
