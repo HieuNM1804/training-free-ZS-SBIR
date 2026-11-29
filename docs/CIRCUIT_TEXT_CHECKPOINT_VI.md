@@ -25,3 +25,13 @@ Replay toàn bộ per-query AP/P của các cấu hình đã báo đều sai s�
 Các nhánh branch-conditioned-query-readout, rival-context-readout, causal-noun-context và hidden-moment-transfer đã được đọc lại để tránh lặp cơ chế cũ. Không mở lại stochastic-routing bằng confidence gate trái với protocol đã dừng. Không gộp các đối chứng âm thành một tập tricks.
 
 Hướng mới chưa được khóa. Khoảng trống cần giải quyết vẫn là nhận diện bằng chứng nội dung hữu ích xuyên miền khi quan sát sketch thiếu thông tin; chỉ loại component, đọc token khác hoặc phân rã vector chưa cung cấp cơ chế đó. Giữ goal active và giữ nguyên mục tiêu đầy đủ.
+
+## Audit theo tầng và đối chứng oracle
+
+[Audit layer separability](LAYER_SEPARABILITY_RESULTS_VI.md) dùng 768 sketch/2.048 photo original-view mỗi split, 32 cặp cùng lớp/khác lớp cho mỗi anchor. Đây là diagnostic có nhãn ở evaluator, không phải benchmark mAP. Semantic vượt toàn bộ 24 readout CLS/patch-mean và native visual trên bốn hướng ở cả hai split. Independent FP64 replay của 32 anchor đầu mỗi hướng, toàn bộ 26 representation, có sai số win-rate 0. Không tuyên bố full replay từ kiểm tra subset này.
+
+Trên các cặp sketch→photo semantic sai, oracle chọn readout bằng nhãn sửa 96,0514%/93,8392% lỗi. Đối chứng đảo chung dấu margin của mọi readout theo từng cặp có kỳ vọng chính xác 96,8320%/94,5530%. Oracle quan sát không vượt kỳ vọng null này. Đây là bằng chứng rằng trần chọn tầng cao có thể xuất hiện chỉ do bất đồng giữa nhiều readout, chưa cung cấp cơ chế chọn được đáp án đúng. Không suy ra mọi readout vô ích hoặc gắn kết quả này với mAP full gallery. Commits `f04d568` và `54df7de`.
+
+Rà lại nhánh spectral-object-retrieval xác nhận đã có TokenCut và đối chứng vị trí; pipeline cũ còn kết hợp smoothing/fusion nên không dùng làm chứng minh phủ định mọi foreground method. FGA-CLIP mới chỉ tìm được mô tả, trang toàn văn trả 403; chưa triển khai từ mô tả tìm kiếm. Những phương pháp cần DINOv2 hoặc prompt learning không được đưa vào phiên offline hiện tại.
+
+[Kiểm tra integrity cuối](results/layer-separability/final-integrity.json) xác minh lại manifest nguồn và evidence hashes cho cả bốn nhóm thí nghiệm của lượt này. Lúc kiểm tra chỉ còn tiến trình notebook PID 50 giữ bộ nhớ GPU; không có pilot còn chạy. Features, posterior banks và tensors lớn vẫn ở Kaggle, không có numerical work local. Chưa đạt mục tiêu method mới +4–5 mAP và không đánh dấu goal complete.
