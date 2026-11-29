@@ -17,6 +17,7 @@ Frozen OpenAI CLIP ViT-B/32, không gradient, seed 42, mỗi split lấy ngẫu 
 | Kiểm chứng CLS theo giả thuyết, trừ ảnh trắng | -2,86 | -3,84 | Loại |
 | Độ phụ thuộc vào circuit khái niệm, query | -1,81 | -0,85 | Loại sau calibration |
 | Khớp moment patch tại block 9 | -0,99 | +0,10 | Không ổn định |
+| QuickGELU mở cổng sắc hơn tại block 9 | -0,16 | +0,06 | Không ổn định |
 
 Register audit không tìm thấy patch norm lớn nhất/trung vị >3 trên 512 sketch và 512 ảnh mỗi split qua 12 block. Đây chỉ là kiểm tra tiền đề của test-time registers. Hướng contour đã dừng theo yêu cầu, chỉ lưu đối chứng âm.
 
@@ -31,3 +32,9 @@ Oracle sắp hoàn hảo top-200 trên pilot Ext-1 chỉ tăng tối đa +1,123 
 Mã và kết quả nằm trong `research/mechanism_audit/<family>/`. Có AP/precision từng truy vấn, indices, seed, checksum và đối chứng. `dependencies.zip` lưu evaluator, native CLIP implementation, BPE và từ điển. Dependency archive SHA-256: `4127e740b477d7c9611185e383b0821cb7b5494183c710b74e886e2634f79a8c`.
 
 Một lượt occupancy đầu dùng sai cosine và trung bình embedding đã bị loại; chỉ kết quả chạy lại đúng protocol được dùng. Không mở TU-Berlin trong checkpoint này. Hai split Sketchy đã dùng nhiều lần để khám phá nên cần báo cáo rõ rủi ro thích nghi vào benchmark.
+
+## Quyết định nghiên cứu
+
+Các phép can thiệp đã đo cho thấy một số circuit mang thông tin khái niệm, nhưng chưa cho thấy lợi ích đủ lớn so với Semantic Dot. Xóa hoặc làm suy yếu module không giải quyết được vấn đề. Fingerprint phản ứng can thiệp hiện chỉ có ích trong danh sách hẹp, có giới hạn oracle quá thấp trên Ext-1 và khoảng tin cậy theo lớp chưa xác nhận lợi ích so với rerank CLIP gốc. Các hướng này được giữ làm đối chứng âm; không tiếp tục dò layer, số neuron hoặc ghép thêm thành phần để nâng điểm.
+
+GDA đã có trong lịch sử repo dưới nhánh gaussian-verification. TCA bản chính dùng bộ nhớ online; chưa tái lập vì không tương thích trực tiếp với xử lý sketch độc lập. Các số hiện tại chưa cho phép kết luận CLIP thiếu mọi thông tin cần thiết, hay không tồn tại method thỏa mục tiêu. Chỉ những cơ chế và cấu hình đã đo bị bác bỏ.

@@ -1,7 +1,7 @@
 import json,hashlib,torch
 from pathlib import Path
 root=Path('/kaggle/working/clip-rank')
-families=['contour-occupancy','register-mechanism-audit','cls-feedback-intervention','causal-noun-context','mlp-path-audit','second-order-cross-domain','domain-circuit-null','causal-response-identification','sparse-concept-inversion','semantic-hypothesis-intervention','concept-causal-dependence','hidden-moment-transfer']
+families=['contour-occupancy','register-mechanism-audit','cls-feedback-intervention','causal-noun-context','mlp-path-audit','second-order-cross-domain','domain-circuit-null','causal-response-identification','sparse-concept-inversion','semantic-hypothesis-intervention','concept-causal-dependence','hidden-moment-transfer','mlp-gate-diagnosis']
 checks=[]
 for family in families:
  for report in sorted((root/family).glob('sketchy*.json')):
