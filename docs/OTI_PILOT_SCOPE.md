@@ -1,6 +1,6 @@
-# Proposed controlled OTI pilot — awaiting scope decision
+# OTI proposal rejected: gradients and training strictly prohibited
 
-Status: not implemented or executed. This is a prior-art comparator, not a proposed new contribution.
+Status: CLOSED AND REJECTED by the user on 30 November 2026. Gradients and training are strictly prohibited, including optimization of input pseudo-tokens. This proposal was never implemented or executed. The protocol below is retained only as historical evidence and must not be run. No approval request remains pending.
 
 The current repository protocol explicitly prohibits gradients through the model. Optimization-based textual inversion requires that operation even when all CLIP parameters are frozen. The proposed exception is restricted to derivatives with respect to a fresh input pseudo-token for one query. No network parameter, shared prompt, adapter, class prototype or persistent memory would be optimized.
 
