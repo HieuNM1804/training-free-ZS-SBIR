@@ -1,0 +1,90 @@
+{
+  "torchmetrics_version": "1.9.0",
+  "function_source": "def retrieval_average_precision(preds: Tensor, target: Tensor, top_k: Optional[int] = None) -> Tensor:\n    \"\"\"Compute average precision (for information retrieval), as explained in `IR Average precision`_.\n\n    ``preds`` and ``target`` should be of the same shape and live on the same device. If no ``target`` is ``True``,\n    ``0`` is returned. ``target`` must be either `bool` or `integers` and ``preds`` must be ``float``,\n    otherwise an error is raised.\n\n    Args:\n        preds: estimated probabilities of each document to be relevant.\n        target: ground truth about each document being relevant or not.\n        top_k: consider only the top k elements (default: ``None``, which considers them all)\n\n    Return:\n        a single-value tensor with the average precision (AP) of the predictions ``preds`` w.r.t. the labels ``target``.\n\n    Raises:\n        ValueError:\n            If ``top_k`` is not ``None`` or an integer larger than 0.\n\n    Example:\n        >>> from torchmetrics.functional.retrieval import retrieval_average_precision\n        >>> preds = tensor([0.2, 0.3, 0.5])\n        >>> target = tensor([True, False, True])\n        >>> retrieval_average_precision(preds, target)\n        tensor(0.8333)\n\n    \"\"\"\n    preds, target = _check_retrieval_functional_inputs(preds, target)\n\n    top_k = top_k or preds.shape[-1]\n    if not isinstance(top_k, int) and top_k <= 0:\n        raise ValueError(f\"Argument ``top_k`` has to be a positive integer or None, but got {top_k}.\")\n\n    target = torch.where(preds > 0, target, torch.zeros_like(target))\n    target = target[preds.topk(min(top_k, preds.shape[-1]), sorted=True, dim=-1)[1]]\n\n    if not target.sum():\n        return tensor(0.0, device=preds.device)\n\n    positions = torch.arange(1, len(target) + 1, device=target.device, dtype=torch.float32)[target > 0]\n    return torch.div((torch.arange(len(positions), device=positions.device, dtype=torch.float32) + 1), positions).mean()\n",
+  "source_sha256": "a75465de25b3219465f7c1483c252acbef55cf90b627085a56d509bf58149aa1",
+  "synthetic": [
+    {
+      "case": "tail_positives",
+      "full_ap": 1.0,
+      "cutoff_ap": 1.0,
+      "full_p": 0.05000000074505806,
+      "cutoff_p": 0.05000000074505806
+    },
+    {
+      "case": "all_positive",
+      "full_ap": 1.0,
+      "cutoff_ap": 1.0,
+      "full_p": 1.0,
+      "cutoff_p": 1.0
+    },
+    {
+      "case": "no_head_positive",
+      "full_ap": 0.0,
+      "cutoff_ap": 0.0,
+      "full_p": 0.0,
+      "cutoff_p": 0.0
+    },
+    {
+      "case": "alternating",
+      "full_ap": 0.5164217352867126,
+      "cutoff_ap": 0.5164217352867126,
+      "full_p": 0.5,
+      "cutoff_p": 0.5
+    }
+  ],
+  "real_query_ids": [
+    3086,
+    7164,
+    3946,
+    1828,
+    5980,
+    6039,
+    8114,
+    5520,
+    7752,
+    11002,
+    9824,
+    6060,
+    12282,
+    5503,
+    365,
+    8069,
+    8733,
+    3481,
+    11397,
+    10100,
+    8619,
+    3483,
+    1175,
+    12646,
+    4633,
+    5480,
+    7579,
+    708,
+    10085,
+    9713,
+    2938,
+    169,
+    4769,
+    12133,
+    2607,
+    5976,
+    7979,
+    11388,
+    1878,
+    9239,
+    6738,
+    10826,
+    11463,
+    10420,
+    10901,
+    8106,
+    12453,
+    12638
+  ],
+  "real_max_difference": [
+    0.0,
+    0.0
+  ],
+  "no_gradients": true
+}
