@@ -18,6 +18,7 @@ Frozen OpenAI CLIP ViT-B/32, không gradient, seed 42, mỗi split lấy ngẫu 
 | Độ phụ thuộc vào circuit khái niệm, query | -1,81 | -0,85 | Loại sau calibration |
 | Khớp moment patch tại block 9 | -0,99 | +0,10 | Không ổn định |
 | QuickGELU mở cổng sắc hơn tại block 9 | -0,16 | +0,06 | Không ổn định |
+| Chuẩn hóa circuit theo can thiệp ngẫu nhiên, scale 1 | -13,72 | -13,57 | Loại |
 
 Register audit không tìm thấy patch norm lớn nhất/trung vị >3 trên 512 sketch và 512 ảnh mỗi split qua 12 block. Đây chỉ là kiểm tra tiền đề của test-time registers. Hướng contour đã dừng theo yêu cầu, chỉ lưu đối chứng âm.
 
@@ -38,3 +39,7 @@ Một lượt occupancy đầu dùng sai cosine và trung bình embedding đã b
 Các phép can thiệp đã đo cho thấy một số circuit mang thông tin khái niệm, nhưng chưa cho thấy lợi ích đủ lớn so với Semantic Dot. Xóa hoặc làm suy yếu module không giải quyết được vấn đề. Fingerprint phản ứng can thiệp hiện chỉ có ích trong danh sách hẹp, có giới hạn oracle quá thấp trên Ext-1 và khoảng tin cậy theo lớp chưa xác nhận lợi ích so với rerank CLIP gốc. Các hướng này được giữ làm đối chứng âm; không tiếp tục dò layer, số neuron hoặc ghép thêm thành phần để nâng điểm.
 
 GDA đã có trong lịch sử repo dưới nhánh gaussian-verification. TCA bản chính dùng bộ nhớ online; chưa tái lập vì không tương thích trực tiếp với xử lý sketch độc lập. Các số hiện tại chưa cho phép kết luận CLIP thiếu mọi thông tin cần thiết, hay không tồn tại method thỏa mục tiêu. Chỉ những cơ chế và cấu hình đã đo bị bác bỏ.
+
+Đã kiểm tra 262 điều kiện có tensor AP từng truy vấn với bảng báo cáo và checksum trên Kaggle. Bản thân phép đối chiếu này kiểm chứng lưu trữ và số học của báo cáo, không chứng minh novelty, tính nhân quả hay khả năng tổng quát hóa.
+
+OTI theo Cross the Gap là đối chứng cần gradient tới input pseudo-token. [Protocol pilot](OTI_PILOT_SCOPE.md) đã được chuẩn bị và chưa thực thi vì cần quyết định ngoại lệ đối với quy tắc không gradient. Chưa có thay đổi nào ở trọng số CLIP hoặc protocol hiện hành.
