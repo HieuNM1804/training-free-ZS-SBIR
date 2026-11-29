@@ -1,0 +1,11 @@
+# Layer domain separability: diagnostic, not a retrieval method
+
+Measure category separability through all twelve frozen visual blocks using CLS and the mean patch token, each normalized. Add native projected CLIP features and the existing semantic posterior as references. There is no intervention, trained probe, regression, classifier fitting or parameter update. Labels are available only to the evaluator for constructing comparisons; none enter the model forward or representation extraction.
+
+Use 768 original-view sketches and 2048 original-view photos sampled separately by seed 42 per existing Sketchy split. This diagnostic deliberately uses one view and a photo subset; its numbers are not full-gallery benchmark mAP and cannot be compared numerically with the two-view Semantic Dot mAP. For each anchor, draw 32 positive candidates from the same category and 32 negative candidates from uniformly selected other categories, with replacement. Exclude the anchor itself in within-domain comparisons. Fix all candidate indices across all layer readouts.
+
+Report the fraction of positive-minus-negative similarity margins above zero, with half credit for ties, both micro and category macro. Compare sketch-to-photo, photo-to-sketch, sketch-to-sketch and photo-to-photo. Native/layer vectors use cosine through normalization; semantic posteriors retain their original unnormalized dot product. Report margin separately because margin magnitudes across representation types are not directly comparable.
+
+The scientific question is where category discrimination appears within each domain and how much degrades across domains. No best layer is automatically selected as a method, no layer combination is constructed, and no retrieval gain is claimed. This descriptive audit cannot establish a causal bottleneck or a method capable of +4–5 mAP. Such a claim needs a separately specified intervention and full-gallery evaluation.
+
+Run only on the existing offline Kaggle kernel, one T4 per split. Use FP32, TF32 off, inference_mode, modules eval and requires_grad false. Parameter hashes before/after must match. Validate positive/negative labels and self-exclusion, preserve sampled indices, per-anchor outcomes and source hashes. Saved features permit independent replay on Kaggle. Do not run numeric analysis locally and do not evaluate TU for this audit.
