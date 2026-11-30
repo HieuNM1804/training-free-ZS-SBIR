@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/full_bound.py", line 52, in <module>
+    if __name__=='__main__':main(int(sys.argv[1]))
+                            ~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/full_bound.py", line 39, in main
+    ap=ap_at_rank(s,labels.cuda(),glc,name=='upper');rows[name].append(ap.cpu())
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/full_bound.py", line 13, in ap_at_rank
+    tie=rel.int().argsort(1,descending=True,stable=True)
+TypeError: argsort() takes from 1 to 0 positional arguments but 1 were given
