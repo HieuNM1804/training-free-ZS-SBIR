@@ -1,0 +1,23 @@
+encoded 4096 seconds 33.98070955276489
+encoded 8192 seconds 59.466092586517334
+encoded 12288 seconds 83.3562798500061
+encoded 16384 seconds 107.04324388504028
+native {'mAP': 76.45704746246338, 'precision': 78.41276526451111, 'delta_mAP': -0.002071985276415944, 'paired_se': 0.0004967626081561934, 'improved': 321, 'harmed': 445}
+flipped {'mAP': 76.35510563850403, 'precision': 78.21483612060547, 'delta_mAP': -0.10401804000139236, 'paired_se': 0.01891618962441983, 'improved': 299, 'harmed': 469}
+mean_posterior {'mAP': 76.5995740890503, 'precision': 78.44531536102295, 'delta_mAP': 0.14045417308807373, 'paired_se': 0.01139825382971519, 'improved': 592, 'harmed': 176}
+label_extreme {'mAP': 78.30020785331726, 'precision': 80.03125786781311, 'delta_mAP': 1.8410841226577759, 'paired_se': 0.07981433485376595, 'improved': 768, 'harmed': 0}
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/pilot.py", line 41, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+                            ~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/pilot.py", line 39, in main
+    finish(split,ix,ql,gl,q,g,feature,checks)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/gallery-mirror-identification/scoring.py", line 30, in finish
+    if split!='sketchy_2':assert (bound-rows['label_extreme_ap']).abs().max()<2e-6
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
