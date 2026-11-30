@@ -14,6 +14,8 @@ Mọi số học, encoding và evaluation trên Kaggle offline hai T4, không gr
 
 Nguồn và bằng chứng: [báo cáo đầy đủ](MIRROR_IDENTIFICATION_RESULTS_VI.md), [full summary](results/gallery-mirror/full-summary.json), [canonical all-query verification](results/gallery-mirror/full-canonical-summary.json). Tensors lớn giữ tại Kaggle, có SHA-256 trong reports; local giữ mã, per-query pilot và metadata full. Commits `60a5a22`, `7ed63ff`; không push.
 
+Artifact bổ sung: per-query AP full cũng đã được sao chép về local trong `full-per-query.zip` và hai tensor giải nén. SHA-256 `25c513b5daa1425652b7293add44da28f74c081f1c64bbb34eec88c25167e23d` khớp archive Kaggle. Việc truyền file và kiểm tra hash không thay đổi quy tắc mọi inference và đánh giá đều chạy tại Kaggle.
+
 ## Prior art vừa đọc
 
 [PONG](https://github.com/WangHui2005/PG2026-PONG) là refinement gradient-free cho truy hồi 3D, lan truyền hai chiều qua query/gallery và xây lại neighborhood. Cơ chế này gần query expansion và gallery aggregation; không coi việc đổi tên hoặc thích nghi trực tiếp là novelty riêng cho SBIR. Các thí nghiệm query buffer cũng cần phân biệt với protocol mỗi sketch độc lập.
