@@ -28,6 +28,7 @@ Sau khi người dùng cho phép dùng toàn bộ unseen và nhãn, full confirm
 | [Chọn view theo entropy](ZERO_CROP_RESULTS.md) | 256 | +1,46/+0,72/+0,88 | Novelty thấp; không hơn chọn crop lớn một cách có ý nghĩa |
 | [Panda](PANDA_SBIR_RESULTS.md) | 768 | +0,03/+0,46/+1,70 | Thua trừ mean ảnh gốc trên cả ba split |
 | [GramLoop](GRAMLOOP_SBIR_RESULTS.md) | 256 | +1,01/-0,12/+0,62 | Gate lệch vị trí bằng hoặc tốt hơn; loại |
+| [ZERO với tên lớp đích](ZERO_TARGET_RESULTS.md) | 256 | +1,71/-2,33/+1,55 | Novelty thấp; không cải thiện đồng đều, thua mean trên cùng19 view ở cả ba split |
 
 Các delta dùng baseline của đúng cohort, không so mAP tuyệt đối giữa các cohort.
 
