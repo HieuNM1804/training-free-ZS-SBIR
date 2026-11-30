@@ -1,0 +1,9 @@
+# Formal concept feasibility, not a new method
+
+Formal concept analysis and concept-lattice retrieval are established, including [cross-modal hashing, AAAI2025](https://ojs.aaai.org/index.php/AAAI/article/view/32129) and [image retrieval, ICIAP2007](https://openportal.isti.cnr.it/doc?id=people______%3A%3Ac0bb68976d655139cf87fdc3b2588558). No training components from those methods are run.
+
+For a gallery incidence relation, B' is the set of photos containing every reported query word in B; B'' is the intersection of the word sets of those photos. The closure identity B'''=B' means that exact conjunctive retrieval cannot change by replacing B with B''. An empty extent has all words as its intent by the universal-intersection convention. This algebra already rules out claiming plain closure as an independent retrieval mechanism.
+
+Diagnostic: build gallery sets from the16 largest601-word probabilities. Use query sets of sizes1,4,8; size4 is primary and the others only measure support sensitivity. These word sets are competing CLIP noun hypotheses, not certified object attributes. No threshold or retrieval-score tuning. Measure empty extents, extent sizes, number of added words, equality of original/closed extents, and closure idempotence. Labels only report extent precision/recall after the sets are fixed. No mAP or method-improvement claim is made.
+
+Use the existing768 pilot query paths and full galleries on all three datasets. All matrix operations and numerical checks run on offline Kaggle with frozen caches and no gradient/training. Verify the closure identities independently on a small boolean fixture and on actual image sets. Archive per-query extent statistics, selected IDs, source hashes and label-assisted summaries. A poor support result does not disprove every fuzzy or learned FCA method; it constrains this exact fixed-incidence adaptation.
