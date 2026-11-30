@@ -1,0 +1,9 @@
+# Positional prior: causal diagnostic
+
+Hypothesis: pretrained absolute patch-position codes can contribute to semantic errors on sketches. This is a diagnostic, not a novel retrieval method. Positional-embedding dropout in CFM-ViT (ICCV 2023) is a training procedure; this experiment is not its reproduction. No training is performed here.
+
+Frozen OpenAI CLIP B/32 encodes the first 256 established seed42 pilot queries per split, using both native views. Native galleries and the 601-word semantic readout remain fixed. Four forward conditions: original positions; the mean of the 49 patch-position vectors at every patch; zero patch positions; and a fixed seed137 permutation of the 49 position vectors. CLS position remains original in every condition. Pixel inputs, patch convolution, attention, MLPs, normalization and output projection remain original. Parameters are never changed. No layer, strength or seed sweep is permitted.
+
+Constant patch positions remove between-patch absolute location information but retain within-patch pixels. The transformer is consequently invariant to patch order up to floating-point arithmetic. Verify this invariant for both constant-position cases and jointly permuting tokens and their original positions in the native condition. The permuted-position condition preserves the exact multiset of position vectors while changing their assignment to content.
+
+All inference, numerical checks and evaluation run on offline Kaggle, no gradients or fitting. Check native forward against the model and cached features, replay baseline per-query AP, verify unchanged parameter hashes, and retain all AP values. Report class-macro bootstrap deltas versus the newly encoded native condition. A negative query intervention does not rule out every positional mechanism or symmetric-domain change. An improvement alone would not establish novelty or causality beyond this specific intervention.
