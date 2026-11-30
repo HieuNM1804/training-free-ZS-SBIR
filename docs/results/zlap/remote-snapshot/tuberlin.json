@@ -1,0 +1,109 @@
+{
+  "split": "tuberlin",
+  "reports": {
+    "baseline": {
+      "mAP": 72.01921939849854,
+      "precision": 71.84505462646484,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0
+    },
+    "text_only": {
+      "mAP": 64.84273672103882,
+      "precision": 69.56250071525574,
+      "delta_mAP": -7.176483631134033,
+      "paired_se": 0.5863497559338743,
+      "improved": 130,
+      "harmed": 638
+    },
+    "separate": {
+      "mAP": 60.67364811897278,
+      "precision": 61.760413646698,
+      "delta_mAP": -11.345576286315918,
+      "paired_se": 0.6249093197689894,
+      "improved": 122,
+      "harmed": 646
+    },
+    "joint": {
+      "mAP": 60.674506425857544,
+      "precision": 61.75780892372131,
+      "delta_mAP": -11.34471607208252,
+      "paired_se": 0.6249268702754195,
+      "improved": 122,
+      "harmed": 646
+    }
+  },
+  "checks": {
+    "fixture": {
+      "author_graph_max_error": 9.254812638470611e-09,
+      "dense_solution_max_error": 4.390187588465544e-08,
+      "solver": {
+        "relative_linear_residual": 3.0054358078402614e-08,
+        "iterations": 18,
+        "gradients": false
+      },
+      "author_graph_functions_executed": true
+    },
+    "baseline": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "separate_graphs": {
+      "query": {
+        "nodes": 2731,
+        "edges": 34850,
+        "text_nodes": 601,
+        "isolated_nodes": 123,
+        "image_cross_domain_edges": 0
+      },
+      "gallery": {
+        "nodes": 27863,
+        "edges": 456512,
+        "text_nodes": 601,
+        "isolated_nodes": 2,
+        "image_cross_domain_edges": 0
+      },
+      "query_solver": {
+        "relative_linear_residual": 2.997127616735959e-08,
+        "iterations": 18,
+        "gradients": false
+      },
+      "gallery_solver": {
+        "relative_linear_residual": 3.354991642667914e-08,
+        "iterations": 18,
+        "gradients": false
+      }
+    },
+    "joint_graph": {
+      "graph": {
+        "nodes": 30594,
+        "edges": 491364,
+        "text_nodes": 1202,
+        "isolated_nodes": 125,
+        "image_cross_domain_edges": 2
+      },
+      "solver": {
+        "relative_linear_residual": 3.175610020041943e-08,
+        "iterations": 18,
+        "gradients": false
+      }
+    },
+    "text_only": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "separate": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "joint": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    }
+  },
+  "seconds": 12.564122915267944,
+  "gradients": false,
+  "training": false,
+  "novelty": "low, adapted ZLaP"
+}

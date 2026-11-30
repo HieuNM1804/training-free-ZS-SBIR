@@ -1,0 +1,12 @@
+/kaggle/working/clip-rank/zlap-sbir-control/graph.py:20: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  W=torch.sparse_coo_tensor(torch.stack((torch.cat((row,col)),torch.cat((col,row)))),torch.cat((val,val)),(n+nt,n+nt)).coalesce()
+/kaggle/working/clip-rank/zlap-sbir-control/graph.py:23: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  S=torch.sparse_coo_tensor(W.indices(),v,W.shape).coalesce().to_sparse_csr()
+text_only {'mAP': 67.48194694519043, 'precision': 73.54426980018616, 'delta_mAP': -6.571916103363037, 'paired_se': 0.5749236879927432, 'improved': 121, 'harmed': 647}
+separate {'mAP': 63.51976990699768, 'precision': 63.82811665534973, 'delta_mAP': -10.534096717834473, 'paired_se': 0.5500378613683282, 'improved': 105, 'harmed': 663}
+joint {'mAP': 63.52389454841614, 'precision': 63.84245157241821, 'delta_mAP': -10.5299654006958, 'paired_se': 0.5498856537409944, 'improved': 105, 'harmed': 663}
+DONE sketchy_1
+text_only {'mAP': 64.84273672103882, 'precision': 69.56250071525574, 'delta_mAP': -7.176483631134033, 'paired_se': 0.5863497559338743, 'improved': 130, 'harmed': 638}
+separate {'mAP': 60.67364811897278, 'precision': 61.760413646698, 'delta_mAP': -11.345576286315918, 'paired_se': 0.6249093197689894, 'improved': 122, 'harmed': 646}
+joint {'mAP': 60.674506425857544, 'precision': 61.75780892372131, 'delta_mAP': -11.34471607208252, 'paired_se': 0.6249268702754195, 'improved': 122, 'harmed': 646}
+DONE tuberlin
