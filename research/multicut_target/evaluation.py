@@ -13,7 +13,8 @@ def assess(split,qp,gp,ql,gl,sel,parts,neighbors,full):
     for name,(qc,gc) in parts.items():
         group=(means(qp,qc)@means(gp,gc).T)[qc[sel].cuda()][:,gc.cuda()]
         conditions.append((name,qp[sel],gp,group))
-        qualities[name]=dict(query=quality(qc,ql),photo=quality(gc,gl))
+        # Joint cluster IDs can have gaps within one domain; compact only for diagnostics.
+        qualities[name]=dict(query=quality(torch.unique(qc,sorted=True,return_inverse=True)[1],ql),photo=quality(torch.unique(gc,sorted=True,return_inverse=True)[1],gl))
         if name=='joint':conditions.append(('joint_identity',qp[sel],gp,(qc[sel,None].cuda()==gc[None,:].cuda()).float()))
     for name,q,g,primary in conditions:
         ap,pr,checks[name]=evaluate(q,g,ql[sel],gl,split,primary)
