@@ -2,6 +2,8 @@
 
 Cập nhật01/12/2026. Chưa có method được xác nhận đủ novelty và đạt mục tiêu thực nghiệm. Mọi tính toán chạy trên Kaggle offline, CLIP B/32 đóng băng, không gradient/training. Các hàng full và pilot phải được đọc riêng.
 
+Phiên Kaggle mới đã được khôi phục và kiểm chứng. [Oracle theo từng phía](TARGET_SIDE_ORACLE_RESULTS.md) cho thấy lỗi nhận dạng lớp của sketch là nút thắt chính khi đã biết vocabulary đích: query oracle98,875/99,754/94,758, gallery oracle86,090/76,302/86,215 trên cùng768 query. Đây là số dùng nhãn trực tiếp để xếp hạng, không báo như method. Multicut ở nhánh research/multicut-target-control đã được kiểm chứng và loại: joint15,495/14,011/31,974, với mọi sketch bị gộp thành một cụm. Best full cấu hình cố định vẫn84,404/77,509/82,268 và novelty thấp.
+
 ## Các cấu hình full mạnh nhất đã kiểm chứng
 
 | Cấu hình | Ext1 | Ext2 | TU | Vai trò |
