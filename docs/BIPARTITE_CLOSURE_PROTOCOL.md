@@ -1,0 +1,11 @@
+# Bipartite closure control
+
+Status: low novelty; adaptation near FINCH and [Domain Consensus Clustering, CVPR2021](https://openaccess.thecvf.com/content/CVPR2021/papers/Li_Domain_Consensus_Clustering_for_Universal_Domain_Adaptation_CVPR_2021_paper.pdf), not a proposed contribution. No gradient or representation learning from the latter paper is used.
+
+Start from the verified FINCH level0 partition in each domain. Compute each group's mean 601-word posterior. Every sketch group points to its maximum-dot photo group; every photo group points to its maximum-dot sketch group. Weak connected components of this bipartite functional graph define a common partition. This is one fixed discrete inference rule, without weights, graph fusion, class count or threshold search.
+
+Hypothesis: separate within-domain hierarchy depths can overmerge the smaller sketch collection; a common partition induced by cross-domain agreement can preserve distinctions supported by either domain. This is a testable motivation, not a novelty claim. Strictly ordered symmetric edge compatibilities imply that directed cycles have length two; components therefore collect groups attracted to a reciprocal match. Ties use the deterministic first maximum.
+
+Rank photos in the query's common component first, then retain the native semantic ranking both inside and outside that component. Controls: semantic baseline; original FINCH level0 group scoring; reciprocal-only edges; fixed seed137 permutation of photo-group endpoints preserving graph degrees and component sizes. No donor64 combination. Report every condition, graph size, group sizes and post-ranking purity diagnostics.
+
+Use exactly the prior768 query paths and full galleries on all three benchmarks. Construction uses all unlabeled query images and is explicitly transductive. Labels enter only evaluator and partition diagnostics. All numerical work runs on offline Kaggle, with no training, gradients or parameter updates. Verify component invariance under graph relabeling, exact reciprocal-edge membership, baseline/level0 replay, and independent rank metrics. A positive pilot requires full confirmation and a separate novelty argument; it cannot itself satisfy the contribution requirement.
