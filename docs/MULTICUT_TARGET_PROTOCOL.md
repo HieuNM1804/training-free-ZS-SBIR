@@ -1,0 +1,13 @@
+# Multicut control with authorized target names
+
+Low novelty, not a proposed contribution. The user permits all unseen data and labels; this construction uses only class names, cached features and unlabeled FINCH atoms. Instance labels enter evaluation only. No gradients, training or parameter fitting. All numerical work runs on offline Kaggle.
+
+Reference: Prasse et al., I Spy With My Little Eye, WACV2025, github.com/KathPra/MP4VisualFrameDetection revision e8e589acba73f673e9a0c8b53a914728cb97ee18. Its published CLIP B/32 calibration0.5 was selected using labeled ImageNette/ImageWoof. Reuse it without further tuning. This is a coarsened-graph adaptation, not a full reproduction.
+
+Use the same FINCH atoms as coupled-tree-inference-control. Normalize the mean native image vector per atom, first normalizing the mean of sketch views. Build one complete joint cosine graph. Exclude diagonal before min/max scaling, serialize probabilities to six decimals, and compute float32 log odds with floor0.001 as in released C++. Calibration0.5 adds zero offset. Each atom has equal graph weight.
+
+Greedy additive edge contraction merges components with maximal positive summed connecting cost until no positive merge remains. It is not a global-optimum guarantee. Conditions: joint graph; independent domains using principal submatrices of that exact joint cost matrix; independent domains each with their own min/max scale, matching independent source-style graph construction. The common-cost independent condition isolates cross-domain edges from scale changes.
+
+Read every partition using mean augmented semantic distributions within groups and native augmented semantic tie-break. Joint also gets same-group priority. References: augmented semantic, augmented donor64, original atoms and original independent tree partition with the same augmented readout. The latter partitions remain fixed from earlier runs, not recomputed with target names. No donor stacking on partition conditions, no gate, weighting or fusion sweep. This tests prior-art partition inference, not a claim that changing similarity is novel.
+
+Use768 established pilot queries and full galleries. Check augmented and donor64 AP against the corresponding full-run subsets. Preserve every condition. Verify six-decimal cost conversion against an explicit scalar implementation, a signed-clique fixture, merge objective telescoping and pairwise local optimality. Record matrices, partitions, traces, per-query AP and class-bootstrap comparisons versus both target-name baseline and common-cost independent partition. Independent metric replay and sample identities are required. Do not tune calibration, atom budget or graph representation after evaluation.
