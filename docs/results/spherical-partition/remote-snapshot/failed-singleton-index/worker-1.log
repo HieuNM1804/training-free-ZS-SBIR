@@ -1,0 +1,25 @@
+baseline {'mAP': 74.64478611946106, 'precision': 73.53841662406921}
+level0 {'mAP': 77.32319831848145, 'precision': 75.41797161102295, 'delta_mAP': 2.6784002780914307, 'paired_se': 0.9784133409213877, 'improved': 282, 'harmed': 257}
+spherical {'mAP': 22.93027639389038, 'precision': 13.208983838558197, 'delta_mAP': -51.71451950073242, 'paired_se': 1.6956415593117808, 'improved': 47, 'harmed': 562}
+permuted {'mAP': 74.64478611946106, 'precision': 73.53841662406921, 'delta_mAP': 0.0, 'paired_se': 0.0, 'improved': 0, 'harmed': 0}
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/spherical-partition-control/run.py", line 50, in <module>
+    for s in sys.argv[1:]:main(s)
+                          ~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/spherical-partition-control/run.py", line 45, in main
+    out=dict(split=split,reports=reports,verification=checks,fixture=fixture(),partitions=details,selected_paths=reference,
+                                                                     ~~~~~~~^^
+  File "/kaggle/working/clip-rank/spherical-partition-control/checks.py", line 19, in fixture
+    labels,info=select(levels,x)
+                ~~~~~~^^^^^^^^^^
+  File "/kaggle/working/clip-rank/spherical-partition-control/cut.py", line 27, in select
+    nodes.append(make(x[ids].sum(0),len(ids),[],nodes,ids));previous.append(len(nodes)-1)
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/clip-rank/spherical-partition-control/cut.py", line 17, in make
+    single=float(gammaln(n)+marginal(vector,n))
+                            ~~~~~~~~^^^^^^^^^^
+  File "/kaggle/working/clip-rank/spherical-partition-control/cut.py", line 13, in marginal
+    d=len(vector)
+TypeError: object of type 'numpy.float64' has no len()
