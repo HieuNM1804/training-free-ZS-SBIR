@@ -1,0 +1,92 @@
+{
+  "split": "sketchy_1",
+  "queries": 14179,
+  "gallery": 17100,
+  "reports": {
+    "baseline": {
+      "mAP": 75.34199953079224,
+      "precision": 77.09824442863464,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0
+    },
+    "budget": {
+      "mAP": 79.88643646240234,
+      "precision": 82.1123480796814,
+      "delta_mAP": 4.544440269470215,
+      "paired_se": 0.2218763038458123,
+      "improved": 7049,
+      "harmed": 7130
+    },
+    "independent": {
+      "mAP": 80.78378438949585,
+      "precision": 82.22060203552246,
+      "delta_mAP": 5.4417901039123535,
+      "paired_se": 0.22803216713518798,
+      "improved": 7862,
+      "harmed": 6317
+    }
+  },
+  "checks": {
+    "reference_error": 2.980232238769531e-07,
+    "baseline": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    },
+    "budget": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    },
+    "independent": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    }
+  },
+  "comparisons": {
+    "baseline": {
+      "query_mean": 5.4417901039123535,
+      "query_paired_se": 0.2280321717262268,
+      "class_macro": 5.614284515380859,
+      "class_bootstrap_95": [
+        1.2174981832504272,
+        10.930774688720703
+      ],
+      "improved": 7862,
+      "harmed": 6317,
+      "caveat": "class resampling conditional on this fixed split and fitted-free partition"
+    },
+    "budget": {
+      "query_mean": 0.89734947681427,
+      "query_paired_se": 0.03940459340810776,
+      "class_macro": 0.9637265205383301,
+      "class_bootstrap_95": [
+        0.16339470446109772,
+        2.2961666584014893
+      ],
+      "improved": 9680,
+      "harmed": 4498,
+      "caveat": "class resampling conditional on this fixed split and fitted-free partition"
+    },
+    "donor64": {
+      "query_mean": 0.6472623348236084,
+      "query_paired_se": 0.22617356479167938,
+      "class_macro": 0.7044827342033386,
+      "class_bootstrap_95": [
+        -2.5236430168151855,
+        4.4744110107421875
+      ],
+      "improved": 3393,
+      "harmed": 10786,
+      "caveat": "class resampling conditional on this fixed split and fitted-free partition"
+    }
+  },
+  "query_paths_sha256": "e832f7e9f8c2966bbcb90188e239979bfb31c633842246fde6e19bb0998722d7",
+  "partition_source_sha256": "e1ea5c2344cec83a265d9493bcefc394748aacefb291e3c9cabc3bd89f22ba6d",
+  "source_sha256": "024bc8d9339b96205385915c0f41f285ecbad8dc9c8ec31226bda1f25e69a0b4",
+  "seconds": 100.59676861763,
+  "gradients": false,
+  "training": false,
+  "transductive": true,
+  "novelty": "low"
+}

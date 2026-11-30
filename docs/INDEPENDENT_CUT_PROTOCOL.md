@@ -1,0 +1,9 @@
+# Full confirmation of independent Bayesian tree cuts
+
+This is a low-novelty prior-art control, not a proposed paper contribution. Confirm the existing coupled-tree study's independent cut on every query, without rebuilding partitions or changing priors, text banks, concentration, computational atoms, or ranking rules. No coupling, donor64 combination, hyperparameter sweep, or label-dependent construction is added.
+
+Three arms: original semantic; the frozen computational-atom partition; the frozen independent Bayesian cut. Use group-mean semantic agreement as the primary ordering and native semantic scores to break ties, exactly as in the pilot. These constructions use all unlabeled queries and must be described as transductive. Labels enter evaluation and uncertainty summaries only.
+
+Evaluate all 14,179/12,694/2,130 queries and all 17,100/12,552/27,262 photos on Sketchy Ext-1, Ext-2 and TU-Berlin. Compare against archived full donor64 AP only after confirming that the semantic baseline and full query-path hash match. Report paired query uncertainty and class-macro bootstrap intervals for the difference over donor64. Do not combine separate methods' best dataset scores into a claimed result.
+
+Run entirely on offline Kaggle. Reuse cached frozen CLIP features; no training, gradients or model updates. Check exact saved partition hashes, query paths, label order, pilot replay, and every full AP/precision value against the original evaluator and an independent rank formula. If pilot and full batches differ at near-ties, report and diagnose that difference before interpreting a strict failure. Save per-query metrics, source, provenance and all full results. Full confirmation can establish performance of this control; it cannot establish novelty or completion of the overall research goal.
