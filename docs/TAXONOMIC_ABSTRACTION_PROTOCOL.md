@@ -1,0 +1,9 @@
+# Public taxonomy diagnosis
+
+Diagnostic only; no proposed contribution or retrieval-score change. Test whether the sketch-to-photo abstraction direction suggested by radial geometry is also present in lexical taxonomic relations. Use the installed WordNet noun taxonomy and frozen text banks. No labels or category names select vocabulary or word senses.
+
+For each Sketchy image, read the maximum-posterior word under original601 and public20558 dictionaries. Sketch reading averages original/flip probabilities before argmax. Map lowercase words with spaces/hyphens replaced by underscores to noun synsets. Report first-sense and any-sense relations separately: shared synset, strict sketch-hypernym, strict photo-hypernym, or no relation. Include instance hypernyms. A strict relation excludes shared-sense pairs. Under multiple senses, both directions may be possible; report these as ambiguous rather than forcing a direction.
+
+Compare every actual sketch/source-photo pair with seed137 different-source photo of the same class and a different-class photo. Reuse the verified radial diagnostic source/within/other indices, and verify every filename and label relation again. Labels construct diagnostic controls only. Report mapping coverage, exact-word agreement, strict directions and category-macro fractions, both across all pairs and among pairs mapped on both ends.
+
+All computations run on offline Kaggle with fixed cached image features and text banks. No training, gradient, model parameter update or target-name vocabulary selection. Verify WordNet archive hash, taxonomy ancestry direction with manually specified public examples, relation symmetry under argument exchange, and identity of source-pair indices. Save chosen word IDs, mapping summaries and per-pair relation categories. No mAP claim is made from these relation frequencies. A result that occurs equally on unrelated photos cannot establish useful sketch abstraction.
