@@ -1,0 +1,56 @@
+{
+  "split": "sketchy_1",
+  "reports": {
+    "baseline": {
+      "mAP": 75.34199953079224,
+      "precision": 77.09824442863464,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0
+    },
+    "clip64": {
+      "mAP": 80.13652563095093,
+      "precision": 79.93249893188477,
+      "delta_mAP": 4.794527053833008,
+      "paired_se": 0.07152322335430356,
+      "improved": 12913,
+      "harmed": 1266
+    },
+    "dino64": {
+      "mAP": 80.51185011863708,
+      "precision": 79.831862449646,
+      "delta_mAP": 5.169858932495117,
+      "paired_se": 0.07477581486552452,
+      "improved": 12420,
+      "harmed": 1759
+    }
+  },
+  "checks": {
+    "baseline": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    },
+    "clip64_mean_error": 4.575122147798538e-08,
+    "clip64": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    },
+    "dino64_mean_error": 2.7241185307502747e-08,
+    "dino64": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 0.0
+    },
+    "baseline_replay": 2.980232238769531e-07,
+    "clip64_replay": 2.980232238769531e-07,
+    "pilot_replay": {
+      "baseline": 0.0,
+      "clip64": 0.0,
+      "dino64": 0.0
+    }
+  },
+  "seconds": 99.26280617713928,
+  "gradients": false,
+  "training": false,
+  "novelty": "low, independent retrieval encoder memory"
+}

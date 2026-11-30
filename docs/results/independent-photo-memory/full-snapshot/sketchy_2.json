@@ -1,0 +1,56 @@
+{
+  "split": "sketchy_2",
+  "reports": {
+    "baseline": {
+      "mAP": 74.64478611946106,
+      "precision": 73.53841662406921,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0
+    },
+    "clip64": {
+      "mAP": 78.02124619483948,
+      "precision": 76.19662284851074,
+      "delta_mAP": 3.3764562606811523,
+      "paired_se": 0.5378101482364352,
+      "improved": 354,
+      "harmed": 121
+    },
+    "dino64": {
+      "mAP": 78.08499932289124,
+      "precision": 76.57291293144226,
+      "delta_mAP": 3.440211296081543,
+      "paired_se": 0.5600368322473904,
+      "improved": 328,
+      "harmed": 157
+    }
+  },
+  "checks": {
+    "baseline": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "clip64_mean_error": 5.3712938097305596e-08,
+    "clip64": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "dino64_mean_error": 9.406358003616333e-08,
+    "dino64": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "baseline_replay": 0.0
+  },
+  "feature_check": {
+    "batch_feature_error": 7.078051567077637e-07,
+    "gradients_absent": true
+  },
+  "parameter_hash_before": "b613086e834c53ef0f982bf072d360fedeb27189192d8e1b833d84c70090b5d2",
+  "parameter_hash_after": "b613086e834c53ef0f982bf072d360fedeb27189192d8e1b833d84c70090b5d2",
+  "seconds": 56.3340368270874,
+  "gradients": false,
+  "training": false,
+  "novelty": "low, independent retrieval encoder memory"
+}
