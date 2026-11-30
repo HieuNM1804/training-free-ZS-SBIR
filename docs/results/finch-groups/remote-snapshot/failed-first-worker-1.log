@@ -1,0 +1,14 @@
+baseline {'mAP': 74.64478611946106, 'precision': 73.53841662406921}
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/finch-group-diagnosis/run.py", line 44, in <module>
+    for s in sys.argv[1:]:main(s)
+                          ~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/finch-group-diagnosis/run.py", line 30, in main
+    ap,precision,check=evaluate(qp[sel],gp,ql[sel],gl,split,primary)
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/clip-rank/finch-group-diagnosis/metrics.py", line 21, in evaluate
+    rank=rank.gather(1,score.argsort(1,descending=True,stable=True))
+                       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argsort() takes from 1 to 0 positional arguments but 1 were given
