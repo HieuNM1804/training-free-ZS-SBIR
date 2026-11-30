@@ -1,0 +1,9 @@
+# Prompt versus input-domain emission factorial
+
+This is a label-assisted diagnostic, not a proposed method. The preceding categorical audit combined drawing prompts on sketches and photo prompts on photos, so input domain and prompt bank both changed. The present 2x2 factorial separates those changes using cached frozen CLIP features and the same 601 words.
+
+Compute sketch and photo distributions against each of the existing drawing and photo banks at scale100. Sketch probabilities average two views before argmax. Compare class-conditional top-word histograms for all four bank pairings. Reuse the fixed seed137 equal-size class halves from the emission audit: m=floor(min(n_sketch,n_photo)/2). For each bank pair, compare cross-domain JS with the mean of the corresponding within-domain split-half divergences. Report all four conditions without selecting one per dataset.
+
+Also measure prompt-induced JS within each input domain using the identical first-half samples under both banks, and the fraction of samples whose top word changes with the prompt bank. This isolates the observed effect of a bank change on the fixed images; it does not decompose every nonlinear interaction into an additive causal model.
+
+No retrieval scores, fitting, gradients, training, new checkpoint, token extraction or hyperparameter selection. True class labels are used only for this oracle diagnosis. All arithmetic runs on offline Kaggle. Verify the drawing/photo condition exactly replays the previous balanced statistics, and independently reproduce JS with its entropy formula. Store all counts, fixed-sample comparisons, prompt-switch rates and class-bootstrap intervals. JS is measured in nats; bootstrap samples classes with seed42 and 2000 replicates, conditional on the single fixed within-class split.
