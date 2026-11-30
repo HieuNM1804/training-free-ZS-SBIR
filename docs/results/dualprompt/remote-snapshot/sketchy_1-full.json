@@ -1,0 +1,42 @@
+{
+  "split": "sketchy_1",
+  "queries": 14179,
+  "gallery": 17100,
+  "reports": {
+    "baseline": {
+      "mAP": 75.34199357032776,
+      "precision": 77.09824442863464
+    },
+    "dualprompt_core": {
+      "mAP": 76.69200897216797,
+      "precision": 77.88596153259277,
+      "delta_mAP": 1.3500138521194458,
+      "paired_se": 0.09158527327694652,
+      "improved": 8849,
+      "harmed": 5330
+    },
+    "additive_context": {
+      "mAP": 76.47131085395813,
+      "precision": 78.13702821731567,
+      "delta_mAP": 1.1293188333511353,
+      "paired_se": 0.08367151064947355,
+      "improved": 9006,
+      "harmed": 5173
+    }
+  },
+  "composition_vs_additive": {
+    "delta_mean": 0.22069492936134338,
+    "paired_se": 0.09134694188833237,
+    "class_bootstrap95": [
+      -1.7186493873596191,
+      2.3373756408691406
+    ],
+    "class_macro_delta": 0.1194850504398346
+  },
+  "seconds": 90.35039615631104,
+  "source_sha256": "cfe2ec940dff72aa938dfc567b77c445f687ef6ef98606b36ab8d5e93b11f517",
+  "novelty": "low",
+  "gradients": false,
+  "training": false,
+  "query_paths_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+}
