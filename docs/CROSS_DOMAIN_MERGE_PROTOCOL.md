@@ -1,0 +1,11 @@
+# Can opposite-domain observations identify harmful hierarchy merges?
+
+Diagnostic, not a proposed method. FINCH's same hierarchy depth gives different granularity in the two domains. Test whether a merge that erases category distinctions is detectable using the other domain before committing to a new hierarchy algorithm.
+
+Use the verified FINCH partitions. Select the first partition with at most512 groups in the opposite domain. Each image obtains a witness ID by maximum raw-dot agreement between its 601-word posterior and opposite-domain group-mean posteriors. No category labels enter these IDs. For every parent containing at least two child groups at every hierarchy transition, measure normalized conditional information between the child ID and witness ID within that parent: I(child;witness|parent)/H(child|parent). It lies between0and1. High values indicate children that remain distinguishable in the opposite domain.
+
+Controls use the image's argmax601-word identity and a seed137 permutation of the cross-domain witness IDs across images, preserving witness frequencies. Both use exactly the same merge and information formula. Report all levels separately to expose size/granularity confounding; no witness-weight sweep or threshold tuning.
+
+After all scores are fixed, labels measure additional majority-assignment error from each merge: sum(child majority counts) minus parent majority count, divided by parent size. A bad merge loses more than5percent of its members under this definition. Report AUROC and Spearman association, sample size, class balance, and undefined cases. Labels are diagnostic only; this is not a deployable gate and not an estimate of retrieval improvement. Cross-domain scores must provide evidence beyond the noun and permuted controls before pursuing a method.
+
+Run on all available images of all three benchmarks, offline Kaggle with frozen cached CLIP features, no gradient/training, one split per GPU where possible. Verify information-score bounds and the entropy formula against a direct contingency-table calculation on a fixture. Archive all per-merge rows, source hashes and selected witness levels. Hierarchical OT and hierarchy matching already cover generic cross-domain group alignment; the present measurement does not establish novelty over them.
