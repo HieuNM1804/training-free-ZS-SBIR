@@ -1,0 +1,13 @@
+# Incomplete run: serialization fix prepared, Kaggle connection unavailable
+
+This experiment is not verified or complete. Do not use its console-only metrics as final results. Its protocol and construction are low novelty and remain separate from the confirmed target-vocabulary baseline.
+
+Initial job kaggle_multicut-target_cd5fad8d4946 launched workers2548/2549. Sketchy evaluations printed results and saved tensors, but report serialization failed because merge-trace node IDs were NumPy int64 values. The sequential TU evaluation was therefore not completed. graph.py now casts those IDs to Python int before serialization; the mathematical construction is unchanged. No inference with the corrected source has been confirmed.
+
+Retry kaggle_multicut-fixed_f1f03678f251 was rejected before submission with: No idle user-started kernel is available; start it manually in Jupyter. The subsequent status request and read-only connection probe kaggle_connection-probe_9f100f3753e1 returned the same error. Bridge ready=true only describes the local queue, not a live Kaggle kernel. Kernel expiry is not established by this message. Both available UI runtimes also failed initialization, so no UI recovery occurred.
+
+When the Kaggle connection returns, first verify /kaggle/working and inspect the original process handles and artifacts. Do not duplicate an active worker or assume an observation timeout implies termination. If the saved runtime persists, use the prepared .review/multicut_target_retry.py after checking its source against this worktree. It checks old worker status and preserves failed-run logs before launch. If the runtime has reset, inspect the mounted checkpoints and caches before reconstructing missing inputs. All numerical work stays on Kaggle; no local fallback is authorized.
+
+After a corrected run, independently verify graph costs, contraction traces, query/gallery identities, full-baseline subset AP, metrics and the cross-domain ablation. Export and hash the evidence before reporting a final table. The confirmed full target-name baseline is already archived locally in the research/target-vocabulary-full worktree, commit ab0a231, and does not need to be rerun merely to restore this experiment.
+
+The user has explicitly permitted all unseen data and labels, while continuing to prohibit gradients and training. The confirmed baseline uses class names, not per-instance labels in ranking. Current best fixed target-name-plus-donor configuration is84.404/77.509/82.268; novelty remains unproven. Goal stays active; this connection issue is not completion and has not met the multi-turn threshold for a blocked goal status.
