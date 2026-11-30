@@ -1,0 +1,9 @@
+# Test-time register transfer prerequisite
+
+This is a low-novelty prior-art applicability check. The user requires frozen CLIP, no gradients or training, and offline Kaggle computation. No other encoder is used. Author code: https://github.com/nickjiang2378/test-time-registers; inspected tree 860df43515c8d8e9e90952af25a46c26e4469570. The released OpenAI configuration uses B/16; this task has B/32.
+
+Preserve the author norm threshold 30 at the final visual block, including CLS as the released selection code does. Use 128 gallery photos selected by seed 137 in each benchmark. Collect absolute post-QuickGELU activations at threshold-selected token positions, average over selected positions and qualifying images, then rank neurons in blocks 0 through 5 and retain ten. Selection uses no image labels. The reduced calibration sample and B/32 backbone are explicit adaptations, not a full reproduction.
+
+Report qualifying images, CLS-only selection, patch selection fraction, norm distribution and selected neuron identities. Compare the ranking with mean activation over all tokens and with patch-only threshold selection when defined. If threshold selection fails, or selects essentially all tokens, do not lower the threshold or call the result register-neuron discovery. No retrieval intervention follows without a supported prerequisite.
+
+Verify threshold masks and activation aggregation against direct per-image enumeration, feature replay against the existing cache, and unchanged parameter fingerprints. Archive source, selected scores and per-image counts. All numerical operations and compilation run on offline Kaggle, no local Python. This check creates no method, mAP result, fitted weights or new attention rule. The prior sparse-null-code audit does not establish high-norm outliers; channel sparsity and token norm are distinct properties.
