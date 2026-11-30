@@ -1,0 +1,94 @@
+{
+  "split": "sketchy_2",
+  "reports": {
+    "baseline": {
+      "mAP": 74.64478611946106,
+      "precision": 73.53841662406921
+    },
+    "sketch": {
+      "mAP": 76.77223682403564,
+      "precision": 75.1686155796051,
+      "delta_mAP": 2.1274523735046387,
+      "paired_se": 1.322422538095117,
+      "improved": 300,
+      "harmed": 238
+    },
+    "photo": {
+      "mAP": 78.3864974975586,
+      "precision": 75.29036402702332,
+      "delta_mAP": 3.7416975498199463,
+      "paired_se": 0.6668301841257981,
+      "improved": 329,
+      "harmed": 140
+    },
+    "both": {
+      "mAP": 79.90689873695374,
+      "precision": 74.9733030796051,
+      "delta_mAP": 5.262115478515625,
+      "paired_se": 1.3100110952498316,
+      "improved": 363,
+      "harmed": 146
+    }
+  },
+  "checks": {
+    "baseline": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "sketch": {
+      "ap_max_error": 1.1920928955078125e-07,
+      "precision_max_error": 0.0
+    },
+    "photo": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "both": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    }
+  },
+  "replay_errors": {
+    "baseline": 0.0,
+    "both": 0.0
+  },
+  "mean_checks": {
+    "sketch": 1.902939106290802e-07,
+    "photo": 7.010853316780086e-07
+  },
+  "comparisons": {
+    "interaction": {
+      "query_mean": -0.6070349812507629,
+      "query_se": 0.9016993641853333,
+      "class_macro": -1.5486966371536255,
+      "class_bootstrap_95": [
+        -7.595900535583496,
+        2.9600565433502197
+      ]
+    },
+    "sketch_given_photo": {
+      "query_mean": 1.5204176902770996,
+      "query_se": 1.3914355039596558,
+      "class_macro": 0.8709959387779236,
+      "class_bootstrap_95": [
+        -6.100914478302002,
+        7.022690296173096
+      ]
+    },
+    "photo_given_sketch": {
+      "query_mean": 3.1346628665924072,
+      "query_se": 0.6197274327278137,
+      "class_macro": 2.836310863494873,
+      "class_bootstrap_95": [
+        -0.1316072642803192,
+        5.6485700607299805
+      ]
+    }
+  },
+  "partition_sha256": "9bf582d9e4ddb03b244e5c2b7f975da3d09f8c092ac8030f3f6a84e882d2f4f8",
+  "seconds": 3.41375732421875,
+  "gradients": false,
+  "training": false,
+  "transductive": true,
+  "novelty": "ablation only"
+}

@@ -1,0 +1,11 @@
+# Domain attribution of the frozen partition control
+
+This is an ablation of an already verified low-novelty control, not a new method. Keep the independent Bayesian partitions, all cached features, original601 text prototypes, query IDs, scale100, flip handling and evaluator unchanged. Evaluate baseline, sketch grouping only, photo grouping only, and grouping on both sides. All conditions use the same lexicographic rule: the selected semantic score is primary and native semantic score breaks exact ties.
+
+Let Q and G be the original semantic posterior matrices. A fixed partition induces A[i,j]=1/|C(i)| when i and j share a cluster, zero otherwise. Its group representations are exactly AQ and BG. The four primary score matrices are QG^T, (AQ)G^T, Q(BG)^T, and (AQ)(BG)^T. This identity explains why grouping by itself remains a smoothing control; it is not evidence of a distinct cross-domain principle.
+
+Likewise, independently averaging over partitions changes A and B into their posterior expectations. The expected bilinear score factorizes as E[A]QG^T E[B]^T when the two partition posteriors are independent. Replacing a MAP cut with posterior averaging alone therefore does not establish novelty beyond data-dependent semantic smoothing. Dependent joint partitions do not generally factorize this way, but nonfactorization itself is not proof of novelty or utility.
+
+Use the fixed768 pilot paths for all three benchmarks and full galleries. Report paired factorial interaction AP(both)-AP(sketch)-AP(photo)+AP(baseline), per-domain increments and class-macro bootstrap intervals. Labels are used only after all rankings are fixed. Do not select a different arm for each benchmark, combine this control with donor64, or introduce a search over partitions. The partition construction remains transductive.
+
+All computation runs on offline Kaggle, with no gradients, training or new model parameters. Verify group means against explicit member averages on representative clusters, exact replay of the baseline and both-domain pilot results, and AP/precision with the original evaluator. Preserve per-query results and source hashes. A favorable ablation attributes the existing gain; it cannot alone satisfy the scientific contribution requirement.
