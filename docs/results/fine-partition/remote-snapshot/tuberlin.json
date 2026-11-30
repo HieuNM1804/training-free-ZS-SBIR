@@ -1,0 +1,125 @@
+{
+  "split": "tuberlin",
+  "reports": {
+    "baseline": {
+      "mAP": 72.01921939849854,
+      "precision": 71.84505462646484,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0
+    },
+    "coarse": {
+      "mAP": 76.25694870948792,
+      "precision": 75.24999976158142,
+      "delta_mAP": 4.237722396850586,
+      "paired_se": 1.0145245058712347,
+      "improved": 332,
+      "harmed": 436
+    },
+    "atoms": {
+      "mAP": 76.0829508304596,
+      "precision": 75.89713931083679,
+      "delta_mAP": 4.063724994659424,
+      "paired_se": 0.8159739059899432,
+      "improved": 327,
+      "harmed": 441
+    },
+    "fine": {
+      "mAP": 77.03749537467957,
+      "precision": 75.68489909172058,
+      "delta_mAP": 5.018269062042236,
+      "paired_se": 0.9955817280898922,
+      "improved": 347,
+      "harmed": 421
+    },
+    "query_fine": {
+      "mAP": 76.65848731994629,
+      "precision": 75.85416436195374,
+      "delta_mAP": 4.6392669677734375,
+      "paired_se": 0.9918713445540287,
+      "improved": 339,
+      "harmed": 429
+    },
+    "photo_fine": {
+      "mAP": 76.64676308631897,
+      "precision": 75.09245276451111,
+      "delta_mAP": 4.627537250518799,
+      "paired_se": 1.017650079002642,
+      "improved": 342,
+      "harmed": 426
+    }
+  },
+  "checks": {
+    "fixture": {
+      "exhaustive_cuts": 3,
+      "objective_error": 0.0
+    },
+    "query_tree": {
+      "coarse_groups": 52,
+      "fine_groups": 76,
+      "atoms": 316,
+      "objective_gain": 39.33528149513131,
+      "coarse_replay_exact": true
+    },
+    "photo_tree": {
+      "coarse_groups": 59,
+      "fine_groups": 169,
+      "atoms": 3785,
+      "objective_gain": 2616.2464675764713,
+      "coarse_replay_exact": true
+    },
+    "baseline": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "coarse": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "atoms": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "fine": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "query_fine": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "photo_fine": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "baseline_replay": 0.0,
+    "coarse_replay": 0.0
+  },
+  "purity": {
+    "coarse": [
+      0.8544600938967136,
+      0.921979311862666
+    ],
+    "atoms": [
+      0.9009389671361502,
+      0.9481696133812633
+    ],
+    "fine": [
+      0.8699530516431925,
+      0.9374587337686157
+    ],
+    "query_fine": [
+      0.8699530516431925,
+      0.921979311862666
+    ],
+    "photo_fine": [
+      0.8544600938967136,
+      0.9374587337686157
+    ]
+  },
+  "seconds": 19.78929090499878,
+  "gradients": false,
+  "training": false,
+  "novelty": "low, atomic restriction ablation"
+}
