@@ -1,0 +1,9 @@
+# Independent-encoder local evidence audit
+
+This is a diagnostic, not a new method. The earlier AUROC comparison measured marginal class separation and does not settle local-neighborhood purity. Reuse the exact cached 768 sketch and 2,048 photo subsets from the DINOv2 diagnosis. No new images, checkpoint, training or gradients are needed. All numerical work runs on offline Kaggle.
+
+Measure same-class fraction at ranks 1, 5, 16 and 64 for DINOv2, CLIP visual and CLIP semantic representations. Use the same candidate ordering and remove self matches for within-domain retrieval. Report both sample and query-class averages in all four directions. These rank budgets are descriptive diagnostics, not a search for a retrieval parameter. Compare photo-neighborhoods on exactly the same 2,048 images; no full-gallery mAP claim is permitted.
+
+For each anchor, also sample 128 positive-negative pairs with seed 137, shared by all encoders, excluding self where applicable. Report each representation's pairwise win rate, DINO success conditional on semantic failure, and DINO failure conditional on semantic success. Neither conditional number establishes a deployable error detector. No score fusion or oracle selection is allowed. Preserve all per-anchor statistics and class-bootstrap intervals for DINO minus both CLIP alternatives.
+
+Verify top-k counts by explicit indexing of sorted candidates on sample rows, check self exclusion and tie handling, and rerun from the archived tensors. This audit determines whether a local retrieval-space control is warranted after the weak marginal cross-domain result. Even a positive local result has low novelty in light of MARC (https://arxiv.org/abs/2609.23409) and existing cache or neighbor methods.
