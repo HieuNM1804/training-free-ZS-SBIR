@@ -1,0 +1,11 @@
+# Dominant-token value mediation diagnostic
+
+Diagnostic only, motivated by CalibCLIP's dominant-token claim. This is not a replication of CVE or a proposed retrieval method. The current checkpoint is frozen OpenAI CLIP B/32, and every numerical operation runs on offline Kaggle. No gradients, training, additional parameters, attention reweighting, or image/edge preprocessing are used.
+
+In the last visual block, decompose the CLS attention output into one message per token, using the native Q/K/V and output projection. Remove exactly one patch message from the CLS residual, preserve attention probabilities and all other messages, then apply the native frozen MLP, final normalization and projection. Identity replay must match the native output. This intervention tests the causal contribution of the value message; attention size alone is not causal importance.
+
+Four fixed selections: largest mean-head CLS-to-patch attention; largest attention among patches whose cosine with the native predicted noun is below the image mean; the selected low-relevance patch index shifted by17 modulo49; a high-relevance patch with the nearest contribution-vector norm to the low-relevance selection. Select separately for each original/flip view, using final patch outputs and the drawing text bank. Never use labels to select patches. No layer, count, or attenuation sweep.
+
+Evaluate the same768 query paths against the original full photo galleries on Sketchy Ext-1/Ext-2. Include the existing cached semantic endpoint and native recomputation. Keep native softmax100 and flip probability averaging. Labels enter only evaluation and post-intervention summaries. Gallery features are unchanged. Save selected token IDs, attention, contribution norms, baseline replay errors and per-query AP. The norm-matched control does not promise exact norm equality; report the mismatch.
+
+Verify manual value-message summation against native attention and final image features. On a fixture, zero the selected value in the explicit per-head representation and compare with subtracting its output message. Check unchanged parameter hashes and absence of gradients. Independently replay all rank metrics. A benefit would motivate further causal investigation; it would not establish novelty or justify adding an attention trick to the paper.
