@@ -1,0 +1,9 @@
+# Crop-size control for the ZERO adaptation
+
+This post-hypothesis ablation investigates the observed association between low entropy and large crop area. It is not a new method. Reuse every stored view embedding from zero-sbir-control; there is no new image encoding or augmentation generation.
+
+For each query compare the previous mean of19 lowest-entropy view probabilities with two fixed alternatives: the19 largest crop areas, breaking area ties by original view index; and19 uniformly selected views without replacement using seed137 plus query index. All use the same64-view pool and arithmetic probability mean at scale100. Do not adjust the selection count, crop ranges, temperature or random seed after observing results. The standard full view participates in every candidate pool and is not forced into the random selection.
+
+Evaluate the same first256 established pilot queries against unchanged full galleries. Replay the baseline and entropy-selected AP exactly. Compare largest-area and random subsets to the entropy subset with paired class-bootstrap intervals. Record selected indices, mean crop fractions and overlap with entropy-selected indices. A size control is not a perfect isolation of crop content or location and cannot establish that entropy has no independent information.
+
+All computation runs on offline Kaggle without gradients, training, fitting or local numerical evaluation. Reproduce per-view probabilities with the original64-by601 matrix shape to avoid unnecessary GEMM changes. Check each selected subset has19 unique valid indices; verify area selection and deterministic random replay; retain AP, subsets, source hashes and independent metric checks. No full evaluation follows unless a scientifically meaningful mechanism is supported separately; a small selection benefit does not establish novelty.
