@@ -1,0 +1,40 @@
+Florence2ForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'CLIPTokenizer'. 
+The class this function is called from is 'BartTokenizerFast'.
+SCORED sketchy_1 16 43.405731439590454
+SCORED sketchy_1 32 76.6856529712677
+SCORED sketchy_1 48 110.70559477806091
+SCORED sketchy_1 64 145.24730706214905
+SCORED sketchy_1 80 180.26042985916138
+SCORED sketchy_1 96 215.4906244277954
+SCORED sketchy_1 112 250.92273926734924
+SCORED sketchy_1 128 286.4680345058441
+DONE sketchy_1
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'CLIPTokenizer'. 
+The class this function is called from is 'BartTokenizerFast'.
+SCORED sketchy_2 16 44.31632423400879
+SCORED sketchy_2 32 79.81163477897644
+SCORED sketchy_2 48 115.7217960357666
+SCORED sketchy_2 64 151.58260440826416
+SCORED sketchy_2 80 187.28819131851196
+SCORED sketchy_2 96 223.1867311000824
+SCORED sketchy_2 112 259.0198612213135
+SCORED sketchy_2 128 294.8413486480713
+DONE sketchy_2
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'CLIPTokenizer'. 
+The class this function is called from is 'BartTokenizerFast'.
+SCORED tuberlin 16 45.01515865325928
+SCORED tuberlin 32 80.61920285224915
+SCORED tuberlin 48 116.30029082298279
+SCORED tuberlin 64 152.0370855331421
+SCORED tuberlin 80 187.86101651191711
+SCORED tuberlin 96 223.66892504692078
+SCORED tuberlin 112 259.53967118263245
+SCORED tuberlin 128 295.39344000816345
+DONE tuberlin
