@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/domain-group-identifiability/run.py", line 38, in <module>
+    for split in sys.argv[1:]:main(split)
+                              ~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/domain-group-identifiability/run.py", line 24, in main
+    ap,precision,check=evaluate(qp,gp,labels,gl,predicted,split)
+                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/clip-rank/domain-group-identifiability/evaluation.py", line 21, in evaluate
+    ca,cp=_retrieval_metrics(ordered,gl[rank],unit,ql[lo+i:lo+i+1],split)
+          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/clip-rank/kd_eval.py", line 23, in _retrieval_metrics
+    cosine = F.cosine_similarity(
+             ~~~~~~~~~~~~~~~~~~~^
+        query_feature.unsqueeze(0), gallery_features
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).cpu()
+    ^
+RuntimeError: The size of tensor a (2) must match the size of tensor b (200) at non-singleton dimension 1

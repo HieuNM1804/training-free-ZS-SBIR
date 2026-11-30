@@ -1,0 +1,9 @@
+# Oracle-partition cross-domain identification diagnostic
+
+The experiment supplies within-domain true-category partitions but hides their correspondence. It is label-assisted and transductive, not a deployable method, new contribution, or fair comparison to the ordinary semantic baseline. Its purpose is to determine whether identifying corresponding groups remains difficult once the grouping problem has been solved.
+
+Compute each group's mean 601-word posterior separately for sketches and photos. Sketch probabilities are averaged over original and flip views before grouping. Randomly permute gallery-group indices using seed137, then build the raw dot-product compatibility matrix. Compare independent rowwise argmax and an exact maximum-weight one-to-one assignment, solved by the Hungarian algorithm. No gradient or fitted model is used; the assignment objective is finite and fixed. Report matching accuracy only after decoding, using the held-back correspondence.
+
+For the same 768 pilot paths per benchmark, rank the assigned gallery group first and retain the native semantic ordering within that group and the remaining gallery. This ranking deliberately uses oracle gallery memberships. Also evaluate a fixed random group correspondence. Labels enter grouping, oracle priority ordering, and evaluation, so every resulting mAP must remain explicitly labeled oracle-partition diagnostic.
+
+The baseline, native semantic scores, query IDs, and full galleries match the current studies. All computation runs on offline Kaggle. Record the actual permutation, compatibility matrix, decoded assignments, class-level matches and per-query AP. Independently replay the rank metric. Correct correspondence would motivate investigating group discovery, but would not establish that unlabeled groups can be obtained or that group-level inference is novel.
