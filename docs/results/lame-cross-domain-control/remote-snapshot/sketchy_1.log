@@ -1,0 +1,8 @@
+/kaggle/working/clip-rank/lame-cross-domain-control/inference.py:17: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  a=torch.sparse_coo_tensor(torch.stack((rows,cols)),v,(n,n)).coalesce()
+baseline {"mAP": 74.05385971069336, "precision": 75.72916150093079, "iterations": 0}
+separate {"mAP": 70.86922526359558, "precision": 74.32422041893005, "delta_mAP": -3.184631109237671, "paired_se": 0.4756220622924524, "improved": 324, "harmed": 444, "iterations": 89}
+joint {"mAP": 73.8603413105011, "precision": 76.32551789283752, "delta_mAP": -0.1935253143310547, "paired_se": 0.3762203642927525, "improved": 379, "harmed": 389, "iterations": 70}
+permuted_cross {"mAP": 74.00615215301514, "precision": 75.82030892372131, "delta_mAP": -0.04771354794502258, "paired_se": 0.1790830963704475, "improved": 434, "harmed": 334, "iterations": 85}
+half_within {"mAP": 73.985356092453, "precision": 75.83593726158142, "delta_mAP": -0.06850436329841614, "paired_se": 0.17025195683689684, "improved": 424, "harmed": 344, "iterations": 100}
+DONE sketchy_1 {"query": 0.8665350079536438, "photo": 0.9652514457702637, "cross_q_to_g": 0.7286550402641296, "cross_g_to_q": 0.8682923913002014, "null_q_to_g": 0.03974892571568489}
