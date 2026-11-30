@@ -1,0 +1,2230 @@
+{
+  "reports": {
+    "baseline": {
+      "mAP": 74.05385971069336,
+      "precision": 75.72916150093079,
+      "delta_mAP": 0.0,
+      "paired_se": 0.0,
+      "improved": 0,
+      "harmed": 0,
+      "class_bootstrap_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "represented_classes": 25,
+      "replicates": 2000
+    },
+    "independent_tree_semantic": {
+      "mAP": 81.36555552482605,
+      "precision": 82.623690366745,
+      "delta_mAP": 7.311687469482422,
+      "paired_se": 0.9639796667822655,
+      "improved": 449,
+      "harmed": 319,
+      "class_bootstrap_delta_ci95": [
+        1.402612805662364,
+        13.807690965721154
+      ],
+      "represented_classes": 25,
+      "replicates": 2000
+    },
+    "independent_free_semantic": {
+      "mAP": 81.29363656044006,
+      "precision": 82.14192390441895,
+      "delta_mAP": 7.23977518081665,
+      "paired_se": 1.0077928886853285,
+      "improved": 423,
+      "harmed": 345,
+      "class_bootstrap_delta_ci95": [
+        0.5001005352268921,
+        15.388785623997563
+      ],
+      "represented_classes": 25,
+      "replicates": 2000
+    },
+    "joint_semantic": {
+      "mAP": 81.29363656044006,
+      "precision": 82.14192390441895,
+      "delta_mAP": 7.23977518081665,
+      "paired_se": 1.0077928886853285,
+      "improved": 423,
+      "harmed": 345,
+      "class_bootstrap_delta_ci95": [
+        0.5001005352268921,
+        15.388785623997563
+      ],
+      "represented_classes": 25,
+      "replicates": 2000,
+      "versus_independent_free": {
+        "class_bootstrap_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "delta_mAP": 0.0
+      }
+    },
+    "joint_identity": {
+      "mAP": 76.08494758605957,
+      "precision": 79.49349284172058,
+      "delta_mAP": 2.0310781002044678,
+      "paired_se": 0.6053954966862732,
+      "improved": 462,
+      "harmed": 125,
+      "class_bootstrap_delta_ci95": [
+        -0.5396315730384353,
+        4.485597504938049
+      ],
+      "represented_classes": 25,
+      "replicates": 2000,
+      "versus_independent_free": {
+        "class_bootstrap_delta_ci95": [
+          -12.568249081005588,
+          0.3298794703984974
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "delta_mAP": -5.2086968421936035
+      }
+    },
+    "word_shuffle_semantic": {
+      "mAP": 81.3683271408081,
+      "precision": 82.14322924613953,
+      "delta_mAP": 7.314457416534424,
+      "paired_se": 1.0065177583612894,
+      "improved": 427,
+      "harmed": 341,
+      "class_bootstrap_delta_ci95": [
+        0.5639827588667962,
+        15.44732364818062
+      ],
+      "represented_classes": 25,
+      "replicates": 2000,
+      "versus_independent_free": {
+        "class_bootstrap_delta_ci95": [
+          -0.0014823170813527474,
+          0.21729500171673627
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "delta_mAP": 0.07468287646770477
+      }
+    },
+    "word_shuffle_identity": {
+      "mAP": 73.04198145866394,
+      "precision": 72.41535782814026,
+      "delta_mAP": -1.0118780136108398,
+      "paired_se": 0.2015752920134835,
+      "improved": 4,
+      "harmed": 49,
+      "class_bootstrap_delta_ci95": [
+        -3.147805104147234,
+        0.1382618407398303
+      ],
+      "represented_classes": 25,
+      "replicates": 2000,
+      "versus_independent_free": {
+        "class_bootstrap_delta_ci95": [
+          -16.80882329308128,
+          -1.0778469246175852
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "delta_mAP": -8.251652717590332
+      }
+    }
+  },
+  "checks": {
+    "baseline": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "independent_tree_semantic": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "independent_free_semantic": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "joint_semantic": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "joint_identity": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    },
+    "word_shuffle_semantic": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 0.0
+    },
+    "word_shuffle_identity": {
+      "ap_max_error": 1.7881393432617188e-07,
+      "precision_max_error": 0.0
+    }
+  },
+  "qualities": {
+    "independent_tree": {
+      "query": {
+        "groups": 49,
+        "purity": 0.8553494604697087,
+        "bcubed_precision": 0.787507609776391,
+        "bcubed_recall": 0.5508388552013737,
+        "largest": 1000,
+        "singletons": 0
+      },
+      "gallery": {
+        "groups": 49,
+        "purity": 0.9630409356725146,
+        "bcubed_precision": 0.930977895624288,
+        "bcubed_recall": 0.7477368128203852,
+        "largest": 808,
+        "singletons": 0
+      }
+    },
+    "independent_free": {
+      "query": {
+        "groups": 38,
+        "purity": 0.8440651667959659,
+        "bcubed_precision": 0.7564551131912659,
+        "bcubed_recall": 0.637271188591484,
+        "largest": 1277,
+        "singletons": 0
+      },
+      "gallery": {
+        "groups": 39,
+        "purity": 0.9615789473684211,
+        "bcubed_precision": 0.9283933564564685,
+        "bcubed_recall": 0.8051798024665632,
+        "largest": 808,
+        "singletons": 0
+      }
+    },
+    "joint": {
+      "query": {
+        "groups": 38,
+        "purity": 0.8440651667959659,
+        "bcubed_precision": 0.7564551131912659,
+        "bcubed_recall": 0.637271188591484,
+        "largest": 1277,
+        "singletons": 0
+      },
+      "gallery": {
+        "groups": 53,
+        "purity": 0.9615789473684211,
+        "bcubed_precision": NaN,
+        "bcubed_recall": 0.8051798024665632,
+        "largest": 808,
+        "singletons": 0
+      }
+    },
+    "word_shuffle": {
+      "query": {
+        "groups": 39,
+        "purity": 0.848578884265463,
+        "bcubed_precision": 0.762442465334574,
+        "bcubed_recall": 0.6372592797449709,
+        "largest": 1277,
+        "singletons": 0
+      },
+      "gallery": {
+        "groups": 75,
+        "purity": 0.9615789473684211,
+        "bcubed_precision": NaN,
+        "bcubed_recall": 0.8051798024665632,
+        "largest": 808,
+        "singletons": 0
+      }
+    }
+  },
+  "baseline_replay_exact": true,
+  "independent_tree_replay_exact": true,
+  "traces": {
+    "independent_query": {
+      "trace": [
+        {
+          "left": 14,
+          "right": 18,
+          "new": 61,
+          "gain": 6.398594934535481
+        },
+        {
+          "left": 4,
+          "right": 59,
+          "new": 62,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 7,
+          "right": 33,
+          "new": 63,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 9,
+          "right": 54,
+          "new": 64,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 16,
+          "right": 24,
+          "new": 65,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 26,
+          "right": 41,
+          "new": 66,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 57,
+          "right": 64,
+          "new": 67,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 46,
+          "right": 48,
+          "new": 68,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 23,
+          "right": 31,
+          "new": 69,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 30,
+          "right": 69,
+          "new": 70,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 44,
+          "right": 61,
+          "new": 71,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 56,
+          "right": 67,
+          "new": 72,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 55,
+          "right": 72,
+          "new": 73,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 25,
+          "right": 37,
+          "new": 74,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 40,
+          "right": 50,
+          "new": 75,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 51,
+          "right": 52,
+          "new": 76,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 58,
+          "right": 73,
+          "new": 77,
+          "gain": 6.398594934535154
+        },
+        {
+          "left": 1,
+          "right": 27,
+          "new": 78,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 21,
+          "right": 42,
+          "new": 79,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 32,
+          "right": 34,
+          "new": 80,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 45,
+          "right": 65,
+          "new": 81,
+          "gain": 6.3985946527758415
+        },
+        {
+          "left": 2,
+          "right": 77,
+          "new": 82,
+          "gain": 6.25841570628819
+        },
+        {
+          "left": 20,
+          "right": 81,
+          "new": 83,
+          "gain": 0.6149455561556465
+        }
+      ],
+      "groups": 38,
+      "objective_initial": -32483.110658047768,
+      "objective_final": -32341.866803441844,
+      "telescoping_error": 5.115907697472721e-13,
+      "largest_remaining_gain": -1.7076548102659785
+    },
+    "independent_gallery": {
+      "trace": [
+        {
+          "left": 10,
+          "right": 12,
+          "new": 71,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 16,
+          "right": 21,
+          "new": 72,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 24,
+          "right": 40,
+          "new": 73,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 29,
+          "right": 51,
+          "new": 74,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 14,
+          "right": 17,
+          "new": 75,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 23,
+          "right": 25,
+          "new": 76,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 27,
+          "right": 28,
+          "new": 77,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 33,
+          "right": 34,
+          "new": 78,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 35,
+          "right": 44,
+          "new": 79,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 42,
+          "right": 57,
+          "new": 80,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 26,
+          "right": 76,
+          "new": 81,
+          "gain": 6.398594934535218
+        },
+        {
+          "left": 30,
+          "right": 74,
+          "new": 82,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 50,
+          "right": 65,
+          "new": 83,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 54,
+          "right": 75,
+          "new": 84,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 63,
+          "right": 83,
+          "new": 85,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 55,
+          "right": 84,
+          "new": 86,
+          "gain": 6.398594934535199
+        },
+        {
+          "left": 9,
+          "right": 41,
+          "new": 87,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 15,
+          "right": 69,
+          "new": 88,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 22,
+          "right": 67,
+          "new": 89,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 37,
+          "right": 38,
+          "new": 90,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 0,
+          "right": 1,
+          "new": 91,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 20,
+          "right": 82,
+          "new": 92,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 43,
+          "right": 79,
+          "new": 93,
+          "gain": 6.398594934535112
+        },
+        {
+          "left": 46,
+          "right": 87,
+          "new": 94,
+          "gain": 6.398594934535083
+        },
+        {
+          "left": 73,
+          "right": 80,
+          "new": 95,
+          "gain": 6.398594934535083
+        },
+        {
+          "left": 53,
+          "right": 62,
+          "new": 96,
+          "gain": 6.398594934531843
+        },
+        {
+          "left": 36,
+          "right": 60,
+          "new": 97,
+          "gain": 6.398594930638637
+        },
+        {
+          "left": 4,
+          "right": 66,
+          "new": 98,
+          "gain": 6.3985948976944655
+        },
+        {
+          "left": 18,
+          "right": 47,
+          "new": 99,
+          "gain": 6.39859196930297
+        },
+        {
+          "left": 52,
+          "right": 92,
+          "new": 100,
+          "gain": 6.398573097403158
+        },
+        {
+          "left": 64,
+          "right": 85,
+          "new": 101,
+          "gain": 6.3985546243019655
+        },
+        {
+          "left": 19,
+          "right": 45,
+          "new": 102,
+          "gain": 6.398154579477335
+        }
+      ],
+      "groups": 39,
+      "objective_initial": -23999.397883443373,
+      "objective_final": -23794.64335104664,
+      "telescoping_error": 9.947598300641403e-13,
+      "largest_remaining_gain": -3.715200238231887
+    },
+    "joint": {
+      "trace": [
+        {
+          "left": 10,
+          "right": 99,
+          "new": 132,
+          "gain": 6.398594934535595
+        },
+        {
+          "left": 14,
+          "right": 18,
+          "new": 133,
+          "gain": 6.398594934535481
+        },
+        {
+          "left": 71,
+          "right": 133,
+          "new": 134,
+          "gain": 6.398594934535481
+        },
+        {
+          "left": 4,
+          "right": 59,
+          "new": 135,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 8,
+          "right": 114,
+          "new": 136,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 32,
+          "right": 91,
+          "new": 137,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 38,
+          "right": 92,
+          "new": 138,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 77,
+          "right": 82,
+          "new": 139,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 31,
+          "right": 66,
+          "new": 140,
+          "gain": 6.398594934535286
+        },
+        {
+          "left": 112,
+          "right": 137,
+          "new": 141,
+          "gain": 6.398594934535282
+        },
+        {
+          "left": 7,
+          "right": 33,
+          "new": 142,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 88,
+          "right": 142,
+          "new": 143,
+          "gain": 6.398594934535282
+        },
+        {
+          "left": 9,
+          "right": 54,
+          "new": 144,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 110,
+          "right": 144,
+          "new": 145,
+          "gain": 6.398594934535311
+        },
+        {
+          "left": 16,
+          "right": 24,
+          "new": 146,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 26,
+          "right": 41,
+          "new": 147,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 28,
+          "right": 79,
+          "new": 148,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 51,
+          "right": 65,
+          "new": 149,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 57,
+          "right": 145,
+          "new": 150,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 76,
+          "right": 135,
+          "new": 151,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 46,
+          "right": 48,
+          "new": 152,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 52,
+          "right": 149,
+          "new": 153,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 85,
+          "right": 101,
+          "new": 154,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 25,
+          "right": 95,
+          "new": 155,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 43,
+          "right": 96,
+          "new": 156,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 56,
+          "right": 150,
+          "new": 157,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 75,
+          "right": 78,
+          "new": 158,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 84,
+          "right": 86,
+          "new": 159,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 103,
+          "right": 118,
+          "new": 160,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 104,
+          "right": 105,
+          "new": 161,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 87,
+          "right": 159,
+          "new": 162,
+          "gain": 6.398594934535218
+        },
+        {
+          "left": 49,
+          "right": 83,
+          "new": 163,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 111,
+          "right": 126,
+          "new": 164,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 115,
+          "right": 158,
+          "new": 165,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 124,
+          "right": 164,
+          "new": 166,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 128,
+          "right": 163,
+          "new": 167,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 116,
+          "right": 165,
+          "new": 168,
+          "gain": 6.398594934535199
+        },
+        {
+          "left": 6,
+          "right": 131,
+          "new": 169,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 23,
+          "right": 30,
+          "new": 170,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 34,
+          "right": 90,
+          "new": 171,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 37,
+          "right": 94,
+          "new": 172,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 40,
+          "right": 50,
+          "new": 173,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 44,
+          "right": 73,
+          "new": 174,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 55,
+          "right": 58,
+          "new": 175,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 157,
+          "right": 175,
+          "new": 176,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 70,
+          "right": 102,
+          "new": 177,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 5,
+          "right": 177,
+          "new": 178,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 107,
+          "right": 178,
+          "new": 179,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 81,
+          "right": 171,
+          "new": 180,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 109,
+          "right": 173,
+          "new": 181,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 155,
+          "right": 172,
+          "new": 182,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 156,
+          "right": 161,
+          "new": 183,
+          "gain": 6.3985949345351685
+        },
+        {
+          "left": 89,
+          "right": 143,
+          "new": 184,
+          "gain": 6.398594934535154
+        },
+        {
+          "left": 1,
+          "right": 27,
+          "new": 185,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 21,
+          "right": 42,
+          "new": 186,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 22,
+          "right": 162,
+          "new": 187,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 61,
+          "right": 62,
+          "new": 188,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 130,
+          "right": 151,
+          "new": 189,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 134,
+          "right": 174,
+          "new": 190,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 140,
+          "right": 170,
+          "new": 191,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 141,
+          "right": 180,
+          "new": 192,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 152,
+          "right": 154,
+          "new": 193,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 160,
+          "right": 193,
+          "new": 194,
+          "gain": 6.398594934535282
+        },
+        {
+          "left": 36,
+          "right": 117,
+          "new": 195,
+          "gain": 6.398594934535026
+        },
+        {
+          "left": 98,
+          "right": 132,
+          "new": 196,
+          "gain": 6.398594934535026
+        },
+        {
+          "left": 120,
+          "right": 185,
+          "new": 197,
+          "gain": 6.398594934534856
+        },
+        {
+          "left": 19,
+          "right": 69,
+          "new": 198,
+          "gain": 6.398594934534003
+        },
+        {
+          "left": 123,
+          "right": 136,
+          "new": 199,
+          "gain": 6.398594934531886
+        },
+        {
+          "left": 0,
+          "right": 64,
+          "new": 200,
+          "gain": 6.398594934516268
+        },
+        {
+          "left": 97,
+          "right": 121,
+          "new": 201,
+          "gain": 6.398594930638637
+        },
+        {
+          "left": 127,
+          "right": 153,
+          "new": 202,
+          "gain": 6.398594897694565
+        },
+        {
+          "left": 45,
+          "right": 146,
+          "new": 203,
+          "gain": 6.3985946527758415
+        },
+        {
+          "left": 108,
+          "right": 148,
+          "new": 204,
+          "gain": 6.398591969303141
+        },
+        {
+          "left": 113,
+          "right": 192,
+          "new": 205,
+          "gain": 6.398573097403045
+        },
+        {
+          "left": 125,
+          "right": 166,
+          "new": 206,
+          "gain": 6.3985546243019655
+        },
+        {
+          "left": 80,
+          "right": 106,
+          "new": 207,
+          "gain": 6.398154579477335
+        },
+        {
+          "left": 12,
+          "right": 168,
+          "new": 208,
+          "gain": 6.397751996468514
+        },
+        {
+          "left": 2,
+          "right": 176,
+          "new": 209,
+          "gain": 6.25841570628819
+        },
+        {
+          "left": 20,
+          "right": 203,
+          "new": 210,
+          "gain": 0.6149455561556465
+        }
+      ],
+      "groups": 53,
+      "objective_initial": -56482.50854149114,
+      "objective_final": -55982.94471899773,
+      "telescoping_error": 5.9117155615240335e-12,
+      "largest_remaining_gain": -1.7076548102659217
+    },
+    "word_shuffle": {
+      "trace": [
+        {
+          "left": 14,
+          "right": 18,
+          "new": 132,
+          "gain": 6.398594934535481
+        },
+        {
+          "left": 4,
+          "right": 59,
+          "new": 133,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 16,
+          "right": 68,
+          "new": 134,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 71,
+          "right": 73,
+          "new": 135,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 77,
+          "right": 82,
+          "new": 136,
+          "gain": 6.398594934535367
+        },
+        {
+          "left": 7,
+          "right": 33,
+          "new": 137,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 9,
+          "right": 54,
+          "new": 138,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 26,
+          "right": 41,
+          "new": 139,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 57,
+          "right": 138,
+          "new": 140,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 46,
+          "right": 48,
+          "new": 141,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 85,
+          "right": 101,
+          "new": 142,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 90,
+          "right": 112,
+          "new": 143,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 23,
+          "right": 31,
+          "new": 144,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 30,
+          "right": 144,
+          "new": 145,
+          "gain": 6.3985949345352395
+        },
+        {
+          "left": 44,
+          "right": 132,
+          "new": 146,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 56,
+          "right": 140,
+          "new": 147,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 55,
+          "right": 147,
+          "new": 148,
+          "gain": 6.398594934535254
+        },
+        {
+          "left": 75,
+          "right": 78,
+          "new": 149,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 84,
+          "right": 86,
+          "new": 150,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 88,
+          "right": 89,
+          "new": 151,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 94,
+          "right": 95,
+          "new": 152,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 96,
+          "right": 105,
+          "new": 153,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 103,
+          "right": 118,
+          "new": 154,
+          "gain": 6.398594934535225
+        },
+        {
+          "left": 87,
+          "right": 150,
+          "new": 155,
+          "gain": 6.398594934535218
+        },
+        {
+          "left": 91,
+          "right": 143,
+          "new": 156,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 111,
+          "right": 126,
+          "new": 157,
+          "gain": 6.398594934535211
+        },
+        {
+          "left": 115,
+          "right": 149,
+          "new": 158,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 124,
+          "right": 157,
+          "new": 159,
+          "gain": 6.398594934535204
+        },
+        {
+          "left": 116,
+          "right": 158,
+          "new": 160,
+          "gain": 6.398594934535199
+        },
+        {
+          "left": 25,
+          "right": 37,
+          "new": 161,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 40,
+          "right": 50,
+          "new": 162,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 51,
+          "right": 52,
+          "new": 163,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 70,
+          "right": 102,
+          "new": 164,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 76,
+          "right": 130,
+          "new": 165,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 83,
+          "right": 128,
+          "new": 166,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 98,
+          "right": 99,
+          "new": 167,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 131,
+          "right": 141,
+          "new": 168,
+          "gain": 6.398594934535197
+        },
+        {
+          "left": 58,
+          "right": 148,
+          "new": 169,
+          "gain": 6.398594934535154
+        },
+        {
+          "left": 1,
+          "right": 27,
+          "new": 170,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 21,
+          "right": 42,
+          "new": 171,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 24,
+          "right": 134,
+          "new": 172,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 32,
+          "right": 34,
+          "new": 173,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 61,
+          "right": 62,
+          "new": 174,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 81,
+          "right": 156,
+          "new": 175,
+          "gain": 6.39859493453514
+        },
+        {
+          "left": 104,
+          "right": 153,
+          "new": 176,
+          "gain": 6.398594934535112
+        },
+        {
+          "left": 107,
+          "right": 164,
+          "new": 177,
+          "gain": 6.398594934535083
+        },
+        {
+          "left": 142,
+          "right": 154,
+          "new": 178,
+          "gain": 6.398594934535083
+        },
+        {
+          "left": 114,
+          "right": 123,
+          "new": 179,
+          "gain": 6.398594934531843
+        },
+        {
+          "left": 97,
+          "right": 121,
+          "new": 180,
+          "gain": 6.398594930638637
+        },
+        {
+          "left": 65,
+          "right": 127,
+          "new": 181,
+          "gain": 6.3985948976944655
+        },
+        {
+          "left": 45,
+          "right": 172,
+          "new": 182,
+          "gain": 6.3985946527758415
+        },
+        {
+          "left": 79,
+          "right": 108,
+          "new": 183,
+          "gain": 6.39859196930297
+        },
+        {
+          "left": 113,
+          "right": 175,
+          "new": 184,
+          "gain": 6.398573097403158
+        },
+        {
+          "left": 125,
+          "right": 159,
+          "new": 185,
+          "gain": 6.3985546243019655
+        },
+        {
+          "left": 80,
+          "right": 106,
+          "new": 186,
+          "gain": 6.398154579477335
+        },
+        {
+          "left": 20,
+          "right": 69,
+          "new": 187,
+          "gain": 6.39551272534402
+        },
+        {
+          "left": 2,
+          "right": 169,
+          "new": 188,
+          "gain": 6.25841570628819
+        }
+      ],
+      "groups": 75,
+      "objective_initial": -56482.50854149114,
+      "objective_final": -56117.932397450226,
+      "telescoping_error": 2.2737367544323206e-12,
+      "largest_remaining_gain": -1.7076548102659217
+    }
+  },
+  "fixture": {
+    "evidence_error": 2.220446049250313e-16,
+    "same_concept_gain": 1.0986122804234955,
+    "different_concept_gain": -18.208240537985986,
+    "offset_invariance": true,
+    "trace_check": {
+      "trace": [
+        {
+          "left": 0,
+          "right": 1,
+          "new": 4,
+          "gain": 1.0986122804234955
+        },
+        {
+          "left": 2,
+          "right": 3,
+          "new": 5,
+          "gain": 1.0986122804234955
+        }
+      ],
+      "groups": 2,
+      "objective_initial": -4.3944491381832105,
+      "objective_final": -2.1972245773362196,
+      "telescoping_error": 0.0,
+      "largest_remaining_gain": -38.208240530771945
+    }
+  },
+  "seconds": 21.405238389968872,
+  "gradients": false,
+  "training": false,
+  "novelty": "low",
+  "transductive": true,
+  "selected_paths": [
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_4997-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_10319-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_16956-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_4171-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_16327-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_33772-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_14607-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_406-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_17384-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_15121-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_30847-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_9739-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7989-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_13066-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_1201-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_4989-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_30847-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12587803_32125-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_10444-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_5102-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_32711-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_10504-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_223-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14864-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_22876-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11743-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_3284-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_1340-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_11088-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_7675-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_10116-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_22670-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_10790-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_15307-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_14581-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_30182-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_23639-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_176-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01819313_3259-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_6055-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_1606-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_5885-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_16918-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_5827-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3645-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_18674-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7639-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_503-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13530-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_11379-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_679-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_8699-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_7120-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01817953_6919-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_217-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_375-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_3643-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_8408-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_22869-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_388-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_2073-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_15897-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_8407-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_9739-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_5007-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_4966-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_13682-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n11622368_6613-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11522-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_19776-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_6837-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_10316-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13741-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_8806-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_14156-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_41331-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_8623-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n11759853_24427-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_7386-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431628_5806-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01819313_994-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_4284-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_30182-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n03044934_7203-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_32383-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_884-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_4054-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_1728-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_14209-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_3333-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_2166-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_16094-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_2976-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_22670-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_15264-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_10723-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4452-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_8901-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_19685-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_12950-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_15264-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_11583-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_415-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_9828-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_5894-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3209-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_1116-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_5083-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_20483-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_7129-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_6099-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_2726-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_33580-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_1613-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_21089-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_18302-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_17386-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_7185-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_8430-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_15256-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_10669-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_4396-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_1591-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_11131-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_5455-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_35497-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_8439-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_24176-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_505-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_25690-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_12737-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_4765-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_24551-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_152-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_7255-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14864-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_35779-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_15550-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_2785-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_8205-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_3924-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_8578-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_3484-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_4818-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_39270-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_5533-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_26268-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_23252-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_25-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_4454-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2010-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_32918-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_10884-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_18172-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_16796-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_8407-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_8803-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_12636-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_20865-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_1270-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_12192-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_19571-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_327-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_4151-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_557-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_7041-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_370-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_7863-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_17352-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_13675-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_2491-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_21603-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_4629-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13484-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_1623-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_2838-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_11379-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_6961-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_1443-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_6534-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_5003-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_26213-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_17707-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_14493-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_3028-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_24-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_10228-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_16053-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_7821-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_11200-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01819313_3383-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_6837-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12582231_23595-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12593994_4659-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_1081-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_6792-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_281-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_733-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_21082-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_14612-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_27111-12.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_4609-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_13502-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_1634-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_26213-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_4941-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_8292-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_10502-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_12155-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_8065-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_25925-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_35496-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3196-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_20930-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_21710-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_12146-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_10283-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_30538-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4520-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01817953_1890-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7371-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_8771-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01817953_10161-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02907391_19549-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_15389-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_36813-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_955-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_10853-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_10532-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_12206-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_4997-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_925-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_15121-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_1737-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_14119-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_5962-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_9626-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_4981-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_3646-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_11457-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_2532-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_2351-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_19590-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_3526-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_6343-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_14875-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_15173-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4711-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n03028596_4360-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_7225-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_8049-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_10279-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_12261-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7472-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_30538-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_1892-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_4898-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_739-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2531-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_21925-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_9281-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_20779-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_503-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4437-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12254-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_16258-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01817953_10387-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01817953_10208-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_3055-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_11777-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_359-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_18828-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_507-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12282933_14493-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_13394-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13651-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_4852-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_2328-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12305089_5810-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_32050-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_22668-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_11483-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3823-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_2619-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12230-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_24915-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_9892-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12587803_7409-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7923-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_6569-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_22297-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7384-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_9971-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_11194-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_1354-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_9971-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_14110-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_96-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_12849-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_5084-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4520-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_21633-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_9491-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_5991-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12713866_2188-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_1223-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11808-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_7080-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_9223-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_2977-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_12333-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_9977-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_23858-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_16234-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_18728-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_13150-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_28287-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_20900-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_5583-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_30847-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_9966-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_2782-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_22371-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_18968-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_24819-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4419-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_18523-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_18951-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_12209-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11226-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2427-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_12864-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_54-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_11495-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_9693-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_593-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_6732-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_5873-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_10723-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_4053-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_29376-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_12918-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_16094-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_12664-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_25821-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_23143-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_5873-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_7999-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_737-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_4516-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_4299-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_10456-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_5885-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_32172-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12713866_5217-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_24574-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_18387-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4892-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_20384-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_11257-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2010-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_12414-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_31129-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_6100-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_11366-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_10715-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_13059-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_15389-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_1941-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_6382-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_3060-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_4191-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_3335-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_18138-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_16867-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_26124-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_14126-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2940-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3994-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_7600-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_26165-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_2603-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_22947-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12261808_21615-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_6255-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2049-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_31853-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14465-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_10908-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_10116-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_13260-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_12261-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_52937-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_15674-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7027-12.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_3397-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7027-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_16349-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_17891-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_26010-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_12741-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_14153-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_8423-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_18227-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_13675-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_10342-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_11698-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_593-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_21941-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_9314-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_8774-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_5026-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_2164-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_13032-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01820546_3011-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_24512-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_5354-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_2432-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n03028596_5646-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n03044934_8867-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_11648-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_3687-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_13997-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_8623-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_17554-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_8586-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_8761-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_12181-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_11506-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_39636-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_1354-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_25719-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_8730-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_2033-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_17155-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_14224-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_12405-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_9892-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_8973-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_7932-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_12656-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_9807-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_2707-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_11583-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12792-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_1407-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_8065-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_7787-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_13056-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_16364-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_7154-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_20820-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_4554-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_13950-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_16957-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_2743-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_8937-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_885-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_17970-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_9108-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_21419-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_10404-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_19177-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12726670_1614-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_17447-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_33236-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_2324-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_16101-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_17309-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_2019-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_1035-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_25751-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_20149-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_19570-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_7945-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_14399-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_22876-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_15266-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_1757-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_995-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_3233-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_2941-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12128-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4662-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_29862-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_20854-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_2324-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_26765-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_26604-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_4107-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_6351-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_24128-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n11646344_2662-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12304703_8334-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_2303-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_3616-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_17039-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_10871-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_18387-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_479-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_1649-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_5354-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_11077-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_12206-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_2199-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_5680-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_10355-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_27111-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_8196-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_20180-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12281788_4661-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2010-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_4963-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_4553-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_4000-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13577-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_36414-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_13310-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_17891-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_20053-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14870-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_9443-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01820546_6207-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02907391_3627-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_5680-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_7027-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01820546_1376-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_10566-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_1131-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_3233-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_451-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_6570-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_13336-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_26148-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_4553-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_12547-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12582231_8442-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_12103-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_5109-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_11370-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_12766-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4393-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_37319-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_1623-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4594-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_10842-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4662-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_4575-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_1035-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_12315-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_15265-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_6828-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_9594-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_3746-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_17126-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_5999-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_7308-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_12423-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_2419-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_1142-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_13244-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_35496-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12305089_6316-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_10081-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_11286-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02433925_19629-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_5318-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_42000-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_5290-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02430045_4563-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_5885-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_1692-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_11726-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_6872-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_375-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_854-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13400-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_15525-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_3526-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_6732-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_1479-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13483-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_16164-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_38245-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_6282-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_6780-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_2626-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_8725-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3428-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_3627-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14199-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_18728-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_13415-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_2633-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_14223-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12202936_21108-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_11527-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_3858-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_4506-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_14223-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_9108-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_17263-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_3646-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_33772-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_3233-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_4777-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_602-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_10502-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_11479-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_20384-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_31141-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4429-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_1238-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_14119-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_15908-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_1205-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_3423-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4689-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_3681-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_16226-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_4404-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_7631-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_14150-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_5109-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_24512-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_16948-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_18756-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858845_107-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_20172-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_801-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_30274-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_10718-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431628_9369-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_9216-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_945-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_26165-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_5086-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_1692-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_2937-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_9281-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12582231_20507-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11442-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_24691-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_1189-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_8771-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_5353-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_12464-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_36402-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_15669-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_5639-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_20392-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01498041_12309-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_8526-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n03028596_1667-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13315-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_5792-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_14153-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_4290-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_16957-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_17785-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_29643-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_7817-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_13014-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13761-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_17126-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_10796-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_14703-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_7459-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_15662-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_4054-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_20943-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_15647-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_9828-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_2850-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_33772-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_16958-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_35619-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587404_15995-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_529-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_10265-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_6495-10.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_8430-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n04090263_18979-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_4015-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_25523-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_92-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_7116-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_8564-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_4689-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_7999-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_28755-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12792-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_1640-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_31141-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_12328-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_10251-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_2247-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_2707-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_4931-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_10433-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_11136-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_10391-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_13700-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_20998-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_1757-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/butterfly/n02274259_12982-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12242409_9994-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_5792-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n02749479_6680-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_2441-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_10842-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01820546_1376-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_10275-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02432983_12656-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_27111-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_34865-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_18570-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wheelchair/n04576002_2241-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4221-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/ray/n01496331_5102-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/umbrella/n04507155_11379-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_11540-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_2749-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_14287-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12593994_578-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_2603-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_4429-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/scissors/n04148054_9314-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_8319-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_262-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_3924-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_19590-8.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_11940-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_5249-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_31189-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_2422-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_6555-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01858441_11077-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_39605-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/pineapple/n07753275_13502-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/squirrel/n02355227_15398-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/chicken/n01791625_11203-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01819313_3350-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/bell/n02824448_13394-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/wine_bottle/n04591713_5973-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03063073_2977-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/rifle/n03416775_7405-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/parrot/n01816887_10842-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_691-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_2889-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/harp/n03495258_14000-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_13038-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_22975-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_27019-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/deer/n02431337_7178-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n12305089_5810-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3196-2.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/volcano/n09472597_13289-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/teddy_bear/n04399382_1016-1.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/windmill/n04587559_9068-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/snail/n01944390_1204-9.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/airplane/n02691156_11257-7.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/cup/n03147509_21910-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/swan/n01860187_844-5.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/horse/n02374451_17474-6.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/camel/n02437136_3209-3.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tank/n04389033_25889-4.png",
+    "/kaggle/working/clip-rank/sketchy/input/sketch/tree/n11611561_2777-3.png"
+  ]
+}

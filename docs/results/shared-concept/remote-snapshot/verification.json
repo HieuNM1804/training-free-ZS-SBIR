@@ -1,0 +1,575 @@
+{
+  "fixture": {
+    "evidence_error": 2.220446049250313e-16,
+    "same_concept_gain": 1.0986122804234955,
+    "different_concept_gain": -18.208240537985986,
+    "offset_invariance": true,
+    "trace_check": {
+      "trace": [
+        {
+          "left": 0,
+          "right": 1,
+          "new": 4,
+          "gain": 1.0986122804234955
+        },
+        {
+          "left": 2,
+          "right": 3,
+          "new": 5,
+          "gain": 1.0986122804234955
+        }
+      ],
+      "groups": 2,
+      "objective_initial": -4.3944491381832105,
+      "objective_final": -2.1972245773362196,
+      "telescoping_error": 0.0,
+      "largest_remaining_gain": -38.208240530771945
+    }
+  },
+  "sketchy_1": {
+    "partition_equivalence": {
+      "joint": [
+        true,
+        true
+      ],
+      "word_shuffle": [
+        false,
+        true
+      ]
+    },
+    "joint_independent_ap_max_error": 0.0,
+    "joint_independent_delta_mAP": 0.0,
+    "checks": {
+      "baseline": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_tree_semantic": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_free_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_identity": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_identity": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      }
+    },
+    "reports": {
+      "baseline": {
+        "mAP": 74.05385971069336,
+        "precision": 75.72916150093079,
+        "delta_mAP": 0.0,
+        "paired_se": 0.0,
+        "improved": 0,
+        "harmed": 0,
+        "class_bootstrap_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "represented_classes": 25,
+        "replicates": 2000
+      },
+      "independent_tree_semantic": {
+        "mAP": 81.36555552482605,
+        "precision": 82.623690366745,
+        "delta_mAP": 7.311687469482422,
+        "paired_se": 0.9639796667822655,
+        "improved": 449,
+        "harmed": 319,
+        "class_bootstrap_delta_ci95": [
+          1.402612805662364,
+          13.807690965721154
+        ],
+        "represented_classes": 25,
+        "replicates": 2000
+      },
+      "independent_free_semantic": {
+        "mAP": 81.29363656044006,
+        "precision": 82.14192390441895,
+        "delta_mAP": 7.23977518081665,
+        "paired_se": 1.0077928886853285,
+        "improved": 423,
+        "harmed": 345,
+        "class_bootstrap_delta_ci95": [
+          0.5001005352268921,
+          15.388785623997563
+        ],
+        "represented_classes": 25,
+        "replicates": 2000
+      },
+      "joint_semantic": {
+        "mAP": 81.29363656044006,
+        "precision": 82.14192390441895,
+        "delta_mAP": 7.23977518081665,
+        "paired_se": 1.0077928886853285,
+        "improved": 423,
+        "harmed": 345,
+        "class_bootstrap_delta_ci95": [
+          0.5001005352268921,
+          15.388785623997563
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "represented_classes": 25,
+          "replicates": 2000,
+          "delta_mAP": 0.0
+        }
+      },
+      "joint_identity": {
+        "mAP": 76.08494758605957,
+        "precision": 79.49349284172058,
+        "delta_mAP": 2.0310781002044678,
+        "paired_se": 0.6053954966862732,
+        "improved": 462,
+        "harmed": 125,
+        "class_bootstrap_delta_ci95": [
+          -0.5396315730384353,
+          4.485597504938049
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -12.568249081005588,
+            0.3298794703984974
+          ],
+          "represented_classes": 25,
+          "replicates": 2000,
+          "delta_mAP": -5.2086968421936035
+        }
+      },
+      "word_shuffle_semantic": {
+        "mAP": 81.3683271408081,
+        "precision": 82.14322924613953,
+        "delta_mAP": 7.314457416534424,
+        "paired_se": 1.0065177583612894,
+        "improved": 427,
+        "harmed": 341,
+        "class_bootstrap_delta_ci95": [
+          0.5639827588667962,
+          15.44732364818062
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -0.0014823170813527474,
+            0.21729500171673627
+          ],
+          "represented_classes": 25,
+          "replicates": 2000,
+          "delta_mAP": 0.07468287646770477
+        }
+      },
+      "word_shuffle_identity": {
+        "mAP": 73.04198145866394,
+        "precision": 72.41535782814026,
+        "delta_mAP": -1.0118780136108398,
+        "paired_se": 0.2015752920134835,
+        "improved": 4,
+        "harmed": 49,
+        "class_bootstrap_delta_ci95": [
+          -3.147805104147234,
+          0.1382618407398303
+        ],
+        "represented_classes": 25,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -16.80882329308128,
+            -1.0778469246175852
+          ],
+          "represented_classes": 25,
+          "replicates": 2000,
+          "delta_mAP": -8.251652717590332
+        }
+      }
+    }
+  },
+  "sketchy_2": {
+    "partition_equivalence": {
+      "joint": [
+        true,
+        true
+      ],
+      "word_shuffle": [
+        true,
+        true
+      ]
+    },
+    "joint_independent_ap_max_error": 0.0,
+    "joint_independent_delta_mAP": 0.0,
+    "checks": {
+      "baseline": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_tree_semantic": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_free_semantic": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_semantic": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_identity": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_semantic": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_identity": {
+        "ap_max_error": 1.7881393432617188e-07,
+        "precision_max_error": 0.0
+      }
+    },
+    "reports": {
+      "baseline": {
+        "mAP": 74.64478611946106,
+        "precision": 73.53841662406921,
+        "delta_mAP": 0.0,
+        "paired_se": 0.0,
+        "improved": 0,
+        "harmed": 0,
+        "class_bootstrap_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "represented_classes": 21,
+        "replicates": 2000
+      },
+      "independent_tree_semantic": {
+        "mAP": 79.90689873695374,
+        "precision": 74.9733030796051,
+        "delta_mAP": 5.262115478515625,
+        "paired_se": 1.3100110952498316,
+        "improved": 363,
+        "harmed": 146,
+        "class_bootstrap_delta_ci95": [
+          -0.5051157802448656,
+          11.042412843774578
+        ],
+        "represented_classes": 21,
+        "replicates": 2000
+      },
+      "independent_free_semantic": {
+        "mAP": 81.59758448600769,
+        "precision": 75.49414038658142,
+        "delta_mAP": 6.952785015106201,
+        "paired_se": 1.3642849695893409,
+        "improved": 384,
+        "harmed": 112,
+        "class_bootstrap_delta_ci95": [
+          -0.5120500090617006,
+          14.243536205264013
+        ],
+        "represented_classes": 21,
+        "replicates": 2000
+      },
+      "joint_semantic": {
+        "mAP": 81.59758448600769,
+        "precision": 75.49414038658142,
+        "delta_mAP": 6.952785015106201,
+        "paired_se": 1.3642849695893409,
+        "improved": 384,
+        "harmed": 112,
+        "class_bootstrap_delta_ci95": [
+          -0.5120500090617006,
+          14.243536205264013
+        ],
+        "represented_classes": 21,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "represented_classes": 21,
+          "replicates": 2000,
+          "delta_mAP": 0.0
+        }
+      },
+      "joint_identity": {
+        "mAP": 75.00436902046204,
+        "precision": 72.12955355644226,
+        "delta_mAP": 0.35957589745521545,
+        "paired_se": 0.7626835482656722,
+        "improved": 194,
+        "harmed": 74,
+        "class_bootstrap_delta_ci95": [
+          -4.504146883964141,
+          3.9035982308165718
+        ],
+        "represented_classes": 21,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -16.46312605921247,
+            1.9429336847694003
+          ],
+          "represented_classes": 21,
+          "replicates": 2000,
+          "delta_mAP": -6.593210220336914
+        }
+      },
+      "word_shuffle_semantic": {
+        "mAP": 81.59758448600769,
+        "precision": 75.49414038658142,
+        "delta_mAP": 6.952785015106201,
+        "paired_se": 1.3642849695893409,
+        "improved": 384,
+        "harmed": 112,
+        "class_bootstrap_delta_ci95": [
+          -0.5120500090617006,
+          14.243536205264013
+        ],
+        "represented_classes": 21,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "represented_classes": 21,
+          "replicates": 2000,
+          "delta_mAP": 0.0
+        }
+      },
+      "word_shuffle_identity": {
+        "mAP": 71.0544764995575,
+        "precision": 69.86002922058105,
+        "delta_mAP": -3.5903232097625732,
+        "paired_se": 0.6345181188011808,
+        "improved": 5,
+        "harmed": 42,
+        "class_bootstrap_delta_ci95": [
+          -5.877101543011966,
+          -1.6206995616199102
+        ],
+        "represented_classes": 21,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -17.64716471987517,
+            -3.7089156452375307
+          ],
+          "represented_classes": 21,
+          "replicates": 2000,
+          "delta_mAP": -10.543107986450195
+        }
+      }
+    }
+  },
+  "tuberlin": {
+    "partition_equivalence": {
+      "joint": [
+        false,
+        true
+      ],
+      "word_shuffle": [
+        false,
+        false
+      ]
+    },
+    "joint_independent_ap_max_error": 0.0326346755027771,
+    "joint_independent_delta_mAP": 0.000499265268445015,
+    "checks": {
+      "baseline": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_tree_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "independent_free_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "joint_identity": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_semantic": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      },
+      "word_shuffle_identity": {
+        "ap_max_error": 2.384185791015625e-07,
+        "precision_max_error": 0.0
+      }
+    },
+    "reports": {
+      "baseline": {
+        "mAP": 72.01921939849854,
+        "precision": 71.84505462646484,
+        "delta_mAP": 0.0,
+        "paired_se": 0.0,
+        "improved": 0,
+        "harmed": 0,
+        "class_bootstrap_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "represented_classes": 30,
+        "replicates": 2000
+      },
+      "independent_tree_semantic": {
+        "mAP": 76.25694870948792,
+        "precision": 75.24999976158142,
+        "delta_mAP": 4.237722396850586,
+        "paired_se": 1.0145245058712347,
+        "improved": 332,
+        "harmed": 436,
+        "class_bootstrap_delta_ci95": [
+          -0.9420990132591913,
+          9.623931779979035
+        ],
+        "represented_classes": 30,
+        "replicates": 2000
+      },
+      "independent_free_semantic": {
+        "mAP": 75.4838764667511,
+        "precision": 74.21614527702332,
+        "delta_mAP": 3.464658737182617,
+        "paired_se": 1.0455942706426644,
+        "improved": 370,
+        "harmed": 398,
+        "class_bootstrap_delta_ci95": [
+          -2.5584320824185602,
+          9.364894784652696
+        ],
+        "represented_classes": 30,
+        "replicates": 2000
+      },
+      "joint_semantic": {
+        "mAP": 75.48437714576721,
+        "precision": 74.21614527702332,
+        "delta_mAP": 3.4651577472686768,
+        "paired_se": 1.045778241245361,
+        "improved": 371,
+        "harmed": 397,
+        "class_bootstrap_delta_ci95": [
+          -2.563611051253868,
+          9.364832364026068
+        ],
+        "represented_classes": 30,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -0.021374273811805938,
+            0.024223501457321578
+          ],
+          "represented_classes": 30,
+          "replicates": 2000,
+          "delta_mAP": 0.000499265268445015
+        }
+      },
+      "joint_identity": {
+        "mAP": 75.35277009010315,
+        "precision": 73.98958802223206,
+        "delta_mAP": 3.333552598953247,
+        "paired_se": 0.6648290134396774,
+        "improved": 440,
+        "harmed": 114,
+        "class_bootstrap_delta_ci95": [
+          0.1970496381153203,
+          6.97238045592882
+        ],
+        "represented_classes": 30,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -5.523803126517381,
+            4.9065184032160385
+          ],
+          "represented_classes": 30,
+          "replicates": 2000,
+          "delta_mAP": -0.1311059147119522
+        }
+      },
+      "word_shuffle_semantic": {
+        "mAP": 75.52888989448547,
+        "precision": 74.21614527702332,
+        "delta_mAP": 3.5096724033355713,
+        "paired_se": 1.045474789547909,
+        "improved": 370,
+        "harmed": 398,
+        "class_bootstrap_delta_ci95": [
+          -2.427876922940587,
+          9.370867026344225
+        ],
+        "represented_classes": 30,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -0.0023994507409900536,
+            0.1372626672093044
+          ],
+          "represented_classes": 30,
+          "replicates": 2000,
+          "delta_mAP": 0.045013949275016785
+        }
+      },
+      "word_shuffle_identity": {
+        "mAP": 70.99602818489075,
+        "precision": 68.08202862739563,
+        "delta_mAP": -1.023187518119812,
+        "paired_se": 0.17445929500679302,
+        "improved": 0,
+        "harmed": 43,
+        "class_bootstrap_delta_ci95": [
+          -2.7714057427064684,
+          -0.03329401946500342
+        ],
+        "represented_classes": 30,
+        "replicates": 2000,
+        "versus_independent_free": {
+          "class_bootstrap_delta_ci95": [
+            -10.57884364473323,
+            1.791412930792156
+          ],
+          "represented_classes": 30,
+          "replicates": 2000,
+          "delta_mAP": -4.487846374511719
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "evaluation.py": "b6082950082531a58e9e99d5e76de958e5d8605a35a9790ff832b631bd87b800",
+    "bundle.py": "c994100e3bac46904737561f193c79865f2d0b023bd0cc0d69b7cbe69e0c0d85",
+    "merge.py": "7620cbb20efea1b62e0c1bd0af3c21d0c2db9a2627def8fd5556864807e5e8ee",
+    "run.py": "33a1d50d3c4307857885fadc25f86a3b9ab83e17ab943f8c5fdbe74c1501ad5a"
+  }
+}
