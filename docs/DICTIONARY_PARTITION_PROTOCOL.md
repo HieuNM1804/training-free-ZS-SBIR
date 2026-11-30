@@ -1,0 +1,11 @@
+# Fixed partition / vocabulary interaction
+
+Status: falsification diagnostic, low novelty; not a proposed contribution. All numerical operations run on offline Kaggle, with no gradients, parameter fitting or encoder updates. The source baseline is the verified independent-cut control (full 80.784/78.748/77.305). Its partitions are held fixed, including their original 601-word construction.
+
+Hypothesis: indiscriminate public-vocabulary expansion remains harmful after within-domain aggregation, because semantic competition is not only per-image noise. Alternative: aggregation resolves enough noise to make the public bank useful. This diagnostic measures an interaction; neither outcome establishes a novel cross-domain mechanism.
+
+Use the same seed-42 pilot of 768 sketches per benchmark and the complete galleries. Compare original 601 versus the fixed 20,558 ASCII Open Images vocabulary, each without grouping and with the exact same independent partitions. Text templates, temperature 100, original/flip averaging and evaluator stay unchanged. Grouped arms use group-mean posterior dot products as primary order and native 601-word scores to break ties, exactly as the confirmed grouping control. Explicitly report this readout. Public ungrouped uses public posterior dot products alone, matching its earlier control.
+
+No class names, labels or known class count enter construction. Labels enter evaluation and per-class reporting only. Reproduce saved original and public pilot AP; check group means independently on sample groups in FP64; retain per-query AP and fixed partition hashes. Report the two vocabulary effects and their difference, without selecting the best benchmark-specific arm. If public grouping is promising on every benchmark, confirm full queries separately before any numerical claim.
+
+Prior art boundary: SCD already alternates cluster naming by voting and unique assignment with image reassignment (CVPRW 2024; https://github.com/Visual-AI/SCD). CAE uses selected nouns and captions, optimal transport and feature fusion (AAAI 2026; https://arxiv.org/abs/2512.00904). This experiment implements neither complete paper. It isolates a representation bottleneck with existing frozen outputs.
