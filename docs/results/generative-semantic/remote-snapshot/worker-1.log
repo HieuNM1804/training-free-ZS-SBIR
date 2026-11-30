@@ -1,0 +1,18 @@
+Florence2ForConditionalGeneration has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'CLIPTokenizer'. 
+The class this function is called from is 'BartTokenizerFast'.
+/kaggle/working/clip-rank/generative-semantic-diagnosis/vendor/transformers/generation/configuration_utils.py:679: UserWarning: `num_beams` is set to 1. However, `early_stopping` is set to `True` -- this flag is only used in beam-based generation modes. You should set `num_beams>1` or unset `early_stopping`.
+  warnings.warn(
+baseline {'mAP': 71.67578339576721, 'precision': 70.83203196525574, 'delta_mAP': 0.0, 'paired_se': 0.0, 'improved': 0, 'harmed': 0}
+visual {'mAP': 38.04550766944885, 'precision': 35.87890267372131, 'delta_mAP': -33.630271911621094, 'paired_se': 3.3329768263389568, 'improved': 23, 'harmed': 101}
+caption_visual {'mAP': 63.846755027770996, 'precision': 61.57811880111694, 'delta_mAP': -7.829037666320801, 'paired_se': 3.690577663088429, 'improved': 34, 'harmed': 80}
+caption_semantic {'mAP': 65.42712450027466, 'precision': 64.58593606948853, 'delta_mAP': -6.248656749725342, 'paired_se': 3.8046253492849678, 'improved': 39, 'harmed': 58}
+shuffled_visual {'mAP': 5.603435635566711, 'precision': 4.964843764901161, 'delta_mAP': -66.07234191894531, 'paired_se': 3.7089573979618473, 'improved': 6, 'harmed': 114}
+shuffled_semantic {'mAP': 4.620010405778885, 'precision': 3.882812336087227, 'delta_mAP': -67.05577087402344, 'paired_se': 3.7014279477690732, 'improved': 5, 'harmed': 116}
+blank_visual {'mAP': 6.022249534726143, 'precision': 4.925781488418579, 'delta_mAP': -65.6535415649414, 'paired_se': 3.4830293851065943, 'improved': 11, 'harmed': 115}
+blank_semantic {'mAP': 6.430956721305847, 'precision': 4.699218645691872, 'delta_mAP': -65.24482727050781, 'paired_se': 3.5311823281176844, 'improved': 17, 'harmed': 111}
+DONE sketchy_2
