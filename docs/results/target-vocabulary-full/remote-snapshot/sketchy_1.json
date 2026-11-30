@@ -1,0 +1,161 @@
+{
+  "split": "sketchy_1",
+  "queries": 14179,
+  "gallery": 17100,
+  "reports": {
+    "baseline": {
+      "mAP": 75.34199357032776,
+      "precision": 77.09824442863464
+    },
+    "baseline_donor64": {
+      "mAP": 80.13652563095093,
+      "precision": 79.93249893188477,
+      "delta_mAP": 4.794527053833008,
+      "paired_se": 0.07152322335430356,
+      "improved": 12913,
+      "harmed": 1266
+    },
+    "augmented": {
+      "mAP": 81.14234209060669,
+      "precision": 81.7116916179657,
+      "delta_mAP": 5.800348281860352,
+      "paired_se": 0.1377452698791063,
+      "improved": 13038,
+      "harmed": 1135
+    },
+    "augmented_donor64": {
+      "mAP": 84.40364599227905,
+      "precision": 83.62268209457397,
+      "delta_mAP": 9.061651229858398,
+      "paired_se": 0.15507601687237482,
+      "improved": 12981,
+      "harmed": 1198
+    },
+    "closed": {
+      "mAP": 85.20254492759705,
+      "precision": 83.64370465278625,
+      "delta_mAP": 9.860551834106445,
+      "paired_se": 0.17479127790007626,
+      "improved": 12803,
+      "harmed": 1376
+    },
+    "closed_donor64": {
+      "mAP": 85.8047366142273,
+      "precision": 83.62817764282227,
+      "delta_mAP": 10.462740898132324,
+      "paired_se": 0.1807020983943103,
+      "improved": 12973,
+      "harmed": 1206
+    },
+    "random_augmented": {
+      "mAP": 75.32193064689636,
+      "precision": 77.07313299179077,
+      "delta_mAP": -0.02006698027253151,
+      "paired_se": 0.0022085477028076722,
+      "improved": 7604,
+      "harmed": 6553
+    },
+    "random_augmented_donor64": {
+      "mAP": 80.1220953464508,
+      "precision": 79.91487383842468,
+      "delta_mAP": 4.780091285705566,
+      "paired_se": 0.07152592238103785,
+      "improved": 12870,
+      "harmed": 1309
+    }
+  },
+  "checks": {
+    "baseline": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 5.960464477539063e-08,
+      "old_full_ap_error": 0.0
+    },
+    "baseline_donor64": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 5.960464477539063e-08,
+      "old_full_ap_error": 0.0
+    },
+    "augmented": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 5.960464477539063e-08
+    },
+    "augmented_donor64": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 5.960464477539063e-08
+    },
+    "closed": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 1.4901161193847656e-08
+    },
+    "closed_donor64": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 2.9802322387695312e-08
+    },
+    "random_augmented": {
+      "ap_max_error": 2.980232238769531e-07,
+      "precision_max_error": 5.960464477539063e-08
+    },
+    "random_augmented_donor64": {
+      "ap_max_error": 2.384185791015625e-07,
+      "precision_max_error": 5.960464477539063e-08
+    }
+  },
+  "vocabulary": {
+    "class_names": [
+      "cup",
+      "swan",
+      "harp",
+      "squirrel",
+      "snail",
+      "ray",
+      "pineapple",
+      "volcano",
+      "rifle",
+      "scissors",
+      "parrot",
+      "windmill",
+      "teddy bear",
+      "tree",
+      "wine bottle",
+      "deer",
+      "chicken",
+      "airplane",
+      "wheelchair",
+      "tank",
+      "umbrella",
+      "butterfly",
+      "camel",
+      "horse",
+      "bell"
+    ],
+    "missing": [
+      "cup",
+      "ray",
+      "volcano",
+      "windmill",
+      "wine bottle",
+      "airplane",
+      "bell"
+    ],
+    "random_additions": [
+      "snorkel",
+      "sandbar",
+      "sea anemone",
+      "crt monitor",
+      "hoop skirt",
+      "labrador retriever",
+      "staffordshire bull terrier"
+    ],
+    "original_count": 601,
+    "additional_information": "target category names; explicitly authorized; no instance labels in scoring"
+  },
+  "parameter_hash_before": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "parameter_hash_after": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "query_paths_sha256": "e832f7e9f8c2966bbcb90188e239979bfb31c633842246fde6e19bb0998722d7",
+  "gallery_paths_sha256": "b6744191a2e479525c7845785bc58d6bee2fddb5c9503f4382830f6d9e352ee8",
+  "seconds": 249.2727553844452,
+  "training": false,
+  "gradients": false,
+  "construction_uses_instance_labels": false,
+  "novelty": "low; authorized target-name baseline confirmation"
+}

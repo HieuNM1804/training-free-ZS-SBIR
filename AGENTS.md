@@ -1,5 +1,9 @@
 # Quy tắc làm việc cho training-free ZS-SBIR
 
+## Chỉ đạo mới nhất từ người dùng,01/12/2026
+
+Người dùng xác nhận: `tạm thời được dùng toàn bộ data unseen, cả ảnh cả nhãn`. Cho phép dùng danh sách tên lớp và nhãn mẫu trong nghiên cứu hiện tại mà không hỏi lại. Quy tắc cũ dưới đây về không dùng tên lớp hoặc nhãn không còn áp dụng khi mâu thuẫn với chỉ đạo này. Vẫn tuyệt đối không gradient/training; mọi tính toán thực nghiệm chạy trên Kaggle offline. Mỗi báo cáo phải nói rõ nhãn được dùng vào construction, lựa chọn cấu hình, chẩn đoán hay evaluation. Đạt điểm nhờ thông tin nhãn không tự chứng minh novelty hay protocol ZS-SBIR tiêu chuẩn.
+
 ## Hỏi trước khi vượt phạm vi
 
 Khi một lựa chọn triển khai có thể vượt phạm vi đã thống nhất hoặc có điểm mơ hồ làm thay đổi giả thuyết, protocol, dữ liệu hay kết quả so sánh, hãy hỏi người dùng trong khung chat. Nêu rõ lựa chọn và lý do, rồi chờ người dùng trả lời trước khi viết code cho lựa chọn đó, khởi chạy thí nghiệm hoặc đưa thay đổi lên GitHub. Im lặng không phải là đồng ý.

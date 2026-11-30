@@ -12,6 +12,8 @@ Cập nhật01/12/2026. Chưa có method được xác nhận đủ novelty và 
 | DualPrompt + donor64 | 80,834 | 76,513 | 78,397 | Tổ hợp prior art |
 | WaffleCLIP + donor64 | 80,341 | 75,873 | 79,284 | TU cao nhất trong bảng; thiếu Ext2 |
 
+Sau khi người dùng cho phép dùng toàn bộ unseen và nhãn, full confirmation của một cấu hình cố định **bổ sung tên lớp còn thiếu + donor64** đạt **84,404/77,509/82,268**. Cấu hình này dùng danh sách tên lớp để xây bank, không dùng nhãn từng mẫu để xếp hạng. Nó đạt mốc điểm số trong protocol mới nhưng vẫn có novelty thấp. [Bảng đầy đủ và kiểm chứng](TARGET_VOCABULARY_FULL_RESULTS.md). Các hàng bên trên giữ nguyên điều kiện từ điển công khai trước đó; không xem hai mức thông tin là một so sánh có cùng đầu vào.
+
 [Bằng chứng full Bayesian cut](INDEPENDENT_CUT_RESULTS_VI.md) và [các tổ hợp](TWO_MECHANISM_RESULTS_VI.md). Không chọn cấu hình khác nhau theo benchmark để tạo một hàng kết quả.
 
 ## Những phép thử mới đã đóng
@@ -33,4 +35,4 @@ Can thiệp concept vào hidden state nhằm đọc phản ứng của nội dun
 
 Suy luận khái niệm chung giữa hai domain: [ablation](SHARED_CONCEPT_RESULTS.md) không tạo lợi ích riêng so với phân hoạch độc lập. Bayes factor quy về log tích vô hướng posterior; không thể coi đổi tên suy luận là nguyên lý mới.
 
-Chưa gọi hướng nào là novelty đã được xác nhận. Các chẩn đoán dùng nhãn chỉ xác định giả thuyết, không phải kết quả method. Danh sách tên lớp unseen có được phép dùng làm prior đang chờ làm rõ; trong thời gian đó, các thử nghiệm tiếp tục giữ từ điển công khai.
+Chưa gọi hướng nào là novelty đã được xác nhận. Ngày01/12/2026, người dùng cho phép tạm thời dùng toàn bộ unseen, cả ảnh và nhãn. Full confirmation với tên lớp đã hoàn tất; từng báo cáo phải chỉ rõ nhãn tham gia construction, lựa chọn hay chỉ evaluation. Không gradient/training vẫn là ràng buộc tuyệt đối.
