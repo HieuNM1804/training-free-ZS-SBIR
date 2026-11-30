@@ -1,0 +1,36 @@
+# Theo dõi thí nghiệm và novelty
+
+Cập nhật01/12/2026. Chưa có method được xác nhận đủ novelty và đạt mục tiêu thực nghiệm. Mọi tính toán chạy trên Kaggle offline, CLIP B/32 đóng băng, không gradient/training. Các hàng full và pilot phải được đọc riêng.
+
+## Các cấu hình full mạnh nhất đã kiểm chứng
+
+| Cấu hình | Ext1 | Ext2 | TU | Vai trò |
+|---|---:|---:|---:|---|
+| Semantic | 75,342 | 72,687 | 73,459 | Baseline |
+| Donor64 | 80,137 | 75,729 | 78,132 | Novelty thấp |
+| Independent Bayesian cut | 80,784 | 78,748 | 77,305 | Mức tăng đồng đều mạnh; contribution chưa chứng minh |
+| DualPrompt + donor64 | 80,834 | 76,513 | 78,397 | Tổ hợp prior art |
+| WaffleCLIP + donor64 | 80,341 | 75,873 | 79,284 | TU cao nhất trong bảng; thiếu Ext2 |
+
+[Bằng chứng full Bayesian cut](INDEPENDENT_CUT_RESULTS_VI.md) và [các tổ hợp](TWO_MECHANISM_RESULTS_VI.md). Không chọn cấu hình khác nhau theo benchmark để tạo một hàng kết quả.
+
+## Những phép thử mới đã đóng
+
+| Cơ chế | Pilot | Delta mAP Ext1/Ext2/TU | Quyết định |
+|---|---|---|---|
+| [Register transfer](KURTOTIC_REGISTER_RESULTS.md) | 256 | -4,50/-3,79/-8,87 | Loại; thêm token đã gây giảm mạnh |
+| [Tái sử dụng patch](NATIVE_REGISTER_RESULTS.md) | 256 | -0,51/-0,63/-0,12 | Loại; không hơn các đối chứng neuron/receiver |
+| [ZERO voting](ZERO_SBIR_RESULTS.md) | 256 | -2,44/-2,93/-4,00 | Loại; thua trung bình xác suất trên cùng view |
+| [Chọn view theo entropy](ZERO_CROP_RESULTS.md) | 256 | +1,46/+0,72/+0,88 | Novelty thấp; không hơn chọn crop lớn một cách có ý nghĩa |
+| [Panda](PANDA_SBIR_RESULTS.md) | 768 | +0,03/+0,46/+1,70 | Thua trừ mean ảnh gốc trên cả ba split |
+| [GramLoop](GRAMLOOP_SBIR_RESULTS.md) | 256 | +1,01/-0,12/+0,62 | Gate lệch vị trí bằng hoặc tốt hơn; loại |
+
+Các delta dùng baseline của đúng cohort, không so mAP tuyệt đối giữa các cohort.
+
+## Ý tưởng cơ chế chưa đứng vững
+
+Can thiệp concept vào hidden state nhằm đọc phản ứng của nội dung ảnh: [pilot](CONCEPT_PROBING_RESULTS_VI.md) giảm10,24/9,01 điểm và thua tráo concept. Sai lệch preimage của construction ban đầu là một giới hạn; [kiểm tra đại số](PREIMAGE_FEASIBILITY_RESULTS_VI.md) không tự tạo bằng chứng retrieval.
+
+Suy luận khái niệm chung giữa hai domain: [ablation](SHARED_CONCEPT_RESULTS.md) không tạo lợi ích riêng so với phân hoạch độc lập. Bayes factor quy về log tích vô hướng posterior; không thể coi đổi tên suy luận là nguyên lý mới.
+
+Chưa gọi hướng nào là novelty đã được xác nhận. Các chẩn đoán dùng nhãn chỉ xác định giả thuyết, không phải kết quả method. Danh sách tên lớp unseen có được phép dùng làm prior đang chờ làm rõ; trong thời gian đó, các thử nghiệm tiếp tục giữ từ điển công khai.
