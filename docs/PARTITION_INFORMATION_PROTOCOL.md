@@ -1,0 +1,9 @@
+# Information retained by frozen groups: label-assisted diagnosis
+
+This is an oracle diagnostic, not a deployable method or a contribution. The same independent query/gallery partitions and seed-42 pilot are frozen. No partition or model is changed. Benchmark labels are used explicitly to compute empirical class histograms within each group; those labels must never enter a proposed training-free method.
+
+Compare the original semantic baseline and frozen semantic grouping with four label-assisted scores: group-histogram dot product; true query class against gallery histograms; query histograms against true gallery class; true query and gallery classes. All primary-score ties use the same native semantic score. These controls distinguish errors in semantic interpretation of groups from class mixing inside the groups. The two-domain true-class arm must achieve perfect category retrieval. The histogram arm is not a formal upper bound on mAP, because its relevance probabilities and the tie breaker are fixed and the query label remains uncertain.
+
+For each domain, report image-weighted majority purity, macro group purity and the fraction of images in mixed groups. Independently enumerate group class counts and check histogram sums. Replay baseline and frozen-group AP, independently verify the ranking metric, and retain per-query arrays. Bootstrap class means only as a descriptive paired uncertainty summary; it does not turn repeated benchmark tuning into a held-out evaluation.
+
+All numerical computation and validation runs on offline Kaggle with the existing cached frozen CLIP features. No gradient, model fitting, training or new checkpoint is used. Labels are diagnostic instruments only. No full-query method claim follows from this oracle experiment. A useful next mechanism must operate without these oracle labels and demonstrate its own contribution beyond the frozen grouping control.
