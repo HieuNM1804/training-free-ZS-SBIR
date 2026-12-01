@@ -1,0 +1,11 @@
+# Authoritative protocol correction: unseen names are evaluation-only
+
+User clarification on1 December2026 supersedes earlier permissive interpretation. A deployable method must not receive the benchmark unseen class list, descriptions authored from that list, target-dependent vocabulary additions, true query/gallery labels, query-batch statistics or query neighbors. Unseen images and labels may be inspected only for evaluation and authorized hyperparameter tuning after method construction. They must not become lexical input, a target-specific prompt list, class bias labels or a ranking lookup table.
+
+The reported84.681602/76.202370/82.724922 used known target class names during inference and is excluded from the eligible inductive result register. Closed, augmented, target-name definition, single-target-prompt, transport, graph and gallery calibration using target names are diagnostic or historical results only. Preserve their artifacts but do not report them as final-protocol results.
+
+Permitted inference inputs: one original sketch, a fixed gallery of original photo features, frozen original CLIP ViT-B/32, and a public vocabulary fixed independently of benchmark class identities. Names naturally occurring in that vocabulary are allowed; selectively adding or retaining names based on the unseen list is not. No gradients, training, extra model, image augmentation, prompt averaging or nearest-neighbor propagation. Native CLIP text-image similarity is allowed as part of actual text-query retrieval; the old semantic-posterior dot remains a reference only.
+
+Design text-query inference as a module that accepts feature tensors and public text assets but never labels, class strings, split identifiers or benchmark annotations. Keep the evaluation wrapper separate. Full evaluation remains14179/12694/2130 queries,17100/12552/27262 gallery images. Singleton/batch invariance and source/vocabulary hashes accompany every candidate. Do not hide direct use of class names behind a classifier or codebook.
+
+The active goal remains active. The user decides when to stop. Reports list the newly completed method and best eligible inductive result only, with explicit experimental scope. Previously reported target-name highs are not eligible and must not be silently retained as the best score.

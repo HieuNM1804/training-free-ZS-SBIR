@@ -1,0 +1,35 @@
+sketchy_2 public601_raw {'mAP': 59.36687088012695, 'precision': 56.433509826660156, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 public601_margin {'mAP': 56.217498779296875, 'precision': 53.582008361816406, 'canonical_max_error': 5.960464477539063e-08, 'canonical_queries': 100}
+sketchy_2 public601_soft {'mAP': 58.66661071777344, 'precision': 56.49566650390625, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 public_full_raw {'mAP': 55.6966552734375, 'precision': 52.500003814697266, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 public_full_margin {'mAP': 53.839935302734375, 'precision': 50.86210250854492, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 public_full_soft {'mAP': 56.50924301147461, 'precision': 53.94867706298828, 'canonical_max_error': 2.980232238769531e-07, 'canonical_queries': 100}
+sketchy_2 gallery64_raw {'mAP': 67.17887878417969, 'precision': 66.32614135742188, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery64_margin {'mAP': 64.06513977050781, 'precision': 62.793636322021484, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery64_soft {'mAP': 66.3777084350586, 'precision': 65.44588470458984, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery256_raw {'mAP': 68.70288848876953, 'precision': 67.38383483886719, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery256_margin {'mAP': 66.62285614013672, 'precision': 65.31565856933594, 'canonical_max_error': 1.7881393432617188e-07, 'canonical_queries': 100}
+sketchy_2 gallery256_soft {'mAP': 67.81466674804688, 'precision': 66.92976379394531, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery1024_raw {'mAP': 62.443763732910156, 'precision': 60.24054718017578, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery1024_margin {'mAP': 60.11859130859375, 'precision': 58.056758880615234, 'canonical_max_error': 1.7881393432617188e-07, 'canonical_queries': 100}
+sketchy_2 gallery1024_soft {'mAP': 62.30421829223633, 'precision': 60.47231674194336, 'canonical_max_error': 2.384185791015625e-07, 'canonical_queries': 100}
+sketchy_2 gallery4096_raw {'mAP': 59.07602310180664, 'precision': 56.18512725830078, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery4096_margin {'mAP': 57.2374267578125, 'precision': 54.45596694946289, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 100}
+sketchy_2 gallery4096_soft {'mAP': 59.64030456542969, 'precision': 57.221168518066406, 'canonical_max_error': 1.7881393432617188e-07, 'canonical_queries': 100}
+tuberlin public601_raw {'mAP': 55.08467102050781, 'precision': 62.91549301147461, 'canonical_max_error': 5.960464477539063e-08, 'canonical_queries': 17}
+tuberlin public601_margin {'mAP': 59.81243133544922, 'precision': 63.3967170715332, 'canonical_max_error': 2.384185791015625e-07, 'canonical_queries': 17}
+tuberlin public601_soft {'mAP': 62.130271911621094, 'precision': 65.20046997070312, 'canonical_max_error': 1.1920928955078125e-07, 'canonical_queries': 17}
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/public-text-query/run.py", line 37, in <module>
+    for split in sys.argv[1:]:run(split)
+                              ~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/public-text-query/run.py", line 23, in run
+    method=index.configure(size,ids);pred=method.select(q)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/public-text-query/inference.py", line 19, in configure
+    return PublicTextQuery(source,{'raw':scores,'margin':scores-rival,'soft':100*scores-torch.logsumexp(100*scores,dim=1,keepdim=True)},indices)
+                                                                                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.09 GiB. GPU 0 has a total capacity of 14.56 GiB of which 902.81 MiB is free. Including non-PyTorch memory, this process has 13.68 GiB memory in use. Of the allocated memory 12.67 GiB is allocated by PyTorch, and 903.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
