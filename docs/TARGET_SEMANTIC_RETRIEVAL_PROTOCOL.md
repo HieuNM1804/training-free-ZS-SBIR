@@ -1,0 +1,11 @@
+# Target concept retrieval controls
+
+Use full query/full gallery, original images only, original frozen CLIP ViT-B/32, no gradients, training, additional model, image augmentation, neighbor propagation or reranking. This study uses the user's existing authorization to know the unordered unseen class names. Instance labels are not used to construct scores.
+
+Factor1: original601,601 plus missing target names, and closed target names. Factor2: posterior dot; expected query log support under photo posterior; expected photo log support under query posterior; negative reverse KL; hard query concept decision; sharper photo posterior. The native601 dot is separately replayed against the saved original-only baseline. All settings are applied to all three benchmarks. Full query counts14179/12694/2130 and full gallery17100/12552/27262.
+
+For query posterior a and gallery posterior b, query log support is sum_c b_c log(a_c). Reverse KL additionally subtracts sum_c b_c log(b_c). The photo log support sum_c a_c log(b_c) is the ranking-equivalent form of negative forward KL because query entropy is constant across gallery entries. Hard query decision ranks gallery by b at the predicted query concept. No true class is inserted at inference. These are baseline mechanisms, not claimed novel methods.
+
+The target-aware conditions change available information relative to public601, so report the matched-vocabulary dot control next to every improved alternative. A gain over601 alone does not prove the retrieval rule is better. The same retrieval rule and configuration must be used for all benchmarks when naming a shared baseline. Parameter tuning and selection here use the supplied evaluation benchmarks and are exploratory.
+
+Restoration note: Kaggle runtime was reset after earlier experiments. Rebuild original-only caches, rerun the full original baseline, then compare the per-query AP with the archived evidence from9ef1fc8. The duplicate legacy flip slot is never used. Numerical work is exclusively on Kaggle. Text-bank encoding records the model parameter hash before and after. Evaluation independently checks canonical AP on one query in each128-query batch, while computing AP on all queries. Full arrays, source hashes, bootstrap intervals and metadata are retained for export.
