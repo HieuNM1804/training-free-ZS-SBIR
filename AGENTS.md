@@ -1,9 +1,15 @@
+# Current protocol: gallery-independent and strict zero-shot
+
+The latest user instruction supersedes all older permissions for gallery adaptation and unseen hyperparameter tuning. Vocabulary, text representations, and inference settings must be fixed without benchmark class names, target labels, query batches, or aggregate gallery statistics. Each pair score may use one sketch, one photo, frozen CLIP and fixed public text assets. Adding unrelated gallery images must not change that pair score. Per-photo encoding and fixed text comparisons are permitted. Gallery coverage selection, median correction, Sinkhorn balancing, gallery pseudo labels, coarsening based on gallery groups and all neighbor propagation are excluded from final results.
+
+All numerical work remains on offline Kaggle. No gradients, training, image augmentation, prompt averaging or extra model. Freeze each candidate configuration before full evaluation. Report subsequent benchmark-guided research as exploratory development; these heavily inspected benchmarks cannot retrospectively become an untouched test set. Never claim independent generalization from them. Earlier 82.80 and v23 highs do not satisfy this protocol.
 # Quy tắc làm việc cho training-free ZS-SBIR
 
-## Chỉ đạo mới nhất từ người dùng,01/12/2026
+## Chỉ đạo hiện hành: unseen chỉ phục vụ đánh giá và tuning
 
-Người dùng xác nhận: `tạm thời được dùng toàn bộ data unseen, cả ảnh cả nhãn`. Cho phép dùng danh sách tên lớp và nhãn mẫu trong nghiên cứu hiện tại mà không hỏi lại. Quy tắc cũ dưới đây về không dùng tên lớp hoặc nhãn không còn áp dụng khi mâu thuẫn với chỉ đạo này. Vẫn tuyệt đối không gradient/training; mọi tính toán thực nghiệm chạy trên Kaggle offline. Mỗi báo cáo phải nói rõ nhãn được dùng vào construction, lựa chọn cấu hình, chẩn đoán hay evaluation. Đạt điểm nhờ thông tin nhãn không tự chứng minh novelty hay protocol ZS-SBIR tiêu chuẩn.
+Chỉ đạo mới nhất của người dùng thu hẹp quyền dùng unseen: không đưa danh sách tên lớp unseen, nhãn thật hoặc mô tả viết từ tên lớp vào construction hay inference. Chỉ xem nhãn và kết quả sau khi method được cố định để đánh giá, chẩn đoán và tuning siêu tham số. Vocab công khai được phép tự nhiên trùng tên lớp; không bổ sung hay lọc từ theo danh sách lớp benchmark.
 
+Mọi tính toán thực nghiệm chạy trên Kaggle offline; không chạy numerical work trên local. Giữ CLIP ViT-B/32 đóng băng, không gradient hoặc training. Mỗi sketch độc lập; gallery preprocessing không nhãn được phép. Không augmentation, không trung bình prompt. Các quy tắc lịch sử bên dưới về Colab, quyền dùng tên lớp trực tiếp, hoặc cấm tuning TU đã bị thay thế bởi chỉ đạo mới nhất. Tuning riêng từng benchmark được phép và phải công bố rõ. Xem docs/CURRENT_PROTOCOL.md và docs/INDUCTIVE_BEST.md.
 ## Hỏi trước khi vượt phạm vi
 
 Khi một lựa chọn triển khai có thể vượt phạm vi đã thống nhất hoặc có điểm mơ hồ làm thay đổi giả thuyết, protocol, dữ liệu hay kết quả so sánh, hãy hỏi người dùng trong khung chat. Nêu rõ lựa chọn và lý do, rồi chờ người dùng trả lời trước khi viết code cho lựa chọn đó, khởi chạy thí nghiệm hoặc đưa thay đổi lên GitHub. Im lặng không phải là đồng ý.

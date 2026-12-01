@@ -1,3 +1,10 @@
+# Protocol superseded: strict gallery-independent results
+
+The current user requirement excludes gallery-dependent vocabulary construction, calibration, pseudo labels, coarsening, and neighbors. Historical scores below, including 82.80 and v23, are not eligible under this requirement. They remain archived for analysis only. The previously inspected fixed-wide, zero-bias numbers were chosen from benchmark sweeps and must not be advertised as untouched zero-shot test performance.
+
+A new fixed-public601 run is preregistered on offline Kaggle at strict-fixed-public-v1: one source sentence per word, one target sentence per word, k=16, fixed scales 100 and 1, no aggregate gallery statistics, no target annotations during method construction. The k=1 configuration is a declared ablation, not a replacement selected from unseen scores. All three benchmarks use identical settings. Gallery insertion, subset and reordering checks must preserve pair scores. Every query must score independently. Numerical results are pending; the earlier experiments exposed these benchmarks, so all current research is exploratory even when the new construction receives no annotations.
+
+The original lower sections are historical records and do not override this protocol.
 # Eligible inductive best: public vocabulary only
 
 Full verified results: **85.327927 / 79.063591 / 81.816277** (Sketchy Ext1 mAP / Sketchy Ext2 mAP@200 / TU-Berlin mAP). These are project-best eligible runs, not a published-SOTA claim. Settings were tuned separately on the supplied unseen benchmarks. This is a strong tuned baseline, not an established methodological contribution.
