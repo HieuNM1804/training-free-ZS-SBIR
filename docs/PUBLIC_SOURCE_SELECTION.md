@@ -1,0 +1,9 @@
+# Public source-rendition selection experiment
+
+This baseline experiment tests a fixed public paraphrase search, without gradients or parameter updates. The concept vocabulary and target photo table come from the verified public best index. Candidate sketch texts are public WordNet synonyms, six generic sketch templates, or their Cartesian product. One sentence per concept is retained; prompts are never averaged.
+
+The frozen photo table assigns each gallery image to its highest-scoring public concept. For each candidate source sentence, compute the rank AUC for separating that concept group from the remaining gallery. Choose the sentence with maximum AUC, breaking ties by the original sentence order. Empty or universal groups retain the original sentence. This gallery-only selection is independent of all sketches and true labels. It is a low-novelty baseline experiment, not a claim of a new method.
+
+All metrics use full benchmark queries with the original images. Include the identity control, 32 singleton and reordered-query checks per configuration, independent metric spot checks, checkpoint digest verification, and complete per-query AP arrays. Hyperparameters and generic templates are exploratory choices; results do not establish generalization to a held-out benchmark.
+
+The oracle bottleneck diagnostic is separate. It uses evaluation labels only after the frozen retrieval index is built, to estimate attainable single-text AP. Its scores cannot enter the eligible leaderboard and its class-to-word assignments cannot be used in inference. Diagnostic output is not a new retrieval result.
