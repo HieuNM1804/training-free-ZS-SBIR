@@ -7,8 +7,12 @@ from synonym_partition import partition_representatives
 @torch.inference_mode()
 def prepare_vocabulary(encoder,words,drawing,photo,mode='identity',partition_mode='identity',gallery=None):
     assert len(words)==len(drawing)==len(photo)
-    assert mode in ['identity','parent1','parent2']
-    expanded=list(words) if mode=='identity' else expanded_vocabulary(words,int(mode[-1]))
+    assert mode in ['identity','parent1','parent2','frequency2000']
+    if mode=='frequency2000':
+        from frequency_vocabulary import candidates
+        extra,_=candidates(words)
+        expanded=list(words)+extra[:2000]
+    else:expanded=list(words) if mode=='identity' else expanded_vocabulary(words,int(mode[-1]))
     extra=expanded[len(words):]
     if extra:
         drawing=torch.cat([drawing,encoder.encode(['a drawing of a '+w+'.' for w in extra])])

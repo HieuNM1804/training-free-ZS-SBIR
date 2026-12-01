@@ -20,6 +20,8 @@ class MethodConfiguration:
     coarsening_tolerance:float|None=None
     coarsening_metric:str='auc'
     coarsening_folds:int=1
+    coarsening_partition:str='legacy'
+    source_rendering_prompt:str|None=None
 
 class PublicTextMethod:
     @torch.inference_mode()
@@ -35,6 +37,7 @@ class PublicTextMethod:
             self._apply_source_sentence(gallery,encoder,configuration)
             self._apply_tree(gallery,encoder,configuration)
             self._apply_coarsening(gallery,encoder,configuration)
+            self._apply_rendering(gallery,encoder,configuration)
             return
         self.retrieval=SelectedTextRetrieval(base,gallery,encoder,'aliases') if configuration.select_public_synonym else base
         names=base.index.words
@@ -53,6 +56,15 @@ class PublicTextMethod:
         self._apply_source_sentence(gallery,encoder,configuration)
         self._apply_tree(gallery,encoder,configuration)
         self._apply_coarsening(gallery,encoder,configuration)
+        self._apply_rendering(gallery,encoder,configuration)
+
+    @torch.inference_mode()
+    def _apply_rendering(self,gallery,encoder,configuration):
+        if configuration.source_rendering_prompt is None:return
+        assert configuration.coarsening_tolerance is not None
+        from rendering_sentence import build_rendering_sentence
+        self.retrieval,rendering=build_rendering_sentence(self,gallery,encoder,configuration,configuration.source_rendering_prompt)
+        self.metadata['source_rendering']=rendering
 
     @torch.inference_mode()
     def _apply_coarsening(self,gallery,encoder,configuration):
@@ -62,7 +74,7 @@ class PublicTextMethod:
         if configuration.coarsening_folds>1:
             assert configuration.coarsening_metric=='average_precision'
             from stable_coarsening import StableCoarseningStudy
-            study=StableCoarseningStudy(self,gallery,encoder,configuration,folds=configuration.coarsening_folds)
+            study=StableCoarseningStudy(self,gallery,encoder,configuration,folds=configuration.coarsening_folds,partition_mode=configuration.coarsening_partition)
         else:
             study=CoarseningStudy(self,gallery,encoder,configuration,selection_metric=configuration.coarsening_metric)
         self.retrieval,decisions=study.build(configuration.coarsening_tolerance)

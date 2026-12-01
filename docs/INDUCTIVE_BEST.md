@@ -1,6 +1,6 @@
 # Eligible inductive best: public vocabulary only
 
-Full verified results: **85.278145 / 78.407379 / 81.786446** (Sketchy Ext1 mAP / Sketchy Ext2 mAP@200 / TU-Berlin mAP). These are project-best eligible runs, not a published-SOTA claim. Settings were tuned separately on the supplied unseen benchmarks. This is a strong tuned baseline, not an established methodological contribution.
+Full verified results: **85.327927 / 79.063591 / 81.816277** (Sketchy Ext1 mAP / Sketchy Ext2 mAP@200 / TU-Berlin mAP). These are project-best eligible runs, not a published-SOTA claim. Settings were tuned separately on the supplied unseen benchmarks. This is a strong tuned baseline, not an established methodological contribution.
 
 The standalone entry point is research/public_text_query/build_public_method.py. Its inputs are the unlabeled gallery, public vocabulary and text banks, frozen CLIP encoder, and explicit configuration. Target class names, labels, benchmark identity, other sketches, and query neighbors are absent. The evaluation wrapper chooses a profile in best_settings.json.
 
@@ -11,7 +11,7 @@ The gallery selects public concepts by coverage. Public source synonyms and coar
 | Setting | Ext1 | Ext2 | TU |
 |---|---:|---:|---:|
 | Concepts / candidate pool | 32 / 512 | 32 / 256 | 64 / 2048 |
-| Retained hypotheses | 16 | 8 | 16 |
+| Retained hypotheses | 32 | 8 | 32 |
 | Generic descriptors | shape | none | parts |
 | Source coarsening AP tolerance | 0 | 0.05 | 0.02 |
 | Gallery stability slices | 5 | 5 | 1 |
@@ -37,3 +37,32 @@ Named public WordNet glosses were tested after v19, without target class names. 
 
 
 Empirical source-to-target quantile transport failed on full evaluation: best over five strengths was 51.935535 / 49.400780 / 32.392139. Gallery source-score maxima were exceeded by the native top-one sketch concept on 30.98% / 51.76% / 81.92% of queries. Endpoint clipping and changed concept choices are observed failure symptoms; they do not establish the only cause. Evidence: public-quantile-text-v19 archive 91019cd008989363e305dc51f0fcd9c56122c205323397102d58c55cf0848b52 and public-quantile-diagnostic-v19/bridge-result.json. No quantile method is promoted.
+
+
+A minimal common public-text pipeline with no synonym selection, descriptors, target relations, or tree was evaluated at 32 and 64 concepts. Native best: 82.804932 / 74.274612 / 75.814018. Best coarsening: 82.563744 / 74.445488 / 76.018784. These small, inconsistent gains do not establish a strong standalone contribution. Evidence: public-coarse-core-v2, archive 14b942b1e0c4d060012e0300c77c6f03d6617e6f0836c33b07a68358d99ec57b. An initial metadata error is preserved in the remote public-coarse-core logs; the second run completed all datasets.
+
+
+Post-v19 centering and style controls remain negative. Gallery-centered source inversion was adapted from the GR-CLIP mean-centering idea; its transductive sketch-centered diagnostic reached 82.040581 on TU and is excluded. Public text domain-shift estimation reached 83.971306 / 73.791092 / 79.164070. Independent selection of one source prompt by generic sketch-style recognition reached 84.487892 / 78.034737 / 81.471680. No prompt averaging was used. Evidence archives: public-centered-inversion-v19-v2 fb53fef32d61ecc27ac6ac5fb12c7476c1731d65e50d64eee60c68cd435aa4dd; public-text-domain-center-v19 8a11260ef730cab4d4a49079134829ac4a9960be435dde1473a31f048ac9c9ed; public-style-selection-v19-v2 f578e55611756d8f3811a9ee71100c225c7539eb2f8f4a48511359d343f69188. These are low-novelty baselines; no new best or contribution is claimed.
+
+
+## Release v20 verification
+
+After fixing the public method, the authorized unseen grid tested k=4,8,16,32 and prior=0.5,0.75,1,1.25,1.5,2,3. The chosen settings are k32/prior1.25 for Ext1, unchanged k8/prior0.5 for Ext2, and k32/prior1.5 for TU. Gains over v19 are only 0.043884 / 0 / 0.029831 percentage points and are tuning gains, not methodological evidence. Release v20 reproduces every AP entry exactly. public-lean-index-v20 audits all 29,003 singleton queries, all reversed batches, empty batches, fresh tensor-only scoring, and the frozen checkpoint hash. Score, AP, and precision errors are exactly zero. Archive hashes: replay eaa457b06b730a15bd020c9feef68739b3dc2f9fb3242fdcc3fb6bac2231f630; full audit fa21bd4c5bee8349a76ebbf9d19ee9fbb7719cad867a3554408e862e50d4431c. Earlier v19 evidence remains historical. The active research goal continues.
+
+
+## Release v22 and vocabulary attribution correction
+
+Full replay: 85.322029 / 78.525177 / 81.816277, with every AP entry equal to the selected full experiment. Ext2 uses the original public vocabulary and five gallery slices seeded by a hash of each public word. Ext1 retains its previously verified legacy partition; TU uses the whole gallery. The explicit per-benchmark partition choice is part of unseen tuning.
+
+Adding 2,000 public WordNet nouns initially raised Ext2 to 78.458008 without changing the selected concept set. A control showed that changed concept ordering altered random gallery partitions, changing source coarsening choices for log cabin and sliding door. Under word-keyed partitions, original and enlarged vocabularies both reach 78.525177. Therefore this experiment does not support a claim that vocabulary coverage caused the increase. The enlarged vocabulary is not retained. Evidence: public-partition-control-v21 archive 11d8811555e2bf1ff1609ca388f3b004c61b1ee29550a5728e30d1ab595aa689; release replay v22 b02f1de0f71381d108ba344171fbef0c3ca0a65b1fc8cad778021dcb213c935e.
+
+
+The full v22 tensor-only audit is complete for all 29,003 sketches: singleton scores, reversed-batch scores, AP, and precision agree exactly. Fresh-process fixtures match and the frozen model hash is unchanged. Evidence: docs/results/public-lean-index-v22/remote-snapshot, archive SHA256 4055b1b28ecc1db22170d1aa42bb33253742bc51ce806cff39dd35cd3cc29a23.
+
+
+## Release v23: single rendering sentence
+
+Ten source sentences were evaluated on all queries with frozen public concepts and target tables. Ext1 selects a doodle of a public concept on a blank background; Ext2 selects a black line drawing of a public concept on a white background; TU remains unchanged. No prompt averaging is used. The selected full results are 85.327927 / 79.063591 / 81.816277, with exact per-query AP reproduction in release v23. Gains relative to v22 are 0.005898 / 0.538414 / 0 percentage points. These are prompt tuning gains, not a new methodological contribution. Source rendering is applied after public source coarsening; the two internal Ext2 tree nodes retain their original source sentences. Configuration is explicit in best_settings.json. Evidence: public-rendering-sentence-v22 archive f6c381dc65d9a1f181a7d3239ab956c4ce6a487f363ea97cf3a228aef25d46d1; public-release-replay-v23 archive 06e28b87afc709871c3e59bc9f75afaa917e50cc2fb6a69a27cf21695f4a1ac1.
+
+
+The v23 full independence audit covers all 29,003 queries with exactly identical singleton and reversed-batch scores, AP, and precision. Evidence archive: public-lean-index-v23 SHA256 90423bbba5499f7b99f12ea85bb26c15dcf2356ab271b01b039f11a4778229ab. Rendering controls show a 0.538364-point Ext2 increase versus the matching plain line-drawing source. Only 9 classes improve and 12 worsen; the post-selection class-resampled interval is [-2.269368, 3.451322]. This is exploratory evidence and does not establish generalization. The black-line and white-background factors individually lower Ext2 mAP. Complete diagnostic output is saved in public-rendering-effect-diagnostic/bridge-result.json. No oracle or transductive result enters the best register.

@@ -12,8 +12,8 @@
         "correction_temperature": 0.05,
         "correction_strength": 0.5,
         "photo_scale": 70.0,
-        "hypotheses": 16,
-        "query_prior": 1.0,
+        "hypotheses": 32,
+        "query_prior": 1.25,
         "target_alias_senses": 0
       },
       "select_public_synonym": true,
@@ -23,7 +23,8 @@
       "select_after_relation": false,
       "coarsening_tolerance": 0.0,
       "coarsening_metric": "average_precision",
-      "coarsening_folds": 5
+      "coarsening_folds": 5,
+      "source_rendering_prompt": "a doodle of a {} on a blank background."
     },
     "vocabulary": {
       "mode": "parent1",
@@ -34,7 +35,7 @@
       "expanded_words": 22645,
       "vocabulary_sha256": "fbe124c9fc5735c62fe246e6f91cf69a9932f22648ae5c9a1a9eae33c702920b"
     },
-    "reference_mAP": 85.27814483642578
+    "reference_mAP": 85.32792663574219
   },
   "sketchy_2": {
     "method": {
@@ -61,7 +62,9 @@
       "tree_depth": 2,
       "coarsening_metric": "average_precision",
       "coarsening_tolerance": 0.05,
-      "coarsening_folds": 5
+      "coarsening_folds": 5,
+      "coarsening_partition": "public_word",
+      "source_rendering_prompt": "a black line drawing of a {} on a white background."
     },
     "vocabulary": {
       "mode": "identity",
@@ -72,7 +75,7 @@
       "expanded_words": 20558,
       "vocabulary_sha256": "84e06ad235791f5f9231909656b5653cd330935dbdbaea3b570f2bac870c7e97"
     },
-    "reference_mAP": 78.40737915039062
+    "reference_mAP": 79.06359100341797
   },
   "tuberlin": {
     "method": {
@@ -87,8 +90,8 @@
         "correction_temperature": 0.02,
         "correction_strength": 0.625,
         "photo_scale": 50.0,
-        "hypotheses": 16,
-        "query_prior": 2.0,
+        "hypotheses": 32,
+        "query_prior": 1.5,
         "target_alias_senses": 0
       },
       "select_public_synonym": true,
@@ -110,6 +113,6 @@
       "expanded_words": 22190,
       "vocabulary_sha256": "5fa33b8cd46119a2ee9c605bca8d671a02b6162b9ce41e0f03ce3248d8345403"
     },
-    "reference_mAP": 81.78644561767578
+    "reference_mAP": 81.81627655029297
   }
 }
