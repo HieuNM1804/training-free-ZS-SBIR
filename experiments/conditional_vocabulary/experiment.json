@@ -1,0 +1,23 @@
+{
+  "name": "Public-text conditional vocabulary expansion",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "calibration_words": 601,
+  "candidate_words": 20000,
+  "anchors": 8,
+  "final_k": 8,
+  "aggregation": "unweighted_sum",
+  "wordnet": false,
+  "softmax": false,
+  "residual": 0,
+  "transport_weight": 0.1,
+  "partition": "Assign each of the 20000 atoms to its nearest original 601 source atom by cosine. Original anchors own themselves.",
+  "query_rule": "Select eight original anchors from the sketch. Permit only candidates assigned to those anchors. Select eight permitted atoms by sketch cosine.",
+  "hypothesis": "Unrestricted expansion admits unrelated fine concepts; a fixed text partition may preserve coarse sketch evidence while adding missing concepts.",
+  "configuration_fixed_before_evaluation": true,
+  "parameters_selected_on_unseen": false,
+  "training": false,
+  "gradients": false,
+  "gallery_text_scores": false,
+  "novelty": "A controlled coarse-to-fine public vocabulary adaptation, not a claim that nearest-anchor partitioning is new.",
+  "scope": "One fixed configuration across all full KD-SBIR splits."
+}
