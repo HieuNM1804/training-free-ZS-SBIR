@@ -12,7 +12,7 @@ def main():
         if p.is_file():shutil.copy2(p,snapshot/p.name)
     (O/'source-manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in snapshot.iterdir()},indent=2))
     try:
-        for batch in [[('sketchy_1',0),('sketchy_2',1)],[('tuberlin',0)]]:
+        for batch in [[('sketchy_1',1)],[('sketchy_2',1)],[('tuberlin',1)]]:
             jobs=[]
             for split,gpu in batch:
                 with (O/(split+'.log')).open('x') as log:
