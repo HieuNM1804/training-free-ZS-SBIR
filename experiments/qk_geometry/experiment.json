@@ -1,0 +1,21 @@
+{
+  "name": "Final attention geometry versus finite polar contraction",
+  "kind": "diagnostic_only",
+  "hypothesis": "The local patch audit leaves a question about information routing: native CLS may combine useful values with a domain-sensitive QK pattern. Test the published key-query alignment while separating an exact rotation from the default numerical contraction.",
+  "conditions": ["Native final CLS attention", "PEARL five-step polar QK alignment, without key-key addition", "Exact SVD QK alignment, without key-key addition", "Uniform attention as content-independent pooling control"],
+  "fixed": "Final block only; original incoming CLS residual, value and output projections, MLP, LayerNorm and CLIP projection. Same601/top8/native scale100 and fixed output geometry. No coefficients selected from results.",
+  "rank_issue": "B/32 has50 native tokens and64 dimensions per head. Centered covariance is rank deficient. A full orthogonal SVD completion exists, whereas finite polar iterations contract directions. Measure this rather than assuming both solvers implement the same intervention.",
+  "geometry_diagnostics": ["Orthogonality error", "Centered-key norm change", "Numerical rank", "CLS self mass", "Ink attention mass", "Attention entropy"],
+  "sample": "Same1024 sketches per split and full galleries; diagnostic only",
+  "verification": "Exact replay of pinned author polar routine; native same-batch features equal existing cache; model parameter hashes unchanged",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "novelty": "Unproven; QK Procrustes is PEARL prior art. An observed B/32 distinction between numerical contraction and geometric alignment could support a transfer analysis, but is not itself a successful SBIR method.",
+  "gate": "Require a consistent recognition and retrieval improvement with an explained mechanism before any full benchmark. If all aligned variants degrade, reject transfer to global sketch concept selection.",
+  "source_url": "https://arxiv.org/html/2603.21528v1",
+  "code_commit": "c26062b5062b73f712cbe10846fb3a51e313a6fa"
+}
