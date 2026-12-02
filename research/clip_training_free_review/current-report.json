@@ -237,11 +237,12 @@
       "gallery-local-readout-v1",
       "qk-geometry-v1",
       "penultimate-local-v1",
-      "hypothesis-geometry-v1"
+      "hypothesis-geometry-v1",
+      "concept-roles-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "hypothesis-geometry-v1 completed; matched log-sum-exp mixture rejected",
-    "next": "Diagnose the causal roles of the eight selected concepts before changing synthesis again. Alternative-hypothesis interpretation is not supported by the matched mixture experiment."
+    "latest_diagnostic": "concept-roles-v1 completed; no fixed-rank removal improves all-query average",
+    "next": "Distinguish exact-name uncertainty from useful proxy concepts using label-free evidence; no new inference rule has yet been justified."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -506,24 +507,50 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "name": "hypothesis-geometry-v1/mixture",
+    "name": "concept-roles-v1",
     "sampled_queries_per_split": 1024,
     "full_benchmark": false,
+    "diagnostic_only": true,
+    "finding": "Dropping any fixed rank worsens average retrieval on all three diagnostic splits. When the true name is rank1, the full mixture slightly dilutes it; when it is ranks2-8, the mixture protects against incorrect top1 selection. When the true name is absent from the 601-word bank, multiple proxy concepts also help. These are label-stratified diagnostics, not an inference rule, and do not establish universal semantic complementarity.",
     "values": {
       "sketchy_1": {
-        "method": 0.6262227296829224,
-        "native_posterior_matched_reference": 0.6575173139572144
+        "native": 0.6575173139572144,
+        "top1_only": 0.5846714973449707,
+        "drop_rank1": 0.5699691772460938,
+        "drop_rank2": 0.6397367119789124,
+        "drop_rank3": 0.6495300531387329,
+        "drop_rank4": 0.6524512767791748,
+        "drop_rank5": 0.6568135619163513,
+        "drop_rank6": 0.6546499729156494,
+        "drop_rank7": 0.6559234857559204,
+        "drop_rank8": 0.6558887958526611
       },
       "sketchy_2": {
-        "method": 0.6166790723800659,
-        "native_posterior_matched_reference": 0.6716508269309998
+        "native": 0.671650767326355,
+        "top1_only": 0.60989910364151,
+        "drop_rank1": 0.6015065312385559,
+        "drop_rank2": 0.6607300043106079,
+        "drop_rank3": 0.6674332618713379,
+        "drop_rank4": 0.6693692803382874,
+        "drop_rank5": 0.6703630089759827,
+        "drop_rank6": 0.6679169535636902,
+        "drop_rank7": 0.6697525978088379,
+        "drop_rank8": 0.6703138947486877
       },
       "tuberlin": {
-        "method": 0.6232306361198425,
-        "native_posterior_matched_reference": 0.6681674718856812
+        "native": 0.6681687831878662,
+        "top1_only": 0.6116042137145996,
+        "drop_rank1": 0.5594931840896606,
+        "drop_rank2": 0.6568517684936523,
+        "drop_rank3": 0.6630041599273682,
+        "drop_rank4": 0.6657038927078247,
+        "drop_rank5": 0.664539098739624,
+        "drop_rank6": 0.6675641536712646,
+        "drop_rank7": 0.6660974621772766,
+        "drop_rank8": 0.6657755970954895
       }
     },
-    "decision": "Reject; no full promotion",
+    "decision": "No new method or full-benchmark promotion; diagnostic stratification only",
     "comparison_limit": "Do not compare sampled values directly against full benchmark values."
   }
 }
