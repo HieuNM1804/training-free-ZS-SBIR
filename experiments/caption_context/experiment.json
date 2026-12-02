@@ -1,0 +1,20 @@
+{
+  "id": "caption-context-v1",
+  "hypothesis": "Independent public caption context may remove competing vocabulary concepts while preserving the concept supported by a sketch. Test candidate filtering alone, before any contextual score fusion.",
+  "corpus": "100000 unique English captions selected by the smallest SHA256 values from the full public Conceptual Captions training text. Fixed resource budget, selected without benchmark images or class names. No image files, image labels or auxiliary models are used.",
+  "selection": "Frozen original CLIP ViT-B/32 retrieves8 captions by cosine for one sketch. Collect exact lexical occurrences of the existing601 public concepts from those captions. Retain only these concepts for the original native top8 softmax selection. If none occur, retain all601. No caption embedding averaging or added ranking score.",
+  "lexical_rule": "Lowercase ASCII token sequences; exact whole-word matches, including an optional regular s suffix on the final word. No synonyms, WordNet, learned tagger, target labels or noun-generation model.",
+  "conditions": ["native", "caption_filtered", "caption_top1_text"],
+  "caption_top1_text": "Diagnostic control: cosine between the single top retrieved caption embedding and each original RGB feature, with no prompt averaging or learned transformation.",
+  "fixed": {"caption_budget": 100000, "retrieved_captions": 8, "concept_topk": 8, "logit_scale": 100},
+  "scope": "Same1024 queries per split with complete galleries. Public text bank is shared across every dataset. No full benchmark promotion until consistent evidence.",
+  "checks": ["Public corpus file SHA256 before selection", "Corpus determinism independent of dataset labels", "Original tokenizer and public601 text reconstruction", "Model hash before and after encoding", "Native bridge numerical agreement", "Empty lexical support fallback"],
+  "relation_to_prior": "CaSED motivates public-context candidate retrieval. This is a constrained diagnostic, not a CaSED reproduction or a novelty claim. No noun tagger, caption-centroid score fusion or prompt ensemble is imported.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "full_benchmark": false
+}
