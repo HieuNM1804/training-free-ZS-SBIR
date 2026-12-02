@@ -1,7 +1,7 @@
 """Full official evaluation of exact local concept reconstruction."""
 from pathlib import Path
 import hashlib,json,os,sys,time,torch
-P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v1';B=P/'baseline-k8-sum-branch/package'
+P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v2';B=P/'baseline-k8-sum-branch/package'
 sys.path.insert(0,str(B));os.environ['SBIR_DATA_ROOT']=str(P)
 from predict import load_model
 from original_data import load_split,_retrieval_metrics
@@ -18,7 +18,7 @@ def main(split):
     baseline=load_model('cuda')(q)
     construction=json.loads((O/'construction.json').read_text())
     assert hashlib.sha256((O/'source.pt').read_bytes()).hexdigest()==construction['source_sha256']
-    model=NativeSelection(constants,torch.load(O/'blank.pt',map_location='cuda',weights_only=True))
+    model=NativeSelection(constants,torch.load(O/'source.pt',map_location='cuda',weights_only=True))
     query,stats=model.inspect(q)
     assert torch.allclose(query[:17],torch.cat([model(x[None]) for x in q[:17]]),atol=1e-6,rtol=1e-6)
     assert torch.allclose(query[:17],model(q[:17].flip(0)).flip(0),atol=1e-6,rtol=1e-6)

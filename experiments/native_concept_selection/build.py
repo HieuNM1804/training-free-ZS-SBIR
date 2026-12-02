@@ -1,7 +1,7 @@
 """Encode the unchanged 601 public sketch prompts with frozen CLIP."""
 from pathlib import Path
 import hashlib,json,sys,torch
-P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v1';B=P/'baseline-k8-sum-branch/package'
+P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v2';B=P/'baseline-k8-sum-branch/package'
 sys.path.insert(0,str(P/'vocabulary-geometry-source'))
 from text_encoder import FrozenTextEncoder
 

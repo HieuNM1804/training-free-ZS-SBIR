@@ -1,7 +1,7 @@
 """Run the preregistered text MMR experiment from an immutable source snapshot."""
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys,time,traceback
-P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v1';S=P/'native-concept-selection-source'
+P=Path('/kaggle/working/clip-rank');O=P/'native-concept-selection-v2';S=P/'native-concept-selection-source'
 
 def state(phase,**fields):
     temp=O/'pipeline.tmp';temp.write_text(json.dumps(dict(phase=phase,pid=os.getpid(),time=time.time(),**fields),indent=2));temp.replace(O/'pipeline.json')
