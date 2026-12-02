@@ -1,0 +1,170 @@
+{
+  "split": "tuberlin",
+  "sampled_queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6681674718856812,
+      "precision": 0.7146289348602295,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_mAP": 0.0,
+      "paired_query_se": 0.0,
+      "top1": 0.6093189716339111,
+      "top8": 0.7956989407539368,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.898529589176178,
+          "delta": 0.0
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5235717296600342,
+          "delta": 0.0
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14668409526348114,
+          "delta": 0.0
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599355340003967,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "condition": "mass_preserved_linear",
+      "mAP": 0.6465741395950317,
+      "precision": 0.6986621022224426,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_mAP": -0.021593313664197922,
+      "paired_query_se": 0.005073659587651491,
+      "top1": 0.5376344323158264,
+      "top8": 0.7437276244163513,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8555238842964172,
+          "delta": -0.04300574213266373
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.4745257794857025,
+          "delta": -0.04904593899846077
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.19032925367355347,
+          "delta": 0.04364517331123352
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.644132137298584,
+          "delta": -0.015803368762135506
+        }
+      }
+    },
+    {
+      "condition": "mass_preserved_marginal",
+      "mAP": 0.6363665461540222,
+      "precision": 0.6859961152076721,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_mAP": -0.03180096670985222,
+      "paired_query_se": 0.006349725183099508,
+      "top1": 0.5591397881507874,
+      "top8": 0.7724014520645142,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8480625748634338,
+          "delta": -0.05046703293919563
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.46734195947647095,
+          "delta": -0.05622977390885353
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.1660005897283554,
+          "delta": 0.01931648701429367
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6347004175186157,
+          "delta": -0.02523515559732914
+        }
+      }
+    }
+  ],
+  "patch_oracle": {
+    "covered": 558,
+    "local_oracle_top1": 0.7706093192100525,
+    "local_oracle_top8": 0.9229390621185303,
+    "native_missing_top8": 114,
+    "missing_recoverable_any_patch_top1": 19,
+    "missing_recoverable_any_patch_top8": 71,
+    "oracle_is_not_method": true
+  },
+  "reconstruction_error": 2.4586915969848633e-07,
+  "expectation_identity_error": 7.152557373046875e-07,
+  "native_self_by_head": [
+    0.3766944110393524,
+    0.3229203522205353,
+    0.449312686920166,
+    0.505760133266449,
+    0.45807188749313354,
+    0.4423152804374695,
+    0.38700148463249207,
+    0.3941570520401001,
+    0.7674192190170288,
+    0.5120465159416199,
+    0.6282954812049866,
+    0.6413857936859131
+  ],
+  "conditional_self_by_head": [
+    0.9553543925285339,
+    0.9367458820343018,
+    0.9654695987701416,
+    0.976833701133728,
+    0.9828755855560303,
+    0.9571855068206787,
+    0.952508270740509,
+    0.9459751844406128,
+    0.9920045733451843,
+    0.9823417067527771,
+    0.9794623851776123,
+    0.9857751727104187
+  ],
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "labels_input_to_features": false,
+  "labels_input_to_query": false,
+  "parameters_selected_on_unseen": false,
+  "seconds": 28.136574029922485
+}

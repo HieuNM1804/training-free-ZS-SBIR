@@ -1,0 +1,100 @@
+{
+  "split": "tuberlin",
+  "sampled_queries": 1024,
+  "gallery": 27262,
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6681674718856812,
+      "precision": 0.7146289348602295,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_mAP": 0.0,
+      "paired_query_se": 0.0,
+      "top1": 0.6093189716339111,
+      "top8": 0.7956989407539368,
+      "recovered_missing_top8": 0,
+      "lost_top8": 0,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.898529589176178,
+          "delta": 0.0
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5235717296600342,
+          "delta": 0.0
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14668409526348114,
+          "delta": 0.0
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599355340003967,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "condition": "partial",
+      "mAP": 0.649186372756958,
+      "precision": 0.6958789229393005,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_mAP": -0.01898113451898098,
+      "paired_query_se": 0.003722984343767166,
+      "top1": 0.5698924660682678,
+      "top8": 0.7939068078994751,
+      "recovered_missing_top8": 9,
+      "lost_top8": 10,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8740636706352234,
+          "delta": -0.02446594461798668
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5381761193275452,
+          "delta": 0.01460436824709177
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14957083761692047,
+          "delta": 0.0028867481742054224
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6321110725402832,
+          "delta": -0.02782447077333927
+        }
+      }
+    }
+  ],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "prompt_averaging": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "seconds": 34.415212631225586
+}

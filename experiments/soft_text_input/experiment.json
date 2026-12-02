@@ -1,0 +1,23 @@
+{
+  "name": "Frozen text encoder versus output-space concept mixing",
+  "kind": "diagnostic_only",
+  "hypothesis": "A linear mixture of final text embeddings can lose the nonlinear representation constraints of the frozen text encoder. Passing the same concept posterior through a soft token sequence tests whether those constraints improve RGB alignment.",
+  "source": "Unchanged native sketch cosine, fixed601 words, native scale100, top8",
+  "input_mix": "At each of the original 77 token positions, average the eight candidate photo-prompt input embeddings with the native posterior. Run one frozen text encoder forward. Read EOT positions using the same posterior over their original positions.",
+  "identity": "A point mass on any public word reproduces that word's ordinary native photo-prompt embedding. Different token lengths are retained explicitly; report same-length versus mixed-length groups.",
+  "conditions": ["Native posterior reference", "Raw output-space barycenter", "Centered output-space barycenter", "Raw soft-input readout", "Centered soft-input readout"],
+  "centering": "Fixed mean of the601 original normalized photo-text embeddings, applied identically to both representations; no visual population statistics",
+  "comparison": "Original RGB cosine; no residual or output-geometry mixing in either of the two compared representations",
+  "sample": "Same1024 hash-selected sketches per split and full galleries",
+  "training": false,
+  "gradients": false,
+  "optimization_of_inputs": false,
+  "extra_model": false,
+  "augmentation": false,
+  "prompt_averaging": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "prior_art": "FreeDom distinguishes string concatenation from output mixing; prior discrete-description search already failed locally. This test uses a single continuous input sequence, with no learned pseudo-token.",
+  "source_url": "https://arxiv.org/html/2412.03297v1",
+  "novelty": "Unproven. Synthetic token inputs may be off the discrete text manifold despite passing through the frozen encoder; a gain cannot be assumed."
+}
