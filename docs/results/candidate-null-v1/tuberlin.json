@@ -1,0 +1,71 @@
+{
+  "split": "tuberlin",
+  "queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "inductive": true,
+  "results": [
+    {
+      "condition": "native_posterior",
+      "mAP": 0.6681676506996155,
+      "precision": 0.7146191596984863,
+      "delta_native": 0.0
+    },
+    {
+      "condition": "candidate_gate",
+      "mAP": 0.5582064390182495,
+      "precision": 0.6237597465515137,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.10996125638484955,
+      "paired_se": 0.006996992975473404
+    },
+    {
+      "condition": "blank_candidate_score",
+      "mAP": 0.04672756791114807,
+      "precision": 0.033271484076976776,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.6214401125907898,
+      "paired_se": 0.010906198993325233
+    },
+    {
+      "condition": "candidate_minus_blank",
+      "mAP": 0.48140278458595276,
+      "precision": 0.5876367688179016,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.1867649108171463,
+      "paired_se": 0.007707073353230953
+    }
+  ],
+  "null_diagnostic": {
+    "blank_mean": 0.03298405557870865,
+    "blank_std": 0.05750378221273422,
+    "blank_min": -0.11963216215372086,
+    "blank_max": 0.26039937138557434,
+    "false_score_correlation": 0.38997213671908326,
+    "positive_score_correlation": 0.29688497994470847,
+    "mean_positive": 0.14548788964748383,
+    "mean_negative": 0.005507919937372208
+  },
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "photo_cache_error": 3.1813979148864746e-06,
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "raw_replay_exact": true,
+  "seconds": 104.99960660934448
+}

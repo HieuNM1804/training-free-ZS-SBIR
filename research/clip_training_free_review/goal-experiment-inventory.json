@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 33,
+  "completed_groups": 34,
   "full_benchmark_groups": 1,
-  "diagnostic_groups": 32,
+  "diagnostic_groups": 33,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -26797,6 +26797,229 @@
             "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
           },
           "seconds": 33.621559381484985
+        }
+      ]
+    },
+    {
+      "id": "candidate-null-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Fixed blank-query counterfactual diagnoses candidate attraction and exact null subtraction for pair-gate scores.",
+      "finding": "Blank scores correlate with mean false matches0.550/0.644/0.390. Fixed null subtraction achieves51.884/57.993/48.140, below native on all splits and below raw pair-gate on two. Candidate prior correlation does not justify a universal correction; reject without coefficient tuning.",
+      "evidence_directory": "docs/results/candidate-null-v1",
+      "evidence_sha256": "216400e3aec231d176af6f2f2fb0be1f44708dabad017d6504bba03e45e9ac04",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "candidate_gate",
+              "mAP": 0.5787414312362671,
+              "precision": 0.6263867020606995,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.07877589762210846,
+              "paired_se": 0.0061085945926606655
+            },
+            {
+              "condition": "blank_candidate_score",
+              "mAP": 0.05654490739107132,
+              "precision": 0.034160155802965164,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6009724140167236,
+              "paired_se": 0.012249462306499481
+            },
+            {
+              "condition": "candidate_minus_blank",
+              "mAP": 0.5188385248184204,
+              "precision": 0.6171289086341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.13867883384227753,
+              "paired_se": 0.006353050470352173
+            }
+          ],
+          "null_diagnostic": {
+            "blank_mean": 0.037364598363637924,
+            "blank_std": 0.059959039092063904,
+            "blank_min": -0.14001281559467316,
+            "blank_max": 0.27931317687034607,
+            "false_score_correlation": 0.5502239886105263,
+            "positive_score_correlation": 0.2174804577961091,
+            "mean_positive": 0.14654861390590668,
+            "mean_negative": 0.01045060995966196
+          },
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "photo_cache_error": 3.6228448152542114e-06,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "raw_replay_exact": true,
+          "seconds": 67.62434983253479
+        },
+        {
+          "split": "sketchy_2",
+          "queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6716510653495789,
+              "precision": 0.6567138433456421,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "candidate_gate",
+              "mAP": 0.5743975639343262,
+              "precision": 0.5542236566543579,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.0972534716129303,
+              "paired_se": 0.008260718546807766
+            },
+            {
+              "condition": "blank_candidate_score",
+              "mAP": 0.05696593597531319,
+              "precision": 0.04725585877895355,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.6146851181983948,
+              "paired_se": 0.01356119941920042
+            },
+            {
+              "condition": "candidate_minus_blank",
+              "mAP": 0.5799273252487183,
+              "precision": 0.5402636528015137,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.0917237401008606,
+              "paired_se": 0.007512279786169529
+            }
+          ],
+          "null_diagnostic": {
+            "blank_mean": 0.042642150074243546,
+            "blank_std": 0.07008243352174759,
+            "blank_min": -0.14001281559467316,
+            "blank_max": 0.2872752547264099,
+            "false_score_correlation": 0.6435232562360461,
+            "positive_score_correlation": 0.37812565553192196,
+            "mean_positive": 0.13499349355697632,
+            "mean_negative": 0.009075005538761616
+          },
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "photo_cache_error": 4.039611667394638e-06,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "raw_replay_exact": true,
+          "seconds": 48.83506393432617
+        },
+        {
+          "split": "tuberlin",
+          "queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681676506996155,
+              "precision": 0.7146191596984863,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "candidate_gate",
+              "mAP": 0.5582064390182495,
+              "precision": 0.6237597465515137,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.10996125638484955,
+              "paired_se": 0.006996992975473404
+            },
+            {
+              "condition": "blank_candidate_score",
+              "mAP": 0.04672756791114807,
+              "precision": 0.033271484076976776,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6214401125907898,
+              "paired_se": 0.010906198993325233
+            },
+            {
+              "condition": "candidate_minus_blank",
+              "mAP": 0.48140278458595276,
+              "precision": 0.5876367688179016,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.1867649108171463,
+              "paired_se": 0.007707073353230953
+            }
+          ],
+          "null_diagnostic": {
+            "blank_mean": 0.03298405557870865,
+            "blank_std": 0.05750378221273422,
+            "blank_min": -0.11963216215372086,
+            "blank_max": 0.26039937138557434,
+            "false_score_correlation": 0.38997213671908326,
+            "positive_score_correlation": 0.29688497994470847,
+            "mean_positive": 0.14548788964748383,
+            "mean_negative": 0.005507919937372208
+          },
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "photo_cache_error": 3.1813979148864746e-06,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "raw_replay_exact": true,
+          "seconds": 104.99960660934448
         }
       ]
     }
