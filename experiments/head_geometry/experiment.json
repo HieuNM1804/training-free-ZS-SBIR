@@ -1,0 +1,20 @@
+{
+  "name": "Architectural text-head geometry audit",
+  "kind": "diagnostic_only",
+  "hypothesis": "The text head imposes a lower-dimensional affine ellipsoid before cosine normalization. This could constrain analytic sketch-to-text inversion, independently of any benchmark-estimated modality gap.",
+  "derivation": "For centered unit-variance residual u, t=u diag(gamma) W + beta W. Let A=(I-11^T/d)diag(gamma)W and b=beta W. If rank(A)=d-1, an output-null direction n satisfies t dot n=b dot n. A normalized ray q has potential scale r=(b dot n)/(q dot n); a feasible text ray also requires r>0 and ||(r q-b) A^+|| approximately sqrt(d).",
+  "measurements": "Checkpoint spectra and bias geometry; exact-double text-head replay on all601 fixed source and target prompts; numerical stability of recovering ray scale; ray feasibility summaries for the fixed sketch sample and original gallery. No retrieval intervention or fitted parameter.",
+  "controls": "Use the theoretical511-dimensional centered subspace; do not tune a singular-value cutoff. Check algebra against real text activations in float64 and evaluate sensitivity after float32 quantization. Report failure of numerical identifiability explicitly.",
+  "prior_art": [
+    "https://arxiv.org/html/2411.14517v2 (empirical double ellipsoid, sections4-6)",
+    "https://arxiv.org/html/2603.24653v1 (LayerNorm centering and affine folding, appendixA.2-A.3)",
+    "https://arxiv.org/html/2509.26036v1 (pseudo-inverse and reprojection, section3.2)"
+  ],
+  "distinction": "The affine constraint is derived from the checkpoint rather than a fitted image or caption distribution. It is not a claim that all points on the architectural ellipsoid are natural language or that reducing a modality gap improves retrieval.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "labels_used": false,
+  "new_inference_rule": false,
+  "next_gate": "Only consider analytic projection if the architectural constraint is numerically identifiable and materially separates image from genuine text features; otherwise reject this route before retrieval tuning."
+}
