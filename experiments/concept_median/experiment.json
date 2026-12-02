@@ -1,0 +1,22 @@
+{
+  "name": "Weighted geometric median of native CLIP hypotheses",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "parent_method": "native-posterior-v1",
+  "words": 601,
+  "k": 8,
+  "weights": "Native frozen CLIP cosine and original checkpoint logit scale",
+  "objective": "Minimize the weighted sum of Euclidean distances to the eight transformed photo-text embeddings.",
+  "change": "Replace weighted mean by weighted geometric median, before output transformation. Multiply the median by eight to preserve coefficient mass.",
+  "transport_weight": 0.1,
+  "final_residual": 0,
+  "wordnet": false,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "configuration_fixed_before_evaluation": true,
+  "parameters_selected_on_unseen": false,
+  "source": "https://doi.org/10.1073/pnas.97.4.1423",
+  "solver": "Vertex optimality checks followed by modified Weiszfeld iteration; per-query numerical residual checked.",
+  "novelty": "Established robust aggregation applied as a controlled test; no novelty claim.",
+  "hypothesis": "Inconsistent concepts can pull the weighted mean away from the dominant interpretation."
+}
