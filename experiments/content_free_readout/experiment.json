@@ -1,0 +1,21 @@
+{
+  "name": "Content-free CLS readout of native sketch patch memory",
+  "kind": "fixed_candidate_and_causal_control",
+  "motivation": "Layout mediation shows that intact patch states can restore much of native concept recognition despite an incompatible incoming CLS. Test whether a single fixed content-free CLS can expose useful patch semantics without the sketch-specific incoming CLS context. The existing evidence shows feasibility of reading patches, not that the native CLS is harmful.",
+  "candidate": "Encode a fixed white224x224 image once. Replace only the incoming CLS at the last visual block with this white-image CLS; retain every native sketch patch state and run the original final block, post-LN and projection. Select and weight top8 of the same601 source texts with the native logit scale, then use the unchanged text output geometry and original-sketch-derived transport.",
+  "control": "Replace only the final CLS attention query by the white-image query, retaining native K,V, residual and MLP. Compare against native posterior. This distinguishes generic rerouting from replacing the complete incoming state.",
+  "historical_overlap": "cls-feedback-intervention altered CLS value broadcasts into patch tokens, while leaving CLS reading unchanged. conditional-gallery-memory used white query routing on photos with native self mass preserved. This experiment resets the final sketch CLS and does not adapt gallery representations.",
+  "fixed_settings": "Original frozen CLIP ViT-B/32;601 public words;k8;checkpoint logit scale;original output geometry;no new scalar or layer sweep.",
+  "controls": ["Native forward replay", "native QKV reconstruction", "batch32 reference replay", "constant blank preparation is independent of data and labels", "parameter digest unchanged", "same1024 queries and full galleries; KD-SBIR evaluator"],
+  "promotion_gate": "Require consistent retrieval improvement over native posterior across all three diagnostic splits and separate the causal roles before any full benchmark promotion. No follow-up coefficient tuning on unseen scores.",
+  "novelty": "Unproven; neutral-state activation replacement is not itself new. A useful SBIR-specific mechanism would require positive evidence beyond the preceding readout-route diagnosis.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "augmentation_averaging": false,
+  "ensemble": false,
+  "labels_input_to_method": false,
+  "gallery_population_statistics": false,
+  "parameters_selected_on_unseen": false
+}
