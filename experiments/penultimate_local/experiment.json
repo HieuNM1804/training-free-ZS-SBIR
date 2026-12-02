@@ -1,0 +1,21 @@
+{
+  "name": "Decode penultimate local evidence through the frozen final block",
+  "kind": "diagnostic_only",
+  "hypothesis": "An earlier projected CLS is not directly text-aligned. This does not rule out earlier local information that becomes accessible after the pretrained suffix. Test the same penultimate patch-conditioned CLS with the final block present versus bypassed.",
+  "conditions": ["Native posterior", "Penultimate patch-conditioned CLS projected directly", "Same penultimate CLS processed through the actual final block", "Previously tested final-layer local posterior control"],
+  "conditioning": "Preserve native CLS self mass and the incoming residual/MLP. Only the penultimate CLS row is conditioned on a patch. Penultimate patch outputs remain native. The final block uses each alternative CLS's own query/key/value with the original penultimate patch keys/values.",
+  "aggregation": "Same per-patch concept posterior and native attention prior as local-cls-posterior-v1. No new coefficient or temperature.",
+  "layer_choice": "Penultimate versus final is fixed structurally before results; no layer sweep or best-unseen-layer selection.",
+  "verification": ["Native donor reproduces original final CLS", "Shared patch computation equals explicit full-block forwards", "Earlier and final attention-value expectation identities", "Previous final-local result replay", "Unchanged checkpoint hashes"],
+  "sample": "Same1024 sketch queries and full gallery per split",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "prior_art": "TraceCLIP analyzes final patch-to-CLS contributions. Previous local probes used final CLS or projected earlier CLS; this controlled test retains the actual pretrained suffix rather than using the final projection as a logit lens.",
+  "novelty": "Unproven. A layer relocation alone is insufficient; require evidence that suffix decoding recovers distinct useful local information and a consistent label-free retrieval improvement.",
+  "gate": "Reject if suffix decoding does not improve the corresponding direct readout or does not improve native retrieval consistently. Oracle patch hits alone do not satisfy the method gate.",
+  "sources": ["https://arxiv.org/html/2607.26107v1", "https://arxiv.org/html/2310.05916v2"]
+}
