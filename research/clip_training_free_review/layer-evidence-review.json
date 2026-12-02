@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-02",
+  "scope": "New goal continuation from the selected 601-word k8-sum baseline",
+  "previous_turn_classification": "progress: inspected fresh Kaggle state, restored source/assets, created diagnostic implementation; no diagnostic results existed yet",
+  "sources": [
+    {
+      "title": "Interpreting CLIP's Image Representation via Text-Based Decomposition",
+      "url": "https://arxiv.org/html/2310.05916v2",
+      "read": ["3.2 layer decomposition", "3.3 head/position decomposition", "A.1 LayerNorm", "A.2 class-token and MLP mean ablation"],
+      "evidence": "The native residual stream admits additive direct contributions. The paper handles the actual LayerNorm scale and affine terms; late attention updates dominate ImageNet classification. Its mean-ablation uses dataset averages and studies B/16, L/14 and H/14.",
+      "transfer_limit": "Do not import ImageNet means or interpret removal of direct contributions as removal of their downstream effects. Validate B/32 reconstruction and distinguish individual intermediate readouts from exact final-output attribution."
+    },
+    {
+      "title": "Improving Visual Discriminability of CLIP for Training-Free Open-Vocabulary Semantic Segmentation",
+      "url": "https://arxiv.org/html/2510.23894v1",
+      "read": ["2.2 layer/head/token analysis", "3.1 abnormal token replacement", "3.2 spatial-semantic reweighting", "3.3 head selection", "4.2 ablations", "A.3 hyperparameter selection"],
+      "evidence": "LHT-CLIP finds a dense-feature discriminability/alignment tradeoff and sparse abnormal tokens in B/16 and L/14. Replacement before the penultimate layer hurts in its experiments. Its heads are selected using labelled segmentation discrimination, and hyperparameters use sampled training images.",
+      "transfer_limit": "Neither backbone-specific layer numbers nor labelled head rankings establish a zero-shot SBIR rule. Observe B/32 token sparsity before proposing an intervention; no automatic import of its three-part method."
+    },
+    {
+      "title": "TraceCLIP: Recovering Local Semantics from Patch-to-CLS Contributions",
+      "url": "https://arxiv.org/html/2607.26107v1",
+      "read": ["patch-to-CLS contribution formulation", "local-semantic probing overview", "existing local contribution-readout implementation"],
+      "evidence": "Motivates reading local information through its contribution to globally aligned CLS. The repository already contains a last-layer readout adaptation, so merely adding contribution pooling would not be a new research result.",
+      "transfer_limit": "The present diagnostic attributes every layer's actual final margin, with separate ink, blank, self and bias terms. This distinction is a research question, not an established novelty claim."
+    }
+  ],
+  "research_questions": [
+    {"id": "semantic_overwrite", "mechanism": "Later residual updates may override an earlier correct concept", "test": "Layer rank trajectories plus exact margin contributions", "method_gate": "Require reproducible adverse mechanism across splits and a label-free intervention criterion; do not choose a best layer from unseen scores"},
+    {"id": "blank_context", "mechanism": "Blank patches may carry global context or harmful canvas evidence", "test": "Signed spatial attribution and relation to failure, followed by a causal intervention if supported", "method_gate": "Negative attention mass alone is insufficient; require correct-vs-wrong margin evidence and controls"},
+    {"id": "projection_geometry", "mechanism": "Final projection may lose shape-sensitive discrimination", "test": "Prior ABX evidence shows a difference between hidden CLS and projected embeddings; isolate projection from normalization using a new diagnostic only if needed", "method_gate": "No learned probe, no second encoder, no benchmark-fitted whitening"},
+    {"id": "lexical_bottleneck", "mechanism": "Fixed word support and mixing can lose usable native semantic information", "test": "Existing exact-name oracle and native posterior controls", "method_gate": "Native posterior remains the strongest baseline-derived reference; vocabulary expansion alone is already a negative control"}
+  ],
+  "best_baseline_derived_reference": {
+    "name": "native-posterior-v1",
+    "full_metrics": {"sketchy_1": 0.6729541420936584, "sketchy_2": 0.6786208748817444, "tuberlin": 0.6771629452705383},
+    "novelty": "No novelty claim; fixed use of pretrained CLIP confidence",
+    "selected_baseline": {"sketchy_1": 0.6224220395088196, "sketchy_2": 0.6742901802062988, "tuberlin": 0.6264021396636963}
+  },
+  "goal_complete": false,
+  "unresolved": ["No approximately ten-point consistent improvement", "No causal finding established for the new diagnostic", "No completed method with demonstrated new contribution"]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Exact layer and spatial-source evidence audit of frozen CLIP ViT-B/32",
+  "kind": "diagnostic_only",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "model": "Original frozen OpenAI CLIP ViT-B/32",
+  "samples_per_role_per_split": 1024,
+  "sample_rule": "Lowest SHA256 of the original canonical file paths; independent of labels and performance",
+  "roles": ["sketch", "photo"],
+  "splits": ["sketchy_1", "sketchy_2", "tuberlin"],
+  "public_words": 601,
+  "text_conditions": ["a sketch of a {word}.", "a photo of a {word}."],
+  "text_condition_rule": "Separate diagnostic conditions; never average prompts",
+  "label_use": "Exact normalized public-name matches for evaluation after extraction only; no aliases or added words",
+  "hypotheses": [
+    {"id": "late_overwrite", "question": "Does the native CLIP decision become wrong after earlier correct evidence?", "measurement": "All twelve projected CLS ranks, exact signed attention/MLP contributions to the final correct-versus-strongest-wrong margin", "falsifier": "Wrong final decisions mostly lack earlier correct evidence, or late contributions improve the margin"},
+    {"id": "canvas_attribution", "question": "Do blank sketch patches supply adverse semantic evidence rather than useful global context?", "measurement": "Exact signed patch-to-CLS contributions split into blank patches, ink-bearing patches, CLS self-attention, and affine bias at every layer/head", "falsifier": "Blank-patch contributions are positive or have no distinct association with failures"},
+    {"id": "b32_anomaly_transfer", "question": "Do published B/16 or L/14 sparse-token anomalies actually occur in B/32 sketches?", "measurement": "Per-layer token norm and Hoyer sparsity distributions; preregistered 0.4 literature threshold for descriptive counts only", "falsifier": "No sparse-token population or no enrichment on failed sketches"}
+  ],
+  "blank_patch_definition": "Every resized RGB pixel is within one 8-bit intensity step of white; fixed threshold 1/255, never tuned",
+  "decomposition": "Exact additive CLS residual updates with actual final LayerNorm denominator, centered component-wise and projected through unchanged visual.proj; affine bias stays separate",
+  "claim_limit": "Direct attribution is not a propagated causal intervention. Intermediate projected states are diagnostic readouts, not independently trained text-aligned encoders.",
+  "verification": ["native feature/cache equality", "sum of components reconstructs native normalized embedding", "head/spatial contributions reconstruct attention margin", "parameter hash unchanged", "no gradients", "path coverage hash", "official evaluator hash"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "method_hyperparameter_selection": false,
+  "sources": ["https://arxiv.org/html/2310.05916v2", "https://arxiv.org/html/2510.23894v1", "https://arxiv.org/html/2607.26107v1"]
+}
