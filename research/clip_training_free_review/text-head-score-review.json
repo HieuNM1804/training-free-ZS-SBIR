@@ -6,13 +6,24 @@
     {
       "title": "Vision-Language Model Fine-Tuning via Simple Parameter-Efficient Modification",
       "url": "https://aclanthology.org/2024.emnlp-main.797.pdf",
-      "read": ["3.2 selected bias and LayerNorm parameters", "4.4 Table5 bias tuning strategies", "4.5 discussion and limitations"],
+      "read": [
+        "3.2 selected bias and LayerNorm parameters",
+        "4.4 Table5 bias tuning strategies",
+        "4.5 discussion and limitations"
+      ],
       "finding": "Bias and normalization interventions have different effects; unrestricted bias tuning can degrade new-class generalization. CLIPFit trains selected text FFN biases and visual LayerNorm with labeled few-shot data and regularization.",
       "transfer_limit": "Not training-free and not evidence that the final text-head offset is harmful. No tuned parameters, losses or external modules are imported; the diagnostic is derived directly from the frozen score formula."
     }
   ],
-  "overlap": ["head-geometry-v1 tested an affine-plane feasibility condition; it did not remove the text offset or isolate its normalized score contribution", "text-response-inversion-v1 centered the public text bank and inverted responses, a different operation", "strict-text-balance used cross-prompt density correction, a different operation", "last-block-causal-v1 tested the visual output bias, not the text output bias"],
+  "overlap": [
+    "head-geometry-v1 tested an affine-plane feasibility condition; it did not remove the text offset or isolate its normalized score contribution",
+    "text-response-inversion-v1 centered the public text bank and inverted responses, a different operation",
+    "strict-text-balance used cross-prompt density correction, a different operation",
+    "last-block-causal-v1 tested the visual output bias, not the text output bias"
+  ],
   "inference_scope": "Only source concept scores change; original target bank, text transport and RGB embeddings stay fixed",
   "novelty": "Unproven; an exact mechanism diagnostic, not a novelty claim for generic bias subtraction",
-  "goal_complete": false
+  "goal_complete": false,
+  "result": "The offset-norm interaction reconstructs exactly but its removal is not consistently helpful. Removing bias with the original denominator changes sampled AP by-0.579,-1.462,+0.460 points; renormalizing changes by-0.567,-1.174,+0.240. Shared norm degrades all three splits strongly. Reject as the main mechanism; do not tune a correction coefficient.",
+  "evidence": "docs/results/text-head-score-v1"
 }
