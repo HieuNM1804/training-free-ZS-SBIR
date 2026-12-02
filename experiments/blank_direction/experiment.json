@@ -1,0 +1,20 @@
+{
+  "name": "Empty-image direction removal for concept selection",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "reference": "one constant white RGB image at 224x224, encoded with original frozen CLIP",
+  "formula": "score(q,t)=q dot t - (q dot b)*(b dot t), with q and b normalized in the fixed source geometry",
+  "k": 8,
+  "words": 601,
+  "aggregation": "unweighted sum",
+  "transport": "unchanged original sketch transport at 0.1",
+  "wordnet": false,
+  "final_residual": 0,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "labels_used_for_configuration": false,
+  "parameters_fixed_before_evaluation": true,
+  "prior_difference": "Previous blank subtraction was evaluated with a different gallery-semantic score model. This removes a one-dimensional direction only in query-side word ranking.",
+  "novelty": "Calibration control, not a novel-method claim",
+  "hypothesis": "A fixed neutral-image component can contribute to concept ranking even after public-text geometric correction."
+}
