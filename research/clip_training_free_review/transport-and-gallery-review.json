@@ -1,0 +1,52 @@
+{
+  "previous_goal_turn_classification": "progress: verified completed soft-text-input diagnostics, archived all evidence and updated the inventory from10 to11 completed groups",
+  "current_research": "Local text transport and gallery-side locality, with no model training, no new backbone, and no benchmark-fitted constants",
+  "sources": [
+    {
+      "title": "CLAIR: CLIP-Aided Weakly Supervised Zero-Shot Cross-Domain Image Retrieval",
+      "url": "https://arxiv.org/html/2508.12290v1",
+      "read": ["4.4 cross-domain mapping, equations8-9", "4.5 and5.2 trainable components", "5.5 Table3 mapping-only and component ablations"],
+      "finding": "A closed-form orthogonal mapping from3000 paired domain-specific text prompts improves the frozen CLIP retrieval control. The complete method subsequently trains prompts, LayerNorm and the mapping.",
+      "limit": "Global text-derived Procrustes is established prior art. Its full trained result is ineligible; the isolated analytic mapping is an eligible control. Its DomainNet P@50 gain does not establish a KD-SBIR mAP gain.",
+      "action": "Test whether a local multi-anchor map and preservation of its unconstrained component offer a distinct mechanism. Do not claim novelty merely from replacing a global map by a local one."
+    },
+    {
+      "title": "Generalizing to Unseen Domains via Text-guided Augmentation",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08759.pdf",
+      "read": ["3.2 modality-gap assumptions", "4.1 equations3-10 and geometric feasibility", "4.2 full pipeline", "5.3 implementation", "5.5 Table3", "6 limitations"],
+      "finding": "TEAM analytically moves a source image along the image-minus-source-text direction to the unit sphere relative to target text. It contrasts this with a domain-difference direction and subsequently trains a classifier on original and augmented embeddings.",
+      "limit": "Training-free augmentation is not a training-free full method. Oracle class names, trainable linear probe, multiple crafted domains and its main ViT-L configuration are not imported. Approximate modality-gap assumptions require separate verification for sketches."
+    },
+    {
+      "title": "PEARL: Geometry Aligns Semantics for Training-Free Open-Vocabulary Semantic Segmentation",
+      "url": "https://arxiv.org/html/2603.21528v1",
+      "read": ["3.2 weighted centering and key-query Procrustes", "3.3 text-aware propagation", "4.3 Tables3-6", "Pinned implementation pearl/attn.py and clip/model.py"],
+      "code_commit": "c26062b5062b73f712cbe10846fb3a51e313a6fa",
+      "finding": "The paper describes orthogonal key alignment. The default code uses a five-step Newton-Schulz approximation plus an optional key-key term, and supports either vanilla or reduced final blocks.",
+      "unverified_question": "At native B/32 resolution there are50 tokens per head and64 head dimensions. Centered cross-covariance is rank deficient; finite polar iterations need not be orthogonal. Whether these details explain a dense/global transfer failure is not yet experimentally tested.",
+      "limit": "No PEARL SBIR result is claimed. Do not label its default numerical operator an exact norm-preserving rotation, or import key-key blending and Laplacian propagation as an unexplained stack."
+    },
+    {
+      "title": "MulVec: Fine-Grained Role-Aware Matching for Training-Free Zero-Shot Composed Image Retrieval",
+      "url": "https://arxiv.org/html/2608.25305v1",
+      "read": ["III-C role compilation", "III-D equations3-10", "IV implementation", "IV-C TablesIII-V"],
+      "finding": "Caches global and local candidate vectors, then uses role-specific smooth late interaction with a frozen language compiler. Its factorial ablation distinguishes local evidence from role assignment.",
+      "limit": "Additional Qwen compiler, OpenCLIP checkpoints, several score terms and chosen temperature are not eligible for this goal. Local candidate vectors or late interaction alone are already known and do not constitute novelty.",
+      "action": "Hold the sketch query fixed; test native global versus intact local-CLS photo evidence, with an explicit oracle branch and no global-local score blend."
+    },
+    {
+      "title": "Fine-grained attention CLIP for zero-shot composed image retrieval",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1568494626005764",
+      "read": ["Primary publisher search excerpt only"],
+      "finding": "The available excerpt explicitly targets candidate-image local objects and attributes.",
+      "limit": "Full publisher text was inaccessible and no author preprint was located in the attempted search. Methodology and ablations have not been verified; this is an overlap warning, not a reproduced or deeply reviewed source."
+    }
+  ],
+  "protocol": {
+    "single_model": "Original frozen CLIP ViT-B/32",
+    "unseen": "Labels enter only evaluation or explicitly labeled oracle diagnostics",
+    "inference": "No target labels, gallery population statistics, or benchmark-selected parameters",
+    "novelty": "Unproven until a supported mechanism and consistent intervention are established"
+  },
+  "goal_achieved": false
+}

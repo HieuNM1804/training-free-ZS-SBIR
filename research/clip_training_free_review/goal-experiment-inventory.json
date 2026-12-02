@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 11,
+  "completed_groups": 13,
   "full_benchmark_groups": 1,
-  "diagnostic_groups": 10,
+  "diagnostic_groups": 12,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -4897,6 +4897,1973 @@
           "ensemble": false,
           "parameters_selected_on_unseen": false,
           "seconds": 69.69719195365906
+        }
+      ]
+    },
+    {
+      "id": "local-text-transport-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Text-only global versus query-local weighted orthogonal transport, with identity-nearest completion and an unconstrained-component removal control.",
+      "finding": "Reject: local rotation underperforms global rotation and native posterior on all three diagnostic splits. Removing the unconstrained image component improves over keeping it; the proposed information-preservation benefit is contradicted.",
+      "evidence_directory": "docs/results/local-text-transport-v1",
+      "evidence_sha256": "b6dfa616bf77c0472e632cabfa08348e9e228d23500b167aea7208ac20127c4d",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9715715646743774,
+                  "delta_native": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.690239667892456,
+                  "delta_native": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.11755827069282532,
+                  "delta_native": 0.0
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.47943782806396484,
+                  "delta_native": 0.0
+                }
+              }
+            },
+            {
+              "condition": "raw_image",
+              "mAP": 0.30010855197906494,
+              "precision": 0.4154980182647705,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.357408732175827,
+              "paired_query_se": 0.009450726211071014,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.4701061248779297,
+                  "delta_native": -0.5014653205871582
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.25327160954475403,
+                  "delta_native": -0.436968058347702
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.0866694301366806,
+                  "delta_native": -0.03088882565498352
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.2048373818397522,
+                  "delta_native": -0.2746005058288574
+                }
+              }
+            },
+            {
+              "condition": "raw_text_mix",
+              "mAP": 0.5687969923019409,
+              "precision": 0.6383984088897705,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.08872027695178986,
+              "paired_query_se": 0.004303526598960161,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.8945445418357849,
+                  "delta_native": -0.0770270898938179
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.5123136639595032,
+                  "delta_native": -0.17792606353759766
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.10208331793546677,
+                  "delta_native": -0.015474951826035976
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.3945046067237854,
+                  "delta_native": -0.08493328094482422
+                }
+              }
+            },
+            {
+              "condition": "global_text_rotation",
+              "mAP": 0.35809800028800964,
+              "precision": 0.5139257907867432,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.2994193136692047,
+              "paired_query_se": 0.008813627064228058,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.5460142493247986,
+                  "delta_native": -0.4255572259426117
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.29754868149757385,
+                  "delta_native": -0.392691045999527
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.09026120603084564,
+                  "delta_native": -0.02729705162346363
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.27498650550842285,
+                  "delta_native": -0.20445133745670319
+                }
+              }
+            },
+            {
+              "condition": "top1_text_rotation",
+              "mAP": 0.3117586374282837,
+              "precision": 0.4484277367591858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.3457586467266083,
+              "paired_query_se": 0.009346981532871723,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.48774421215057373,
+                  "delta_native": -0.48382729291915894
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.26205945014953613,
+                  "delta_native": -0.4281802773475647
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.08621800690889359,
+                  "delta_native": -0.03134025260806084
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.21629005670547485,
+                  "delta_native": -0.2631478011608124
+                }
+              }
+            },
+            {
+              "condition": "local_text_rotation",
+              "mAP": 0.31271278858184814,
+              "precision": 0.4520019292831421,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.3448044955730438,
+              "paired_query_se": 0.009312537498772144,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.49048885703086853,
+                  "delta_native": -0.48108264803886414
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.265252023935318,
+                  "delta_native": -0.42498767375946045
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.08630651235580444,
+                  "delta_native": -0.031251758337020874
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.2137519270181656,
+                  "delta_native": -0.26568591594696045
+                }
+              }
+            },
+            {
+              "condition": "local_projection_only",
+              "mAP": 0.49398183822631836,
+              "precision": 0.5941992402076721,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.1635354459285736,
+              "paired_query_se": 0.007027273997664452,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.7801112532615662,
+                  "delta_native": -0.19146022200584412
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.46681058406829834,
+                  "delta_native": -0.22342908382415771
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.0903058722615242,
+                  "delta_native": -0.027252396568655968
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.3230685591697693,
+                  "delta_native": -0.15636931359767914
+                }
+              }
+            }
+          ],
+          "geometry": {
+            "orthogonality_error": {
+              "mean": 6.351731886969101e-15,
+              "max": 1.7541523789077473e-14
+            },
+            "norm_error": {
+              "mean": 2.484991379336776e-16,
+              "max": 1.4432899320127035e-15
+            },
+            "anchor_error_before": {
+              "mean": 0.1720018490713868,
+              "max": 0.21745745394668267
+            },
+            "anchor_error_after": {
+              "mean": 0.0006502012622735232,
+              "max": 0.003794034700693957
+            },
+            "unconstrained_energy": {
+              "mean": 0.859067788148854,
+              "max": 0.9071664014128364
+            },
+            "rotation_distance": {
+              "mean": 1.4806932005284066,
+              "max": 1.87368488669229
+            }
+          },
+          "checks": {
+            "identity_error": 2.498001805406602e-16,
+            "inverse_error": 1.9984014443252818e-15,
+            "anchor_order_error": 9.71445146547012e-16
+          },
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "labels_input_to_method": false,
+          "gallery_input_to_method": false,
+          "parameters_selected_on_unseen": false,
+          "seconds": 27.665432929992676
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6716508269309998,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9813796281814575,
+                  "delta_native": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.7413044571876526,
+                  "delta_native": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.22193683683872223,
+                  "delta_native": 0.0
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5840887427330017,
+                  "delta_native": 0.0
+                }
+              }
+            },
+            {
+              "condition": "raw_image",
+              "mAP": 0.3629247844219208,
+              "precision": 0.33138182759284973,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.3087259829044342,
+              "paired_query_se": 0.012745734304189682,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.5431156158447266,
+                  "delta_native": -0.4382641017436981
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.4113498628139496,
+                  "delta_native": -0.3299545645713806
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.20051075518131256,
+                  "delta_native": -0.021426113322377205
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.2576833963394165,
+                  "delta_native": -0.32640528678894043
+                }
+              }
+            },
+            {
+              "condition": "raw_text_mix",
+              "mAP": 0.6333487033843994,
+              "precision": 0.6015039682388306,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.03830207511782646,
+              "paired_query_se": 0.0051315403543412685,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9434356093406677,
+                  "delta_native": -0.0379440113902092
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.6414740085601807,
+                  "delta_native": -0.0998305082321167
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.1748250126838684,
+                  "delta_native": -0.047111839056015015
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5909146070480347,
+                  "delta_native": 0.006825907155871391
+                }
+              }
+            },
+            {
+              "condition": "global_text_rotation",
+              "mAP": 0.45721951127052307,
+              "precision": 0.4011913537979126,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.2144312709569931,
+              "paired_query_se": 0.01249651424586773,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.651228666305542,
+                  "delta_native": -0.3301510512828827
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.4734373390674591,
+                  "delta_native": -0.2678670585155487
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.23742319643497467,
+                  "delta_native": 0.015486343763768673
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.39008915424346924,
+                  "delta_native": -0.19399957358837128
+                }
+              }
+            },
+            {
+              "condition": "top1_text_rotation",
+              "mAP": 0.3985317647457123,
+              "precision": 0.3557763695716858,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.2731190323829651,
+              "paired_query_se": 0.01274853851646185,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.5879007577896118,
+                  "delta_native": -0.3934789299964905
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.44113588333129883,
+                  "delta_native": -0.30016854405403137
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.2159385234117508,
+                  "delta_native": -0.005998317617923021
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.29934602975845337,
+                  "delta_native": -0.28474268317222595
+                }
+              }
+            },
+            {
+              "condition": "local_text_rotation",
+              "mAP": 0.39954638481140137,
+              "precision": 0.35633787512779236,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.272104412317276,
+              "paired_query_se": 0.012801232747733593,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.5912579894065857,
+                  "delta_native": -0.3901216387748718
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.4431227743625641,
+                  "delta_native": -0.2981816530227661
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.21985989809036255,
+                  "delta_native": -0.0020769373513758183
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.2962840497493744,
+                  "delta_native": -0.28780463337898254
+                }
+              }
+            },
+            {
+              "condition": "local_projection_only",
+              "mAP": 0.6004404425621033,
+              "precision": 0.55796879529953,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.0712103471159935,
+              "paired_query_se": 0.007816261611878872,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.8798268437385559,
+                  "delta_native": -0.10155282914638519
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.6297422051429749,
+                  "delta_native": -0.11156225949525833
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.16845719516277313,
+                  "delta_native": -0.05347966402769089
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5568492412567139,
+                  "delta_native": -0.02723945491015911
+                }
+              }
+            }
+          ],
+          "geometry": {
+            "orthogonality_error": {
+              "mean": 6.382503450345493e-15,
+              "max": 1.6653345369377348e-14
+            },
+            "norm_error": {
+              "mean": 2.3830763751231387e-16,
+              "max": 9.992007221626409e-16
+            },
+            "anchor_error_before": {
+              "mean": 0.16937963013190552,
+              "max": 0.21265123210081002
+            },
+            "anchor_error_after": {
+              "mean": 0.0006850098799828943,
+              "max": 0.0032285818951402413
+            },
+            "unconstrained_energy": {
+              "mean": 0.8585676489091105,
+              "max": 0.8996755684634032
+            },
+            "rotation_distance": {
+              "mean": 1.476747359791998,
+              "max": 1.7804167858213398
+            }
+          },
+          "checks": {
+            "identity_error": 9.43689570931383e-16,
+            "inverse_error": 1.1206313654810174e-15,
+            "anchor_order_error": 3.58046925441613e-15
+          },
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "labels_input_to_method": false,
+          "gallery_input_to_method": false,
+          "parameters_selected_on_unseen": false,
+          "seconds": 41.81030035018921
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681674718856812,
+              "precision": 0.7146289348602295,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.898529589176178,
+                  "delta_native": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5235717296600342,
+                  "delta_native": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.14668409526348114,
+                  "delta_native": 0.0
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6599355340003967,
+                  "delta_native": 0.0
+                }
+              }
+            },
+            {
+              "condition": "raw_image",
+              "mAP": 0.2826019525527954,
+              "precision": 0.4523340165615082,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.38556551933288574,
+              "paired_query_se": 0.009730236604809761,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.3534015119075775,
+                  "delta_native": -0.5451280474662781
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.20024099946022034,
+                  "delta_native": -0.32333073019981384
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.10662230104207993,
+                  "delta_native": -0.04006177932024002
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.29237741231918335,
+                  "delta_native": -0.367558091878891
+                }
+              }
+            },
+            {
+              "condition": "raw_text_mix",
+              "mAP": 0.529591977596283,
+              "precision": 0.6302636861801147,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.138575479388237,
+              "paired_query_se": 0.005833369679749012,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.7803885340690613,
+                  "delta_native": -0.1181410476565361
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.4207899272441864,
+                  "delta_native": -0.10278180986642838
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.11783836036920547,
+                  "delta_native": -0.028845731168985367
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.47161874175071716,
+                  "delta_native": -0.18831680715084076
+                }
+              }
+            },
+            {
+              "condition": "global_text_rotation",
+              "mAP": 0.30541566014289856,
+              "precision": 0.49278318881988525,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.3627517819404602,
+              "paired_query_se": 0.00933704525232315,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.3908335566520691,
+                  "delta_native": -0.5076961517333984
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.21248753368854523,
+                  "delta_native": -0.31108415126800537
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.10838505625724792,
+                  "delta_native": -0.038299039006233215
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.3120335340499878,
+                  "delta_native": -0.3479020297527313
+                }
+              }
+            },
+            {
+              "condition": "top1_text_rotation",
+              "mAP": 0.2884373068809509,
+              "precision": 0.4671289026737213,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.37973013520240784,
+              "paired_query_se": 0.00968647189438343,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.3634757101535797,
+                  "delta_native": -0.5350539684295654
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.20811907947063446,
+                  "delta_native": -0.31545260548591614
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.10881886631250381,
+                  "delta_native": -0.03786524012684822
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.29555436968803406,
+                  "delta_native": -0.36438119411468506
+                }
+              }
+            },
+            {
+              "condition": "local_text_rotation",
+              "mAP": 0.2856943607330322,
+              "precision": 0.4660741984844208,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.3824731409549713,
+              "paired_query_se": 0.009639924392104149,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.3599061965942383,
+                  "delta_native": -0.5386234521865845
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.20521189272403717,
+                  "delta_native": -0.3183598816394806
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.106216199696064,
+                  "delta_native": -0.04046789929270744
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.2934167683124542,
+                  "delta_native": -0.3665187656879425
+                }
+              }
+            },
+            {
+              "condition": "local_projection_only",
+              "mAP": 0.4474005401134491,
+              "precision": 0.57421875,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.22076691687107086,
+              "paired_query_se": 0.0072798701003193855,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.6555642485618591,
+                  "delta_native": -0.24296535551548004
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.3165101706981659,
+                  "delta_native": -0.2070615589618683
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.09638427942991257,
+                  "delta_native": -0.05029980093240738
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.41060397028923035,
+                  "delta_native": -0.24933157861232758
+                }
+              }
+            }
+          ],
+          "geometry": {
+            "orthogonality_error": {
+              "mean": 6.347766863899302e-15,
+              "max": 1.432187701766452e-14
+            },
+            "norm_error": {
+              "mean": 2.3809079707781677e-16,
+              "max": 1.1102230246251565e-15
+            },
+            "anchor_error_before": {
+              "mean": 0.17049128389927384,
+              "max": 0.22304697048932043
+            },
+            "anchor_error_after": {
+              "mean": 0.0004639914443689357,
+              "max": 0.0021298092563638684
+            },
+            "unconstrained_energy": {
+              "mean": 0.8538150977509118,
+              "max": 0.9025412564233659
+            },
+            "rotation_distance": {
+              "mean": 1.52310541777796,
+              "max": 1.9290219278916823
+            }
+          },
+          "checks": {
+            "identity_error": 6.106226635438361e-16,
+            "inverse_error": 1.6375789613221059e-15,
+            "anchor_order_error": 6.619704784327496e-15
+          },
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "labels_input_to_method": false,
+          "gallery_input_to_method": false,
+          "parameters_selected_on_unseen": false,
+          "seconds": 80.39695405960083
+        }
+      ]
+    },
+    {
+      "id": "gallery-local-readout-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Hold native sketch-to-text queries fixed; compare global RGB with intact patch-conditioned local CLS, with a separately labeled correct-concept oracle.",
+      "finding": "Reject this gallery readout: every tested local aggregation is worse than native global RGB on all three diagnostic splits, both with native queries and correct-concept oracle queries.",
+      "evidence_directory": "docs/results/gallery-local-readout-v1",
+      "evidence_sha256": "0940fcb9efd8b54143550fca1b24bf10e52e1bfb3fd28449ece37a35ec274950",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "query": "native_query",
+              "condition": "native_gallery",
+              "oracle": false,
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9715715646743774,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.690239667892456,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.11755827069282532,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.47943782806396484,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_prior_mean",
+              "oracle": false,
+              "mAP": 0.6510910391807556,
+              "precision": 0.6986132860183716,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.006426194682717323,
+              "paired_query_se": 0.001317607588134706,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9616042971611023,
+                  "delta": -0.00996718555688858
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.678924560546875,
+                  "delta": -0.01131514273583889
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.12345961481332779,
+                  "delta": 0.005901357624679804
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4747263491153717,
+                  "delta": -0.00471152737736702
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_uniform_marginal",
+              "oracle": false,
+              "mAP": 0.623442530632019,
+              "precision": 0.6530859470367432,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.03407475724816322,
+              "paired_query_se": 0.0021244422532618046,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9602972269058228,
+                  "delta": -0.011274287477135658
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.5952935218811035,
+                  "delta": -0.09494620561599731
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.09774672985076904,
+                  "delta": -0.019811537116765976
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4458407163619995,
+                  "delta": -0.03359713777899742
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_attention_marginal",
+              "oracle": false,
+              "mAP": 0.6296689510345459,
+              "precision": 0.6569727063179016,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.02784830518066883,
+              "paired_query_se": 0.001989632612094283,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9630746245384216,
+                  "delta": -0.008496795780956745
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.6057338714599609,
+                  "delta": -0.08450585603713989
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.09822622686624527,
+                  "delta": -0.01933204010128975
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4570945203304291,
+                  "delta": -0.02234332449734211
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_max",
+              "oracle": false,
+              "mAP": 0.6155167818069458,
+              "precision": 0.6459667682647705,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.04200050234794617,
+              "paired_query_se": 0.002339242259040475,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.954409658908844,
+                  "delta": -0.017161834985017776
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.577811598777771,
+                  "delta": -0.11242805421352386
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.09407410025596619,
+                  "delta": -0.023484155535697937
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4390885531902313,
+                  "delta": -0.04034929350018501
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "native_gallery",
+              "oracle": true,
+              "mAP": 0.8396814465522766,
+              "precision": 0.8727930188179016,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9802538156509399,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.9812535047531128,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.9809380769729614,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4794379472732544,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_prior_mean",
+              "oracle": true,
+              "mAP": 0.830947756767273,
+              "precision": 0.8716601729393005,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.008733723312616348,
+              "paired_query_se": 0.0008258177549578249,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9712699055671692,
+                  "delta": -0.008983899839222431
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.9695390462875366,
+                  "delta": -0.011714398860931396
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.9688424468040466,
+                  "delta": -0.012095591984689236
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4747263193130493,
+                  "delta": -0.004711588378995657
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_uniform_marginal",
+              "oracle": true,
+              "mAP": 0.8203471899032593,
+              "precision": 0.8513867259025574,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.019334260374307632,
+              "paired_query_se": 0.0015418430557474494,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9734603762626648,
+                  "delta": -0.006793463137000799
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.9596761465072632,
+                  "delta": -0.02157733589410782
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.9583209753036499,
+                  "delta": -0.02261711284518242
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4458406865596771,
+                  "delta": -0.033597182482481
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_attention_marginal",
+              "oracle": true,
+              "mAP": 0.8258029818534851,
+              "precision": 0.8551366329193115,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.013878450728952885,
+              "paired_query_se": 0.0013803920010104775,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9757925271987915,
+                  "delta": -0.004461213946342468
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.9639925956726074,
+                  "delta": -0.017260896041989326
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.9623851180076599,
+                  "delta": -0.01855284906923771
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.45709455013275146,
+                  "delta": -0.022343354299664497
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_max",
+              "oracle": true,
+              "mAP": 0.8157367706298828,
+              "precision": 0.8475292921066284,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.02394471876323223,
+              "paired_query_se": 0.0017174887470901012,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9701612591743469,
+                  "delta": -0.01009251270443201
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.9553331732749939,
+                  "delta": -0.025920234620571136
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.9539937376976013,
+                  "delta": -0.026944370940327644
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.4390886127948761,
+                  "delta": -0.04034927859902382
+                }
+              }
+            }
+          ],
+          "errors": {
+            "reconstruction": 3.189779818058014e-07,
+            "expectation": 7.152557373046875e-07,
+            "cache_absolute": 3.6228448152542114e-06,
+            "cache_cosine": 3.5762786865234375e-07
+          },
+          "official_metric_adapter_exact": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "parameters_selected_on_unseen": false,
+          "gallery_population_statistics": false,
+          "gallery_vocabulary": false,
+          "oracle_is_not_method": true,
+          "seconds": 91.28879261016846
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "query": "native_query",
+              "condition": "native_gallery",
+              "oracle": false,
+              "mAP": 0.6716508269309998,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9813796281814575,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.7413044571876526,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.22193683683872223,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5840887427330017,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_prior_mean",
+              "oracle": false,
+              "mAP": 0.6657829880714417,
+              "precision": 0.6461523175239563,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.0058678025379776955,
+              "paired_query_se": 0.001961156725883484,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9818357229232788,
+                  "delta": 0.0004560053930617869
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.7469302415847778,
+                  "delta": 0.0056258016265928745
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.22745172679424286,
+                  "delta": 0.005514892749488354
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5595476627349854,
+                  "delta": -0.024541102349758148
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_uniform_marginal",
+              "oracle": false,
+              "mAP": 0.6356154084205627,
+              "precision": 0.6179638504981995,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.03603536635637283,
+              "paired_query_se": 0.003312538843601942,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9726971387863159,
+                  "delta": -0.008682453073561192
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.6637721061706543,
+                  "delta": -0.0775323435664177
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.19336692988872528,
+                  "delta": -0.028569931164383888
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5488198399543762,
+                  "delta": -0.03526880592107773
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_attention_marginal",
+              "oracle": false,
+              "mAP": 0.6350240111351013,
+              "precision": 0.6181151866912842,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.03662676736712456,
+              "paired_query_se": 0.0031297768000513315,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9698671102523804,
+                  "delta": -0.011512580327689648
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.6632969379425049,
+                  "delta": -0.07800751179456711
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.19193212687969208,
+                  "delta": -0.030004719272255898
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5504705309867859,
+                  "delta": -0.03361816704273224
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_max",
+              "oracle": false,
+              "mAP": 0.6299304366111755,
+              "precision": 0.6119677424430847,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.041720326989889145,
+              "paired_query_se": 0.0035747485235333443,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9668683409690857,
+                  "delta": -0.014511349610984325
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.6539316177368164,
+                  "delta": -0.08737288415431976
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.18731099367141724,
+                  "delta": -0.034625858068466187
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5462150573730469,
+                  "delta": -0.03787366300821304
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "native_gallery",
+              "oracle": true,
+              "mAP": 0.8585403561592102,
+              "precision": 0.8486571907997131,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9964473843574524,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.9950380921363831,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.9923110008239746,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5840887427330017,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_prior_mean",
+              "oracle": true,
+              "mAP": 0.8510869145393372,
+              "precision": 0.8364940881729126,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.007453425787389278,
+              "paired_query_se": 0.0015296898782253265,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9965928196907043,
+                  "delta": 0.00014532003842759877
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.9959248304367065,
+                  "delta": 0.0008867212454788387
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.9951000213623047,
+                  "delta": 0.002789139049127698
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5595470666885376,
+                  "delta": -0.024541664868593216
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_uniform_marginal",
+              "oracle": true,
+              "mAP": 0.8410066366195679,
+              "precision": 0.8254101276397705,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.017533695325255394,
+              "paired_query_se": 0.0019536775071173906,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9897643327713013,
+                  "delta": -0.006683101411908865
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.9841444492340088,
+                  "delta": -0.010893582366406918
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.9830320477485657,
+                  "delta": -0.00927886925637722
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5488198399543762,
+                  "delta": -0.035268813371658325
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_attention_marginal",
+              "oracle": true,
+              "mAP": 0.8418118357658386,
+              "precision": 0.8269727230072021,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.016728615388274193,
+              "paired_query_se": 0.00178333290386945,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9897698760032654,
+                  "delta": -0.006677709054201841
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.9847872853279114,
+                  "delta": -0.010250836610794067
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.983721137046814,
+                  "delta": -0.008589877746999264
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5504704713821411,
+                  "delta": -0.033618248999118805
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_max",
+              "oracle": true,
+              "mAP": 0.8369107842445374,
+              "precision": 0.8217188119888306,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_same_query_native_gallery": -0.021629638969898224,
+              "paired_query_se": 0.002080867299810052,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9854926466941833,
+                  "delta": -0.010954867117106915
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.978765070438385,
+                  "delta": -0.0162730161100626
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.9779546856880188,
+                  "delta": -0.014356313273310661
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.546215295791626,
+                  "delta": -0.03787340968847275
+                }
+              }
+            }
+          ],
+          "errors": {
+            "reconstruction": 2.7567148208618164e-07,
+            "expectation": 7.152557373046875e-07,
+            "cache_absolute": 4.039611667394638e-06,
+            "cache_cosine": 3.5762786865234375e-07
+          },
+          "official_metric_adapter_exact": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "parameters_selected_on_unseen": false,
+          "gallery_population_statistics": false,
+          "gallery_vocabulary": false,
+          "oracle_is_not_method": true,
+          "seconds": 60.41981744766235
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "diagnostic_only": true,
+          "results": [
+            {
+              "query": "native_query",
+              "condition": "native_gallery",
+              "oracle": false,
+              "mAP": 0.6681674718856812,
+              "precision": 0.7146289348602295,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.898529589176178,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5235717296600342,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.14668409526348114,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6599355340003967,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_prior_mean",
+              "oracle": false,
+              "mAP": 0.655987024307251,
+              "precision": 0.7168164253234863,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.012180416844785213,
+              "paired_query_se": 0.0016892477869987488,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8787375092506409,
+                  "delta": -0.019792022183537483
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5320837497711182,
+                  "delta": 0.008512036874890327
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15677116811275482,
+                  "delta": 0.010087081231176853
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.643243134021759,
+                  "delta": -0.016692357137799263
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_uniform_marginal",
+              "oracle": false,
+              "mAP": 0.6421772241592407,
+              "precision": 0.6756542921066284,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.02599027380347252,
+              "paired_query_se": 0.0029266616329550743,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8754748106002808,
+                  "delta": -0.023054739460349083
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5031192302703857,
+                  "delta": -0.02045249007642269
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15583395957946777,
+                  "delta": 0.00914987176656723
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6219710111618042,
+                  "delta": -0.03796449303627014
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_attention_marginal",
+              "oracle": false,
+              "mAP": 0.645073413848877,
+              "precision": 0.6766016483306885,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.023094095289707184,
+              "paired_query_se": 0.0027827301528304815,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8767655491828918,
+                  "delta": -0.021764036267995834
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5018491148948669,
+                  "delta": -0.021722640842199326
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15498177707195282,
+                  "delta": 0.00829767994582653
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6278853416442871,
+                  "delta": -0.032050132751464844
+                }
+              }
+            },
+            {
+              "query": "native_query",
+              "condition": "local_max",
+              "oracle": false,
+              "mAP": 0.6320846080780029,
+              "precision": 0.6672949194908142,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.03608288615942001,
+              "paired_query_se": 0.0031828044448047876,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8656435012817383,
+                  "delta": -0.0328860729932785
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.4881238639354706,
+                  "delta": -0.0354478619992733
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15032900869846344,
+                  "delta": 0.003644912736490369
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6116597056388855,
+                  "delta": -0.04827587306499481
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "native_gallery",
+              "oracle": true,
+              "mAP": 0.7907901406288147,
+              "precision": 0.8380957245826721,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": 0.0,
+              "paired_query_se": 0.0,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.9019885063171387,
+                  "delta": 0.0
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.8598538637161255,
+                  "delta": 0.0
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.9310252070426941,
+                  "delta": 0.0
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6599382758140564,
+                  "delta": 0.0
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_prior_mean",
+              "oracle": true,
+              "mAP": 0.7728387117385864,
+              "precision": 0.8331836462020874,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.017951425164937973,
+              "paired_query_se": 0.0012701436644420028,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8837724328041077,
+                  "delta": -0.018216174095869064
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.8385522365570068,
+                  "delta": -0.02130163088440895
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.9117833375930786,
+                  "delta": -0.01924186386168003
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6432434320449829,
+                  "delta": -0.01669488660991192
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_uniform_marginal",
+              "oracle": true,
+              "mAP": 0.7631707787513733,
+              "precision": 0.79541015625,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.02761930599808693,
+              "paired_query_se": 0.002021121559664607,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8829771280288696,
+                  "delta": -0.019011465832591057
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.8407778143882751,
+                  "delta": -0.01907595805823803
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.9122160077095032,
+                  "delta": -0.01880921795964241
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6219766736030579,
+                  "delta": -0.037961628288030624
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_attention_marginal",
+              "oracle": true,
+              "mAP": 0.7670694589614868,
+              "precision": 0.796191394329071,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.023720595985651016,
+              "paired_query_se": 0.0019261365523561835,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8850019574165344,
+                  "delta": -0.01698658987879753
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.8443745970726013,
+                  "delta": -0.01547935139387846
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.9137625694274902,
+                  "delta": -0.017262622714042664
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6278853416442871,
+                  "delta": -0.03205291926860809
+                }
+              }
+            },
+            {
+              "query": "covered_name_oracle",
+              "condition": "local_max",
+              "oracle": true,
+              "mAP": 0.7550442814826965,
+              "precision": 0.7862793207168579,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_same_query_native_gallery": -0.03574581444263458,
+              "paired_query_se": 0.00228334148414433,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.876154363155365,
+                  "delta": -0.025834117084741592
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.8352633714675903,
+                  "delta": -0.02459043078124523
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.9067752361297607,
+                  "delta": -0.024249982088804245
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6116588115692139,
+                  "delta": -0.048279423266649246
+                }
+              }
+            }
+          ],
+          "errors": {
+            "reconstruction": 3.725290298461914e-07,
+            "expectation": 1.0728836059570312e-06,
+            "cache_absolute": 3.1813979148864746e-06,
+            "cache_cosine": 3.5762786865234375e-07
+          },
+          "official_metric_adapter_exact": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "ensemble": false,
+          "parameters_selected_on_unseen": false,
+          "gallery_population_statistics": false,
+          "gallery_vocabulary": false,
+          "oracle_is_not_method": true,
+          "seconds": 140.39631867408752
         }
       ]
     }
