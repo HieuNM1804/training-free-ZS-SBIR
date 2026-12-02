@@ -1,0 +1,17 @@
+{
+  "name": "Causal roles of the eight selected text concepts",
+  "kind": "diagnostic_only",
+  "hypothesis": "The eight nearest words may be complementary descriptive cues rather than mutually exclusive category hypotheses. A matched marginal mixture underperformed their mean; test each word's actual contribution before choosing a new weighting rule.",
+  "intervention": "Remove each of the eight words separately, renormalize the remaining original posterior to mass8, and retain all other baseline geometry. Include native and top1-only controls. These are causal representation interventions, not a k sweep or methods selected by performance.",
+  "analysis": "AP change by removed rank and exact-name coverage group; distinguish literal class name from other words. Report association with posterior weight, text redundancy and true-name affinity. Labels enter only these evaluations.",
+  "limit": "Leave-one-out AP impact measures retrieval utility in context, not whether a word is literally correct or causally present in the sketch. Correlations are descriptive and will not be fit into a decision rule.",
+  "sample": "Same1024 sketches per split and full galleries using official KD-SBIR metrics",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "method_result": false,
+  "next_gate": "Use evidence to decide whether semantic composition, concept rejection or an encoder intervention is justified. Do not report oracle removal choices as a method or tune per-rank coefficients."
+}
