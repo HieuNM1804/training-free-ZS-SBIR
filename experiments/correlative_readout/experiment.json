@@ -1,0 +1,24 @@
+{
+  "name": "correlative attention readout with native CLS pooling",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "controls": [
+    "native_cls",
+    "native_pool"
+  ],
+  "method": "correlative_pool",
+  "source": "https://github.com/wangf3014/SCLIP",
+  "source_commit": "3608360267b6130c1ef18090d7289f17c771cb90",
+  "mechanism": "Replace final QK attention with the sum of QQ and KK softmax attention, retain residual and MLP, pool normalized patch vectors by original CLS attention.",
+  "pool_weights": "Original per-image QK CLS-to-patch attention averaged over heads, excluding CLS and renormalized over patches; same weights for both pooling conditions.",
+  "text_query": "Unmodified baseline: 601 concepts, top8 sum, no text softmax, no final sketch residual, text-derived transport 0.1.",
+  "hypothesis": "Reduce dense attention collapse without deleting native residual or MLP information.",
+  "inference_model": "Frozen original CLIP ViT-B/32 only",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "parameters_selected_on_unseen": false,
+  "selection": "One fixed architecture specified before full evaluation",
+  "prior_evidence": "Native attention-only projected patches have mean pairwise similarity around 0.97 in a fixed 512-query diagnostic sample.",
+  "novelty": "SCLIP core is prior art; this experiment tests a query-only global readout adaptation for SBIR. No novelty claim yet.",
+  "caveat": "Exploratory research on previously observed benchmarks; independent query inference does not erase earlier test exposure."
+}
