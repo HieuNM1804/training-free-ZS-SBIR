@@ -29,7 +29,7 @@ class PenultimateLocal:
         attention=linear(local_value.permute(0,2,1,3).reshape(batch,length-1,width),a.out_proj.weight,a.out_proj.bias)
         cls=incoming[0][:,None]+attention
         cls=cls+block.mlp(block.ln_2(cls))
-        return cls,conditional_prior.mean(1),identity,probability[:,:,0]
+        return cls,probability[:,:,1:].mean(1),identity,probability[:,:,0]
 
     def decode_last(self,patches,donors):
         # Each donor is an independent CLS, with its own self key/value.

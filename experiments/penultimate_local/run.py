@@ -38,7 +38,7 @@ def main(split):
         for key,value in out['checks'].items():checks[key]=max(checks.get(key,0.),value)
         for name,feature in out['features'].items():
             logits=scale*(feature@source.T)
-            prior=out['priors'][name]*out['occupied'];prior=prior/prior.sum(-1,keepdim=True)
+            prior=out['priors'][name].double()*out['occupied'];prior=prior/prior.sum(-1,keepdim=True)
             pooled=(logits.double().log_softmax(-1)+prior.double().clamp_min(1e-300).log()[:,:,None]).logsumexp(1)
             scores.setdefault(name,[]).append(pooled.cpu());local_ids.setdefault(name,[]).append(logits.topk(8,-1).indices.cpu())
         if batch%8==0:print('BATCH',split,batch,round(time.time()-start,1),flush=True)
