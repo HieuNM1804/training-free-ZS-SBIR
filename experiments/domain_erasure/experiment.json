@@ -1,0 +1,18 @@
+{
+  "id": "domain-erasure-v1",
+  "hypothesis": "A coherent sketch-photo displacement may be geometrically large without causing errors in public-concept selection. Test fixed rank-one erasure at selection, holding downstream text synthesis and gallery fixed.",
+  "conditions": ["native", "public_prompt_axis", "white_black_axis", "disjoint_domain_axis"],
+  "intervention": "For unit direction d, replace normalized sketch q and source text s by normalize(q-(q dot d)d) and normalize(s-(s dot d)d) for601-concept scoring only. Retain native100 temperature, top8, original query-dependent text transport and fixed output geometry.",
+  "public_prompt_axis": "Mean of601 normalized sketch prompts minus mean of601 normalized photo prompts; fixed public text, no visual population.",
+  "white_black_axis": "Difference of frozen CLIP outputs for a fixed white and black image; no dataset adaptation.",
+  "disjoint_domain_axis": "Diagnostic-only class-balanced sketch-minus-photo displacement estimated from the opposite alternating class fold using domain-origin-v1. Query labels route the fold, so this condition is ineligible for inference.",
+  "scope": "Same1024 sampled queries per split and complete official gallery. No full benchmark yet.",
+  "controls": ["native posterior matches archived output", "rank-one erasure has negligible remaining axis component", "changing direction sign leaves projection unchanged", "all fixed-public outputs constructed before evaluation labels", "fold classes disjoint"],
+  "decision_rule": "If disjoint empirical erasure does not consistently improve concept selection and retrieval, reject the assumption that the large domain displacement is a harmful direction at this interface. No coefficient, rank, layer or fold sweep.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false,
+  "prior_results": "domain-origin-v1 is observational; MLP attribution is not causal evidence. Existing blank-direction method alters baseline geometry; this factorial changes only native concept scoring."
+}
