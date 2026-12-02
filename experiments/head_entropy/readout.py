@@ -20,7 +20,7 @@ class EntropyReadout:
         weights=((q[:,:,0:1]*d**-0.5)@k.transpose(-1,-2)).softmax(-1).squeeze(2)
         spatial=weights[:,:,1:];spatial=spatial/spatial.sum(-1,keepdim=True)
         entropy=-(spatial*spatial.clamp_min(1e-30).log()).sum(-1)
-        order=entropy.argsort(-1,stable=True)
+        order=entropy.argsort(dim=-1,stable=True)
         contributions=(weights[:,:,:,None]*v).sum(2)
         outputs={'native_cls':native};statistics={}
         mean=pixels.new_tensor([.48145466,.4578275,.40821073])[None,:,None,None]

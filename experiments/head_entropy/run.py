@@ -1,7 +1,7 @@
 """Full comparison of frozen CLS, native patch pooling and SCLIP patch pooling."""
 from pathlib import Path
 import json,os,sys,time,torch
-P=Path('/kaggle/working/clip-rank');O=P/'head-entropy-v1';B=P/'baseline-k8-sum-branch/package'
+P=Path('/kaggle/working/clip-rank');O=P/'head-entropy-v2';B=P/'baseline-k8-sum-branch/package'
 sys.path.insert(0,str(B));os.environ['SBIR_DATA_ROOT']=str(P)
 from predict import load_model
 from original_data import load_split,_retrieval_metrics
