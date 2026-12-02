@@ -1,0 +1,17 @@
+{
+  "id": "alignment-composition-v1",
+  "hypothesis": "Separate population rotations may encode reusable domain displacement, semantic class composition, or gallery norm weighting. Distinguish these explanations before seeking an inductive replacement.",
+  "scope": "Diagnostic only. No proposed method and no full-benchmark promotion.",
+  "fixed": {"rank": 50, "vocabulary": 601, "model": "original frozen CLIP ViT-B/32", "queries_per_split": 1024, "gallery": "full official split"},
+  "conditions": ["native_posterior", "tangent_cosine", "population_cosine", "tangent_no_gallery_norm", "population_no_gallery_norm", "balanced_class_cosine", "disjoint_class_cosine", "mismatched_class_cosine"],
+  "class_partition": "Sort official numeric class IDs, alternate into two folds. A query uses anchors from the opposite class fold. Balanced means average unnormalized class centroids with equal weight. Mismatched control uses opposite-fold sketch anchors and same-fold photo anchors.",
+  "norm_control": "Normalize projected query only, leave candidate projected magnitude intact. Scores remain bounded by1; query scaling cannot change ranking.",
+  "labels_used": "Evaluation, class centroids, balanced anchors and query fold routing. Therefore all new variants are diagnostic and ineligible for inference.",
+  "analysis": ["paired AP differences", "class displacement coherence", "cosine between disjoint-fold displacement vectors", "marginal versus balanced anchor angles", "candidate projected norm distribution"],
+  "no_tuning": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "previous_turn": "Progress: completed and archived subspace-alignment-v1; source and evidence commit5f98094. Storage cleanup retained branches and current research checkout."
+}

@@ -1,0 +1,61 @@
+"""Fixed class-composition and candidate-norm diagnostics on Kaggle only."""
+from pathlib import Path
+import json,os,sys,time
+import torch
+from torch.nn.functional import normalize
+P=Path('/kaggle/working/clip-rank');B=P/'baseline-k8-sum-branch/package';O=P/'alignment-composition-v1'
+sys.path.insert(0,str(B));os.environ['SBIR_DATA_ROOT']=str(P)
+from original_data import load_split
+from ablation_protocol import protocol
+from native_posterior import NativePosterior
+from diagnostics import per_query_metrics
+from score_metrics import score_metrics
+from subspace_geometry import basis,rotation
+from population_geometry import centroids,analyze
+from audit_run import run_diagnostics
+
+
+@torch.inference_mode()
+def main(split):
+    start=time.time();torch.set_num_threads(2)
+    audit=protocol(P,B)
+    q0,g0,ql_all,gl,coverage=load_split(P,split)
+    previous=P/'subspace-alignment-v1'
+    reference=json.loads((previous/(split+'.json')).read_text())
+    saved=torch.load(P/'semantic-bottleneck-v1'/(split+'-ap.pt'),weights_only=False)
+    sel=saved['indices'].long();ql=ql_all[sel]
+    q_native=torch.load(P/'layer-evidence-v1'/(split+'-sketch.pt'),weights_only=False)['native'].cuda()
+    assert len(q_native)==len(sel)==1024
+    q=normalize(q_native.double(),dim=-1);qa=normalize(q0.double(),dim=-1);g=normalize(g0.double(),dim=-1)
+    bank=torch.load(B/'raw-text-bank.pt',map_location='cuda',weights_only=True)
+    source=normalize(bank['source'].double(),dim=-1)
+    columns,mu,spectrum=basis(source,50,True)
+    model=NativePosterior(B/'constants.pt',source,100.0)
+    metrics=per_query_metrics();precomputed=score_metrics()
+    ids=torch.arange(len(sel));records=[];aps={};precisions={};norms={}
+    def evaluate(name,blocks,no_gallery_norm=False):
+        ap=torch.empty(len(sel));pr=torch.empty(len(sel))
+        for indices,x,y in blocks:
+            if no_gallery_norm:
+                scores=(normalize(x,dim=-1)@y.T).float()
+                assert float(scores.abs().max())<=1.000001
+                aa,pp,mk,pk=precomputed(scores,ql[indices],y.float(),gl,split)
+            elif name=='native_posterior':
+                aa,pp,mk,pk=metrics(x,ql[indices],y,gl,split)
+            else:
+                aa,pp,mk,pk=metrics(normalize(x,dim=-1).float(),ql[indices],normalize(y,dim=-1).float(),gl,split)
+            ap[indices]=aa;pr[indices]=pp
+        row=dict(condition=name,mAP=float(ap.mean()),precision=float(pr.mean()),map_k=mk,p_k=pk)
+        if aps:
+            delta=ap-aps['native_posterior'];row.update(delta_native=float(delta.mean()),paired_se=float(delta.std()/len(delta)**.5))
+        records.append(row);aps[name]=ap;precisions[name]=pr
+        print('RESULT',split,json.dumps(row),flush=True)
+    native=model(q_native)
+    evaluate('native_posterior',[(ids,native,g0)])
+    check=torch.stack([torch.nn.functional.cosine_similarity(v[None],g0,dim=-1).cpu() for v in native[:16]])
+    checked=precomputed(check,ql[:16],g0,gl,split)[0]
+    assert torch.equal(checked,aps['native_posterior'][:16]),'Metric adapter differs'
+    run_diagnostics(locals())
+
+
+if __name__=='__main__':main(sys.argv[1])
