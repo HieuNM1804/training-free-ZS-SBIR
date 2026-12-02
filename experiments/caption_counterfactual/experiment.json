@@ -1,0 +1,22 @@
+{
+  "id": "caption-counterfactual-v1",
+  "hypothesis": "Raw caption similarity rewards context and depiction alongside object identity. A noun-erasure difference may expose object-specific evidence without using benchmark class identities or hard restriction to a retrieved caption set.",
+  "corpus": "The previously fixed100000 public CC3M captions, unchanged hash and row identities. Existing601 lexical support and exact regular-s matching determine occurrences.",
+  "construction": "For each caption and each supported public concept, erase every exact lexical occurrence of that concept and encode the remaining text. Store the normalized difference between original and erased caption embeddings. Add one original sketch-template context for each of601 concepts as a universal fallback, without expanding the vocabulary.",
+  "query_selection": "For each concept independently choose its single highest-cosine original caption, including the canonical fallback. Evaluate the query against the selected normalized erasure difference. No averaging of captions, no fusion of separate retrieval systems and no visual population adaptation.",
+  "conditions": ["native", "canonical_erasure", "selected_raw_caption", "selected_erasure"],
+  "canonical_erasure": "Subtract the embedding of a sketch of a . from each original sketch prompt, normalize, and use the resulting single bank.",
+  "selected_raw_caption": "Control using similarity to the same single selected original caption per concept, without noun erasure.",
+  "downstream": "Original temperature100, top8 posterior, target text geometry and text-derived transport are unchanged. Only601 selection scores change.",
+  "checks": ["Frozen original CLIP parameter hash", "Exact public source bank replay", "Caption occurrence spans agree with existing support", "All601 concepts have one canonical context", "Caption removal changes no words outside the selected spans", "Difference norms are finite and nonzero", "Native query output and AP replay"],
+  "scope": "Same1024 diagnostic sketch queries per split and complete official galleries.",
+  "interpretation": "Counterfactual text deletion can alter syntax and associations. It is not a causal proof that a visual object is present. The experiment tests one fixed contextual evidence mechanism, not a claim of novelty or a parameter search.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "target_names_used_for_construction": false,
+  "parameter_search": false,
+  "full_benchmark": false
+}
