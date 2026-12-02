@@ -1,18 +1,28 @@
 {
   "selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
-  "best_baseline_derived_method": "native-posterior-v1",
+  "best_baseline_derived_method": "text-route-full-v1",
   "criterion": "Descriptive mean of three full metrics under one fixed configuration; no inference-time or per-split selection",
   "results": [
     {
       "split": "sketchy_1",
-      "mAP": 0.6729541420936584,
-      "precision": 0.7125368714332581,
+      "queries": 14179,
+      "gallery": 17100,
+      "full_benchmark": true,
+      "official_evaluator": true,
+      "inductive": true,
+      "mAP": 0.674034595489502,
+      "precision": 0.7142548561096191,
       "map_k": 0,
       "p_k": 100,
       "baseline_mAP": 0.6224220395088196,
-      "delta_mAP": 0.05053210258483887,
-      "queries": 14179,
-      "gallery": 17100,
+      "native_posterior_mAP": 0.6729541420936584,
+      "delta_native": 0.0010804533958435059,
+      "baseline_exact": true,
+      "native_reference_error": 0.0,
+      "errors": {
+        "batch": 0.0,
+        "order": 0.0
+      },
       "coverage": {
         "sketch": {
           "count": 14179,
@@ -27,58 +37,52 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
-      "official_evaluator": true,
-      "control_exact": true,
-      "vocabulary_size": 601,
-      "k": 8,
-      "wordnet": false,
-      "softmax": true,
-      "residual": 0,
-      "transport_weight": 0.1,
-      "coefficient_mass": 8,
-      "selection": "native cosine with frozen CLIP posterior on the same top8",
+      "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
       "construction": {
-        "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-        "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
-        "logit_scale": 100.0,
-        "scale_source": "frozen_checkpoint",
         "words": 601,
-        "template": "a sketch of a {word}.",
-        "training": false,
-        "gradients": false,
-        "wordnet": false
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "errors": {
+          "attention": 1.6689300537109375e-06,
+          "replay": 1.7881393432617188e-07,
+          "public_bank": 0.0
+        },
+        "prefix_length": 5,
+        "merged_punctuation_count": 14,
+        "mean_attention_mass": {
+          "sot": 0.6158964037895203,
+          "template": 0.15492840111255646,
+          "noun": 0.20702359080314636,
+          "eos_self": 0.02215157449245453
+        },
+        "seconds": 8.69257926940918
       },
       "training": false,
       "gradients": false,
       "augmentation": false,
-      "parameters_fixed_before_evaluation": true,
-      "gallery_input_to_method": false,
-      "labels_input_to_method": false,
-      "query_batch_independent": true,
-      "query_order_independent": true,
-      "diagnostic_names": [
-        "effective_concepts",
-        "top1_probability",
-        "top1_top2_cosine_margin"
-      ],
-      "diagnostic_means": [
-        4.711400396700402,
-        0.4947944844925928,
-        0.011789822324391736
-      ],
-      "seconds": 110.73068428039551
+      "ensemble": false,
+      "selection_uses_prior_unseen_diagnostics": true,
+      "seconds": 157.1091446876526
     },
     {
       "split": "sketchy_2",
-      "mAP": 0.6786208748817444,
-      "precision": 0.6618788838386536,
+      "queries": 12694,
+      "gallery": 12552,
+      "full_benchmark": true,
+      "official_evaluator": true,
+      "inductive": true,
+      "mAP": 0.6799169182777405,
+      "precision": 0.6626279950141907,
       "map_k": 200,
       "p_k": 200,
       "baseline_mAP": 0.6742901802062988,
-      "delta_mAP": 0.004330694675445557,
-      "queries": 12694,
-      "gallery": 12552,
+      "native_posterior_mAP": 0.6786208748817444,
+      "delta_native": 0.0012960433959960938,
+      "baseline_exact": true,
+      "native_reference_error": 0.0,
+      "errors": {
+        "batch": 0.0,
+        "order": 0.0
+      },
       "coverage": {
         "sketch": {
           "count": 12694,
@@ -93,58 +97,52 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
-      "official_evaluator": true,
-      "control_exact": true,
-      "vocabulary_size": 601,
-      "k": 8,
-      "wordnet": false,
-      "softmax": true,
-      "residual": 0,
-      "transport_weight": 0.1,
-      "coefficient_mass": 8,
-      "selection": "native cosine with frozen CLIP posterior on the same top8",
+      "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
       "construction": {
-        "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-        "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
-        "logit_scale": 100.0,
-        "scale_source": "frozen_checkpoint",
         "words": 601,
-        "template": "a sketch of a {word}.",
-        "training": false,
-        "gradients": false,
-        "wordnet": false
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "errors": {
+          "attention": 1.6689300537109375e-06,
+          "replay": 1.7881393432617188e-07,
+          "public_bank": 0.0
+        },
+        "prefix_length": 5,
+        "merged_punctuation_count": 14,
+        "mean_attention_mass": {
+          "sot": 0.6158964037895203,
+          "template": 0.15492840111255646,
+          "noun": 0.20702359080314636,
+          "eos_self": 0.02215157449245453
+        },
+        "seconds": 8.69257926940918
       },
       "training": false,
       "gradients": false,
       "augmentation": false,
-      "parameters_fixed_before_evaluation": true,
-      "gallery_input_to_method": false,
-      "labels_input_to_method": false,
-      "query_batch_independent": true,
-      "query_order_independent": true,
-      "diagnostic_names": [
-        "effective_concepts",
-        "top1_probability",
-        "top1_top2_cosine_margin"
-      ],
-      "diagnostic_means": [
-        4.970634195398951,
-        0.4658935383322028,
-        0.010589404451495726
-      ],
-      "seconds": 48.94101071357727
+      "ensemble": false,
+      "selection_uses_prior_unseen_diagnostics": true,
+      "seconds": 72.17832398414612
     },
     {
       "split": "tuberlin",
-      "mAP": 0.6771629452705383,
-      "precision": 0.7199718356132507,
+      "queries": 2130,
+      "gallery": 27262,
+      "full_benchmark": true,
+      "official_evaluator": true,
+      "inductive": true,
+      "mAP": 0.6776843667030334,
+      "precision": 0.7208215594291687,
       "map_k": 0,
       "p_k": 100,
       "baseline_mAP": 0.6264021396636963,
-      "delta_mAP": 0.05076080560684204,
-      "queries": 2130,
-      "gallery": 27262,
+      "native_posterior_mAP": 0.6771629452705383,
+      "delta_native": 0.0005214214324951172,
+      "baseline_exact": true,
+      "native_reference_error": 0.0,
+      "errors": {
+        "batch": 0.0,
+        "order": 0.0
+      },
       "coverage": {
         "sketch": {
           "count": 2130,
@@ -159,66 +157,48 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
-      "official_evaluator": true,
-      "control_exact": true,
-      "vocabulary_size": 601,
-      "k": 8,
-      "wordnet": false,
-      "softmax": true,
-      "residual": 0,
-      "transport_weight": 0.1,
-      "coefficient_mass": 8,
-      "selection": "native cosine with frozen CLIP posterior on the same top8",
+      "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
       "construction": {
-        "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-        "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
-        "logit_scale": 100.0,
-        "scale_source": "frozen_checkpoint",
         "words": 601,
-        "template": "a sketch of a {word}.",
-        "training": false,
-        "gradients": false,
-        "wordnet": false
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "errors": {
+          "attention": 1.6689300537109375e-06,
+          "replay": 1.7881393432617188e-07,
+          "public_bank": 0.0
+        },
+        "prefix_length": 5,
+        "merged_punctuation_count": 14,
+        "mean_attention_mass": {
+          "sot": 0.6158964037895203,
+          "template": 0.15492840111255646,
+          "noun": 0.20702359080314636,
+          "eos_self": 0.02215157449245453
+        },
+        "seconds": 8.69257926940918
       },
       "training": false,
       "gradients": false,
       "augmentation": false,
-      "parameters_fixed_before_evaluation": true,
-      "gallery_input_to_method": false,
-      "labels_input_to_method": false,
-      "query_batch_independent": true,
-      "query_order_independent": true,
-      "diagnostic_names": [
-        "effective_concepts",
-        "top1_probability",
-        "top1_top2_cosine_margin"
-      ],
-      "diagnostic_means": [
-        4.398963489499717,
-        0.5323165619171358,
-        0.013066226983119853
-      ],
-      "seconds": 25.61864924430847
+      "ensemble": false,
+      "selection_uses_prior_unseen_diagnostics": true,
+      "seconds": 34.68338227272034
     }
   ],
   "configuration": {
-    "name": "Native CLIP posterior with fixed retrieval output",
-    "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+    "name": "Native posterior with final text template value removal",
     "words": 601,
     "k": 8,
-    "selection": "Original image-text cosine, unchanged support relative to native-concept-selection-v2",
-    "weights": "softmax(exp(frozen logit_scale)*native cosine) restricted to the same top8, rescaled to sum eight",
-    "output": "Unchanged baseline target geometry and 0.1 transport",
-    "hypothesis": "Native concept accuracy and retrieval mixing differ; the pretrained confidence may preserve reliable concepts without a hand tuned temperature.",
+    "logit_scale": 100,
+    "output": "Original target geometry and0.1 text-derived transport",
     "training": false,
     "gradients": false,
+    "ensemble": false,
     "augmentation": false,
     "wordnet": false,
     "final_residual": 0,
-    "configuration_fixed_before_evaluation": true,
-    "parameters_selected_on_unseen": false,
-    "novelty": "Controlled use of the pretrained classifier distribution; no novelty claim."
+    "inductive_inference": true,
+    "selection_uses_prior_unseen_diagnostics": true,
+    "novelty": "Unproven; very small full improvement"
   },
   "active_research": {
     "completed_since_goal": [
@@ -263,26 +243,36 @@
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "text-route-v1",
-    "next": "Full official evaluation of frozen template-value removal is running; preserve exact baseline and native posterior controls."
+    "next": "Quantify the template-route mechanism using fixed source-bank geometry and query-conditioned margin decomposition before choosing another intervention."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "isoclip-concept-bridge-v1",
+    "name": "text-route-full-v1",
+    "full_benchmark": true,
     "results": [
       {
         "split": "sketchy_1",
-        "mAP": 0.6129621863365173,
-        "precision": 0.6347993612289429,
+        "queries": 14179,
+        "gallery": 17100,
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "inductive": true,
+        "mAP": 0.674034595489502,
+        "precision": 0.7142548561096191,
         "map_k": 0,
         "p_k": 100,
         "baseline_mAP": 0.6224220395088196,
         "native_posterior_mAP": 0.6729541420936584,
-        "delta_mAP": -0.009459853172302246,
-        "queries": 14179,
-        "gallery": 17100,
+        "delta_native": 0.0010804533958435059,
+        "baseline_exact": true,
+        "native_reference_error": 0.0,
+        "errors": {
+          "batch": 0.0,
+          "order": 0.0
+        },
         "coverage": {
           "sketch": {
             "count": 14179,
@@ -297,76 +287,52 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
-        "official_evaluator": true,
-        "baseline_control_exact": true,
-        "native_posterior_control_error": 0.0,
-        "query_batch_error": 0.0,
-        "query_order_error": 0.0,
-        "vocabulary_size": 601,
-        "k": 8,
-        "wordnet": false,
-        "final_residual": 0,
-        "transport_weight": 0.1,
-        "cutoffs": [
-          150,
-          50
-        ],
+        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
         "construction": {
+          "words": 601,
           "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "operator_error": 1.0000680839006293e-15,
-          "text_operator_error": 2.67057426520112e-14,
-          "real_preprojection_error": 4.877357157040407e-08,
-          "rank": 512,
-          "retained": 312,
-          "remove_top": 150,
-          "remove_bottom": 50,
-          "spectral_summary": {
-            "largest": 0.29177208230049834,
-            "band_start": 0.11194249971318018,
-            "band_end": 0.07400668466385638,
-            "smallest": 3.4792642136815975e-08
+          "errors": {
+            "attention": 1.6689300537109375e-06,
+            "replay": 1.7881393432617188e-07,
+            "public_bank": 0.0
           },
-          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
-          "logit_scale": 100.0,
-          "labels_used": false,
-          "gallery_used": false,
-          "training": false,
-          "gradients": false
+          "prefix_length": 5,
+          "merged_punctuation_count": 14,
+          "mean_attention_mass": {
+            "sot": 0.6158964037895203,
+            "template": 0.15492840111255646,
+            "noun": 0.20702359080314636,
+            "eos_self": 0.02215157449245453
+          },
+          "seconds": 8.69257926940918
         },
         "training": false,
         "gradients": false,
         "augmentation": false,
-        "gallery_input_to_method": false,
-        "labels_input_to_method": false,
-        "parameters_selected_on_unseen": false,
-        "concept_diagnostics": [
-          {
-            "name": "native",
-            "covered": 10214,
-            "top1": 0.5337771773338318,
-            "top8": 0.8109457492828369
-          },
-          {
-            "name": "isoclip",
-            "covered": 10214,
-            "top1": 0.4549637734889984,
-            "top8": 0.7625807523727417
-          }
-        ],
-        "seconds": 158.36647367477417
+        "ensemble": false,
+        "selection_uses_prior_unseen_diagnostics": true,
+        "seconds": 157.1091446876526
       },
       {
         "split": "sketchy_2",
-        "mAP": 0.6052392721176147,
-        "precision": 0.588494598865509,
+        "queries": 12694,
+        "gallery": 12552,
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "inductive": true,
+        "mAP": 0.6799169182777405,
+        "precision": 0.6626279950141907,
         "map_k": 200,
         "p_k": 200,
         "baseline_mAP": 0.6742901802062988,
         "native_posterior_mAP": 0.6786208748817444,
-        "delta_mAP": -0.06905090808868408,
-        "queries": 12694,
-        "gallery": 12552,
+        "delta_native": 0.0012960433959960938,
+        "baseline_exact": true,
+        "native_reference_error": 0.0,
+        "errors": {
+          "batch": 0.0,
+          "order": 0.0
+        },
         "coverage": {
           "sketch": {
             "count": 12694,
@@ -381,76 +347,52 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
-        "official_evaluator": true,
-        "baseline_control_exact": true,
-        "native_posterior_control_error": 0.0,
-        "query_batch_error": 0.0,
-        "query_order_error": 0.0,
-        "vocabulary_size": 601,
-        "k": 8,
-        "wordnet": false,
-        "final_residual": 0,
-        "transport_weight": 0.1,
-        "cutoffs": [
-          150,
-          50
-        ],
+        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
         "construction": {
+          "words": 601,
           "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "operator_error": 1.0000680839006293e-15,
-          "text_operator_error": 2.67057426520112e-14,
-          "real_preprojection_error": 4.877357157040407e-08,
-          "rank": 512,
-          "retained": 312,
-          "remove_top": 150,
-          "remove_bottom": 50,
-          "spectral_summary": {
-            "largest": 0.29177208230049834,
-            "band_start": 0.11194249971318018,
-            "band_end": 0.07400668466385638,
-            "smallest": 3.4792642136815975e-08
+          "errors": {
+            "attention": 1.6689300537109375e-06,
+            "replay": 1.7881393432617188e-07,
+            "public_bank": 0.0
           },
-          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
-          "logit_scale": 100.0,
-          "labels_used": false,
-          "gallery_used": false,
-          "training": false,
-          "gradients": false
+          "prefix_length": 5,
+          "merged_punctuation_count": 14,
+          "mean_attention_mass": {
+            "sot": 0.6158964037895203,
+            "template": 0.15492840111255646,
+            "noun": 0.20702359080314636,
+            "eos_self": 0.02215157449245453
+          },
+          "seconds": 8.69257926940918
         },
         "training": false,
         "gradients": false,
         "augmentation": false,
-        "gallery_input_to_method": false,
-        "labels_input_to_method": false,
-        "parameters_selected_on_unseen": false,
-        "concept_diagnostics": [
-          {
-            "name": "native",
-            "covered": 8460,
-            "top1": 0.41513001918792725,
-            "top8": 0.7421985864639282
-          },
-          {
-            "name": "isoclip",
-            "covered": 8460,
-            "top1": 0.3100472688674927,
-            "top8": 0.6835697293281555
-          }
-        ],
-        "seconds": 71.09017992019653
+        "ensemble": false,
+        "selection_uses_prior_unseen_diagnostics": true,
+        "seconds": 72.17832398414612
       },
       {
         "split": "tuberlin",
-        "mAP": 0.6511563658714294,
-        "precision": 0.6859248280525208,
+        "queries": 2130,
+        "gallery": 27262,
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "inductive": true,
+        "mAP": 0.6776843667030334,
+        "precision": 0.7208215594291687,
         "map_k": 0,
         "p_k": 100,
         "baseline_mAP": 0.6264021396636963,
         "native_posterior_mAP": 0.6771629452705383,
-        "delta_mAP": 0.024754226207733154,
-        "queries": 2130,
-        "gallery": 27262,
+        "delta_native": 0.0005214214324951172,
+        "baseline_exact": true,
+        "native_reference_error": 0.0,
+        "errors": {
+          "batch": 0.0,
+          "order": 0.0
+        },
         "coverage": {
           "sketch": {
             "count": 2130,
@@ -465,67 +407,35 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
-        "official_evaluator": true,
-        "baseline_control_exact": true,
-        "native_posterior_control_error": 0.0,
-        "query_batch_error": 0.0,
-        "query_order_error": 0.0,
-        "vocabulary_size": 601,
-        "k": 8,
-        "wordnet": false,
-        "final_residual": 0,
-        "transport_weight": 0.1,
-        "cutoffs": [
-          150,
-          50
-        ],
+        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
         "construction": {
+          "words": 601,
           "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "operator_error": 1.0000680839006293e-15,
-          "text_operator_error": 2.67057426520112e-14,
-          "real_preprojection_error": 4.877357157040407e-08,
-          "rank": 512,
-          "retained": 312,
-          "remove_top": 150,
-          "remove_bottom": 50,
-          "spectral_summary": {
-            "largest": 0.29177208230049834,
-            "band_start": 0.11194249971318018,
-            "band_end": 0.07400668466385638,
-            "smallest": 3.4792642136815975e-08
+          "errors": {
+            "attention": 1.6689300537109375e-06,
+            "replay": 1.7881393432617188e-07,
+            "public_bank": 0.0
           },
-          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
-          "logit_scale": 100.0,
-          "labels_used": false,
-          "gallery_used": false,
-          "training": false,
-          "gradients": false
+          "prefix_length": 5,
+          "merged_punctuation_count": 14,
+          "mean_attention_mass": {
+            "sot": 0.6158964037895203,
+            "template": 0.15492840111255646,
+            "noun": 0.20702359080314636,
+            "eos_self": 0.02215157449245453
+          },
+          "seconds": 8.69257926940918
         },
         "training": false,
         "gradients": false,
         "augmentation": false,
-        "gallery_input_to_method": false,
-        "labels_input_to_method": false,
-        "parameters_selected_on_unseen": false,
-        "concept_diagnostics": [
-          {
-            "name": "native",
-            "covered": 1140,
-            "top1": 0.6131579279899597,
-            "top8": 0.8035088181495667
-          },
-          {
-            "name": "isoclip",
-            "covered": 1140,
-            "top1": 0.5456140637397766,
-            "top8": 0.7929824590682983
-          }
-        ],
-        "seconds": 35.573010206222534
+        "ensemble": false,
+        "selection_uses_prior_unseen_diagnostics": true,
+        "seconds": 34.68338227272034
       }
     ],
-    "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
+    "evidence_sha256": "6deff56a84e0086ca70f0563fbb5d06947108a92152f2800640ef5311b96b3c7",
+    "decision": "Small descriptive improvement on all splits; not approximately10points and no established novelty. Configuration chosen after diagnostics, so this is not an untouched-test claim."
   },
   "latest_diagnostic_result": {
     "id": "text-route-v1",
@@ -761,5 +671,227 @@
         "seconds": 28.27371597290039
       }
     ]
+  },
+  "reference_methods": {
+    "native-posterior-v1": {
+      "results": [
+        {
+          "split": "sketchy_1",
+          "mAP": 0.6729541420936584,
+          "precision": 0.7125368714332581,
+          "map_k": 0,
+          "p_k": 100,
+          "baseline_mAP": 0.6224220395088196,
+          "delta_mAP": 0.05053210258483887,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "official_evaluator": true,
+          "control_exact": true,
+          "vocabulary_size": 601,
+          "k": 8,
+          "wordnet": false,
+          "softmax": true,
+          "residual": 0,
+          "transport_weight": 0.1,
+          "coefficient_mass": 8,
+          "selection": "native cosine with frozen CLIP posterior on the same top8",
+          "construction": {
+            "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+            "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
+            "logit_scale": 100.0,
+            "scale_source": "frozen_checkpoint",
+            "words": 601,
+            "template": "a sketch of a {word}.",
+            "training": false,
+            "gradients": false,
+            "wordnet": false
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "parameters_fixed_before_evaluation": true,
+          "gallery_input_to_method": false,
+          "labels_input_to_method": false,
+          "query_batch_independent": true,
+          "query_order_independent": true,
+          "diagnostic_names": [
+            "effective_concepts",
+            "top1_probability",
+            "top1_top2_cosine_margin"
+          ],
+          "diagnostic_means": [
+            4.711400396700402,
+            0.4947944844925928,
+            0.011789822324391736
+          ],
+          "seconds": 110.73068428039551
+        },
+        {
+          "split": "sketchy_2",
+          "mAP": 0.6786208748817444,
+          "precision": 0.6618788838386536,
+          "map_k": 200,
+          "p_k": 200,
+          "baseline_mAP": 0.6742901802062988,
+          "delta_mAP": 0.004330694675445557,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "official_evaluator": true,
+          "control_exact": true,
+          "vocabulary_size": 601,
+          "k": 8,
+          "wordnet": false,
+          "softmax": true,
+          "residual": 0,
+          "transport_weight": 0.1,
+          "coefficient_mass": 8,
+          "selection": "native cosine with frozen CLIP posterior on the same top8",
+          "construction": {
+            "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+            "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
+            "logit_scale": 100.0,
+            "scale_source": "frozen_checkpoint",
+            "words": 601,
+            "template": "a sketch of a {word}.",
+            "training": false,
+            "gradients": false,
+            "wordnet": false
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "parameters_fixed_before_evaluation": true,
+          "gallery_input_to_method": false,
+          "labels_input_to_method": false,
+          "query_batch_independent": true,
+          "query_order_independent": true,
+          "diagnostic_names": [
+            "effective_concepts",
+            "top1_probability",
+            "top1_top2_cosine_margin"
+          ],
+          "diagnostic_means": [
+            4.970634195398951,
+            0.4658935383322028,
+            0.010589404451495726
+          ],
+          "seconds": 48.94101071357727
+        },
+        {
+          "split": "tuberlin",
+          "mAP": 0.6771629452705383,
+          "precision": 0.7199718356132507,
+          "map_k": 0,
+          "p_k": 100,
+          "baseline_mAP": 0.6264021396636963,
+          "delta_mAP": 0.05076080560684204,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "official_evaluator": true,
+          "control_exact": true,
+          "vocabulary_size": 601,
+          "k": 8,
+          "wordnet": false,
+          "softmax": true,
+          "residual": 0,
+          "transport_weight": 0.1,
+          "coefficient_mass": 8,
+          "selection": "native cosine with frozen CLIP posterior on the same top8",
+          "construction": {
+            "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+            "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
+            "logit_scale": 100.0,
+            "scale_source": "frozen_checkpoint",
+            "words": 601,
+            "template": "a sketch of a {word}.",
+            "training": false,
+            "gradients": false,
+            "wordnet": false
+          },
+          "training": false,
+          "gradients": false,
+          "augmentation": false,
+          "parameters_fixed_before_evaluation": true,
+          "gallery_input_to_method": false,
+          "labels_input_to_method": false,
+          "query_batch_independent": true,
+          "query_order_independent": true,
+          "diagnostic_names": [
+            "effective_concepts",
+            "top1_probability",
+            "top1_top2_cosine_margin"
+          ],
+          "diagnostic_means": [
+            4.398963489499717,
+            0.5323165619171358,
+            0.013066226983119853
+          ],
+          "seconds": 25.61864924430847
+        }
+      ],
+      "configuration": {
+        "name": "Native CLIP posterior with fixed retrieval output",
+        "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+        "words": 601,
+        "k": 8,
+        "selection": "Original image-text cosine, unchanged support relative to native-concept-selection-v2",
+        "weights": "softmax(exp(frozen logit_scale)*native cosine) restricted to the same top8, rescaled to sum eight",
+        "output": "Unchanged baseline target geometry and 0.1 transport",
+        "hypothesis": "Native concept accuracy and retrieval mixing differ; the pretrained confidence may preserve reliable concepts without a hand tuned temperature.",
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "wordnet": false,
+        "final_residual": 0,
+        "configuration_fixed_before_evaluation": true,
+        "parameters_selected_on_unseen": false,
+        "novelty": "Controlled use of the pretrained classifier distribution; no novelty claim."
+      }
+    }
   }
 }
