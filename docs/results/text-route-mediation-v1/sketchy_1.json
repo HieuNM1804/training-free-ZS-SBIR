@@ -1,0 +1,70 @@
+{
+  "split": "sketchy_1",
+  "queries": 1024,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "parent_group": "text-route-v1",
+  "results": [
+    {
+      "condition": "support0_weights0",
+      "mAP": 0.6575173735618591,
+      "precision": 0.6942773461341858,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "condition": "support0_weights1",
+      "mAP": 0.659274160861969,
+      "precision": 0.697314441204071,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "condition": "support1_weights0",
+      "mAP": 0.6570028066635132,
+      "precision": 0.6942676305770874,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "condition": "support1_weights1",
+      "mAP": 0.6588460206985474,
+      "precision": 0.6974023580551147,
+      "map_k": 0,
+      "p_k": 100
+    }
+  ],
+  "effects": {
+    "support_average": {
+      "mean": -0.0004713286180049181,
+      "paired_se": 0.0006044073379598558
+    },
+    "weight_average": {
+      "mean": 0.0017999524716287851,
+      "paired_se": 0.0005554647068493068
+    },
+    "interaction": {
+      "mean": 8.64744943100959e-05,
+      "paired_se": 0.0001696073595667258
+    },
+    "support_at_native": {
+      "mean": -0.0005145657924003899,
+      "paired_se": 0.0006103132618591189
+    },
+    "weights_at_native": {
+      "mean": 0.0017567153554409742,
+      "paired_se": 0.0005601599696092308
+    }
+  },
+  "reference_errors": {
+    "native": 0.0,
+    "changed": 0.0
+  },
+  "support": {
+    "top1_changed": 70,
+    "mean_top8_overlap": 7.46875,
+    "covered_top1_recovered": 10,
+    "covered_top1_lost": 3
+  },
+  "interpretation": "Factorial effects use repeated diagnostic queries. No inference configuration is selected from these cells."
+}
