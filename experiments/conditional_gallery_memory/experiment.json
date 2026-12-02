@@ -1,0 +1,19 @@
+{
+  "name": "Fixed text query with sketch-routed RGB memory",
+  "hypothesis": "Candidate-conditioned concept construction failed, potentially because it lets each candidate change what is being queried. Keep the sketch-to-text query fixed and test whether the sketch can instead route the candidate's final attention to useful visual evidence.",
+  "mechanism": "Use the native sketch final CLS query with the photo's patch keys and values. Keep photo CLS residual, self mass and self value, affine projection and MLP. Score the resulting RGB feature against the unchanged Native posterior text query.",
+  "conditions": ["native_posterior", "sketch_routed_gallery", "blank_routed_gallery"],
+  "control": "The blank control uses the final CLS query of a single fixed white image. It tests generic rerouting without sketch-specific visual evidence. Photo-native routing is verified to reconstruct ordinary RGB CLIP.",
+  "fixed_settings": "Final layer, native QK scale and photo CLS self mass,601 words,top8,checkpoint text scale100 and unchanged baseline synthesis. No new blending or tuned coefficient.",
+  "evaluation": "Same1024 diagnostic sketches and full galleries, official KD-SBIR metrics; pair-independent construction before any evaluation labels.",
+  "prior_art": "CVPR2023 Zero-Shot Everything SBIR section3.3 uses trained query exchange. This diagnostic tests native frozen CLIP routing and retains text-image scoring; it is not a reproduction or novelty claim.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "gallery_population_statistics": false,
+  "parameters_selected_on_unseen": false,
+  "full_benchmark": false,
+  "gate": "Require consistent retrieval improvement plus a benefit over the white-query control before promotion."
+}
