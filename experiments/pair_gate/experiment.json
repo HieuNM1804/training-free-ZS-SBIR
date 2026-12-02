@@ -1,0 +1,18 @@
+{
+  "id": "pair-gate-v1",
+  "hypothesis": "Class-matched photo gates improve Sketchy diagnostics and exceed mismatched donors on all splits, but require labels and do not improve TU. Test whether individual candidate gates preserve useful compatibility without averaging or privileged labels; do not assume oracle gains transfer.",
+  "method": "For each sketch/photo pair, keep sketch final-block residual and preactivation amplitudes, substitute only final QuickGELU sigmoid gates with gates encoded from that candidate photo. Convert resulting sketch feature through unchanged native601/top8/temperature100 text bridge, then cosine with the same candidate RGB feature.",
+  "conditions": ["native_posterior", "candidate_gate", "white_gate"],
+  "control": "White gate uses one fixed white image; native replay uses sketch own gate. A large candidate gate gain over both controls would warrant full benchmark and semantic specificity analysis.",
+  "inductive": "Each pair uses one sketch, one candidate photo and fixed public text. No class labels, gallery/query statistics, neighbors, selected target names or donor averages.",
+  "scope": "Same1024 diagnostic queries on each split and complete galleries; official KD-SBIR metrics.",
+  "checks": ["model parameter hash", "native batch32 output matches old cache", "own gate reconstructs original query feature", "pair scores invariant to chunk/order within numerical tolerance", "native precomputed metric adapter equals official evaluator", "all scores built before labels enter evaluation"],
+  "model": "original frozen CLIP ViT-B/32",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "full_benchmark": false,
+  "decision": "Reject if candidate conditioning merely gives every photo a high score or fails consistently. No mixing coefficient, gate interpolation, rank selection or dataset-specific adjustment. Diagnostic observation is not an untouched-test claim."
+}
