@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 18,
+  "completed_groups": 21,
   "full_benchmark_groups": 1,
-  "diagnostic_groups": 17,
+  "diagnostic_groups": 20,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -12815,6 +12815,621 @@
           "inference_rule_fitted": false,
           "seconds": 11.458284139633179,
           "interpretation_limit": "Late patch positions contain contextual information; necessity is not semantic presence or a deployable scoring rule."
+        }
+      ]
+    },
+    {
+      "id": "conditional-patch-memory-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Use the sketch final-layer CLS query to read one candidate photo patch memory while retaining sketch residual, self value, self mass and nonlinear tail; build the fixed 601-word top8 text query from this conditional feature. Compare with native posterior and donor-photo attention routing.",
+      "finding": "Reject: conditional query construction collapses retrieval on all three diagnostic splits, with mAP about 3.9-4.8 percent. The donor-attention control also collapses. Numerical self-reconstruction, chunk invariance and exact official metric adapter checks pass; the exact semantic failure cause is not yet established.",
+      "evidence_directory": "docs/results/conditional-patch-memory-v1",
+      "evidence_sha256": "11eb5fd0646297739269dc839d18d90b708e082f4c090b9d969865c41b08c004",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_conditioned_memory",
+              "mAP": 0.04792802035808563,
+              "precision": 0.03085937723517418,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6095892190933228,
+              "paired_query_se": 0.012072890996932983,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.05025141313672066,
+                  "delta": -0.9213201999664307
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.05243118852376938,
+                  "delta": -0.6378085017204285
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.04852355644106865,
+                  "delta": -0.06903470307588577
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.04146905615925789,
+                  "delta": -0.43796879053115845
+                }
+              }
+            },
+            {
+              "condition": "donor_attention_control",
+              "mAP": 0.04637845605611801,
+              "precision": 0.02968749962747097,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6111388206481934,
+              "paired_query_se": 0.012084501795470715,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.04796825349330902,
+                  "delta": -0.9236032366752625
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.050117626786231995,
+                  "delta": -0.64012211561203
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.047681111842393875,
+                  "delta": -0.06987715512514114
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.04106859117746353,
+                  "delta": -0.4383692145347595
+                }
+              }
+            }
+          ],
+          "errors": {
+            "native_query": 2.4586915969848633e-07,
+            "self_memory": 2.980232238769531e-07,
+            "pair_self": 1.1920928955078125e-07,
+            "photo_cache": 3.6228448152542114e-06,
+            "chunk": 1.4901161193847656e-08
+          },
+          "official_metric_adapter_exact": true
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6716508269309998,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_conditioned_memory",
+              "mAP": 0.04261963814496994,
+              "precision": 0.03183593600988388,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.6290311813354492,
+              "paired_query_se": 0.013007894158363342,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.04026194289326668,
+                  "delta": -0.9411177635192871
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.03289540112018585,
+                  "delta": -0.7084091305732727
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.031706757843494415,
+                  "delta": -0.1902301013469696
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.056508276611566544,
+                  "delta": -0.5275804400444031
+                }
+              }
+            },
+            {
+              "condition": "donor_attention_control",
+              "mAP": 0.047314152121543884,
+              "precision": 0.03509277105331421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.6243366003036499,
+              "paired_query_se": 0.012955673038959503,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.04136636108160019,
+                  "delta": -0.9400132894515991
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.045070573687553406,
+                  "delta": -0.696233868598938
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.036608241498470306,
+                  "delta": -0.18532860279083252
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.059157662093639374,
+                  "delta": -0.5249311327934265
+                }
+              }
+            }
+          ],
+          "errors": {
+            "native_query": 2.905726432800293e-07,
+            "self_memory": 3.203749656677246e-07,
+            "pair_self": 1.6111880540847778e-07,
+            "photo_cache": 4.039611667394638e-06,
+            "chunk": 2.9802322387695312e-08
+          },
+          "official_metric_adapter_exact": true
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681674718856812,
+              "precision": 0.7146289348602295,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_conditioned_memory",
+              "mAP": 0.039269015192985535,
+              "precision": 0.02280273474752903,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6288985013961792,
+              "paired_query_se": 0.01095662172883749,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.037432897835969925,
+                  "delta": -0.8610967397689819
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.03266216814517975,
+                  "delta": -0.4909095764160156
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.025105154141783714,
+                  "delta": -0.12157892435789108
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.04554814472794533,
+                  "delta": -0.6143873929977417
+                }
+              }
+            },
+            {
+              "condition": "donor_attention_control",
+              "mAP": 0.03894662484526634,
+              "precision": 0.02133788913488388,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.6292208433151245,
+              "paired_query_se": 0.01096405554562807,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.03653616085648537,
+                  "delta": -0.8619934320449829
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.032361309975385666,
+                  "delta": -0.4912104308605194
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.02341610938310623,
+                  "delta": -0.12326798588037491
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.04597434028983116,
+                  "delta": -0.6139611601829529
+                }
+              }
+            }
+          ],
+          "errors": {
+            "native_query": 2.980232238769531e-07,
+            "self_memory": 3.129243850708008e-07,
+            "pair_self": 1.6391277313232422e-07,
+            "photo_cache": 3.1813979148864746e-06,
+            "chunk": 0.0
+          },
+          "official_metric_adapter_exact": true
+        }
+      ]
+    },
+    {
+      "id": "head-geometry-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Derive the affine hyperplane and ellipsoid constraint of the frozen CLIP text output head; verify on actual pre-LN text states and image rays, then enforce the necessary head constraint with the in-plane direction held fixed.",
+      "finding": "The head constraint is real and accurately reconstructs actual text scales. Enforcing it leaves top1 concept unchanged for all 3072 diagnostic sketches and top8 almost unchanged. Reject head feasibility repair as the main explanation or method; no retrieval benchmark is claimed. The initial interior-point assumption failed and was corrected with a generic quadratic root solver; the failed attempt remains archived.",
+      "evidence_directory": "docs/results/head-geometry-v1",
+      "evidence_sha256": "e407710903b26b32b130fcb346720147955795102df345aba18fe14b7db3255c",
+      "retrieval_benchmark": false,
+      "sampled_sketches_per_split": 1024,
+      "public_concepts": 601,
+      "normal_repair": {
+        "derivation": "Keep the in-hyperplane direction fixed and solve the quadratic for all positive radii satisfying the theoretical LN sphere; choose the closest angular direction if feasible. Report directions without an intersection. This is a feasibility construction, not a nearest-angle theorem or language-semantic inversion.",
+        "affine_origin_squared_radius": 513.4527674707309,
+        "ln_squared_radius": 512,
+        "correction": "The initial diagnostic incorrectly assumed the affine-plane origin lay inside the ellipsoid. That assertion failed; both roots and no-intersection cases are now handled and the failed run is retained.",
+        "results": {
+          "text_source": {
+            "feasible_fraction": 1.0,
+            "two_positive_roots": 1.0,
+            "cosine_displacement": {
+              "count": 601,
+              "mean": 3.6206940570138215e-17,
+              "max": 3.3306690738754696e-16,
+              "min": -4.440892098500626e-16
+            }
+          },
+          "text_target": {
+            "feasible_fraction": 1.0,
+            "two_positive_roots": 1.0,
+            "cosine_displacement": {
+              "count": 601,
+              "mean": 3.99015263426013e-17,
+              "max": 3.3306690738754696e-16,
+              "min": -4.440892098500626e-16
+            }
+          },
+          "sketchy_1": {
+            "feasible_fraction": 1.0,
+            "two_positive_roots": 1.0,
+            "cosine_displacement": {
+              "count": 1024,
+              "mean": 3.568700835894739e-05,
+              "max": 6.702575012618173e-05,
+              "min": 7.534586164315016e-06
+            },
+            "top1_unchanged": 1.0,
+            "top8_set_overlap": 1.0,
+            "posterior_max_change": 5.071777503073971e-05
+          },
+          "sketchy_2": {
+            "feasible_fraction": 1.0,
+            "two_positive_roots": 1.0,
+            "cosine_displacement": {
+              "count": 1024,
+              "mean": 3.675317290617163e-05,
+              "max": 6.650991761569802e-05,
+              "min": 7.534586164315016e-06
+            },
+            "top1_unchanged": 1.0,
+            "top8_set_overlap": 0.9998779296875,
+            "posterior_max_change": 5.852699366770686e-05
+          },
+          "tuberlin": {
+            "feasible_fraction": 1.0,
+            "two_positive_roots": 1.0,
+            "cosine_displacement": {
+              "count": 1024,
+              "mean": 2.4351488345858473e-05,
+              "max": 6.26194555554127e-05,
+              "min": 1.9826648681720016e-06
+            },
+            "top1_unchanged": 1.0,
+            "top8_set_overlap": 0.9998779296875,
+            "posterior_max_change": 4.8358765765144085e-05
+          }
+        },
+        "labels_used": false,
+        "training": false,
+        "gradients": false,
+        "retrieval_rule": false
+      }
+    },
+    {
+      "id": "conditional-gallery-memory-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Keep the native posterior text query fixed. Use sketch attention queries to read candidate photo patches while retaining the photo residual, self value, self mass and nonlinear tail. Include native RGB and fixed white-image routing controls.",
+      "finding": "Reject as a main method: sampled AP changes by -0.326, -0.157 and +0.120 points relative to native posterior on Sketchy-Ext-1, Sketchy-Ext-2 and TU-Berlin-Ext. The fixed white-image routing control beats sketch routing on two splits. Query-specific routing has no consistent demonstrated benefit.",
+      "evidence_directory": "docs/results/conditional-gallery-memory-v1",
+      "evidence_sha256": "1fae146888848e3a6dce8005dc94297c8d66314951f85f236c99e1da6815a29f",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_routed_gallery",
+              "mAP": 0.6542589068412781,
+              "precision": 0.6942480802536011,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.003258395940065384,
+              "paired_query_se": 0.000459465867606923,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9671857357025146,
+                  "delta": -0.004385758191347122
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.6922755837440491,
+                  "delta": 0.002035964047536254
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.11734160035848618,
+                  "delta": -0.00021666988322976977
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.47273391485214233,
+                  "delta": -0.006703943479806185
+                }
+              }
+            },
+            {
+              "condition": "blank_routed_gallery",
+              "mAP": 0.6554025411605835,
+              "precision": 0.693300724029541,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.002114740666002035,
+              "paired_query_se": 0.00045220463653095067,
+              "groups": {
+                "covered_top1": {
+                  "count": 400,
+                  "mAP": 0.9683486819267273,
+                  "delta": -0.0032228240743279457
+                },
+                "covered_ranks2_8": {
+                  "count": 187,
+                  "mAP": 0.6916791200637817,
+                  "delta": 0.0014393938472494483
+                },
+                "covered_missing_top8": {
+                  "count": 149,
+                  "mAP": 0.11665364354848862,
+                  "delta": -0.000904618704225868
+                },
+                "uncovered": {
+                  "count": 288,
+                  "mAP": 0.47592830657958984,
+                  "delta": -0.003509524744004011
+                }
+              }
+            }
+          ],
+          "errors": {
+            "self_memory": 2.980232238769531e-07,
+            "photo_native_routing": 1.1920928955078125e-07,
+            "photo_cache": 3.6228448152542114e-06,
+            "chunk": 4.470348358154297e-08
+          },
+          "official_metric_adapter_exact": true
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6716508269309998,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_routed_gallery",
+              "mAP": 0.6700844764709473,
+              "precision": 0.6528173685073853,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.0015663155354559422,
+              "paired_query_se": 0.0006670942530035973,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9819787740707397,
+                  "delta": 0.0005991027574054897
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.7416365146636963,
+                  "delta": 0.0003320329124107957
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.2247391939163208,
+                  "delta": 0.0028023365885019302
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5772557258605957,
+                  "delta": -0.00683297635987401
+                }
+              }
+            },
+            {
+              "condition": "blank_routed_gallery",
+              "mAP": 0.668968141078949,
+              "precision": 0.6532617211341858,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.002682602033019066,
+              "paired_query_se": 0.0007583097321912646,
+              "groups": {
+                "covered_top1": {
+                  "count": 289,
+                  "mAP": 0.9815517663955688,
+                  "delta": 0.00017210248915944248
+                },
+                "covered_ranks2_8": {
+                  "count": 227,
+                  "mAP": 0.7377989888191223,
+                  "delta": -0.003505405969917774
+                },
+                "covered_missing_top8": {
+                  "count": 168,
+                  "mAP": 0.22334398329257965,
+                  "delta": 0.0014071316691115499
+                },
+                "uncovered": {
+                  "count": 340,
+                  "mAP": 0.5775082111358643,
+                  "delta": -0.006580567453056574
+                }
+              }
+            }
+          ],
+          "errors": {
+            "self_memory": 3.203749656677246e-07,
+            "photo_native_routing": 1.1920928955078125e-07,
+            "photo_cache": 4.039611667394638e-06,
+            "chunk": 1.862645149230957e-08
+          },
+          "official_metric_adapter_exact": true
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681674718856812,
+              "precision": 0.7146289348602295,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0
+            },
+            {
+              "condition": "sketch_routed_gallery",
+              "mAP": 0.6693721413612366,
+              "precision": 0.7186816930770874,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0012047389755025506,
+              "paired_query_se": 0.0007093495805747807,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8954645395278931,
+                  "delta": -0.003065161406993866
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5410264730453491,
+                  "delta": 0.017454763874411583
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15383325517177582,
+                  "delta": 0.007149164564907551
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6591748595237732,
+                  "delta": -0.0007607134757563472
+                }
+              }
+            },
+            {
+              "condition": "blank_routed_gallery",
+              "mAP": 0.6716554164886475,
+              "precision": 0.72035151720047,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.003488027025014162,
+              "paired_query_se": 0.0007999991066753864,
+              "groups": {
+                "covered_top1": {
+                  "count": 340,
+                  "mAP": 0.8968655467033386,
+                  "delta": -0.0016640517860651016
+                },
+                "covered_ranks2_8": {
+                  "count": 104,
+                  "mAP": 0.5377562642097473,
+                  "delta": 0.014184528961777687
+                },
+                "covered_missing_top8": {
+                  "count": 114,
+                  "mAP": 0.15417590737342834,
+                  "delta": 0.007491831202059984
+                },
+                "uncovered": {
+                  "count": 466,
+                  "mAP": 0.6638158559799194,
+                  "delta": 0.003880381351336837
+                }
+              }
+            }
+          ],
+          "errors": {
+            "self_memory": 3.129243850708008e-07,
+            "photo_native_routing": 1.1920928955078125e-07,
+            "photo_cache": 3.1813979148864746e-06,
+            "chunk": 3.725290298461914e-09
+          },
+          "official_metric_adapter_exact": true
         }
       ]
     }
