@@ -12,11 +12,13 @@ def profile(tokens):
     ratio=energy/(dc+energy).clamp_min(1e-30)
     grid=x.reshape(len(x),7,7,-1)
     power=torch.fft.fft2(grid,dim=(1,2),norm='ortho').abs().square().sum(-1)
-    total=power.sum((1,2));non_dc=total-power[:,0,0]
+    total=power.sum((1,2));ac_power=power.clone();ac_power[:,0,0]=0
+    non_dc=ac_power.sum((1,2))
     error=float((ratio-non_dc/total.clamp_min(1e-30)).abs().max());assert error<1e-10
     frequency=torch.fft.fftfreq(7,device=x.device,dtype=torch.float64)
     radius=frequency[:,None].square()+frequency[None,:].square()
-    centroid=(power*radius).sum((1,2))/non_dc.clamp_min(1e-30)
+    resolved=non_dc>64*torch.finfo(torch.float64).eps*total
+    centroid=torch.where(resolved,(ac_power*radius).sum((1,2))/non_dc.clamp_min(1e-30),0.)
     neighbor=((grid[:,1:]-grid[:,:-1]).square().mean((1,2,3))+(grid[:,:,1:]-grid[:,:,:-1]).square().mean((1,2,3)))/2
     unit=normalize(x,dim=-1)
     similarity=(unit.sum(1).square().sum(-1)-unit.square().sum((1,2)))/(49*48)

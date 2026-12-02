@@ -28,7 +28,10 @@ def main(split,role):
     expected=json.loads((B/'config.json').read_text())['clip_parameter_sha256'];assert digest(model)==expected
     reader=SpectrumReader(model);saved={};error=0.
     constant=torch.ones(50,2,768,device='cuda',dtype=torch.float64)
-    assert profile(constant)[0][:,1:3].abs().max()==0
+    constant_profile=profile(constant)[0]
+    constant_error=float(constant_profile[:,1:3].abs().max())
+    assert constant_error<64*torch.finfo(torch.float64).eps
+    assert constant_profile[:,3].abs().max()==0
     patterned=torch.sin(torch.arange(50*2*768,device='cuda',dtype=torch.float64)).reshape(50,2,768)
     a=profile(patterned)[0];b=profile(patterned+10)[0]
     assert float((a[:,1]-b[:,1]).abs().max())<1e-12
