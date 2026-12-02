@@ -1,0 +1,18 @@
+{
+  "previous_goal_turn_classification": "progress: verified and archived layout mediation and content-free readout; new text-head analysis now isolates an untested score term",
+  "question": "Does the final text LayerNorm offset become a harmful concept preference through per-concept normalization?",
+  "derivation": "For y_c=a_c+b, t_c=y_c/r_c and unit q, q.t_c=q.a_c/r_c+(q.b)/r_c. Shared-norm scoring makes q.b a query-constant term; per-concept norms do not. No claim that b is harmful follows from this identity.",
+  "prior_art": [
+    {
+      "title": "Vision-Language Model Fine-Tuning via Simple Parameter-Efficient Modification",
+      "url": "https://aclanthology.org/2024.emnlp-main.797.pdf",
+      "read": ["3.2 selected bias and LayerNorm parameters", "4.4 Table5 bias tuning strategies", "4.5 discussion and limitations"],
+      "finding": "Bias and normalization interventions have different effects; unrestricted bias tuning can degrade new-class generalization. CLIPFit trains selected text FFN biases and visual LayerNorm with labeled few-shot data and regularization.",
+      "transfer_limit": "Not training-free and not evidence that the final text-head offset is harmful. No tuned parameters, losses or external modules are imported; the diagnostic is derived directly from the frozen score formula."
+    }
+  ],
+  "overlap": ["head-geometry-v1 tested an affine-plane feasibility condition; it did not remove the text offset or isolate its normalized score contribution", "text-response-inversion-v1 centered the public text bank and inverted responses, a different operation", "strict-text-balance used cross-prompt density correction, a different operation", "last-block-causal-v1 tested the visual output bias, not the text output bias"],
+  "inference_scope": "Only source concept scores change; original target bank, text transport and RGB embeddings stay fixed",
+  "novelty": "Unproven; an exact mechanism diagnostic, not a novelty claim for generic bias subtraction",
+  "goal_complete": false
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Text head affine offset versus norm-induced concept preference",
+  "kind": "diagnostic_factorial",
+  "hypothesis": "For raw text output y_c=a_c+b, the shared final-LayerNorm offset b contributes q.b/||y_c|| to normalized concept scores. Unequal norms can therefore turn a shared offset into a concept-specific preference. Its algebraic existence does not establish that it harms SBIR.",
+  "assets": "Original601 source prompts and exact checkpoint-derived head quantities archived by head-geometry-v1. No new language or visual data, no fitted statistics.",
+  "conditions": {
+    "native": "q.t_c where t_c is the original normalized source vector",
+    "remove_bias_keep_norm": "q.(t_c-b/r_c), r_c=norm of original unnormalized source output; isolate the additive score term while holding denominator fixed",
+    "remove_bias_renormalize": "q.normalize(t_c-b/r_c); complete removal of the original final head offset followed by unit normalization",
+    "shared_norm": "q.(r_c*t_c/mean_public(r)); retain raw norm variation under a single public-bank scale; removing b then changes only a query-constant offset and must preserve rankings/posteriors"
+  },
+  "fixed_query_construction": "Each condition chooses top8 among601 and uses the unchanged scale100, mass8, original photo-text output geometry and original sketch transport. Final comparison is cosine against unchanged RGB features.",
+  "controls": ["Archived source raw features agree with original bank", "exact additive score reconstruction", "shared-norm bias removal leaves softmax invariant", "native reference query replay", "hashes of checkpoint-derived evidence and baseline assets", "official KD-SBIR evaluator"],
+  "diagnostics": "On covered queries only, decompose true versus strongest-incorrect native concept margin into offset and remainder. Report top1/top8, corrected and broken names, concept utility associations and official retrieval for all fixed conditions. Names enter only after outputs are fixed.",
+  "sample": "Same1024 query sketches per split with complete gallery. This is not a full-query benchmark.",
+  "novelty": "Unproven. This isolates a specific architectural offset-norm interaction; generic centering, calibration and bias removal are existing ideas. The preceding head-geometry feasibility repair did not test this score contribution.",
+  "promotion_gate": "Require consistent performance improvement and supportive margin evidence. Otherwise reject this head mechanism without selecting a new correction coefficient from unseen scores.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "labels_input_to_method": false,
+  "gallery_population_statistics": false,
+  "parameters_selected_on_unseen": false
+}
