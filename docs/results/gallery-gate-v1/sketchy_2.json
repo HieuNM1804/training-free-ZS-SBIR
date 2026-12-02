@@ -1,0 +1,59 @@
+{
+  "split": "sketchy_2",
+  "queries": 1024,
+  "gallery": 12552,
+  "full_benchmark": false,
+  "inductive": true,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native_posterior",
+      "mAP": 0.6716510653495789,
+      "precision": 0.6567138433456421,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.0
+    },
+    {
+      "condition": "sketch_gate_gallery",
+      "mAP": 0.666019082069397,
+      "precision": 0.6465429663658142,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.005632000509649515,
+      "paired_se": 0.002189040882512927
+    },
+    {
+      "condition": "white_gate_gallery",
+      "mAP": 0.6740669012069702,
+      "precision": 0.6559033393859863,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.0024158258456736803,
+      "paired_se": 0.003106392454355955
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "errors": {
+    "cache": 4.039611667394638e-06,
+    "own_gate": 7.450580596923828e-08,
+    "chunk": 1.4901161193847656e-08,
+    "order": 0.0
+  },
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "official_metric_adapter_exact": true,
+  "seconds": 83.44166207313538
+}
