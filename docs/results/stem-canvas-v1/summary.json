@@ -1,0 +1,202 @@
+{
+  "id": "stem-canvas-v1",
+  "evaluation_scope": "diagnostic",
+  "description": "Fixed white canvas subtraction before or after the first visual LayerNorm with all patch positions retained.",
+  "finding": "Both unconditional white reference interventions sharply reduce retrieval on all splits. Native prefix-suffix replay is exact and CLS is preserved. Reject the assumption that direct stem canvas removal preserves recognition; magnitude observations alone do not establish a useful nuisance correction.",
+  "evidence_directory": "docs/results/stem-canvas-v1",
+  "evidence_sha256": "3f3631d92756adfc2cf845c16e7a67e828a5c2f01d31b9a018c9d19843e62c6d",
+  "results_by_split": [
+    {
+      "split": "sketchy_1",
+      "queries": 1024,
+      "gallery": 17100,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6575173139572144,
+          "precision": 0.6942773461341858,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.54347825050354,
+          "top8_covered": 0.7975543737411499
+        },
+        {
+          "condition": "before_ln",
+          "mAP": 0.2730408310890198,
+          "precision": 0.2669726610183716,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.38447657227516174,
+          "paired_se": 0.013368477113544941,
+          "top1_covered": 0.1616847813129425,
+          "top8_covered": 0.35597825050354004
+        },
+        {
+          "condition": "after_ln",
+          "mAP": 0.05545169115066528,
+          "precision": 0.039824217557907104,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.6020656824111938,
+          "paired_se": 0.012202667072415352,
+          "top1_covered": 0.0,
+          "top8_covered": 0.0
+        }
+      ],
+      "errors": {
+        "native_replay": 0.0,
+        "cls_preserved": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 14179,
+          "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+        },
+        "photo": {
+          "count": 17100,
+          "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 31.365020513534546
+    },
+    {
+      "split": "sketchy_2",
+      "queries": 1024,
+      "gallery": 12552,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6716510653495789,
+          "precision": 0.6567138433456421,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.4225146174430847,
+          "top8_covered": 0.7543859481811523
+        },
+        {
+          "condition": "before_ln",
+          "mAP": 0.24645152688026428,
+          "precision": 0.23596680164337158,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.4251995384693146,
+          "paired_se": 0.01415182650089264,
+          "top1_covered": 0.033625729382038116,
+          "top8_covered": 0.26608186960220337
+        },
+        {
+          "condition": "after_ln",
+          "mAP": 0.06418462097644806,
+          "precision": 0.048662107437849045,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.607466459274292,
+          "paired_se": 0.013567525893449783,
+          "top1_covered": 0.0,
+          "top8_covered": 0.0
+        }
+      ],
+      "errors": {
+        "native_replay": 0.0,
+        "cls_preserved": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 12694,
+          "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+        },
+        "photo": {
+          "count": 12552,
+          "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 24.962348222732544
+    },
+    {
+      "split": "tuberlin",
+      "queries": 1024,
+      "gallery": 27262,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6681676506996155,
+          "precision": 0.7146191596984863,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.6093189716339111,
+          "top8_covered": 0.7956989407539368
+        },
+        {
+          "condition": "before_ln",
+          "mAP": 0.25986939668655396,
+          "precision": 0.2623242139816284,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.4082982838153839,
+          "paired_se": 0.012550290673971176,
+          "top1_covered": 0.17741934955120087,
+          "top8_covered": 0.35304659605026245
+        },
+        {
+          "condition": "after_ln",
+          "mAP": 0.04447394236922264,
+          "precision": 0.034912109375,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.6236937046051025,
+          "paired_se": 0.010892952792346478,
+          "top1_covered": 0.0,
+          "top8_covered": 0.0
+        }
+      ],
+      "errors": {
+        "native_replay": 0.0,
+        "cls_preserved": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 2130,
+          "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+        },
+        "photo": {
+          "count": 27262,
+          "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 34.99270844459534
+    }
+  ]
+}

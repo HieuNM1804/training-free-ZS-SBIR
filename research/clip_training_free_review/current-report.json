@@ -242,10 +242,11 @@
       "text-route-v1",
       "public-text-pca-v1",
       "caption-counterfactual-v1",
-      "lexical-utility-v1"
+      "lexical-utility-v1",
+      "stem-canvas-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "lexical-utility-v1",
+    "latest_diagnostic": "stem-canvas-v1",
     "next": "Investigate whether independent text evidence can identify the correct concept when native top1 is wrong; global offsets, direct donor gates and hard caption filtering remain rejected."
   },
   "published_sota_reproduction": null,
@@ -441,1164 +442,204 @@
     "decision": "Small descriptive improvement on all splits; not approximately10points and no established novelty. Configuration chosen after diagnostics, so this is not an untouched-test claim."
   },
   "latest_diagnostic_result": {
-    "id": "lexical-utility-v1",
+    "id": "stem-canvas-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Public word retrieval utility separates exact-name mismatch from functional retrieval failure.",
-    "finding": "Among covered-name mismatches only1/336,43/395,8/218 selected top1 words reach the exact-name word AP. Mean word utility deficits are0.711/0.600/0.707. Useful aliases exist but cannot explain most covered errors. All word-class scores are label-dependent diagnostics, not inference inputs.",
-    "evidence_directory": "docs/results/lexical-utility-v1",
-    "evidence_sha256": "9dd2e110239d1eb6c5df07696b7df1d20ad0b8c1e141fd2ae50ac561d6e67e83",
+    "description": "Fixed white canvas subtraction before or after the first visual LayerNorm with all patch positions retained.",
+    "finding": "Both unconditional white reference interventions sharply reduce retrieval on all splits. Native prefix-suffix replay is exact and CLS is preserved. Reject the assumption that direct stem canvas removal preserves recognition; magnitude observations alone do not establish a useful nuisance correction.",
+    "evidence_directory": "docs/results/stem-canvas-v1",
+    "evidence_sha256": "3f3631d92756adfc2cf845c16e7a67e828a5c2f01d31b9a018c9d19843e62c6d",
     "results_by_split": [
       {
         "split": "sketchy_1",
-        "diagnostic_only": true,
-        "inference_eligible": false,
-        "full_benchmark": false,
         "queries": 1024,
-        "classes": 25,
-        "vocabulary": 601,
-        "groups": {
-          "exact_top1": {
-            "count": 400,
-            "native_mAP": 0.9715715050697327,
-            "top1_word_mAP": 0.9802247881889343,
-            "top8_weighted_word_AP": 0.8064176610236337,
-            "class_best_word_oracle_AP": 0.9812382459640503,
-            "exact_name_word_mAP": 0.9802247881889343
-          },
-          "covered_mismatch": {
-            "count": 336,
-            "native_mAP": 0.43628284335136414,
-            "top1_word_mAP": 0.2703509032726288,
-            "top8_weighted_word_AP": 0.29185487284512396,
-            "class_best_word_oracle_AP": 0.982500433921814,
-            "exact_name_word_mAP": 0.9810743927955627
-          },
-          "uncovered": {
-            "count": 288,
-            "native_mAP": 0.4794379472732544,
-            "top1_word_mAP": 0.3996167480945587,
-            "top8_weighted_word_AP": 0.36563756356507354,
-            "class_best_word_oracle_AP": 0.8538920879364014
-          }
-        },
-        "comparisons": {
-          "covered_mismatch_count": 336,
-          "mismatch_predicted_word_at_least_exact": 1,
-          "mismatch_mean_predicted_minus_exact": -0.7107235193252563
-        },
-        "common_pairs": [
+        "gallery": 17100,
+        "inductive": true,
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "results": [
           {
-            "class_name": "horse",
-            "word": "horse",
-            "count": 47,
-            "word_mAP": 0.9860349297523499,
-            "best_word": "horse",
-            "best_word_oracle_mAP": 0.9860349297523499
+            "condition": "native",
+            "mAP": 0.6575173139572144,
+            "precision": 0.6942773461341858,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "top1_covered": 0.54347825050354,
+            "top8_covered": 0.7975543737411499
           },
           {
-            "class_name": "teddy_bear",
-            "word": "teddy bear",
-            "count": 38,
-            "word_mAP": 0.9843214750289917,
-            "best_word": "teddy bear",
-            "best_word_oracle_mAP": 0.9843214750289917
+            "condition": "before_ln",
+            "mAP": 0.2730408310890198,
+            "precision": 0.2669726610183716,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.38447657227516174,
+            "paired_se": 0.013368477113544941,
+            "top1_covered": 0.1616847813129425,
+            "top8_covered": 0.35597825050354004
           },
           {
-            "class_name": "chicken",
-            "word": "chicken",
-            "count": 29,
-            "word_mAP": 0.9884347319602966,
-            "best_word": "chicken",
-            "best_word_oracle_mAP": 0.9884347319602966
-          },
-          {
-            "class_name": "wine_bottle",
-            "word": "bottle",
-            "count": 26,
-            "word_mAP": 0.9657065272331238,
-            "best_word": "wine",
-            "best_word_oracle_mAP": 0.9784425497055054
-          },
-          {
-            "class_name": "volcano",
-            "word": "ski",
-            "count": 26,
-            "word_mAP": 0.1848432421684265,
-            "best_word": "oven",
-            "best_word_oracle_mAP": 0.7009839415550232
-          },
-          {
-            "class_name": "snail",
-            "word": "snail",
-            "count": 24,
-            "word_mAP": 0.981160581111908,
-            "best_word": "snail",
-            "best_word_oracle_mAP": 0.981160581111908
-          },
-          {
-            "class_name": "parrot",
-            "word": "parrot",
-            "count": 24,
-            "word_mAP": 0.984368085861206,
-            "best_word": "parrot",
-            "best_word_oracle_mAP": 0.984368085861206
-          },
-          {
-            "class_name": "pineapple",
-            "word": "pineapple",
-            "count": 22,
-            "word_mAP": 0.9742018580436707,
-            "best_word": "pineapple",
-            "best_word_oracle_mAP": 0.9742018580436707
-          },
-          {
-            "class_name": "harp",
-            "word": "harp",
-            "count": 22,
-            "word_mAP": 0.9649853706359863,
-            "best_word": "harp",
-            "best_word_oracle_mAP": 0.9649853706359863
-          },
-          {
-            "class_name": "airplane",
-            "word": "fixed-wing aircraft",
-            "count": 22,
-            "word_mAP": 0.9966340065002441,
-            "best_word": "aircraft",
-            "best_word_oracle_mAP": 0.9994266033172607
-          },
-          {
-            "class_name": "rifle",
-            "word": "rifle",
-            "count": 22,
-            "word_mAP": 0.951082170009613,
-            "best_word": "shotgun",
-            "best_word_oracle_mAP": 0.9695096015930176
-          },
-          {
-            "class_name": "swan",
-            "word": "swan",
-            "count": 21,
-            "word_mAP": 0.9860983490943909,
-            "best_word": "swan",
-            "best_word_oracle_mAP": 0.9860983490943909
-          },
-          {
-            "class_name": "umbrella",
-            "word": "umbrella",
-            "count": 21,
-            "word_mAP": 0.9270586371421814,
-            "best_word": "umbrella",
-            "best_word_oracle_mAP": 0.9270586371421814
-          },
-          {
-            "class_name": "tank",
-            "word": "tank",
-            "count": 20,
-            "word_mAP": 0.9967806339263916,
-            "best_word": "tank",
-            "best_word_oracle_mAP": 0.9967806339263916
-          },
-          {
-            "class_name": "camel",
-            "word": "camel",
-            "count": 20,
-            "word_mAP": 0.9937804937362671,
-            "best_word": "camel",
-            "best_word_oracle_mAP": 0.9937804937362671
-          },
-          {
-            "class_name": "deer",
-            "word": "deer",
-            "count": 19,
-            "word_mAP": 0.9921477437019348,
-            "best_word": "deer",
-            "best_word_oracle_mAP": 0.9921477437019348
-          },
-          {
-            "class_name": "cup",
-            "word": "mug",
-            "count": 19,
-            "word_mAP": 0.9531189799308777,
-            "best_word": "coffee cup",
-            "best_word_oracle_mAP": 0.9627742171287537
-          },
-          {
-            "class_name": "squirrel",
-            "word": "squirrel",
-            "count": 18,
-            "word_mAP": 0.989043653011322,
-            "best_word": "squirrel",
-            "best_word_oracle_mAP": 0.989043653011322
-          },
-          {
-            "class_name": "butterfly",
-            "word": "butterfly",
-            "count": 17,
-            "word_mAP": 0.9996674656867981,
-            "best_word": "butterfly",
-            "best_word_oracle_mAP": 0.9996674656867981
-          },
-          {
-            "class_name": "windmill",
-            "word": "bow and arrow",
-            "count": 16,
-            "word_mAP": 0.08163081109523773,
-            "best_word": "tower",
-            "best_word_oracle_mAP": 0.6325898766517639
-          },
-          {
-            "class_name": "scissors",
-            "word": "scissors",
-            "count": 16,
-            "word_mAP": 0.9728628993034363,
-            "best_word": "scissors",
-            "best_word_oracle_mAP": 0.9728628993034363
-          },
-          {
-            "class_name": "wheelchair",
-            "word": "wheelchair",
-            "count": 15,
-            "word_mAP": 0.9907573461532593,
-            "best_word": "wheelchair",
-            "best_word_oracle_mAP": 0.9907573461532593
-          },
-          {
-            "class_name": "swan",
-            "word": "goose",
-            "count": 12,
-            "word_mAP": 0.9649311304092407,
-            "best_word": "swan",
-            "best_word_oracle_mAP": 0.9860983490943909
-          },
-          {
-            "class_name": "cup",
-            "word": "coffee cup",
-            "count": 11,
-            "word_mAP": 0.9627742171287537,
-            "best_word": "coffee cup",
-            "best_word_oracle_mAP": 0.9627742171287537
-          },
-          {
-            "class_name": "deer",
-            "word": "antelope",
-            "count": 10,
-            "word_mAP": 0.9397700428962708,
-            "best_word": "deer",
-            "best_word_oracle_mAP": 0.9921477437019348
-          },
-          {
-            "class_name": "tree",
-            "word": "palm tree",
-            "count": 9,
-            "word_mAP": 0.4148190915584564,
-            "best_word": "tree",
-            "best_word_oracle_mAP": 0.9712424874305725
-          },
-          {
-            "class_name": "squirrel",
-            "word": "cat",
-            "count": 8,
-            "word_mAP": 0.12644919753074646,
-            "best_word": "squirrel",
-            "best_word_oracle_mAP": 0.989043653011322
-          },
-          {
-            "class_name": "rifle",
-            "word": "handgun",
-            "count": 7,
-            "word_mAP": 0.9416999816894531,
-            "best_word": "shotgun",
-            "best_word_oracle_mAP": 0.9695096015930176
-          },
-          {
-            "class_name": "rifle",
-            "word": "bow and arrow",
-            "count": 7,
-            "word_mAP": 0.19346509873867035,
-            "best_word": "shotgun",
-            "best_word_oracle_mAP": 0.9695096015930176
-          },
-          {
-            "class_name": "volcano",
-            "word": "scale",
-            "count": 6,
-            "word_mAP": 0.09674305468797684,
-            "best_word": "oven",
-            "best_word_oracle_mAP": 0.7009839415550232
-          },
-          {
-            "class_name": "pineapple",
-            "word": "garden asparagus",
-            "count": 6,
-            "word_mAP": 0.12677349150180817,
-            "best_word": "pineapple",
-            "best_word_oracle_mAP": 0.9742018580436707
-          },
-          {
-            "class_name": "ray",
-            "word": "computer mouse",
-            "count": 6,
-            "word_mAP": 0.07021388411521912,
-            "best_word": "rays and skates",
-            "best_word_oracle_mAP": 0.9268593192100525
-          },
-          {
-            "class_name": "harp",
-            "word": "spatula",
-            "count": 5,
-            "word_mAP": 0.02974102832376957,
-            "best_word": "harp",
-            "best_word_oracle_mAP": 0.9649853706359863
-          },
-          {
-            "class_name": "wheelchair",
-            "word": "stationary bicycle",
-            "count": 5,
-            "word_mAP": 0.7176864147186279,
-            "best_word": "wheelchair",
-            "best_word_oracle_mAP": 0.9907573461532593
-          },
-          {
-            "class_name": "wine_bottle",
-            "word": "wine",
-            "count": 5,
-            "word_mAP": 0.9784425497055054,
-            "best_word": "wine",
-            "best_word_oracle_mAP": 0.9784425497055054
-          },
-          {
-            "class_name": "camel",
-            "word": "dog",
-            "count": 5,
-            "word_mAP": 0.07025426626205444,
-            "best_word": "camel",
-            "best_word_oracle_mAP": 0.9937804937362671
-          },
-          {
-            "class_name": "tree",
-            "word": "tree",
-            "count": 5,
-            "word_mAP": 0.9712424874305725,
-            "best_word": "tree",
-            "best_word_oracle_mAP": 0.9712424874305725
-          },
-          {
-            "class_name": "bell",
-            "word": "punching bag",
-            "count": 5,
-            "word_mAP": 0.35789376497268677,
-            "best_word": "chime",
-            "best_word_oracle_mAP": 0.7345756888389587
-          },
-          {
-            "class_name": "parrot",
-            "word": "penguin",
-            "count": 4,
-            "word_mAP": 0.07564503699541092,
-            "best_word": "parrot",
-            "best_word_oracle_mAP": 0.984368085861206
-          },
-          {
-            "class_name": "squirrel",
-            "word": "alpaca",
-            "count": 4,
-            "word_mAP": 0.03808965906500816,
-            "best_word": "squirrel",
-            "best_word_oracle_mAP": 0.989043653011322
+            "condition": "after_ln",
+            "mAP": 0.05545169115066528,
+            "precision": 0.039824217557907104,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.6020656824111938,
+            "paired_se": 0.012202667072415352,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           }
         ],
-        "metadata": {
-          "protocol": {
-            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-          },
-          "coverage": {
-            "sketch": {
-              "count": 14179,
-              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
-            },
-            "photo": {
-              "count": 17100,
-              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
-            }
-          },
-          "elapsed_seconds": 34.47338938713074,
-          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
-          "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-          "metric_adapter_exact": true,
-          "map_k": 0,
-          "p_k": 100
+        "errors": {
+          "native_replay": 0.0,
+          "cls_preserved": 0.0
         },
-        "limitation": "These word vectors omit query-dependent transport. Word AP and oracle comparisons diagnose string mismatch and output geometry; they are not new query retrieval metrics or language-ground-truth annotations."
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "native_cache_exact": true,
+        "coverage": {
+          "sketch": {
+            "count": 14179,
+            "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+          },
+          "photo": {
+            "count": 17100,
+            "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "seconds": 31.365020513534546
       },
       {
         "split": "sketchy_2",
-        "diagnostic_only": true,
-        "inference_eligible": false,
-        "full_benchmark": false,
         "queries": 1024,
-        "classes": 21,
-        "vocabulary": 601,
-        "groups": {
-          "exact_top1": {
-            "count": 289,
-            "native_mAP": 0.9813796281814575,
-            "top1_word_mAP": 0.9964509606361389,
-            "top8_weighted_word_AP": 0.8218838269406741,
-            "class_best_word_oracle_AP": 0.9997617602348328,
-            "exact_name_word_mAP": 0.9964509606361389
-          },
-          "covered_mismatch": {
-            "count": 395,
-            "native_mAP": 0.5204089283943176,
-            "top1_word_mAP": 0.3934057056903839,
-            "top8_weighted_word_AP": 0.4021208066661667,
-            "class_best_word_oracle_AP": 0.9996564984321594,
-            "exact_name_word_mAP": 0.9938560128211975
-          },
-          "uncovered": {
-            "count": 340,
-            "native_mAP": 0.5840887427330017,
-            "top1_word_mAP": 0.5309705138206482,
-            "top8_weighted_word_AP": 0.472717397963569,
-            "class_best_word_oracle_AP": 0.983403742313385
-          }
-        },
-        "comparisons": {
-          "covered_mismatch_count": 395,
-          "mismatch_predicted_word_at_least_exact": 43,
-          "mismatch_mean_predicted_minus_exact": -0.600450336933136
-        },
-        "common_pairs": [
+        "gallery": 12552,
+        "inductive": true,
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "results": [
           {
-            "class_name": "cow",
-            "word": "cattle",
-            "count": 42,
-            "word_mAP": 0.9998731017112732,
-            "best_word": "cattle",
-            "best_word_oracle_mAP": 0.9998731017112732
+            "condition": "native",
+            "mAP": 0.6716510653495789,
+            "precision": 0.6567138433456421,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "top1_covered": 0.4225146174430847,
+            "top8_covered": 0.7543859481811523
           },
           {
-            "class_name": "pear",
-            "word": "pear",
-            "count": 37,
-            "word_mAP": 1.0,
-            "best_word": "fruit",
-            "best_word_oracle_mAP": 1.0
+            "condition": "before_ln",
+            "mAP": 0.24645152688026428,
+            "precision": 0.23596680164337158,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.4251995384693146,
+            "paired_se": 0.01415182650089264,
+            "top1_covered": 0.033625729382038116,
+            "top8_covered": 0.26608186960220337
           },
           {
-            "class_name": "helicopter",
-            "word": "helicopter",
-            "count": 36,
-            "word_mAP": 1.0,
-            "best_word": "helicopter",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "rhinoceros",
-            "word": "rhinoceros",
-            "count": 35,
-            "word_mAP": 1.0,
-            "best_word": "insect",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "cabin",
-            "word": "house",
-            "count": 27,
-            "word_mAP": 0.9241758584976196,
-            "best_word": "tree house",
-            "best_word_oracle_mAP": 0.9914008975028992
-          },
-          {
-            "class_name": "dolphin",
-            "word": "dolphin",
-            "count": 27,
-            "word_mAP": 1.0,
-            "best_word": "coffee cup",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "window",
-            "word": "window",
-            "count": 26,
-            "word_mAP": 0.9991855621337891,
-            "best_word": "window",
-            "best_word_oracle_mAP": 0.9991855621337891
-          },
-          {
-            "class_name": "skyscraper",
-            "word": "skyscraper",
-            "count": 22,
-            "word_mAP": 1.0,
-            "best_word": "skyscraper",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "windmill",
-            "word": "bow and arrow",
-            "count": 20,
-            "word_mAP": 0.03298028185963631,
-            "best_word": "wheel",
-            "best_word_oracle_mAP": 0.8801169395446777
-          },
-          {
-            "class_name": "wheelchair",
-            "word": "wheelchair",
-            "count": 20,
-            "word_mAP": 1.0,
-            "best_word": "crutch",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "door",
-            "word": "door",
-            "count": 19,
-            "word_mAP": 0.9514426589012146,
-            "best_word": "deer",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "mouse",
-            "word": "computer mouse",
-            "count": 17,
-            "word_mAP": 1.0,
-            "best_word": "bookcase",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "scissors",
-            "word": "scissors",
-            "count": 17,
-            "word_mAP": 1.0,
-            "best_word": "scissors",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "seagull",
-            "word": "goose",
-            "count": 16,
-            "word_mAP": 1.0,
-            "best_word": "fedora",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "giraffe",
-            "word": "giraffe",
-            "count": 16,
-            "word_mAP": 1.0,
-            "best_word": "giraffe",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "bat",
-            "word": "bat (animal)",
-            "count": 16,
-            "word_mAP": 1.0,
-            "best_word": "bat (animal)",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "songbird",
-            "word": "bird",
-            "count": 15,
-            "word_mAP": 1.0,
-            "best_word": "bird",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "mouse",
-            "word": "mouse",
-            "count": 15,
-            "word_mAP": 1.0,
-            "best_word": "bookcase",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "songbird",
-            "word": "canary",
-            "count": 15,
-            "word_mAP": 1.0,
-            "best_word": "bird",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "sword",
-            "word": "sword",
-            "count": 13,
-            "word_mAP": 0.9963321089744568,
-            "best_word": "sword",
-            "best_word_oracle_mAP": 0.9963321089744568
-          },
-          {
-            "class_name": "seagull",
-            "word": "duck",
-            "count": 12,
-            "word_mAP": 0.9713561534881592,
-            "best_word": "fedora",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "seagull",
-            "word": "bird",
-            "count": 11,
-            "word_mAP": 0.0,
-            "best_word": "fedora",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "tree",
-            "word": "palm tree",
-            "count": 11,
-            "word_mAP": 0.9960787296295166,
-            "best_word": "squid",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "saw",
-            "word": "kitchen knife",
-            "count": 10,
-            "word_mAP": 0.28479287028312683,
-            "best_word": "chainsaw",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "door",
-            "word": "light switch",
-            "count": 10,
-            "word_mAP": 0.6737935543060303,
-            "best_word": "deer",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "giraffe",
-            "word": "camel",
-            "count": 9,
-            "word_mAP": 0.617667555809021,
-            "best_word": "giraffe",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "raccoon",
-            "word": "cat",
-            "count": 9,
-            "word_mAP": 0.6425255537033081,
-            "best_word": "mobile phone",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "mouse",
-            "word": "hamster",
-            "count": 9,
-            "word_mAP": 1.0,
-            "best_word": "bookcase",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "sword",
-            "word": "bow and arrow",
-            "count": 9,
-            "word_mAP": 0.8261289000511169,
-            "best_word": "sword",
-            "best_word_oracle_mAP": 0.9963321089744568
-          },
-          {
-            "class_name": "saw",
-            "word": "hammer",
-            "count": 8,
-            "word_mAP": 0.6598438024520874,
-            "best_word": "chainsaw",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "skyscraper",
-            "word": "ladder",
-            "count": 7,
-            "word_mAP": 0.03496171161532402,
-            "best_word": "skyscraper",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "rhinoceros",
-            "word": "cattle",
-            "count": 7,
-            "word_mAP": 0.0051282052882015705,
-            "best_word": "insect",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "giraffe",
-            "word": "horse",
-            "count": 6,
-            "word_mAP": 0.17229656875133514,
-            "best_word": "giraffe",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "wheelchair",
-            "word": "stationary bicycle",
-            "count": 6,
-            "word_mAP": 0.8560162782669067,
-            "best_word": "crutch",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "skyscraper",
-            "word": "tower",
-            "count": 6,
-            "word_mAP": 0.9676032662391663,
-            "best_word": "skyscraper",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "sword",
-            "word": "dagger",
-            "count": 6,
-            "word_mAP": 0.9816569685935974,
-            "best_word": "sword",
-            "best_word_oracle_mAP": 0.9963321089744568
-          },
-          {
-            "class_name": "tree",
-            "word": "tree",
-            "count": 6,
-            "word_mAP": 0.994300901889801,
-            "best_word": "squid",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "raccoon",
-            "word": "pig",
-            "count": 6,
-            "word_mAP": 0.01409090869128704,
-            "best_word": "mobile phone",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "dolphin",
-            "word": "marine mammal",
-            "count": 6,
-            "word_mAP": 1.0,
-            "best_word": "coffee cup",
-            "best_word_oracle_mAP": 1.0
-          },
-          {
-            "class_name": "giraffe",
-            "word": "cattle",
-            "count": 5,
-            "word_mAP": 0.0,
-            "best_word": "giraffe",
-            "best_word_oracle_mAP": 1.0
+            "condition": "after_ln",
+            "mAP": 0.06418462097644806,
+            "precision": 0.048662107437849045,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.607466459274292,
+            "paired_se": 0.013567525893449783,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           }
         ],
-        "metadata": {
-          "protocol": {
-            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-          },
-          "coverage": {
-            "sketch": {
-              "count": 12694,
-              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
-            },
-            "photo": {
-              "count": 12552,
-              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
-            }
-          },
-          "elapsed_seconds": 11.628750562667847,
-          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
-          "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-          "metric_adapter_exact": true,
-          "map_k": 200,
-          "p_k": 200
+        "errors": {
+          "native_replay": 0.0,
+          "cls_preserved": 0.0
         },
-        "limitation": "These word vectors omit query-dependent transport. Word AP and oracle comparisons diagnose string mismatch and output geometry; they are not new query retrieval metrics or language-ground-truth annotations."
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "native_cache_exact": true,
+        "coverage": {
+          "sketch": {
+            "count": 12694,
+            "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+          },
+          "photo": {
+            "count": 12552,
+            "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "seconds": 24.962348222732544
       },
       {
         "split": "tuberlin",
-        "diagnostic_only": true,
-        "inference_eligible": false,
-        "full_benchmark": false,
         "queries": 1024,
-        "classes": 30,
-        "vocabulary": 601,
-        "groups": {
-          "exact_top1": {
-            "count": 340,
-            "native_mAP": 0.8985297679901123,
-            "top1_word_mAP": 0.9019083380699158,
-            "top8_weighted_word_AP": 0.7382147769463753,
-            "class_best_word_oracle_AP": 0.9138392806053162,
-            "exact_name_word_mAP": 0.9019083380699158
-          },
-          "covered_mismatch": {
-            "count": 218,
-            "native_mAP": 0.32648372650146484,
-            "top1_word_mAP": 0.19009631872177124,
-            "top8_weighted_word_AP": 0.22268947124823474,
-            "class_best_word_oracle_AP": 0.9155117869377136,
-            "exact_name_word_mAP": 0.8969410061836243
-          },
-          "uncovered": {
-            "count": 466,
-            "native_mAP": 0.6599382758140564,
-            "top1_word_mAP": 0.5955353379249573,
-            "top8_weighted_word_AP": 0.535922045946225,
-            "class_best_word_oracle_AP": 0.8925566673278809
-          }
-        },
-        "comparisons": {
-          "covered_mismatch_count": 218,
-          "mismatch_predicted_word_at_least_exact": 8,
-          "mismatch_mean_predicted_minus_exact": -0.7068446278572083
-        },
-        "common_pairs": [
+        "gallery": 27262,
+        "inductive": true,
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "results": [
           {
-            "class_name": "house",
-            "word": "house",
-            "count": 32,
-            "word_mAP": 0.9644129872322083,
-            "best_word": "house",
-            "best_word_oracle_mAP": 0.9644129872322083
+            "condition": "native",
+            "mAP": 0.6681676506996155,
+            "precision": 0.7146191596984863,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "top1_covered": 0.6093189716339111,
+            "top8_covered": 0.7956989407539368
           },
           {
-            "class_name": "eyeglasses",
-            "word": "glasses",
-            "count": 31,
-            "word_mAP": 0.8726231455802917,
-            "best_word": "glasses",
-            "best_word_oracle_mAP": 0.8726231455802917
+            "condition": "before_ln",
+            "mAP": 0.25986939668655396,
+            "precision": 0.2623242139816284,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.4082982838153839,
+            "paired_se": 0.012550290673971176,
+            "top1_covered": 0.17741934955120087,
+            "top8_covered": 0.35304659605026245
           },
           {
-            "class_name": "bus",
-            "word": "bus",
-            "count": 31,
-            "word_mAP": 0.9947214126586914,
-            "best_word": "bus",
-            "best_word_oracle_mAP": 0.9947214126586914
-          },
-          {
-            "class_name": "wineglass",
-            "word": "wine glass",
-            "count": 29,
-            "word_mAP": 0.9588111639022827,
-            "best_word": "wine glass",
-            "best_word_oracle_mAP": 0.9588111639022827
-          },
-          {
-            "class_name": "pear",
-            "word": "pear",
-            "count": 29,
-            "word_mAP": 0.9812304973602295,
-            "best_word": "fruit",
-            "best_word_oracle_mAP": 0.9898785948753357
-          },
-          {
-            "class_name": "sailboat",
-            "word": "boat",
-            "count": 28,
-            "word_mAP": 0.9921824336051941,
-            "best_word": "boat",
-            "best_word_oracle_mAP": 0.9921824336051941
-          },
-          {
-            "class_name": "skull",
-            "word": "skull",
-            "count": 26,
-            "word_mAP": 0.9974753260612488,
-            "best_word": "skull",
-            "best_word_oracle_mAP": 0.9974753260612488
-          },
-          {
-            "class_name": "mug",
-            "word": "mug",
-            "count": 25,
-            "word_mAP": 0.5059776902198792,
-            "best_word": "mug",
-            "best_word_oracle_mAP": 0.5059776902198792
-          },
-          {
-            "class_name": "truck",
-            "word": "truck",
-            "count": 24,
-            "word_mAP": 0.8300105929374695,
-            "best_word": "snowplow",
-            "best_word_oracle_mAP": 0.8535485863685608
-          },
-          {
-            "class_name": "hot air balloon",
-            "word": "balloon",
-            "count": 24,
-            "word_mAP": 0.9960806369781494,
-            "best_word": "balloon",
-            "best_word_oracle_mAP": 0.9960806369781494
-          },
-          {
-            "class_name": "hammer",
-            "word": "hammer",
-            "count": 23,
-            "word_mAP": 0.6574446558952332,
-            "best_word": "hammer",
-            "best_word_oracle_mAP": 0.6574446558952332
-          },
-          {
-            "class_name": "palm tree",
-            "word": "palm tree",
-            "count": 23,
-            "word_mAP": 0.9944226741790771,
-            "best_word": "palm tree",
-            "best_word_oracle_mAP": 0.9944226741790771
-          },
-          {
-            "class_name": "horse",
-            "word": "horse",
-            "count": 23,
-            "word_mAP": 0.993290364742279,
-            "best_word": "horse",
-            "best_word_oracle_mAP": 0.993290364742279
-          },
-          {
-            "class_name": "airplane",
-            "word": "aircraft",
-            "count": 22,
-            "word_mAP": 0.8948877453804016,
-            "best_word": "aircraft",
-            "best_word_oracle_mAP": 0.8948877453804016
-          },
-          {
-            "class_name": "floor lamp",
-            "word": "lamp",
-            "count": 21,
-            "word_mAP": 0.958080530166626,
-            "best_word": "lamp",
-            "best_word_oracle_mAP": 0.958080530166626
-          },
-          {
-            "class_name": "toilet",
-            "word": "toilet",
-            "count": 21,
-            "word_mAP": 0.9912288784980774,
-            "best_word": "toilet",
-            "best_word_oracle_mAP": 0.9912288784980774
-          },
-          {
-            "class_name": "tv",
-            "word": "television",
-            "count": 20,
-            "word_mAP": 0.976132333278656,
-            "best_word": "television",
-            "best_word_oracle_mAP": 0.976132333278656
-          },
-          {
-            "class_name": "cell phone",
-            "word": "mobile phone",
-            "count": 20,
-            "word_mAP": 0.9522272944450378,
-            "best_word": "mobile phone",
-            "best_word_oracle_mAP": 0.9522272944450378
-          },
-          {
-            "class_name": "helicopter",
-            "word": "helicopter",
-            "count": 20,
-            "word_mAP": 0.9925096035003662,
-            "best_word": "helicopter",
-            "best_word_oracle_mAP": 0.9925096035003662
-          },
-          {
-            "class_name": "panda",
-            "word": "teddy bear",
-            "count": 19,
-            "word_mAP": 0.14353111386299133,
-            "best_word": "panda",
-            "best_word_oracle_mAP": 0.9880138635635376
-          },
-          {
-            "class_name": "couch",
-            "word": "couch",
-            "count": 19,
-            "word_mAP": 0.7211887836456299,
-            "best_word": "sofa bed",
-            "best_word_oracle_mAP": 0.891758143901825
-          },
-          {
-            "class_name": "butterfly",
-            "word": "butterfly",
-            "count": 15,
-            "word_mAP": 0.9985853433609009,
-            "best_word": "butterfly",
-            "best_word_oracle_mAP": 0.9985853433609009
-          },
-          {
-            "class_name": "cup",
-            "word": "coffee cup",
-            "count": 13,
-            "word_mAP": 0.4630533754825592,
-            "best_word": "mug",
-            "best_word_oracle_mAP": 0.4743580222129822
-          },
-          {
-            "class_name": "motorbike",
-            "word": "motorcycle",
-            "count": 12,
-            "word_mAP": 0.9948472380638123,
-            "best_word": "motorcycle",
-            "best_word_oracle_mAP": 0.9948472380638123
-          },
-          {
-            "class_name": "wrist-watch",
-            "word": "watch",
-            "count": 11,
-            "word_mAP": 0.9843327403068542,
-            "best_word": "watch",
-            "best_word_oracle_mAP": 0.9843327403068542
-          },
-          {
-            "class_name": "church",
-            "word": "house",
-            "count": 10,
-            "word_mAP": 0.2026233971118927,
-            "best_word": "organ (musical instrument)",
-            "best_word_oracle_mAP": 0.8817543387413025
-          },
-          {
-            "class_name": "tv",
-            "word": "computer monitor",
-            "count": 9,
-            "word_mAP": 0.8459802865982056,
-            "best_word": "television",
-            "best_word_oracle_mAP": 0.976132333278656
-          },
-          {
-            "class_name": "suv",
-            "word": "car",
-            "count": 9,
-            "word_mAP": 0.7521296143531799,
-            "best_word": "vehicle",
-            "best_word_oracle_mAP": 0.7555370926856995
-          },
-          {
-            "class_name": "mosquito",
-            "word": "insect",
-            "count": 8,
-            "word_mAP": 0.9713882803916931,
-            "best_word": "insect",
-            "best_word_oracle_mAP": 0.9713882803916931
-          },
-          {
-            "class_name": "church",
-            "word": "building",
-            "count": 8,
-            "word_mAP": 0.40182915329933167,
-            "best_word": "organ (musical instrument)",
-            "best_word_oracle_mAP": 0.8817543387413025
-          },
-          {
-            "class_name": "suv",
-            "word": "vehicle",
-            "count": 7,
-            "word_mAP": 0.7555370926856995,
-            "best_word": "vehicle",
-            "best_word_oracle_mAP": 0.7555370926856995
-          },
-          {
-            "class_name": "cup",
-            "word": "mug",
-            "count": 7,
-            "word_mAP": 0.4743580222129822,
-            "best_word": "mug",
-            "best_word_oracle_mAP": 0.4743580222129822
-          },
-          {
-            "class_name": "hot air balloon",
-            "word": "light bulb",
-            "count": 6,
-            "word_mAP": 0.10821044445037842,
-            "best_word": "balloon",
-            "best_word_oracle_mAP": 0.9960806369781494
-          },
-          {
-            "class_name": "mug",
-            "word": "jug",
-            "count": 5,
-            "word_mAP": 0.4634377360343933,
-            "best_word": "mug",
-            "best_word_oracle_mAP": 0.5059776902198792
-          },
-          {
-            "class_name": "mosquito",
-            "word": "ant",
-            "count": 5,
-            "word_mAP": 0.9349762201309204,
-            "best_word": "insect",
-            "best_word_oracle_mAP": 0.9713882803916931
-          },
-          {
-            "class_name": "motorbike",
-            "word": "cart",
-            "count": 5,
-            "word_mAP": 0.07583123445510864,
-            "best_word": "motorcycle",
-            "best_word_oracle_mAP": 0.9948472380638123
-          },
-          {
-            "class_name": "mermaid",
-            "word": "seafood",
-            "count": 5,
-            "word_mAP": 0.7657906413078308,
-            "best_word": "seafood",
-            "best_word_oracle_mAP": 0.7657906413078308
-          },
-          {
-            "class_name": "motorbike",
-            "word": "bicycle",
-            "count": 5,
-            "word_mAP": 0.8962427973747253,
-            "best_word": "motorcycle",
-            "best_word_oracle_mAP": 0.9948472380638123
-          },
-          {
-            "class_name": "suv",
-            "word": "golf cart",
-            "count": 5,
-            "word_mAP": 0.20894841849803925,
-            "best_word": "vehicle",
-            "best_word_oracle_mAP": 0.7555370926856995
-          },
-          {
-            "class_name": "panda",
-            "word": "bear",
-            "count": 4,
-            "word_mAP": 0.57854163646698,
-            "best_word": "panda",
-            "best_word_oracle_mAP": 0.9880138635635376
+            "condition": "after_ln",
+            "mAP": 0.04447394236922264,
+            "precision": 0.034912109375,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.6236937046051025,
+            "paired_se": 0.010892952792346478,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           }
         ],
-        "metadata": {
-          "protocol": {
-            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-          },
-          "coverage": {
-            "sketch": {
-              "count": 2130,
-              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
-            },
-            "photo": {
-              "count": 27262,
-              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
-            }
-          },
-          "elapsed_seconds": 58.51384615898132,
-          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
-          "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
-          "metric_adapter_exact": true,
-          "map_k": 0,
-          "p_k": 100
+        "errors": {
+          "native_replay": 0.0,
+          "cls_preserved": 0.0
         },
-        "limitation": "These word vectors omit query-dependent transport. Word AP and oracle comparisons diagnose string mismatch and output geometry; they are not new query retrieval metrics or language-ground-truth annotations."
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "native_cache_exact": true,
+        "coverage": {
+          "sketch": {
+            "count": 2130,
+            "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+          },
+          "photo": {
+            "count": 27262,
+            "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "seconds": 34.99270844459534
       }
     ]
   },
