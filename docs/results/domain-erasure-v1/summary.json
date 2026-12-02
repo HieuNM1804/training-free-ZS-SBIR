@@ -1,0 +1,426 @@
+{
+  "id": "domain-erasure-v1",
+  "evaluation_scope": "diagnostic",
+  "description": "Fixed rank-one erasure in native concept scoring: public prompt axis, white-black axis and disjoint-class empirical domain axis.",
+  "finding": "Disjoint-class domain erasure reduces mAP by0.843/1.514/0.169points. Public prompt axis erasure also reduces all three splits. White-black axis has negligible mixed changes. Reject coherent displacement erasure at concept selection; a large geometric domain gap is not sufficient evidence for harmful nuisance.",
+  "evidence_directory": "docs/results/domain-erasure-v1",
+  "evidence_sha256": "68551b1a81e824ba1b5d4c0dae079ec40dd0abcc74c386ae0b1ff81ce6af7d93",
+  "results_by_split": [
+    {
+      "split": "sketchy_1",
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "queries": 1024,
+      "gallery": 17100,
+      "results": [
+        {
+          "condition": "native",
+          "inductive": true,
+          "mAP": 0.6575173139572144,
+          "precision": 0.6942773461341858,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.54347825050354,
+          "top8_covered": 0.7975543737411499
+        },
+        {
+          "condition": "public_prompt_axis",
+          "inductive": true,
+          "mAP": 0.6546741127967834,
+          "precision": 0.6918848156929016,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.0028432568069547415,
+          "paired_se": 0.0006728654843755066,
+          "top1_covered": 0.5366848111152649,
+          "top8_covered": 0.792119562625885
+        },
+        {
+          "condition": "white_black_axis",
+          "inductive": true,
+          "mAP": 0.6574406623840332,
+          "precision": 0.6953027248382568,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -7.67376332078129e-05,
+          "paired_se": 0.0005491400370374322,
+          "top1_covered": 0.542119562625885,
+          "top8_covered": 0.7975543737411499
+        },
+        {
+          "condition": "disjoint_domain_axis",
+          "inductive": false,
+          "mAP": 0.6490896940231323,
+          "precision": 0.6849707365036011,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.008427641354501247,
+          "paired_se": 0.0037344752345234156,
+          "top1_covered": 0.5176630616188049,
+          "top8_covered": 0.789402186870575
+        }
+      ],
+      "folds": [
+        {
+          "query_classes": [
+            "airplane",
+            "butterfly",
+            "chicken",
+            "deer",
+            "horse",
+            "pineapple",
+            "rifle",
+            "snail",
+            "swan",
+            "teddy_bear",
+            "umbrella",
+            "wheelchair",
+            "wine_bottle"
+          ],
+          "anchor_classes": [
+            "bell",
+            "camel",
+            "cup",
+            "harp",
+            "parrot",
+            "ray",
+            "scissors",
+            "squirrel",
+            "tank",
+            "tree",
+            "volcano",
+            "windmill"
+          ],
+          "queries": 540
+        },
+        {
+          "query_classes": [
+            "bell",
+            "camel",
+            "cup",
+            "harp",
+            "parrot",
+            "ray",
+            "scissors",
+            "squirrel",
+            "tank",
+            "tree",
+            "volcano",
+            "windmill"
+          ],
+          "anchor_classes": [
+            "airplane",
+            "butterfly",
+            "chicken",
+            "deer",
+            "horse",
+            "pineapple",
+            "rifle",
+            "snail",
+            "swan",
+            "teddy_bear",
+            "umbrella",
+            "wheelchair",
+            "wine_bottle"
+          ],
+          "queries": 484
+        }
+      ],
+      "coverage": {
+        "sketch": {
+          "count": 14179,
+          "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+        },
+        "photo": {
+          "count": 17100,
+          "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 17.79836106300354
+    },
+    {
+      "split": "sketchy_2",
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "queries": 1024,
+      "gallery": 12552,
+      "results": [
+        {
+          "condition": "native",
+          "inductive": true,
+          "mAP": 0.671650767326355,
+          "precision": 0.6567138433456421,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.4225146174430847,
+          "top8_covered": 0.7543859481811523
+        },
+        {
+          "condition": "public_prompt_axis",
+          "inductive": true,
+          "mAP": 0.67060387134552,
+          "precision": 0.6555126905441284,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.0010469637345522642,
+          "paired_se": 0.0008066619047895074,
+          "top1_covered": 0.42105263471603394,
+          "top8_covered": 0.7543859481811523
+        },
+        {
+          "condition": "white_black_axis",
+          "inductive": true,
+          "mAP": 0.6720988154411316,
+          "precision": 0.6571093797683716,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": 0.0004481265495996922,
+          "paired_se": 0.0008586178882978857,
+          "top1_covered": 0.4152046740055084,
+          "top8_covered": 0.7558479309082031
+        },
+        {
+          "condition": "disjoint_domain_axis",
+          "inductive": false,
+          "mAP": 0.6565076112747192,
+          "precision": 0.6412890553474426,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.01514318399131298,
+          "paired_se": 0.004786015022546053,
+          "top1_covered": 0.46345028281211853,
+          "top8_covered": 0.7529239654541016
+        }
+      ],
+      "folds": [
+        {
+          "query_classes": [
+            "bat",
+            "cow",
+            "door",
+            "helicopter",
+            "pear",
+            "rhinoceros",
+            "scissors",
+            "skyscraper",
+            "sword",
+            "wheelchair",
+            "window"
+          ],
+          "anchor_classes": [
+            "cabin",
+            "dolphin",
+            "giraffe",
+            "mouse",
+            "raccoon",
+            "saw",
+            "seagull",
+            "songbird",
+            "tree",
+            "windmill"
+          ],
+          "queries": 525
+        },
+        {
+          "query_classes": [
+            "cabin",
+            "dolphin",
+            "giraffe",
+            "mouse",
+            "raccoon",
+            "saw",
+            "seagull",
+            "songbird",
+            "tree",
+            "windmill"
+          ],
+          "anchor_classes": [
+            "bat",
+            "cow",
+            "door",
+            "helicopter",
+            "pear",
+            "rhinoceros",
+            "scissors",
+            "skyscraper",
+            "sword",
+            "wheelchair",
+            "window"
+          ],
+          "queries": 499
+        }
+      ],
+      "coverage": {
+        "sketch": {
+          "count": 12694,
+          "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+        },
+        "photo": {
+          "count": 12552,
+          "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 9.591340065002441
+    },
+    {
+      "split": "tuberlin",
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "queries": 1024,
+      "gallery": 27262,
+      "results": [
+        {
+          "condition": "native",
+          "inductive": true,
+          "mAP": 0.6681687831878662,
+          "precision": 0.7146289348602295,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.6093189716339111,
+          "top8_covered": 0.7956989407539368
+        },
+        {
+          "condition": "public_prompt_axis",
+          "inductive": true,
+          "mAP": 0.6670007705688477,
+          "precision": 0.7128223180770874,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.0011680491734296083,
+          "paired_se": 0.0005475107464008033,
+          "top1_covered": 0.6093189716339111,
+          "top8_covered": 0.8028674125671387
+        },
+        {
+          "condition": "white_black_axis",
+          "inductive": true,
+          "mAP": 0.6672890186309814,
+          "precision": 0.7139062285423279,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.0008797584450803697,
+          "paired_se": 0.0006696441560052335,
+          "top1_covered": 0.6075268983840942,
+          "top8_covered": 0.7974910140037537
+        },
+        {
+          "condition": "disjoint_domain_axis",
+          "inductive": false,
+          "mAP": 0.6664776802062988,
+          "precision": 0.7186327576637268,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.0016910319682210684,
+          "paired_se": 0.004037456586956978,
+          "top1_covered": 0.5645161271095276,
+          "top8_covered": 0.8369175791740417
+        }
+      ],
+      "folds": [
+        {
+          "query_classes": [
+            "airplane",
+            "bus",
+            "cell phone",
+            "couch",
+            "eyeglasses",
+            "hammer",
+            "horse",
+            "house",
+            "mosquito",
+            "mug",
+            "panda",
+            "sailboat",
+            "suv",
+            "truck",
+            "wineglass"
+          ],
+          "anchor_classes": [
+            "baseball bat",
+            "butterfly",
+            "church",
+            "cup",
+            "floor lamp",
+            "helicopter",
+            "hot air balloon",
+            "mermaid",
+            "motorbike",
+            "palm tree",
+            "pear",
+            "skull",
+            "toilet",
+            "tv",
+            "wrist-watch"
+          ],
+          "queries": 520
+        },
+        {
+          "query_classes": [
+            "baseball bat",
+            "butterfly",
+            "church",
+            "cup",
+            "floor lamp",
+            "helicopter",
+            "hot air balloon",
+            "mermaid",
+            "motorbike",
+            "palm tree",
+            "pear",
+            "skull",
+            "toilet",
+            "tv",
+            "wrist-watch"
+          ],
+          "anchor_classes": [
+            "airplane",
+            "bus",
+            "cell phone",
+            "couch",
+            "eyeglasses",
+            "hammer",
+            "horse",
+            "house",
+            "mosquito",
+            "mug",
+            "panda",
+            "sailboat",
+            "suv",
+            "truck",
+            "wineglass"
+          ],
+          "queries": 504
+        }
+      ],
+      "coverage": {
+        "sketch": {
+          "count": 2130,
+          "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+        },
+        "photo": {
+          "count": 27262,
+          "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 23.613179922103882
+    }
+  ]
+}

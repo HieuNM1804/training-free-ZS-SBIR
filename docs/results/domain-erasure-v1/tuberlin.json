@@ -1,0 +1,148 @@
+{
+  "split": "tuberlin",
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "queries": 1024,
+  "gallery": 27262,
+  "results": [
+    {
+      "condition": "native",
+      "inductive": true,
+      "mAP": 0.6681687831878662,
+      "precision": 0.7146289348602295,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.6093189716339111,
+      "top8_covered": 0.7956989407539368
+    },
+    {
+      "condition": "public_prompt_axis",
+      "inductive": true,
+      "mAP": 0.6670007705688477,
+      "precision": 0.7128223180770874,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.0011680491734296083,
+      "paired_se": 0.0005475107464008033,
+      "top1_covered": 0.6093189716339111,
+      "top8_covered": 0.8028674125671387
+    },
+    {
+      "condition": "white_black_axis",
+      "inductive": true,
+      "mAP": 0.6672890186309814,
+      "precision": 0.7139062285423279,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.0008797584450803697,
+      "paired_se": 0.0006696441560052335,
+      "top1_covered": 0.6075268983840942,
+      "top8_covered": 0.7974910140037537
+    },
+    {
+      "condition": "disjoint_domain_axis",
+      "inductive": false,
+      "mAP": 0.6664776802062988,
+      "precision": 0.7186327576637268,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.0016910319682210684,
+      "paired_se": 0.004037456586956978,
+      "top1_covered": 0.5645161271095276,
+      "top8_covered": 0.8369175791740417
+    }
+  ],
+  "folds": [
+    {
+      "query_classes": [
+        "airplane",
+        "bus",
+        "cell phone",
+        "couch",
+        "eyeglasses",
+        "hammer",
+        "horse",
+        "house",
+        "mosquito",
+        "mug",
+        "panda",
+        "sailboat",
+        "suv",
+        "truck",
+        "wineglass"
+      ],
+      "anchor_classes": [
+        "baseball bat",
+        "butterfly",
+        "church",
+        "cup",
+        "floor lamp",
+        "helicopter",
+        "hot air balloon",
+        "mermaid",
+        "motorbike",
+        "palm tree",
+        "pear",
+        "skull",
+        "toilet",
+        "tv",
+        "wrist-watch"
+      ],
+      "queries": 520
+    },
+    {
+      "query_classes": [
+        "baseball bat",
+        "butterfly",
+        "church",
+        "cup",
+        "floor lamp",
+        "helicopter",
+        "hot air balloon",
+        "mermaid",
+        "motorbike",
+        "palm tree",
+        "pear",
+        "skull",
+        "toilet",
+        "tv",
+        "wrist-watch"
+      ],
+      "anchor_classes": [
+        "airplane",
+        "bus",
+        "cell phone",
+        "couch",
+        "eyeglasses",
+        "hammer",
+        "horse",
+        "house",
+        "mosquito",
+        "mug",
+        "panda",
+        "sailboat",
+        "suv",
+        "truck",
+        "wineglass"
+      ],
+      "queries": 504
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "seconds": 23.613179922103882
+}

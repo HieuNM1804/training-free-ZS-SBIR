@@ -1,0 +1,138 @@
+{
+  "split": "sketchy_1",
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "queries": 1024,
+  "gallery": 17100,
+  "results": [
+    {
+      "condition": "native",
+      "inductive": true,
+      "mAP": 0.6575173139572144,
+      "precision": 0.6942773461341858,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.54347825050354,
+      "top8_covered": 0.7975543737411499
+    },
+    {
+      "condition": "public_prompt_axis",
+      "inductive": true,
+      "mAP": 0.6546741127967834,
+      "precision": 0.6918848156929016,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.0028432568069547415,
+      "paired_se": 0.0006728654843755066,
+      "top1_covered": 0.5366848111152649,
+      "top8_covered": 0.792119562625885
+    },
+    {
+      "condition": "white_black_axis",
+      "inductive": true,
+      "mAP": 0.6574406623840332,
+      "precision": 0.6953027248382568,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -7.67376332078129e-05,
+      "paired_se": 0.0005491400370374322,
+      "top1_covered": 0.542119562625885,
+      "top8_covered": 0.7975543737411499
+    },
+    {
+      "condition": "disjoint_domain_axis",
+      "inductive": false,
+      "mAP": 0.6490896940231323,
+      "precision": 0.6849707365036011,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.008427641354501247,
+      "paired_se": 0.0037344752345234156,
+      "top1_covered": 0.5176630616188049,
+      "top8_covered": 0.789402186870575
+    }
+  ],
+  "folds": [
+    {
+      "query_classes": [
+        "airplane",
+        "butterfly",
+        "chicken",
+        "deer",
+        "horse",
+        "pineapple",
+        "rifle",
+        "snail",
+        "swan",
+        "teddy_bear",
+        "umbrella",
+        "wheelchair",
+        "wine_bottle"
+      ],
+      "anchor_classes": [
+        "bell",
+        "camel",
+        "cup",
+        "harp",
+        "parrot",
+        "ray",
+        "scissors",
+        "squirrel",
+        "tank",
+        "tree",
+        "volcano",
+        "windmill"
+      ],
+      "queries": 540
+    },
+    {
+      "query_classes": [
+        "bell",
+        "camel",
+        "cup",
+        "harp",
+        "parrot",
+        "ray",
+        "scissors",
+        "squirrel",
+        "tank",
+        "tree",
+        "volcano",
+        "windmill"
+      ],
+      "anchor_classes": [
+        "airplane",
+        "butterfly",
+        "chicken",
+        "deer",
+        "horse",
+        "pineapple",
+        "rifle",
+        "snail",
+        "swan",
+        "teddy_bear",
+        "umbrella",
+        "wheelchair",
+        "wine_bottle"
+      ],
+      "queries": 484
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "seconds": 17.79836106300354
+}
