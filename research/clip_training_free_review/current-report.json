@@ -249,11 +249,12 @@
       "subspace-alignment-v1",
       "alignment-composition-v1",
       "domain-origin-v1",
-      "domain-erasure-v1"
+      "domain-erasure-v1",
+      "mlp-gate-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "domain-erasure-v1",
-    "next": "Reject global domain erasure; inspect concept score contributions and competing object semantics using primary-source neuron and text-readout analyses."
+    "latest_diagnostic": "mlp-gate-v1",
+    "next": "Pair-local photo gate transfer is running; verify semantic compatibility versus indiscriminate candidate attraction without label or population access."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -518,19 +519,19 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "id": "domain-erasure-v1",
+    "id": "mlp-gate-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Fixed rank-one erasure in native concept scoring: public prompt axis, white-black axis and disjoint-class empirical domain axis.",
-    "finding": "Disjoint-class domain erasure reduces mAP by0.843/1.514/0.169points. Public prompt axis erasure also reduces all three splits. White-black axis has negligible mixed changes. Reject coherent displacement erasure at concept selection; a large geometric domain gap is not sufficient evidence for harmful nuisance.",
-    "evidence_directory": "docs/results/domain-erasure-v1",
-    "evidence_sha256": "68551b1a81e824ba1b5d4c0dae079ec40dd0abcc74c386ae0b1ff81ce6af7d93",
+    "description": "Final QuickGELU gate interventions preserving preactivation amplitudes: fixed half, white, class-matched and mismatched photo gates.",
+    "finding": "Class-matched photo gates improve Sketchy by4.14 and1.63points but not TU; mismatched donors reduce all splits. Half-gate and white-gate controls reduce substantially. No eligible consistent improvement; donor-label dependence must not be reported as zero-shot gain.",
+    "evidence_directory": "docs/results/mlp-gate-v1",
+    "evidence_sha256": "4bcaf9adc38f8888f4d9eb5d068af79c7ecc2c4bc56f08c425a2286dd273422d",
     "results_by_split": [
       {
         "split": "sketchy_1",
-        "full_benchmark": false,
-        "diagnostic_only": true,
         "queries": 1024,
         "gallery": 17100,
+        "full_benchmark": false,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
@@ -545,106 +546,52 @@
             "top8_covered": 0.7975543737411499
           },
           {
-            "condition": "public_prompt_axis",
+            "condition": "half_gate",
             "inductive": true,
-            "mAP": 0.6546741127967834,
-            "precision": 0.6918848156929016,
+            "mAP": 0.06594046950340271,
+            "precision": 0.037177737802267075,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.0028432568069547415,
-            "paired_se": 0.0006728654843755066,
-            "top1_covered": 0.5366848111152649,
-            "top8_covered": 0.792119562625885
+            "delta_native": -0.5915768146514893,
+            "paired_se": 0.01241280697286129,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           },
           {
-            "condition": "white_black_axis",
+            "condition": "white_gate",
             "inductive": true,
-            "mAP": 0.6574406623840332,
-            "precision": 0.6953027248382568,
+            "mAP": 0.615195631980896,
+            "precision": 0.6493555307388306,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -7.67376332078129e-05,
-            "paired_se": 0.0005491400370374322,
-            "top1_covered": 0.542119562625885,
-            "top8_covered": 0.7975543737411499
+            "delta_native": -0.042321719229221344,
+            "paired_se": 0.005826487205922604,
+            "top1_covered": 0.457880437374115,
+            "top8_covered": 0.6902173757553101
           },
           {
-            "condition": "disjoint_domain_axis",
+            "condition": "matched_photo_gate",
             "inductive": false,
-            "mAP": 0.6490896940231323,
-            "precision": 0.6849707365036011,
+            "mAP": 0.6989376544952393,
+            "precision": 0.7550097703933716,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.008427641354501247,
-            "paired_se": 0.0037344752345234156,
-            "top1_covered": 0.5176630616188049,
-            "top8_covered": 0.789402186870575
-          }
-        ],
-        "folds": [
-          {
-            "query_classes": [
-              "airplane",
-              "butterfly",
-              "chicken",
-              "deer",
-              "horse",
-              "pineapple",
-              "rifle",
-              "snail",
-              "swan",
-              "teddy_bear",
-              "umbrella",
-              "wheelchair",
-              "wine_bottle"
-            ],
-            "anchor_classes": [
-              "bell",
-              "camel",
-              "cup",
-              "harp",
-              "parrot",
-              "ray",
-              "scissors",
-              "squirrel",
-              "tank",
-              "tree",
-              "volcano",
-              "windmill"
-            ],
-            "queries": 540
+            "delta_native": 0.041420262306928635,
+            "paired_se": 0.006011127028614283,
+            "top1_covered": 0.4945652186870575,
+            "top8_covered": 0.813858687877655
           },
           {
-            "query_classes": [
-              "bell",
-              "camel",
-              "cup",
-              "harp",
-              "parrot",
-              "ray",
-              "scissors",
-              "squirrel",
-              "tank",
-              "tree",
-              "volcano",
-              "windmill"
-            ],
-            "anchor_classes": [
-              "airplane",
-              "butterfly",
-              "chicken",
-              "deer",
-              "horse",
-              "pineapple",
-              "rifle",
-              "snail",
-              "swan",
-              "teddy_bear",
-              "umbrella",
-              "wheelchair",
-              "wine_bottle"
-            ],
-            "queries": 484
+            "condition": "mismatched_photo_gate",
+            "inductive": false,
+            "mAP": 0.6386909484863281,
+            "precision": 0.681445300579071,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.018826402723789215,
+            "paired_se": 0.0052167498506605625,
+            "top1_covered": 0.44972825050354004,
+            "top8_covered": 0.7459239363670349
           }
         ],
         "coverage": {
@@ -661,19 +608,20 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "seconds": 17.79836106300354
+        "reconstruction_error": 1.7881393432617188e-07,
+        "seconds": 32.91213583946228
       },
       {
         "split": "sketchy_2",
-        "full_benchmark": false,
-        "diagnostic_only": true,
         "queries": 1024,
         "gallery": 12552,
+        "full_benchmark": false,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
             "inductive": true,
-            "mAP": 0.671650767326355,
+            "mAP": 0.6716510653495789,
             "precision": 0.6567138433456421,
             "map_k": 200,
             "p_k": 200,
@@ -683,98 +631,52 @@
             "top8_covered": 0.7543859481811523
           },
           {
-            "condition": "public_prompt_axis",
+            "condition": "half_gate",
             "inductive": true,
-            "mAP": 0.67060387134552,
-            "precision": 0.6555126905441284,
+            "mAP": 0.046627312898635864,
+            "precision": 0.04165039211511612,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.0010469637345522642,
-            "paired_se": 0.0008066619047895074,
-            "top1_covered": 0.42105263471603394,
-            "top8_covered": 0.7543859481811523
+            "delta_native": -0.6250237822532654,
+            "paired_se": 0.013512262143194675,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           },
           {
-            "condition": "white_black_axis",
+            "condition": "white_gate",
             "inductive": true,
-            "mAP": 0.6720988154411316,
-            "precision": 0.6571093797683716,
+            "mAP": 0.6025973558425903,
+            "precision": 0.5792480111122131,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": 0.0004481265495996922,
-            "paired_se": 0.0008586178882978857,
-            "top1_covered": 0.4152046740055084,
-            "top8_covered": 0.7558479309082031
+            "delta_native": -0.0690537542104721,
+            "paired_se": 0.008017400279641151,
+            "top1_covered": 0.2982456088066101,
+            "top8_covered": 0.6359649300575256
           },
           {
-            "condition": "disjoint_domain_axis",
+            "condition": "matched_photo_gate",
             "inductive": false,
-            "mAP": 0.6565076112747192,
-            "precision": 0.6412890553474426,
+            "mAP": 0.6879991292953491,
+            "precision": 0.6710205078125,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.01514318399131298,
-            "paired_se": 0.004786015022546053,
-            "top1_covered": 0.46345028281211853,
-            "top8_covered": 0.7529239654541016
-          }
-        ],
-        "folds": [
-          {
-            "query_classes": [
-              "bat",
-              "cow",
-              "door",
-              "helicopter",
-              "pear",
-              "rhinoceros",
-              "scissors",
-              "skyscraper",
-              "sword",
-              "wheelchair",
-              "window"
-            ],
-            "anchor_classes": [
-              "cabin",
-              "dolphin",
-              "giraffe",
-              "mouse",
-              "raccoon",
-              "saw",
-              "seagull",
-              "songbird",
-              "tree",
-              "windmill"
-            ],
-            "queries": 525
+            "delta_native": 0.016348082572221756,
+            "paired_se": 0.008025807328522205,
+            "top1_covered": 0.3684210479259491,
+            "top8_covered": 0.7602339386940002
           },
           {
-            "query_classes": [
-              "cabin",
-              "dolphin",
-              "giraffe",
-              "mouse",
-              "raccoon",
-              "saw",
-              "seagull",
-              "songbird",
-              "tree",
-              "windmill"
-            ],
-            "anchor_classes": [
-              "bat",
-              "cow",
-              "door",
-              "helicopter",
-              "pear",
-              "rhinoceros",
-              "scissors",
-              "skyscraper",
-              "sword",
-              "wheelchair",
-              "window"
-            ],
-            "queries": 499
+            "condition": "mismatched_photo_gate",
+            "inductive": false,
+            "mAP": 0.6419515609741211,
+            "precision": 0.6211718916893005,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.02969951555132866,
+            "paired_se": 0.00817196723073721,
+            "top1_covered": 0.3333333432674408,
+            "top8_covered": 0.7090643048286438
           }
         ],
         "coverage": {
@@ -791,20 +693,21 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "seconds": 9.591340065002441
+        "reconstruction_error": 1.7881393432617188e-07,
+        "seconds": 23.397518157958984
       },
       {
         "split": "tuberlin",
-        "full_benchmark": false,
-        "diagnostic_only": true,
         "queries": 1024,
         "gallery": 27262,
+        "full_benchmark": false,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
             "inductive": true,
-            "mAP": 0.6681687831878662,
-            "precision": 0.7146289348602295,
+            "mAP": 0.6681676506996155,
+            "precision": 0.7146191596984863,
             "map_k": 0,
             "p_k": 100,
             "delta_native": 0.0,
@@ -813,116 +716,52 @@
             "top8_covered": 0.7956989407539368
           },
           {
-            "condition": "public_prompt_axis",
+            "condition": "half_gate",
             "inductive": true,
-            "mAP": 0.6670007705688477,
-            "precision": 0.7128223180770874,
+            "mAP": 0.05903173238039017,
+            "precision": 0.050810545682907104,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.0011680491734296083,
-            "paired_se": 0.0005475107464008033,
-            "top1_covered": 0.6093189716339111,
-            "top8_covered": 0.8028674125671387
+            "delta_native": -0.6091359257698059,
+            "paired_se": 0.011330852285027504,
+            "top1_covered": 0.0,
+            "top8_covered": 0.0
           },
           {
-            "condition": "white_black_axis",
+            "condition": "white_gate",
             "inductive": true,
-            "mAP": 0.6672890186309814,
-            "precision": 0.7139062285423279,
+            "mAP": 0.5841198563575745,
+            "precision": 0.6313281655311584,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.0008797584450803697,
-            "paired_se": 0.0006696441560052335,
-            "top1_covered": 0.6075268983840942,
-            "top8_covered": 0.7974910140037537
+            "delta_native": -0.08404780924320221,
+            "paired_se": 0.007071461994200945,
+            "top1_covered": 0.41577062010765076,
+            "top8_covered": 0.6720430254936218
           },
           {
-            "condition": "disjoint_domain_axis",
+            "condition": "matched_photo_gate",
             "inductive": false,
-            "mAP": 0.6664776802062988,
-            "precision": 0.7186327576637268,
+            "mAP": 0.6669883728027344,
+            "precision": 0.7297265529632568,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.0016910319682210684,
-            "paired_se": 0.004037456586956978,
-            "top1_covered": 0.5645161271095276,
-            "top8_covered": 0.8369175791740417
-          }
-        ],
-        "folds": [
-          {
-            "query_classes": [
-              "airplane",
-              "bus",
-              "cell phone",
-              "couch",
-              "eyeglasses",
-              "hammer",
-              "horse",
-              "house",
-              "mosquito",
-              "mug",
-              "panda",
-              "sailboat",
-              "suv",
-              "truck",
-              "wineglass"
-            ],
-            "anchor_classes": [
-              "baseball bat",
-              "butterfly",
-              "church",
-              "cup",
-              "floor lamp",
-              "helicopter",
-              "hot air balloon",
-              "mermaid",
-              "motorbike",
-              "palm tree",
-              "pear",
-              "skull",
-              "toilet",
-              "tv",
-              "wrist-watch"
-            ],
-            "queries": 520
+            "delta_native": -0.0011792839504778385,
+            "paired_se": 0.005559807177633047,
+            "top1_covered": 0.5215053558349609,
+            "top8_covered": 0.7831541299819946
           },
           {
-            "query_classes": [
-              "baseball bat",
-              "butterfly",
-              "church",
-              "cup",
-              "floor lamp",
-              "helicopter",
-              "hot air balloon",
-              "mermaid",
-              "motorbike",
-              "palm tree",
-              "pear",
-              "skull",
-              "toilet",
-              "tv",
-              "wrist-watch"
-            ],
-            "anchor_classes": [
-              "airplane",
-              "bus",
-              "cell phone",
-              "couch",
-              "eyeglasses",
-              "hammer",
-              "horse",
-              "house",
-              "mosquito",
-              "mug",
-              "panda",
-              "sailboat",
-              "suv",
-              "truck",
-              "wineglass"
-            ],
-            "queries": 504
+            "condition": "mismatched_photo_gate",
+            "inductive": false,
+            "mAP": 0.6126421093940735,
+            "precision": 0.66664057970047,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.05552557483315468,
+            "paired_se": 0.006244457792490721,
+            "top1_covered": 0.4695340394973755,
+            "top8_covered": 0.7096773982048035
           }
         ],
         "coverage": {
@@ -939,7 +778,8 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "seconds": 23.613179922103882
+        "reconstruction_error": 2.384185791015625e-07,
+        "seconds": 39.31058692932129
       }
     ]
   }

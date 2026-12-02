@@ -1,0 +1,85 @@
+{
+  "split": "tuberlin",
+  "queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "inductive": true,
+      "mAP": 0.6681676506996155,
+      "precision": 0.7146191596984863,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.6093189716339111,
+      "top8_covered": 0.7956989407539368
+    },
+    {
+      "condition": "half_gate",
+      "inductive": true,
+      "mAP": 0.05903173238039017,
+      "precision": 0.050810545682907104,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.6091359257698059,
+      "paired_se": 0.011330852285027504,
+      "top1_covered": 0.0,
+      "top8_covered": 0.0
+    },
+    {
+      "condition": "white_gate",
+      "inductive": true,
+      "mAP": 0.5841198563575745,
+      "precision": 0.6313281655311584,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.08404780924320221,
+      "paired_se": 0.007071461994200945,
+      "top1_covered": 0.41577062010765076,
+      "top8_covered": 0.6720430254936218
+    },
+    {
+      "condition": "matched_photo_gate",
+      "inductive": false,
+      "mAP": 0.6669883728027344,
+      "precision": 0.7297265529632568,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.0011792839504778385,
+      "paired_se": 0.005559807177633047,
+      "top1_covered": 0.5215053558349609,
+      "top8_covered": 0.7831541299819946
+    },
+    {
+      "condition": "mismatched_photo_gate",
+      "inductive": false,
+      "mAP": 0.6126421093940735,
+      "precision": 0.66664057970047,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.05552557483315468,
+      "paired_se": 0.006244457792490721,
+      "top1_covered": 0.4695340394973755,
+      "top8_covered": 0.7096773982048035
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "reconstruction_error": 2.384185791015625e-07,
+  "seconds": 39.31058692932129
+}

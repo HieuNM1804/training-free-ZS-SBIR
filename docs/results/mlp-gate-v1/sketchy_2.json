@@ -1,0 +1,85 @@
+{
+  "split": "sketchy_2",
+  "queries": 1024,
+  "gallery": 12552,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "inductive": true,
+      "mAP": 0.6716510653495789,
+      "precision": 0.6567138433456421,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.4225146174430847,
+      "top8_covered": 0.7543859481811523
+    },
+    {
+      "condition": "half_gate",
+      "inductive": true,
+      "mAP": 0.046627312898635864,
+      "precision": 0.04165039211511612,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.6250237822532654,
+      "paired_se": 0.013512262143194675,
+      "top1_covered": 0.0,
+      "top8_covered": 0.0
+    },
+    {
+      "condition": "white_gate",
+      "inductive": true,
+      "mAP": 0.6025973558425903,
+      "precision": 0.5792480111122131,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.0690537542104721,
+      "paired_se": 0.008017400279641151,
+      "top1_covered": 0.2982456088066101,
+      "top8_covered": 0.6359649300575256
+    },
+    {
+      "condition": "matched_photo_gate",
+      "inductive": false,
+      "mAP": 0.6879991292953491,
+      "precision": 0.6710205078125,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.016348082572221756,
+      "paired_se": 0.008025807328522205,
+      "top1_covered": 0.3684210479259491,
+      "top8_covered": 0.7602339386940002
+    },
+    {
+      "condition": "mismatched_photo_gate",
+      "inductive": false,
+      "mAP": 0.6419515609741211,
+      "precision": 0.6211718916893005,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.02969951555132866,
+      "paired_se": 0.00817196723073721,
+      "top1_covered": 0.3333333432674408,
+      "top8_covered": 0.7090643048286438
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "reconstruction_error": 1.7881393432617188e-07,
+  "seconds": 23.397518157958984
+}
