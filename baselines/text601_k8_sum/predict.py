@@ -26,6 +26,7 @@ def main():
     queries=load_model(args.device)(features)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     torch.save(queries.cpu(),args.output)
-    print(json.dumps(dict(queries=len(queries),dimensions=512,k=4,beta=1,output=str(args.output))))
+    print(json.dumps(dict(queries=len(queries),dimensions=512,k=8,beta=None,softmax=False,
+        aggregation='unweighted_sum',divide_by_k=False,output=str(args.output))))
 
 if __name__=='__main__':main()

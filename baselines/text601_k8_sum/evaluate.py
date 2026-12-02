@@ -21,7 +21,8 @@ def main():
     reference=next(r for r in json.loads((HERE/'reference-results.json').read_text()) if r['split']==args.split)
     assert len(q)==reference['queries'] and len(g)==reference['gallery']
     assert float(ap)==reference['mAP'] and float(pr)==reference['precision']
-    result=dict(split=args.split,k=4,beta=1,mAP=float(ap),precision=float(pr),map_k=mk,p_k=pk,
+    result=dict(split=args.split,k=8,beta=None,softmax=False,aggregation='unweighted_sum',
+        divide_by_k=False,mAP=float(ap),precision=float(pr),map_k=mk,p_k=pk,
         queries=len(q),gallery=len(g),coverage=coverage,protocol=official,reference_exact=True,
         training=False,gradient=False,wordnet_used=False,sketch_residual_weight=0.0,
         transport_weight=0.1,selected_after_unseen_evaluation=True)

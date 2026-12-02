@@ -1,6 +1,6 @@
 # Selected baseline branch
 
-The user selected 601 public concepts, k=4, beta=1, no WordNet, final sketch residual zero. Keep transport weight 0.1. No photo-to-vocabulary scores, training, gradients, augmentation or prompt averaging. Run numerical verification only on offline Kaggle. The configuration was selected after unseen evaluation; do not claim untouched zero-shot evaluation. This instruction supersedes conflicting historical rules below. Do not push or publish.
+The user selected 601 public concepts, k=8, unweighted sum with no softmax, no beta multiplier and no division by k; no WordNet; final sketch residual zero. Keep transport weight 0.1. No photo-to-vocabulary scores, training, gradients, augmentation or prompt averaging. Run numerical verification only on offline Kaggle. The configuration was selected after unseen evaluation; do not claim untouched zero-shot evaluation. This instruction supersedes conflicting historical rules below. Do not push or publish.
 
 # Current protocol: gallery-independent and strict zero-shot
 
