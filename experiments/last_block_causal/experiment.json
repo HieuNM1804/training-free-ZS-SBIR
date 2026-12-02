@@ -1,0 +1,27 @@
+{
+  "name": "Causal isolation of last-block calibration and spatial contributions",
+  "type": "mechanism_diagnostic_not_hyperparameter_search",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "observational_evidence": "layer-evidence-v1: late attention determines native concept margins; final MLP and affine terms can oppose correct-vs-wrong margins, while blank contributions are small. These signed associations alone do not prove a benefit from removing components.",
+  "conditions": ["native", "no_final_mlp", "no_attention_affine_bias", "no_cls_self_value", "no_blank_value", "no_ink_value", "no_ln_post_bias"],
+  "control": "no_ink_value is a negative control; removing meaningful visual input should hurt",
+  "intervention": "Each condition changes only its named contribution. For attention removals, rerun the original final MLP on the modified residual stream, then recompute final LayerNorm and visual projection.",
+  "weights": "No coefficients or tuned thresholds; all removals are exactly zero contribution",
+  "readouts": ["unchanged k8-sum baseline", "fixed native-posterior-v1"],
+  "sampling": "Same 1024 SHA256-selected sketches per split as layer-evidence-v1",
+  "gallery": "Complete official split with original unchanged RGB embeddings",
+  "metrics": "KD-SBIR mAP/mAP@200 and precision on sampled queries only; diagnostic results are not full benchmark results",
+  "concept_evaluation": "Exact public-word name match after inference only",
+  "selection_policy": "Report every condition. Do not select the highest-scoring ablation as a method. A candidate needs a label-free mechanistic rule and evidence beyond the aggregate score.",
+  "hypotheses": [
+    "A direct adverse MLP contribution might merely calibrate an anisotropic output and remain causally necessary",
+    "Self or blank-patch attention may carry useful semantic context despite not adding local ink",
+    "A changed concept selector may interact with the existing public-text geometry; compare both fixed query readouts to detect this confound"
+  ],
+  "model": "Frozen original CLIP ViT-B/32",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "sources": ["https://arxiv.org/html/2310.05916v2", "https://arxiv.org/html/2607.26107v1"]
+}
