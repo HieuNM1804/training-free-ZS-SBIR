@@ -1,0 +1,22 @@
+{
+  "name": "Layout dependence versus concept retrieval utility",
+  "kind": "diagnostic_only",
+  "hypothesis": "The native top8 contains useful and harmful concepts. Dependence on the arrangement of unchanged patch contents may distinguish their retrieval utility beyond native confidence; global sensitivity to layout alone cannot establish this.",
+  "intervention": "Keep every image patch embedding fixed. Reassign its positional embedding using the existing historical seed137 permutation and its inverse, separately. Run the original frozen visual transformer and compare each concept cosine against the native cosine. Neither response nor prediction is averaged across interventions.",
+  "source": "https://arxiv.org/html/2509.23098v2",
+  "historical_overlap": "research/positional_prior already tested mean, zero and shuffled positional embeddings using the old augmented posterior scorer. That result established sensitivity, not useful concept evidence. This diagnostic measures layer trajectories and within-query/within-rank associations with archived concept removal utility under the current601 top8 query.",
+  "fixed_observables": ["native cosine and posterior", "native minus permuted-position concept cosine", "native minus inverse-permuted-position concept cosine", "corresponding patch and CLS agreement at input and all12 layers, in raw, channel-centered and projected spaces"],
+  "controls": ["manual native forward equals original encode_image", "native replay against archived batch32 features", "joint content and position permutation leaves CLS invariant and patches equivariant", "uniform white input invariant under position reassignment", "frozen parameter digest unchanged", "query paths and concept ids match concept-roles-v1"],
+  "outcomes": ["concept utility Pearson globally, within query and within original rank", "positive utility rank AUC", "exact-name selection within original top8", "exact-name top1 and top8 among the fixed601, including missing-top8 cases", "agreement of both fixed permutation directions"],
+  "sample": "Same1024 diagnostic sketches per split. Full-gallery retrieval utility is read from concept-roles-v1; no new retrieval score or full benchmark is claimed.",
+  "limits": "Position reassignment changes a content-position association and induces distribution shift; it is not a pure causal removal of semantic shape. Intermediate projected features are diagnostic probes, not aligned inference outputs. Name matching is incomplete for synonyms. All observables are computed before diagnostic labels; no fitted rule or layer choice is allowed from unseen results.",
+  "next_gate": "Only pursue layout-based concept evidence if both fixed permutations provide consistent information beyond native posterior and rank. Otherwise reject this evidence as a main weighting mechanism, regardless of large overall layout sensitivity.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "input_image_augmentation": false,
+  "internal_layout_intervention_for_diagnosis": true,
+  "augmentation_averaging": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false
+}

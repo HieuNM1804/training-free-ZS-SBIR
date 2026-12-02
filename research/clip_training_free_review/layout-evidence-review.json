@@ -1,0 +1,32 @@
+{
+  "previous_goal_turn_classification": "progress: archived and verified three completed diagnostic groups, bringing the inventory to21; reviewed primary spatial-bias sources and discovered relevant historical positional controls",
+  "sources": [
+    {
+      "title": "Blind to Position, Biased in Language: Probing Mid-Layer Representational Bias in Vision-Language Encoders for Zero-Shot Language-Grounded Spatial Understanding",
+      "url": "https://arxiv.org/html/2509.23098v2",
+      "read": ["2.1 tile permutation and P-Map", "3.6 component and negation/clustering ablations", "A.1 context-token fusion", "A.2-A.3 map and layer selection"],
+      "finding": "A corresponding-patch permutation probe measures arrangement sensitivity through layers. Its complete RIS system includes proposal masks, hybrid text, spatial guidance and calibrated choices; its multilingual method uses multiple translations.",
+      "transfer_limit": "Do not equate final patch insensitivity with an insensitive final CLS, or import its sign flip, fusion, extra segmentor or calibration. Native B/32 SBIR already has strong positional sensitivity in historical controls. The new question concerns whether concept-specific layout dependence predicts retrieval utility."
+    },
+    {
+      "title": "A Closer Look at the Robustness of Contrastive Language-Image Pre-Training (CLIP)",
+      "url": "https://arxiv.org/html/2402.07410v1",
+      "read": ["3 experimental setup", "4.2 shape-bias analysis", "6.2 calibration protocol", "7 prompt sensitivity"],
+      "finding": "Shape bias is defined on cue-conflict images and depends on training source. Post-hoc calibration uses labeled validation data; prompt-set changes do not uniformly improve robustness and calibration.",
+      "transfer_limit": "Neither shape bias on cue-conflict images nor temperature calibration proves a training-free SBIR intervention. Do not add prompt ensembles or benchmark-fitted temperature."
+    },
+    {
+      "title": "What Does CLIP Learn for Regional Geolocalization? Probing Visual Cues and Scene Configuration After Adaptation",
+      "url": "https://arxiv.org/html/2608.21761",
+      "read": ["V intervention protocol", "VI results", "split-overlap limitations"],
+      "finding": "Patch scrambling changes content-position association while also inducing distribution shift. Prediction switches measure sensitivity, not correctness; geographic and generic recognition controls behave differently.",
+      "transfer_limit": "Uses another backbone and trained variants; only the caution about interpreting interventions transfers. No model or method is imported."
+    }
+  ],
+  "historical_overlap": {
+    "positional-prior-control": "Mean, zero and permuted positions already greatly hurt an old augmented posterior retrieval system. Not counted as a new goal experiment or an eligible current method.",
+    "freecp-redundancy": "Previously permuted the dense affinity matrix, not the actual content-position pairing. No new FreeCP method is proposed."
+  },
+  "new_experiment": "layout-evidence-v1: per-concept response and layer trajectory diagnostic; no retrieval rule selected",
+  "goal_complete": false
+}
