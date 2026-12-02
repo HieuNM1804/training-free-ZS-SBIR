@@ -1,0 +1,23 @@
+{
+  "name": "Spatial support, position and resampling causal audit",
+  "kind": "diagnostic_only",
+  "model": "Original frozen CLIP ViT-B/32",
+  "samples": "Existing 1024 hash-selected sketches per split with full unchanged RGB galleries",
+  "hypothesis": "Small stroke support can make CLIP assign an unrelated concept before text retrieval. Translating the same pixels separates position effects from rescaling their support.",
+  "conditions": [
+    {"name": "native", "definition": "Official 224x224 bilinear input"},
+    {"name": "recenter", "definition": "Translate the tight stroke rectangle to the center of the same white 224x224 canvas, preserving pixel values and scale"},
+    {"name": "tight_square", "definition": "Place the complete stroke rectangle in a minimal white square and resize that square once to 224x224"},
+    {"name": "roundtrip", "definition": "Resize the minimal square to 224 and back to its original size, then restore its original position; checks interpolation without increased final support"}
+  ],
+  "support_rule": "Any RGB channel below 254 in the official resized input; fixed to match the prior blank-patch audit",
+  "readouts": ["unchanged baseline", "unchanged native posterior"],
+  "analyses": ["Exact public-name concept accuracy and top8 coverage", "Paired AP by original support-size quartile", "Native error-group transitions", "Ink-bearing patch counts and box geometry"],
+  "parameters_selected_on_unseen": false,
+  "training": false,
+  "gradients": false,
+  "augmentation_averaging": false,
+  "ensemble": false,
+  "novelty": "No novelty claim for bounding-box normalization. This is a causal diagnostic motivated by directly inspected failures; the historical regional ensemble is not reused.",
+  "method_gate": "Require consistent gain and evidence distinguishing scale, translation and interpolation before considering a spatial method. Do not select image transforms per query using labels or unseen AP."
+}

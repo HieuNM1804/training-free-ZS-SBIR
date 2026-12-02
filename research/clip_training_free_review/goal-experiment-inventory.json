@@ -1,0 +1,423 @@
+{
+  "goal_created_at_local": "2026-12-02T19:56:19+07:00",
+  "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
+  "completed_groups": 5,
+  "full_benchmark_groups": 1,
+  "diagnostic_groups": 4,
+  "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
+  "goal_achieved": false,
+  "published_sota_reproduction": null,
+  "experiments": [
+    {
+      "id": "layer-evidence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Exact decomposition across 12 layers and spatial sources; includes head-conflict analysis and numerical reconstruction controls.",
+      "finding": "No demonstrated earlier projected CLS recovery; attribution alone does not establish a harmful component.",
+      "evidence_directory": "docs/results/layer-evidence-v1",
+      "evidence_sha256": "859b9fea7c2af77b670111151ee1d23a04b4b30ed0eaa2082431cd66d0a5936a"
+    },
+    {
+      "id": "last-block-causal-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Native plus six individual final-block ablations, each with baseline and native-posterior readouts.",
+      "finding": "MLP and affine removal hurt; removing blank or CLS self contributions gives no consistent gain.",
+      "evidence_directory": "docs/results/last-block-causal-v1",
+      "evidence_sha256": "326989014083eafbe599c0d74a2cd5668f1bcffc464371c189deb2368f3926ee",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": null,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native"
+            },
+            {
+              "condition": "no_final_mlp"
+            },
+            {
+              "condition": "no_attention_affine_bias"
+            },
+            {
+              "condition": "no_cls_self_value"
+            },
+            {
+              "condition": "no_blank_value"
+            },
+            {
+              "condition": "no_ink_value"
+            },
+            {
+              "condition": "no_ln_post_bias"
+            }
+          ]
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": null,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native"
+            },
+            {
+              "condition": "no_final_mlp"
+            },
+            {
+              "condition": "no_attention_affine_bias"
+            },
+            {
+              "condition": "no_cls_self_value"
+            },
+            {
+              "condition": "no_blank_value"
+            },
+            {
+              "condition": "no_ink_value"
+            },
+            {
+              "condition": "no_ln_post_bias"
+            }
+          ]
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": null,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native"
+            },
+            {
+              "condition": "no_final_mlp"
+            },
+            {
+              "condition": "no_attention_affine_bias"
+            },
+            {
+              "condition": "no_cls_self_value"
+            },
+            {
+              "condition": "no_blank_value"
+            },
+            {
+              "condition": "no_ink_value"
+            },
+            {
+              "condition": "no_ln_post_bias"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isoclip-concept-bridge-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Published spectral band applied to concept selection, with original output geometry.",
+      "finding": "Rejected: worse than native posterior on all three full splits.",
+      "evidence_directory": "docs/results/isoclip-concept-bridge-v1",
+      "evidence_sha256": "4409ac0a83c25eb33b4dbe956e4c4cddfee51a3b2704d4f71f9419f240f31bd8",
+      "full_results": [
+        {
+          "split": "sketchy_1",
+          "mAP": 0.6129621863365173,
+          "map_k": 0,
+          "queries": 14179,
+          "gallery": 17100
+        },
+        {
+          "split": "sketchy_2",
+          "mAP": 0.6052392721176147,
+          "map_k": 200,
+          "queries": 12694,
+          "gallery": 12552
+        },
+        {
+          "split": "tuberlin",
+          "mAP": 0.6511563658714294,
+          "map_k": 0,
+          "queries": 2130,
+          "gallery": 27262
+        }
+      ]
+    },
+    {
+      "id": "semantic-bottleneck-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Native posterior, two labelled concept oracles, posterior overlap and Bhattacharyya matching.",
+      "finding": "Missing or misweighted concepts are a major bottleneck; probability matching helps sampled queries but is established prior art.",
+      "evidence_directory": "docs/results/semantic-bottleneck-v1",
+      "evidence_sha256": "0e968a6ca74d873c277051a54540b6cc7eb373277a2bab819fc4326fac539c92",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_posterior_overlap",
+              "mAP": 0.7068973779678345,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_bhattacharyya",
+              "mAP": 0.7104419469833374,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "top8_support_oracle",
+              "mAP": 0.7140529155731201,
+              "map_k": 0,
+              "label_oracle": true
+            },
+            {
+              "condition": "covered_name_oracle",
+              "mAP": 0.8396814465522766,
+              "map_k": 0,
+              "label_oracle": true
+            }
+          ]
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.671650767326355,
+              "map_k": 200,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_posterior_overlap",
+              "mAP": 0.6929411888122559,
+              "map_k": 200,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_bhattacharyya",
+              "mAP": 0.6889439821243286,
+              "map_k": 200,
+              "label_oracle": false
+            },
+            {
+              "condition": "top8_support_oracle",
+              "mAP": 0.7321509122848511,
+              "map_k": 200,
+              "label_oracle": true
+            },
+            {
+              "condition": "covered_name_oracle",
+              "mAP": 0.8585403561592102,
+              "map_k": 200,
+              "label_oracle": true
+            }
+          ]
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681687831878662,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_posterior_overlap",
+              "mAP": 0.7051679491996765,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "independent_bhattacharyya",
+              "mAP": 0.7031632661819458,
+              "map_k": 0,
+              "label_oracle": false
+            },
+            {
+              "condition": "top8_support_oracle",
+              "mAP": 0.7034708261489868,
+              "map_k": 0,
+              "label_oracle": true
+            },
+            {
+              "condition": "covered_name_oracle",
+              "mAP": 0.7907901406288147,
+              "map_k": 0,
+              "label_oracle": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-response-inversion-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Reference, raw and centered text barycenters, canonical dual, and three labelled oracle controls.",
+      "finding": "Exact text-response inversion destroys RGB alignment, including when the correct concept is supplied.",
+      "evidence_directory": "docs/results/text-response-inversion-v1",
+      "evidence_sha256": "063b2f0a83daedaa1d51189d21dbc62984dcf6aaed177414061d4e08aa85e6b9",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6575173139572144,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter",
+              "mAP": 0.5687969923019409,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "centered_text_barycenter",
+              "mAP": 0.6451047658920288,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "canonical_dual",
+              "mAP": 0.059092696756124496,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter_oracle",
+              "mAP": 0.7994328737258911,
+              "map_k": 0,
+              "oracle": true
+            },
+            {
+              "condition": "centered_text_barycenter_oracle",
+              "mAP": 0.8371718525886536,
+              "map_k": 0,
+              "oracle": true
+            },
+            {
+              "condition": "canonical_dual_oracle",
+              "mAP": 0.05837612599134445,
+              "map_k": 0,
+              "oracle": true
+            }
+          ]
+        },
+        {
+          "split": "sketchy_2",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6716508269309998,
+              "map_k": 200,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter",
+              "mAP": 0.6333487033843994,
+              "map_k": 200,
+              "oracle": false
+            },
+            {
+              "condition": "centered_text_barycenter",
+              "mAP": 0.6625564098358154,
+              "map_k": 200,
+              "oracle": false
+            },
+            {
+              "condition": "canonical_dual",
+              "mAP": 0.07560257613658905,
+              "map_k": 200,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter_oracle",
+              "mAP": 0.8551543354988098,
+              "map_k": 200,
+              "oracle": true
+            },
+            {
+              "condition": "centered_text_barycenter_oracle",
+              "mAP": 0.8537729978561401,
+              "map_k": 200,
+              "oracle": true
+            },
+            {
+              "condition": "canonical_dual_oracle",
+              "mAP": 0.06440644711256027,
+              "map_k": 200,
+              "oracle": true
+            }
+          ]
+        },
+        {
+          "split": "tuberlin",
+          "sampled_queries": 1024,
+          "full_benchmark": false,
+          "conditions": [
+            {
+              "condition": "native_posterior",
+              "mAP": 0.6681674718856812,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter",
+              "mAP": 0.529591977596283,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "centered_text_barycenter",
+              "mAP": 0.6662862300872803,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "canonical_dual",
+              "mAP": 0.049151524901390076,
+              "map_k": 0,
+              "oracle": false
+            },
+            {
+              "condition": "raw_text_barycenter_oracle",
+              "mAP": 0.679652988910675,
+              "map_k": 0,
+              "oracle": true
+            },
+            {
+              "condition": "centered_text_barycenter_oracle",
+              "mAP": 0.7851554751396179,
+              "map_k": 0,
+              "oracle": true
+            },
+            {
+              "condition": "canonical_dual_oracle",
+              "mAP": 0.05571260303258896,
+              "map_k": 0,
+              "oracle": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
