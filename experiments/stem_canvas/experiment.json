@@ -1,0 +1,20 @@
+{
+  "id": "stem-canvas-v1",
+  "hypothesis": "White canvas features can dominate sparse sketch patch embeddings before the visual pre-LayerNorm. Compare removal before and after that nonlinear normalization to test whether the anchor or its normalization prevents recognition.",
+  "conditions": ["native", "before_ln", "after_ln"],
+  "before_ln": "Subtract the patch-stem response of a fixed white image before ln_pre. Keep original positional embeddings and native CLS; run the unchanged transformer and output projection.",
+  "after_ln": "For each positioned patch, subtract its white-image ln_pre response and add the ln_pre response of its position alone. Keep the native CLS and all downstream weights. No pixel change.",
+  "observations": "Record pre- and post-ln_pre distance to the fixed white patch state, occupied patch fraction, and per-query retrieval differences. These magnitudes are observations, not semantic evidence by themselves.",
+  "relation_to_previous": "Blank-token pruning deleted tokens. Earlier blank-direction removal acted on final image embeddings. Patch-common-v1 acted at the input to the last block. This test isolates the first visual LayerNorm with all49 patch positions retained.",
+  "scope": "Existing1024 sketch queries per split, complete unchanged official RGB galleries,601 public concepts and native100/top8 bridge.",
+  "checks": ["Native features match the existing batch32 cache", "Unmodified manual prefix-suffix replay", "White patch centering preserves positional inputs", "Original parameter hash before and after", "No model gradients or optimized inputs"],
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "labels_in_inference": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "Reject unconditional white-anchor removal if the fixed interventions do not consistently improve. No brightness, scale, coefficient or layer sweep. A changed activation magnitude alone cannot establish a CLIP recognition defect."
+}
