@@ -1,3 +1,7 @@
+# Selected baseline branch
+
+The user selected 601 public concepts, k=4, beta=1, no WordNet, final sketch residual zero. Keep transport weight 0.1. No photo-to-vocabulary scores, training, gradients, augmentation or prompt averaging. Run numerical verification only on offline Kaggle. The configuration was selected after unseen evaluation; do not claim untouched zero-shot evaluation. This instruction supersedes conflicting historical rules below. Do not push or publish.
+
 # Current protocol: gallery-independent and strict zero-shot
 
 The latest user instruction supersedes all older permissions for gallery adaptation and unseen hyperparameter tuning. Vocabulary, text representations, and inference settings must be fixed without benchmark class names, target labels, query batches, or aggregate gallery statistics. Each pair score may use one sketch, one photo, frozen CLIP and fixed public text assets. Adding unrelated gallery images must not change that pair score. Per-photo encoding and fixed text comparisons are permitted. Gallery coverage selection, median correction, Sinkhorn balancing, gallery pseudo labels, coarsening based on gallery groups and all neighbor propagation are excluded from final results.
