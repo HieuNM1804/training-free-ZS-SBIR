@@ -1,0 +1,19 @@
+{
+  "name": "Preserve native CLS self-attention mass during local evidence readout",
+  "kind": "diagnostic_only",
+  "hypothesis": "The local-cls-v1 collapse may result from renormalizing CLS-versus-patch mass, rather than absence of semantic information. Keeping native self mass isolates the selected patch content without letting the self token dominate.",
+  "formula": "u_i,h = a_0,h * v_0,h + (1-a_0,h) * v_i,h; use the original output projection, original CLS residual, original MLP and final normalization.",
+  "identity": "With beta_i,h=a_i,h/(1-a_0,h), the beta-weighted mean of u_i,h exactly reconstructs the original attention value for each head. This is an algebraic check, not an ensemble used for retrieval.",
+  "controls": ["Native reference", "Previous two-token conditional readout", "Mass-preserved local logits with linear pooling", "Mass-preserved local logits with log-mean-exp pooling"],
+  "diagnostics": ["Native and two-token self mass per head", "Any-patch correct-concept support", "Observed versus corrected local retrieval", "Native feature and per-head expectation reconstruction"],
+  "sample": "Existing 1024 hash-selected sketches per split, full original RGB gallery",
+  "scale": "Frozen CLIP checkpoint scale100",
+  "support": "Original ink-bearing patch mask; no cropping or altered pixels",
+  "output": "Original k8-posterior synthesis and baseline target geometry",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "novelty": "Unproven. A positive result must isolate self-mass preservation and improve retrieval consistently before promotion. No tuned coefficients or layer selection."
+}
