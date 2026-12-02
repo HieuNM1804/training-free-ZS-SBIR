@@ -257,11 +257,12 @@
       "patch-common-v1",
       "candidate-null-v1",
       "vocabulary-distraction-v1",
-      "caption-context-v1"
+      "caption-context-v1",
+      "caption-genre-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "caption-context-v1",
-    "next": "Diagnose caption filtering loss: distinguish fixed-corpus lexical absence, retrieval omission, and loss of complementary concepts, without tuning corpus size or caption count on unseen labels."
+    "latest_diagnostic": "caption-genre-v1",
+    "next": "Close caption hard filtering. Investigate whether text competitor errors reflect semantic specificity and constituent composition, using direct score decomposition and fixed public text."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -526,19 +527,20 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "id": "caption-context-v1",
+    "id": "caption-genre-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Single fixed public caption corpus filters original601 concept candidates without target names, score fusion or embedding averaging.",
-    "evidence_directory": "docs/results/caption-context-v1",
-    "evidence_sha256": "b486822c7fa75f3d4b36aacfba03546ac1c6c91a92ed86139757d6ff5df9c5b2",
+    "description": "Controlled deletion of nine generic depiction words in a fixed public caption corpus; unchanged lexical support and native text bridge.",
+    "finding": "Edited caption filtering scores59.917/60.509/61.567 versus original58.490/59.958/60.718 and native65.752/67.165/66.817. Wording changes matter but retention falls on Ext2; no consistent explanation by genre alone and no eligible improvement over native. Reject this hard filtering method without additional parameter search.",
+    "evidence_directory": "docs/results/caption-genre-v1",
+    "evidence_sha256": "2af8a635cf24702beef9211278b9bdc5fe11ea28ff91bb546a2a8220cec2ae6c",
     "results_by_split": [
       {
         "split": "sketchy_1",
         "queries": 1024,
         "gallery": 17100,
         "full_benchmark": false,
-        "diagnostic_only": true,
         "inductive": true,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
@@ -550,30 +552,37 @@
             "paired_se": 0.0
           },
           {
-            "condition": "caption_filtered",
+            "condition": "original_caption_filter",
             "mAP": 0.5848993062973022,
-            "precision": 0.6120606064796448,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.0726180225610733,
-            "paired_se": 0.00796572770923376
+            "precision": 0.6120606064796448
           },
           {
-            "condition": "caption_top1_text",
-            "mAP": 0.4764085114002228,
-            "precision": 0.5461034774780273,
+            "condition": "genre_deleted_caption_filter",
+            "mAP": 0.5991733074188232,
+            "precision": 0.6261523365974426,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.18110886216163635,
-            "paired_se": 0.01062507089227438
+            "delta_native": -0.05834402143955231,
+            "paired_se": 0.006865456234663725
+          },
+          {
+            "condition": "genre_deleted_top1_text",
+            "mAP": 0.49508655071258545,
+            "precision": 0.5731934309005737,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.1624307632446289,
+            "paired_se": 0.009908621199429035
           }
         ],
         "selection": {
-          "fallback_count": 9,
-          "mean_support": 4.2666015625,
-          "covered_truth_retention": 0.5991848111152649,
-          "covered_top1": 0.5285326242446899,
-          "covered_top8": 0.5991848111152649
+          "fallback_count": 10,
+          "mean_support": 4.3046875,
+          "covered_truth_retention": 0.61548912525177,
+          "recovered_count": 32,
+          "lost_count": 20,
+          "covered_top1": 0.5380434989929199,
+          "covered_top8": 0.61548912525177
         },
         "native_reconstruction_error": 1.8189894035458565e-12,
         "coverage": {
@@ -591,6 +600,11 @@
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "construction": {
+          "caption_count": 100000,
+          "changed_captions": 4646,
+          "unchanged_rows_exact": true,
+          "support_unchanged": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
           "corpus": {
             "sources": [
               {
@@ -612,27 +626,53 @@
             "benchmark_access": false,
             "model_used": false
           },
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "caption_count": 100000,
-          "vocabulary": 601,
-          "bank_reconstruction": {
-            "source": 0.0,
-            "target": 0.0
+          "original_construction": {
+            "corpus": {
+              "sources": [
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+                  "rows": 1659167
+                },
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+                  "rows": 1659166
+                }
+              ],
+              "rows": 3318333,
+              "selected": 100000,
+              "selection": "smallest SHA256 of unique exact caption text",
+              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+              "images_downloaded": false,
+              "benchmark_access": false,
+              "model_used": false
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "caption_count": 100000,
+            "vocabulary": 601,
+            "bank_reconstruction": {
+              "source": 0.0,
+              "target": 0.0
+            },
+            "truncated": 0,
+            "lexical_support_fraction": 0.5059900283813477,
+            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
+            "seconds": 229.6146855354309
           },
           "truncated": 0,
-          "lexical_support_fraction": 0.5059900283813477,
-          "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-          "seconds": 229.6146855354309
+          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
+          "seconds": 18.779332876205444
         },
-        "seconds": 13.878218650817871
+        "seconds": 13.678636312484741
       },
       {
         "split": "sketchy_2",
         "queries": 1024,
         "gallery": 12552,
         "full_benchmark": false,
-        "diagnostic_only": true,
         "inductive": true,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
@@ -644,30 +684,37 @@
             "paired_se": 0.0
           },
           {
-            "condition": "caption_filtered",
+            "condition": "original_caption_filter",
             "mAP": 0.5995840430259705,
-            "precision": 0.5880517959594727,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.07206707447767258,
-            "paired_se": 0.00932309404015541
+            "precision": 0.5880517959594727
           },
           {
-            "condition": "caption_top1_text",
-            "mAP": 0.4829038977622986,
-            "precision": 0.4518505930900574,
+            "condition": "genre_deleted_caption_filter",
+            "mAP": 0.6050946712493896,
+            "precision": 0.5928662419319153,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.18874716758728027,
-            "paired_se": 0.012101632542908192
+            "delta_native": -0.0665564239025116,
+            "paired_se": 0.008658239617943764
+          },
+          {
+            "condition": "genre_deleted_top1_text",
+            "mAP": 0.4898306429386139,
+            "precision": 0.45414063334465027,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.18182043731212616,
+            "paired_se": 0.012081991881132126
           }
         ],
         "selection": {
-          "fallback_count": 14,
-          "mean_support": 4.2734375,
-          "covered_truth_retention": 0.5730994343757629,
-          "covered_top1": 0.40058478713035583,
-          "covered_top8": 0.5730994343757629
+          "fallback_count": 12,
+          "mean_support": 4.3857421875,
+          "covered_truth_retention": 0.5277777910232544,
+          "recovered_count": 40,
+          "lost_count": 71,
+          "covered_top1": 0.3947368562221527,
+          "covered_top8": 0.5277777910232544
         },
         "native_reconstruction_error": 0.0,
         "coverage": {
@@ -685,6 +732,11 @@
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "construction": {
+          "caption_count": 100000,
+          "changed_captions": 4646,
+          "unchanged_rows_exact": true,
+          "support_unchanged": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
           "corpus": {
             "sources": [
               {
@@ -706,27 +758,53 @@
             "benchmark_access": false,
             "model_used": false
           },
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "caption_count": 100000,
-          "vocabulary": 601,
-          "bank_reconstruction": {
-            "source": 0.0,
-            "target": 0.0
+          "original_construction": {
+            "corpus": {
+              "sources": [
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+                  "rows": 1659167
+                },
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+                  "rows": 1659166
+                }
+              ],
+              "rows": 3318333,
+              "selected": 100000,
+              "selection": "smallest SHA256 of unique exact caption text",
+              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+              "images_downloaded": false,
+              "benchmark_access": false,
+              "model_used": false
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "caption_count": 100000,
+            "vocabulary": 601,
+            "bank_reconstruction": {
+              "source": 0.0,
+              "target": 0.0
+            },
+            "truncated": 0,
+            "lexical_support_fraction": 0.5059900283813477,
+            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
+            "seconds": 229.6146855354309
           },
           "truncated": 0,
-          "lexical_support_fraction": 0.5059900283813477,
-          "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-          "seconds": 229.6146855354309
+          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
+          "seconds": 18.779332876205444
         },
-        "seconds": 8.424375295639038
+        "seconds": 8.305558919906616
       },
       {
         "split": "tuberlin",
         "queries": 1024,
         "gallery": 27262,
         "full_benchmark": false,
-        "diagnostic_only": true,
         "inductive": true,
+        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
@@ -738,30 +816,37 @@
             "paired_se": 0.0
           },
           {
-            "condition": "caption_filtered",
+            "condition": "original_caption_filter",
             "mAP": 0.6071757078170776,
-            "precision": 0.6467480659484863,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.06099200248718262,
-            "paired_se": 0.006871556863188744
+            "precision": 0.6467480659484863
           },
           {
-            "condition": "caption_top1_text",
-            "mAP": 0.4429158866405487,
-            "precision": 0.5441699028015137,
+            "condition": "genre_deleted_caption_filter",
+            "mAP": 0.6156651973724365,
+            "precision": 0.6609765291213989,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.22525182366371155,
-            "paired_se": 0.009121662937104702
+            "delta_native": -0.052502475678920746,
+            "paired_se": 0.006647887639701366
+          },
+          {
+            "condition": "genre_deleted_top1_text",
+            "mAP": 0.4827016592025757,
+            "precision": 0.5778417587280273,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.18546605110168457,
+            "paired_se": 0.008687111549079418
           }
         ],
         "selection": {
-          "fallback_count": 11,
-          "mean_support": 4.6630859375,
-          "covered_truth_retention": 0.6469534039497375,
-          "covered_top1": 0.5681003332138062,
-          "covered_top8": 0.6469534039497375
+          "fallback_count": 8,
+          "mean_support": 4.818359375,
+          "covered_truth_retention": 0.6720430254936218,
+          "recovered_count": 36,
+          "lost_count": 22,
+          "covered_top1": 0.5985662937164307,
+          "covered_top8": 0.6720430254936218
         },
         "native_reconstruction_error": 1.8189894035458565e-12,
         "coverage": {
@@ -779,6 +864,11 @@
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "construction": {
+          "caption_count": 100000,
+          "changed_captions": 4646,
+          "unchanged_rows_exact": true,
+          "support_unchanged": true,
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
           "corpus": {
             "sources": [
               {
@@ -800,142 +890,46 @@
             "benchmark_access": false,
             "model_used": false
           },
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "caption_count": 100000,
-          "vocabulary": 601,
-          "bank_reconstruction": {
-            "source": 0.0,
-            "target": 0.0
+          "original_construction": {
+            "corpus": {
+              "sources": [
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+                  "rows": 1659167
+                },
+                {
+                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+                  "rows": 1659166
+                }
+              ],
+              "rows": 3318333,
+              "selected": 100000,
+              "selection": "smallest SHA256 of unique exact caption text",
+              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+              "images_downloaded": false,
+              "benchmark_access": false,
+              "model_used": false
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "caption_count": 100000,
+            "vocabulary": 601,
+            "bank_reconstruction": {
+              "source": 0.0,
+              "target": 0.0
+            },
+            "truncated": 0,
+            "lexical_support_fraction": 0.5059900283813477,
+            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
+            "seconds": 229.6146855354309
           },
           "truncated": 0,
-          "lexical_support_fraction": 0.5059900283813477,
-          "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-          "seconds": 229.6146855354309
+          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
+          "seconds": 18.779332876205444
         },
-        "seconds": 18.322489261627197
+        "seconds": 18.423025131225586
       }
-    ],
-    "finding": "Fixed public caption filtering decreases mAP by7.262/7.207/6.099points versus native. Covered-name retention is59.918/57.310/64.695percent. Single-caption text retrieval is worse. Reject hard lexical restriction; distinguish corpus coverage, caption retrieval, and lexical losses before any follow-up.",
-    "retention_audit": {
-      "archive": "evidence-with-retention.zip",
-      "sha256": "e12565cad2e959af99258f7f681a614c2b9a02f7618db9f86438148c72ad615c",
-      "finding": "All covered target names occur in the fixed corpus. Missing support is retrieval omission, not complete lexical absence. Filtering improves retained-name groups but greatly harms omitted-name and uncovered groups. All groups are descriptive and label-dependent.",
-      "reports": [
-        {
-          "split": "sketchy_1",
-          "diagnostic_only": true,
-          "groups": {
-            "retained_true": {
-              "count": 441,
-              "native_mAP": 0.9012055397033691,
-              "filtered_mAP": 0.9375142455101013,
-              "retained_native_mass": 0.6959490192633287
-            },
-            "omitted_but_in_corpus": {
-              "count": 295,
-              "native_mAP": 0.46707800030708313,
-              "filtered_mAP": 0.26284879446029663,
-              "retained_native_mass": 0.2685257954068012
-            },
-            "absent_from_corpus": {
-              "count": 0,
-              "native_mAP": null,
-              "filtered_mAP": null,
-              "retained_native_mass": null
-            },
-            "uncovered": {
-              "count": 288,
-              "native_mAP": 0.47943782806396484,
-              "filtered_mAP": 0.3748358488082886,
-              "retained_native_mass": 0.2805695608973473
-            }
-          },
-          "matching_caption_rank_quantiles": [
-            1.0,
-            4.0,
-            41.0,
-            303.5
-          ],
-          "median_corpus_occurrences": 69.0,
-          "settings_changed": false
-        },
-        {
-          "split": "sketchy_2",
-          "diagnostic_only": true,
-          "groups": {
-            "retained_true": {
-              "count": 392,
-              "native_mAP": 0.8873286247253418,
-              "filtered_mAP": 0.9255080223083496,
-              "retained_native_mass": 0.5997486905304161
-            },
-            "omitted_but_in_corpus": {
-              "count": 292,
-              "native_mAP": 0.4840673804283142,
-              "filtered_mAP": 0.2676165997982025,
-              "retained_native_mass": 0.2555078514407742
-            },
-            "absent_from_corpus": {
-              "count": 0,
-              "native_mAP": null,
-              "filtered_mAP": null,
-              "retained_native_mass": null
-            },
-            "uncovered": {
-              "count": 340,
-              "native_mAP": 0.5840888619422913,
-              "filtered_mAP": 0.5089142322540283,
-              "retained_native_mass": 0.3495404121945447
-            }
-          },
-          "matching_caption_rank_quantiles": [
-            1.0,
-            4.0,
-            39.0,
-            210.80000000000018
-          ],
-          "median_corpus_occurrences": 49.0,
-          "settings_changed": false
-        },
-        {
-          "split": "tuberlin",
-          "diagnostic_only": true,
-          "groups": {
-            "retained_true": {
-              "count": 361,
-              "native_mAP": 0.8658863306045532,
-              "filtered_mAP": 0.8772184252738953,
-              "retained_native_mass": 0.6889001459681029
-            },
-            "omitted_but_in_corpus": {
-              "count": 197,
-              "native_mAP": 0.3253237009048462,
-              "filtered_mAP": 0.18523795902729034,
-              "retained_native_mass": 0.3021492425722236
-            },
-            "absent_from_corpus": {
-              "count": 0,
-              "native_mAP": null,
-              "filtered_mAP": null,
-              "retained_native_mass": null
-            },
-            "uncovered": {
-              "count": 466,
-              "native_mAP": 0.6599355340003967,
-              "filtered_mAP": 0.5763522982597351,
-              "retained_native_mass": 0.4858074566685307
-            }
-          },
-          "matching_caption_rank_quantiles": [
-            1.0,
-            3.0,
-            20.75,
-            344.0000000000001
-          ],
-          "median_corpus_occurrences": 99.0,
-          "settings_changed": false
-        }
-      ]
-    }
+    ]
   }
 }

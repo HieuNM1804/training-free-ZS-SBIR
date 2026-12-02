@@ -1,0 +1,132 @@
+{
+  "split": "tuberlin",
+  "queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "inductive": true,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6681676506996155,
+      "precision": 0.7146191596984863,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_se": 0.0
+    },
+    {
+      "condition": "original_caption_filter",
+      "mAP": 0.6071757078170776,
+      "precision": 0.6467480659484863
+    },
+    {
+      "condition": "genre_deleted_caption_filter",
+      "mAP": 0.6156651973724365,
+      "precision": 0.6609765291213989,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.052502475678920746,
+      "paired_se": 0.006647887639701366
+    },
+    {
+      "condition": "genre_deleted_top1_text",
+      "mAP": 0.4827016592025757,
+      "precision": 0.5778417587280273,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.18546605110168457,
+      "paired_se": 0.008687111549079418
+    }
+  ],
+  "selection": {
+    "fallback_count": 8,
+    "mean_support": 4.818359375,
+    "covered_truth_retention": 0.6720430254936218,
+    "recovered_count": 36,
+    "lost_count": 22,
+    "covered_top1": 0.5985662937164307,
+    "covered_top8": 0.6720430254936218
+  },
+  "native_reconstruction_error": 1.8189894035458565e-12,
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "construction": {
+    "caption_count": 100000,
+    "changed_captions": 4646,
+    "unchanged_rows_exact": true,
+    "support_unchanged": true,
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "corpus": {
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+          "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+          "rows": 1659167
+        },
+        {
+          "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+          "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+          "rows": 1659166
+        }
+      ],
+      "rows": 3318333,
+      "selected": 100000,
+      "selection": "smallest SHA256 of unique exact caption text",
+      "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+      "images_downloaded": false,
+      "benchmark_access": false,
+      "model_used": false
+    },
+    "original_construction": {
+      "corpus": {
+        "sources": [
+          {
+            "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+            "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+            "rows": 1659167
+          },
+          {
+            "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+            "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+            "rows": 1659166
+          }
+        ],
+        "rows": 3318333,
+        "selected": 100000,
+        "selection": "smallest SHA256 of unique exact caption text",
+        "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+        "images_downloaded": false,
+        "benchmark_access": false,
+        "model_used": false
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "caption_count": 100000,
+      "vocabulary": 601,
+      "bank_reconstruction": {
+        "source": 0.0,
+        "target": 0.0
+      },
+      "truncated": 0,
+      "lexical_support_fraction": 0.5059900283813477,
+      "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
+      "seconds": 229.6146855354309
+    },
+    "truncated": 0,
+    "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
+    "seconds": 18.779332876205444
+  },
+  "seconds": 18.423025131225586
+}
