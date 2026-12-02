@@ -1,0 +1,23 @@
+{
+  "name": "Conditional probability and spatial-prior controls for local CLS evidence",
+  "kind": "diagnostic_only",
+  "hypothesis": "Marginalizing raw local cosine energies favors patches that match many unrelated concepts. Conditional normalization over the fixed public vocabulary can remove this patch-dependent energy offset; native attention supplies a spatial prior without fitted weights.",
+  "reader": "Unchanged local-cls-mass-v1, including native CLS self mass, residual, final MLP and projection",
+  "factorial_conditions": [
+    "uniform prior, raw energy (replay)",
+    "native attention prior, raw energy",
+    "uniform prior, per-patch concept posterior",
+    "native attention prior, per-patch concept posterior"
+  ],
+  "formula": "For patch j and concept c: l_jc=100*cos(z_j,t_c); probability score s_c=log(sum_j pi_j*softmax_c(l_jc)). Native prior pi is head-mean native patch attention, masked to ink and normalized within each query.",
+  "output": "Top8 concepts from s, posterior weights sum8, unchanged baseline target geometry and raw RGB. No mixture with another retrieval score.",
+  "controls": ["Native posterior reference", "Exact replay of mass-preserved raw-energy marginalization", "Per-query probability sums", "No labels enter feature or score computation"],
+  "sample": "Same fixed 1024-query diagnostics with full galleries",
+  "model": "Original frozen CLIP ViT-B/32 only",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "novelty": "No claim for probability marginalization itself. The test asks whether calibrated local CLS states expose useful missing concepts. Reject the family if proper normalization and a native spatial prior still fail."
+}
