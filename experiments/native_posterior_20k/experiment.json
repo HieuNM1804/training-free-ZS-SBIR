@@ -1,0 +1,21 @@
+{
+  "name": "Native CLIP posterior over 20k public candidates",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "words": 20000,
+  "k": 8,
+  "selection": "Original CLIP image versus sketch-prompt cosine; select eight from the public Open Images list",
+  "weights": "softmax(exp(frozen logit_scale)*native cosine) restricted to the same top8, rescaled to sum eight",
+  "output": "Unchanged baseline target geometry and 0.1 transport",
+  "hypothesis": "Native semantic scores and checkpoint confidence may reduce distractors during vocabulary expansion without changing output calibration.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "wordnet": false,
+  "final_residual": 0,
+  "configuration_fixed_before_evaluation": true,
+  "parameters_selected_on_unseen": false,
+  "novelty": "Controlled use of the pretrained classifier distribution; no novelty claim.",
+  "calibration_words": 601,
+  "vocabulary_source": "The same fixed 20k Open Images list from the prior factorial experiment; no new words or benchmark-driven filtering.",
+  "change": "Candidate bank only relative to native-posterior-v1. Output geometry stays calibrated on the original 601 concepts."
+}
