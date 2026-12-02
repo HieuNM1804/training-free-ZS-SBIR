@@ -1,0 +1,26 @@
+{
+  "name": "Text-conditioned subspace and visual-population alignment audit",
+  "kind": "inductive_controls_and_transductive_diagnostics",
+  "source": "https://arxiv.org/html/2604.11539v2",
+  "hypothesis": "Conditional image retrieval may improve by restricting visual comparison to text directions, but apparent gains may depend on estimating visual population means. SBIR adds distinct sketch and photo domains, so one common rotation need not resolve its cross-domain mismatch.",
+  "adaptation": "Use the already fixed601 public photo-text vectors as an object-concept bank, original CLIP ViT-B/32, and the paper's fixed rank50. No LLM-generated prompts, new backbone or tuned rank. This is not a faithful full CLAY reproduction or a SOTA claim.",
+  "conditions": {
+    "native_posterior": "Existing reference",
+    "raw_image": "Original normalized sketch-to-RGB cosine",
+    "text_linear_inductive": "Project both visual vectors into the rank50 SVD basis of the fixed raw unit text bank",
+    "text_tangent_inductive": "Project into rank50 SVD basis of log-mapped fixed text vectors around their normalized public mean, without visual-population rotation",
+    "gallery_rotation_transductive": "Use the two-Householder CLAY rotation from full gallery mean to fixed text mean for both sketch and photo before tangent projection",
+    "separate_rotations_transductive": "Use full query-population mean for sketches and full gallery mean for photos, independently, to the same fixed text mean; diagnostic-only cross-domain alignment"
+  },
+  "algebraic_control": "If basis columns are orthogonal to text mean mu, projected log_mu(x) differs from projected x only by the positive scalar theta/sin(theta), so normalized cosine scores must match. Verify on real features. Do not attribute differences from a changed SVD basis or rotation to the inference log-map scalar.",
+  "controls": ["Rank and orthogonality checks", "Projection direction equals explicit logarithm-map projection", "Householder mapping and norm preservation", "Common rotation preserves original pair cosine before projection", "Gallery mean changes when a fixed gallery item is duplicated; record paired score dependence", "Official KD-SBIR metrics on same1024 queries and complete galleries"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "extra_model": false,
+  "labels_input_to_scores": false,
+  "parameters_selected_on_unseen": false,
+  "population_dependent_variants_eligible_for_final_method": false,
+  "promotion_gate": "Only the two population-independent controls could be inductive candidates. Transductive improvements would identify an alignment dependency requiring a separately justified inductive solution; never report them as strict zero-shot inductive gains."
+}

@@ -1,0 +1,22 @@
+{
+  "previous_goal_turn_classification": "progress: text-head score factorial completed and archived; no consistent improvement",
+  "sources": [
+    {
+      "title": "CLAY: Conditional Visual Similarity Modulation in Vision-Language Embedding Space",
+      "url": "https://arxiv.org/html/2604.11539v2",
+      "read": ["3.2 equations3-5", "5.5 Table5 rotation/manifold ablation", "A equations9-14 and Algorithm1", "C.2 prompt construction and rank50"],
+      "method": "Generate condition-related texts with an LLM, form a rank50 tangent-space basis, rotate visual features using the database mean, then compute projected cosine. Reported ablations attribute consistent benefits to adding visual mean alignment, not tangent geometry alone.",
+      "eligibility": "LLM prompt generation is outside the single-model scope, and database-mean-dependent rotation is not inductive. Use the existing601 bank for a mechanism audit, identify population dependence explicitly and do not claim a full reproduction.",
+      "algebraic_inference": "For a fixed tangent basis V with V^T mu=0, V^T log_mu(x)=(theta/sin(theta))V^T x. This positive scalar cancels under normalized cosine. A log-map can change the fitted text basis, but its scalar cannot itself change cosine rankings once the basis and rotation are fixed. Verify numerically on real B/32 features before reporting."
+    },
+    {
+      "title": "Decoupling Template Bias in CLIP: Harnessing Empty Prompts for Enhanced Few-Shot Learning",
+      "url": "https://arxiv.org/html/2512.08606v1",
+      "read": ["Template-Sample Similarity equations1-3 and Table1", "Empty Prompts Generation", "Template Bias Calibration Loss", "Training Process"],
+      "method": "Uses GPT4 empty-prompt generation, class-based selection and two-stage LoRA training. Template-only correlation is not a causal proof that an additive shared term changes class ranking.",
+      "eligibility": "Not eligible; no empty prompt ensemble, learned calibration or fine-tuning imported. The independently derived text-head factorial already rejected unconditional affine-offset correction."
+    }
+  ],
+  "goal_complete": false,
+  "planned": "subspace-alignment-v1: fixed text projection controls plus clearly marked population-alignment diagnostics"
+}
