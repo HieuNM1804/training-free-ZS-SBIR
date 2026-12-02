@@ -1,0 +1,234 @@
+{
+  "split": "sketchy_1",
+  "full_benchmark": false,
+  "sampled_queries": 1024,
+  "gallery_count": 17100,
+  "rank": 50,
+  "vocabulary": 601,
+  "diagnostic_only": true,
+  "evaluation": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "reference_errors": {
+    "native_posterior": 0.0,
+    "tangent_cosine": 0.0,
+    "population_cosine": 0.0
+  },
+  "geometry": {
+    "classes": 25,
+    "displacement_mean_norm": 0.49061377284515045,
+    "displacement_mean_individual_norm": 0.5925792452233969,
+    "displacement_coherence": 0.8279293896973958,
+    "displacement_pairwise_cosine": 0.6752060351203388,
+    "fold_displacement_cosine": 0.9366945862265021,
+    "query_marginal_balanced_cosine": 0.9999796213995076,
+    "gallery_marginal_balanced_cosine": 0.9998723446548452,
+    "query_class_mean_norm": 0.9402442240129298,
+    "gallery_class_mean_norm": 0.8410503577738463
+  },
+  "folds": [
+    {
+      "query_classes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "anchor_classes": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "query_count": 532
+    },
+    {
+      "query_classes": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ],
+      "anchor_classes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "query_count": 492
+    }
+  ],
+  "norm_summary": {
+    "tangent": {
+      "min": 0.14740019596930315,
+      "max": 0.4481788408680418,
+      "mean": 0.3056622910073393,
+      "std": 0.04213381591503847,
+      "quantiles": [
+        0.25157500589177717,
+        0.2792528672726194,
+        0.3069428570562279,
+        0.33392643265528127,
+        0.3586811105704728
+      ]
+    },
+    "population": {
+      "min": 0.13764923134136034,
+      "max": 0.44908230316638076,
+      "mean": 0.27806054137508796,
+      "std": 0.042417179592021396,
+      "quantiles": [
+        0.22535063753556608,
+        0.24779440075530443,
+        0.27689396249345694,
+        0.30830078760264845,
+        0.3336032342876751
+      ]
+    }
+  },
+  "comparisons": {
+    "population_cosine minus tangent_cosine": {
+      "delta_mAP": 0.07798673957586288,
+      "paired_se": 0.003964144270867109
+    },
+    "balanced_class_cosine minus population_cosine": {
+      "delta_mAP": 3.171506614307873e-05,
+      "paired_se": 0.00016096864419523627
+    },
+    "disjoint_class_cosine minus balanced_class_cosine": {
+      "delta_mAP": -0.0027579201851040125,
+      "paired_se": 0.0008963689906522632
+    },
+    "mismatched_class_cosine minus disjoint_class_cosine": {
+      "delta_mAP": 0.007914682850241661,
+      "paired_se": 0.0012618908658623695
+    },
+    "tangent_no_gallery_norm minus tangent_cosine": {
+      "delta_mAP": -0.05628982558846474,
+      "paired_se": 0.003476958256214857
+    },
+    "population_no_gallery_norm minus population_cosine": {
+      "delta_mAP": -0.040526896715164185,
+      "paired_se": 0.0027638550382107496
+    }
+  },
+  "results": [
+    {
+      "condition": "native_posterior",
+      "mAP": 0.6575173139572144,
+      "precision": 0.6942773461341858,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "condition": "tangent_cosine",
+      "mAP": 0.5591757297515869,
+      "precision": 0.6823437213897705,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.09834156930446625,
+      "paired_se": 0.007512351032346487
+    },
+    {
+      "condition": "population_cosine",
+      "mAP": 0.637162446975708,
+      "precision": 0.7381347417831421,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.02035483345389366,
+      "paired_se": 0.0070676845498383045
+    },
+    {
+      "condition": "tangent_no_gallery_norm",
+      "mAP": 0.5028858780860901,
+      "precision": 0.6070312261581421,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.1546313762664795,
+      "paired_se": 0.008359715342521667
+    },
+    {
+      "condition": "population_no_gallery_norm",
+      "mAP": 0.5966355800628662,
+      "precision": 0.6797460913658142,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.06088172644376755,
+      "paired_se": 0.007712573278695345
+    },
+    {
+      "condition": "balanced_class_cosine",
+      "mAP": 0.6371941566467285,
+      "precision": 0.7388964891433716,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.020323116332292557,
+      "paired_se": 0.007032992318272591
+    },
+    {
+      "condition": "disjoint_class_cosine",
+      "mAP": 0.6344361901283264,
+      "precision": 0.7359668016433716,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.023081036284565926,
+      "paired_se": 0.006985508371144533
+    },
+    {
+      "condition": "mismatched_class_cosine",
+      "mAP": 0.642350971698761,
+      "precision": 0.7491504549980164,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.015166353434324265,
+      "paired_se": 0.00707089900970459
+    }
+  ],
+  "elapsed_seconds": 25.456137895584106,
+  "inference_eligibility": "Class means, class routing and population means are diagnostics only; no candidate promoted."
+}

@@ -246,11 +246,12 @@
       "layout-evidence-v1",
       "content-free-readout-v1",
       "text-head-score-v1",
-      "subspace-alignment-v1"
+      "subspace-alignment-v1",
+      "alignment-composition-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "subspace-alignment-v1 completed; no consistent improvement over native posterior",
-    "next": "Test whether the diagnosed alignment effect is explained by domain offsets, candidate norms or class composition before proposing an inductive replacement. Review existing gap/readout analyses and avoid another unconstrained rank sweep."
+    "latest_diagnostic": "alignment-composition-v1",
+    "next": "Investigate origin of the coherent domain displacement using content-free and fixed text anchors, with no additional rank or coefficient search. Mismatched class controls forbid a simple causal alignment claim."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -515,237 +516,24 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "name": "subspace-alignment-v1",
-    "full_benchmark": false,
-    "reports": [
+    "id": "alignment-composition-v1",
+    "evaluation_scope": "diagnostic",
+    "description": "Fixed class-balanced and disjoint-class population alignment with candidate-norm controls; labels are diagnostic only.",
+    "finding": "Domain displacement is coherent across classes: disjoint-fold cosine0.9367/0.9451/0.9828. Class balancing barely changes performance; removing candidate normalization hurts all splits. Mismatched-class anchors improve over matched disjoint anchors, so gains cannot be attributed solely to semantically correct domain alignment. No eligible new method or full benchmark promotion.",
+    "evidence_directory": "docs/results/alignment-composition-v1",
+    "evidence_sha256": "b1029bdb037dcfef48dc314e270d47e10e5c741e7185a603df8c7f9e88ba105c",
+    "results_by_split": [
       {
         "split": "sketchy_1",
-        "sampled_queries": 1024,
-        "query_population": 14179,
-        "gallery": 17100,
         "full_benchmark": false,
-        "diagnostic_only": true,
+        "sampled_queries": 1024,
+        "gallery_count": 17100,
         "rank": 50,
         "vocabulary": 601,
-        "results": [
-          {
-            "condition": "native_posterior",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.6575173139572144,
-            "precision": 0.6942773461341858,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": 0.0,
-            "paired_query_se": 0.0,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.9715715646743774,
-                "delta": 0.0
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.690239667892456,
-                "delta": 0.0
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.11755827069282532,
-                "delta": 0.0
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.47943782806396484,
-                "delta": 0.0
-              }
-            }
-          },
-          {
-            "condition": "raw_image",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.30010855197906494,
-            "precision": 0.4154980182647705,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.357408732175827,
-            "paired_query_se": 0.009450726211071014,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.4701061546802521,
-                "delta": -0.5014653205871582
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.25327157974243164,
-                "delta": -0.436968058347702
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.0866694301366806,
-                "delta": -0.03088882938027382
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.2048373520374298,
-                "delta": -0.27460047602653503
-              }
-            }
-          },
-          {
-            "condition": "text_linear_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.5343694090843201,
-            "precision": 0.663867175579071,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.12314783781766891,
-            "paired_query_se": 0.007712358143180609,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.7668865919113159,
-                "delta": -0.20468486845493317
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.4862903952598572,
-                "delta": -0.20394928753376007
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.15093494951725006,
-                "delta": 0.03337668254971504
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.44102099537849426,
-                "delta": -0.03841688111424446
-              }
-            }
-          },
-          {
-            "condition": "text_tangent_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.5591757297515869,
-            "precision": 0.6823437213897705,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.09834156930446625,
-            "paired_query_se": 0.007512351032346487,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.7949634790420532,
-                "delta": -0.17660796642303467
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.5297750234603882,
-                "delta": -0.16046468913555145
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.17103366553783417,
-                "delta": 0.05347541719675064
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.4515923261642456,
-                "delta": -0.027845527976751328
-              }
-            }
-          },
-          {
-            "condition": "gallery_rotation_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.5737786293029785,
-            "precision": 0.6792676448822021,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.08373864740133286,
-            "paired_query_se": 0.007855769246816635,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.7929189801216125,
-                "delta": -0.1786525696516037
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.525281548500061,
-                "delta": -0.1649581342935562
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.16215190291404724,
-                "delta": 0.04459363967180252
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.5138661861419678,
-                "delta": 0.03442835807800293
-              }
-            }
-          },
-          {
-            "condition": "separate_rotations_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.637162446975708,
-            "precision": 0.7381347417831421,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.02035483345389366,
-            "paired_query_se": 0.0070676845498383045,
-            "groups": {
-              "covered_top1": {
-                "count": 400,
-                "mAP": 0.8479771614074707,
-                "delta": -0.12359439581632614
-              },
-              "covered_ranks2_8": {
-                "count": 187,
-                "mAP": 0.6212998628616333,
-                "delta": -0.06893985718488693
-              },
-              "covered_missing_top8": {
-                "count": 149,
-                "mAP": 0.21306553483009338,
-                "delta": 0.09550727158784866
-              },
-              "uncovered": {
-                "count": 288,
-                "mAP": 0.5740753412246704,
-                "delta": 0.0946374237537384
-              }
-            }
-          }
-        ],
-        "controls": {
-          "tangent_mean_orthogonality": 6.245004513516506e-16,
-          "common_rotation_cosine": 8.881784197001252e-16,
-          "no_rotation_logmap_scalar_cancellation": 1.609823385706477e-15,
-          "gallery_rotation_logmap_scalar_cancellation": 3.524958103184872e-15,
-          "separate_rotations_logmap_scalar_cancellation": 5.245803791353865e-15
-        },
-        "gallery_rotation_controls": {
-          "mean_mapping": 3.608224830031759e-16,
-          "orthogonality": 2.220446049250313e-15
-        },
-        "query_rotation_controls": {
-          "mean_mapping": 4.163336342344337e-16,
-          "orthogonality": 3.1086244689504383e-15
-        },
-        "population_dependence": {
-          "duplicate": "Append gallery[0] len(gallery) times; no labels or score-based selection",
-          "fixed_pair_max_change": 0.6384696761877731,
-          "fixed_pair_mean_absolute_change": 0.08906750833390067
+        "diagnostic_only": true,
+        "evaluation": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "coverage": {
           "sketch": {
@@ -757,249 +545,229 @@
             "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
           }
         },
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        "reference_errors": {
+          "native_posterior": 0.0,
+          "tangent_cosine": 0.0,
+          "population_cosine": 0.0
         },
-        "baseline_bank_sha256": "c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e",
-        "training": false,
-        "gradients": false,
-        "augmentation": false,
-        "ensemble": false,
-        "labels_input_to_scores": false,
-        "parameters_selected_on_unseen": false,
-        "population_dependent_variants_eligible_for_final_method": false,
-        "seconds": 21.48631501197815,
-        "interpretation_limit": "Adaptation of the CLAY geometry to a fixed public bank, not a full reproduction. Population rotations are analysis-only and never strict-inductive results."
-      },
-      {
-        "split": "sketchy_2",
-        "sampled_queries": 1024,
-        "query_population": 12694,
-        "gallery": 12552,
-        "full_benchmark": false,
-        "diagnostic_only": true,
-        "rank": 50,
-        "vocabulary": 601,
+        "geometry": {
+          "classes": 25,
+          "displacement_mean_norm": 0.49061377284515045,
+          "displacement_mean_individual_norm": 0.5925792452233969,
+          "displacement_coherence": 0.8279293896973958,
+          "displacement_pairwise_cosine": 0.6752060351203388,
+          "fold_displacement_cosine": 0.9366945862265021,
+          "query_marginal_balanced_cosine": 0.9999796213995076,
+          "gallery_marginal_balanced_cosine": 0.9998723446548452,
+          "query_class_mean_norm": 0.9402442240129298,
+          "gallery_class_mean_norm": 0.8410503577738463
+        },
+        "folds": [
+          {
+            "query_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24
+            ],
+            "anchor_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "query_count": 532
+          },
+          {
+            "query_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23
+            ],
+            "anchor_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24
+            ],
+            "query_count": 492
+          }
+        ],
+        "norm_summary": {
+          "tangent": {
+            "min": 0.14740019596930315,
+            "max": 0.4481788408680418,
+            "mean": 0.3056622910073393,
+            "std": 0.04213381591503847,
+            "quantiles": [
+              0.25157500589177717,
+              0.2792528672726194,
+              0.3069428570562279,
+              0.33392643265528127,
+              0.3586811105704728
+            ]
+          },
+          "population": {
+            "min": 0.13764923134136034,
+            "max": 0.44908230316638076,
+            "mean": 0.27806054137508796,
+            "std": 0.042417179592021396,
+            "quantiles": [
+              0.22535063753556608,
+              0.24779440075530443,
+              0.27689396249345694,
+              0.30830078760264845,
+              0.3336032342876751
+            ]
+          }
+        },
+        "comparisons": {
+          "population_cosine minus tangent_cosine": {
+            "delta_mAP": 0.07798673957586288,
+            "paired_se": 0.003964144270867109
+          },
+          "balanced_class_cosine minus population_cosine": {
+            "delta_mAP": 3.171506614307873e-05,
+            "paired_se": 0.00016096864419523627
+          },
+          "disjoint_class_cosine minus balanced_class_cosine": {
+            "delta_mAP": -0.0027579201851040125,
+            "paired_se": 0.0008963689906522632
+          },
+          "mismatched_class_cosine minus disjoint_class_cosine": {
+            "delta_mAP": 0.007914682850241661,
+            "paired_se": 0.0012618908658623695
+          },
+          "tangent_no_gallery_norm minus tangent_cosine": {
+            "delta_mAP": -0.05628982558846474,
+            "paired_se": 0.003476958256214857
+          },
+          "population_no_gallery_norm minus population_cosine": {
+            "delta_mAP": -0.040526896715164185,
+            "paired_se": 0.0027638550382107496
+          }
+        },
         "results": [
           {
             "condition": "native_posterior",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.6716508269309998,
-            "precision": 0.6567138433456421,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": 0.0,
-            "paired_query_se": 0.0,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.9813796281814575,
-                "delta": 0.0
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.7413044571876526,
-                "delta": 0.0
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.22193683683872223,
-                "delta": 0.0
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.5840887427330017,
-                "delta": 0.0
-              }
-            }
+            "mAP": 0.6575173139572144,
+            "precision": 0.6942773461341858,
+            "map_k": 0,
+            "p_k": 100
           },
           {
-            "condition": "raw_image",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.36292481422424316,
-            "precision": 0.33138182759284973,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.3087259531021118,
-            "paired_query_se": 0.012745734304189682,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.5431156158447266,
-                "delta": -0.4382641017436981
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.411350280046463,
-                "delta": -0.32995420694351196
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.20051075518131256,
-                "delta": -0.021426113322377205
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.25768327713012695,
-                "delta": -0.32640543580055237
-              }
-            }
+            "condition": "tangent_cosine",
+            "mAP": 0.5591757297515869,
+            "precision": 0.6823437213897705,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.09834156930446625,
+            "paired_se": 0.007512351032346487
           },
           {
-            "condition": "text_linear_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.6284078359603882,
-            "precision": 0.5874902009963989,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.04324294999241829,
-            "paired_query_se": 0.009760638698935509,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.8366095423698425,
-                "delta": -0.14477019011974335
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.6783424615859985,
-                "delta": -0.06296204030513763
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.2811247408390045,
-                "delta": 0.059187907725572586
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.5896964073181152,
-                "delta": 0.005607700906693935
-              }
-            }
+            "condition": "population_cosine",
+            "mAP": 0.637162446975708,
+            "precision": 0.7381347417831421,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.02035483345389366,
+            "paired_se": 0.0070676845498383045
           },
           {
-            "condition": "text_tangent_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.6391134262084961,
-            "precision": 0.5949023365974426,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.032537348568439484,
-            "paired_query_se": 0.00925175566226244,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.8660174012184143,
-                "delta": -0.11536230891942978
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.6862166523933411,
-                "delta": -0.055087827146053314
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.26562562584877014,
-                "delta": 0.043688755482435226
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.5993436574935913,
-                "delta": 0.015254952013492584
-              }
-            }
+            "condition": "tangent_no_gallery_norm",
+            "mAP": 0.5028858780860901,
+            "precision": 0.6070312261581421,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.1546313762664795,
+            "paired_se": 0.008359715342521667
           },
           {
-            "condition": "gallery_rotation_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.634459912776947,
-            "precision": 0.5912841558456421,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.037190861999988556,
-            "paired_query_se": 0.00979019794613123,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.8703569173812866,
-                "delta": -0.11102272570133209
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.6935872435569763,
-                "delta": -0.047717224806547165
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.2634865343570709,
-                "delta": 0.0415496826171875
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.5777757167816162,
-                "delta": -0.006312976125627756
-              }
-            }
+            "condition": "population_no_gallery_norm",
+            "mAP": 0.5966355800628662,
+            "precision": 0.6797460913658142,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.06088172644376755,
+            "paired_se": 0.007712573278695345
           },
           {
-            "condition": "separate_rotations_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.6841951608657837,
-            "precision": 0.643505871295929,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": 0.012544403783977032,
-            "paired_query_se": 0.008756257593631744,
-            "groups": {
-              "covered_top1": {
-                "count": 289,
-                "mAP": 0.9058713316917419,
-                "delta": -0.07550834119319916
-              },
-              "covered_ranks2_8": {
-                "count": 227,
-                "mAP": 0.7401050329208374,
-                "delta": -0.0011994000524282455
-              },
-              "covered_missing_top8": {
-                "count": 168,
-                "mAP": 0.30933719873428345,
-                "delta": 0.0874003991484642
-              },
-              "uncovered": {
-                "count": 340,
-                "mAP": 0.6436662673950195,
-                "delta": 0.0595775842666626
-              }
-            }
+            "condition": "balanced_class_cosine",
+            "mAP": 0.6371941566467285,
+            "precision": 0.7388964891433716,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.020323116332292557,
+            "paired_se": 0.007032992318272591
+          },
+          {
+            "condition": "disjoint_class_cosine",
+            "mAP": 0.6344361901283264,
+            "precision": 0.7359668016433716,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.023081036284565926,
+            "paired_se": 0.006985508371144533
+          },
+          {
+            "condition": "mismatched_class_cosine",
+            "mAP": 0.642350971698761,
+            "precision": 0.7491504549980164,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.015166353434324265,
+            "paired_se": 0.00707089900970459
           }
         ],
-        "controls": {
-          "tangent_mean_orthogonality": 6.245004513516506e-16,
-          "common_rotation_cosine": 1.5543122344752192e-15,
-          "no_rotation_logmap_scalar_cancellation": 1.6653345369377348e-15,
-          "gallery_rotation_logmap_scalar_cancellation": 3.462508058049707e-15,
-          "separate_rotations_logmap_scalar_cancellation": 4.718447854656915e-15
-        },
-        "gallery_rotation_controls": {
-          "mean_mapping": 5.551115123125783e-16,
-          "orthogonality": 2.55351295663786e-15
-        },
-        "query_rotation_controls": {
-          "mean_mapping": 2.220446049250313e-16,
-          "orthogonality": 3.219646771412954e-15
-        },
-        "population_dependence": {
-          "duplicate": "Append gallery[0] len(gallery) times; no labels or score-based selection",
-          "fixed_pair_max_change": 0.47066422950829134,
-          "fixed_pair_mean_absolute_change": 0.11045438473323281
+        "elapsed_seconds": 25.456137895584106,
+        "inference_eligibility": "Class means, class routing and population means are diagnostics only; no candidate promoted."
+      },
+      {
+        "split": "sketchy_2",
+        "full_benchmark": false,
+        "sampled_queries": 1024,
+        "gallery_count": 12552,
+        "rank": 50,
+        "vocabulary": 601,
+        "diagnostic_only": true,
+        "evaluation": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "coverage": {
           "sketch": {
@@ -1011,249 +779,221 @@
             "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
           }
         },
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        "reference_errors": {
+          "native_posterior": 0.0,
+          "tangent_cosine": 0.0,
+          "population_cosine": 0.0
         },
-        "baseline_bank_sha256": "c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e",
-        "training": false,
-        "gradients": false,
-        "augmentation": false,
-        "ensemble": false,
-        "labels_input_to_scores": false,
-        "parameters_selected_on_unseen": false,
-        "population_dependent_variants_eligible_for_final_method": false,
-        "seconds": 11.04203486442566,
-        "interpretation_limit": "Adaptation of the CLAY geometry to a fixed public bank, not a full reproduction. Population rotations are analysis-only and never strict-inductive results."
-      },
-      {
-        "split": "tuberlin",
-        "sampled_queries": 1024,
-        "query_population": 2130,
-        "gallery": 27262,
-        "full_benchmark": false,
-        "diagnostic_only": true,
-        "rank": 50,
-        "vocabulary": 601,
+        "geometry": {
+          "classes": 21,
+          "displacement_mean_norm": 0.4881529875742027,
+          "displacement_mean_individual_norm": 0.594955753284648,
+          "displacement_coherence": 0.8204862040230628,
+          "displacement_pairwise_cosine": 0.6583951180482216,
+          "fold_displacement_cosine": 0.945128704728639,
+          "query_marginal_balanced_cosine": 0.9999381087226411,
+          "gallery_marginal_balanced_cosine": 0.9991741617382033,
+          "query_class_mean_norm": 0.9391780632695848,
+          "gallery_class_mean_norm": 0.8463946077130955
+        },
+        "folds": [
+          {
+            "query_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20
+            ],
+            "anchor_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19
+            ],
+            "query_count": 525
+          },
+          {
+            "query_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19
+            ],
+            "anchor_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20
+            ],
+            "query_count": 499
+          }
+        ],
+        "norm_summary": {
+          "tangent": {
+            "min": 0.165980063985458,
+            "max": 0.4459882529574402,
+            "mean": 0.3102260348630936,
+            "std": 0.04088760156697868,
+            "quantiles": [
+              0.255861973581257,
+              0.2826975986720766,
+              0.31130267890060215,
+              0.3389702342126045,
+              0.3625951622883094
+            ]
+          },
+          "population": {
+            "min": 0.14315551520197287,
+            "max": 0.42939051729776334,
+            "mean": 0.28134514053286486,
+            "std": 0.03642753580148131,
+            "quantiles": [
+              0.23337921292676442,
+              0.255790578921559,
+              0.2817460162023173,
+              0.30650984514717494,
+              0.32805647776721075
+            ]
+          }
+        },
+        "comparisons": {
+          "population_cosine minus tangent_cosine": {
+            "delta_mAP": 0.04508175328373909,
+            "paired_se": 0.004715788643807173
+          },
+          "balanced_class_cosine minus population_cosine": {
+            "delta_mAP": 0.0006220333743840456,
+            "paired_se": 0.0002805687836371362
+          },
+          "disjoint_class_cosine minus balanced_class_cosine": {
+            "delta_mAP": -0.003491115989163518,
+            "paired_se": 0.0012591576669365168
+          },
+          "mismatched_class_cosine minus disjoint_class_cosine": {
+            "delta_mAP": 0.003730942029505968,
+            "paired_se": 0.0025347736664116383
+          },
+          "tangent_no_gallery_norm minus tangent_cosine": {
+            "delta_mAP": -0.07384152710437775,
+            "paired_se": 0.005125538446009159
+          },
+          "population_no_gallery_norm minus population_cosine": {
+            "delta_mAP": -0.05667930841445923,
+            "paired_se": 0.003949214704334736
+          }
+        },
         "results": [
           {
             "condition": "native_posterior",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.6681674718856812,
-            "precision": 0.7146289348602295,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": 0.0,
-            "paired_query_se": 0.0,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.898529589176178,
-                "delta": 0.0
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.5235717296600342,
-                "delta": 0.0
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.14668409526348114,
-                "delta": 0.0
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.6599355340003967,
-                "delta": 0.0
-              }
-            }
+            "mAP": 0.6716508269309998,
+            "precision": 0.6567138433456421,
+            "map_k": 200,
+            "p_k": 200
           },
           {
-            "condition": "raw_image",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.28260067105293274,
-            "precision": 0.4523340165615082,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.3855668306350708,
-            "paired_query_se": 0.009730218909680843,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.3533976972103119,
-                "delta": -0.5451319217681885
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.20024099946022034,
-                "delta": -0.32333073019981384
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.10662227123975754,
-                "delta": -0.040061820298433304
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.29237741231918335,
-                "delta": -0.3675581216812134
-              }
-            }
+            "condition": "tangent_cosine",
+            "mAP": 0.6391134262084961,
+            "precision": 0.5949023365974426,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.032537348568439484,
+            "paired_se": 0.00925175566226244
           },
           {
-            "condition": "text_linear_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.5114476084709167,
-            "precision": 0.6322460770606995,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.15671983361244202,
-            "paired_query_se": 0.008414383977651596,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.6220971345901489,
-                "delta": -0.2764325737953186
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.44304758310317993,
-                "delta": -0.08052413910627365
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.21332721412181854,
-                "delta": 0.0666431188583374
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.5189121961593628,
-                "delta": -0.14102329313755035
-              }
-            }
+            "condition": "population_cosine",
+            "mAP": 0.6841951608657837,
+            "precision": 0.643505871295929,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.012544403783977032,
+            "paired_se": 0.008756257593631744
           },
           {
-            "condition": "text_tangent_inductive",
-            "inductive": true,
-            "diagnostic_population_alignment": false,
-            "mAP": 0.5664687156677246,
-            "precision": 0.6701074838638306,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.10169874876737595,
-            "paired_query_se": 0.008004747331142426,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.6763979196548462,
-                "delta": -0.22213169932365417
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.501973569393158,
-                "delta": -0.021598152816295624
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.2508890628814697,
-                "delta": 0.10420496761798859
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.5778585076332092,
-                "delta": -0.0820770338177681
-              }
-            }
+            "condition": "tangent_no_gallery_norm",
+            "mAP": 0.5652719140052795,
+            "precision": 0.5192333459854126,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.10637887567281723,
+            "paired_se": 0.00949952658265829
           },
           {
-            "condition": "gallery_rotation_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.5644701719284058,
-            "precision": 0.6687207221984863,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.103697270154953,
-            "paired_query_se": 0.008118444122374058,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.6738938689231873,
-                "delta": -0.2246357649564743
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.504364013671875,
-                "delta": -0.01920771785080433
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.24348127841949463,
-                "delta": 0.09679719805717468
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.5765726566314697,
-                "delta": -0.08336293697357178
-              }
-            }
+            "condition": "population_no_gallery_norm",
+            "mAP": 0.6275158524513245,
+            "precision": 0.5906592011451721,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.04413490369915962,
+            "paired_se": 0.00911158137023449
           },
           {
-            "condition": "separate_rotations_transductive",
-            "inductive": false,
-            "diagnostic_population_alignment": true,
-            "mAP": 0.6309672594070435,
-            "precision": 0.7273339629173279,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.03720017150044441,
-            "paired_query_se": 0.007260328158736229,
-            "groups": {
-              "covered_top1": {
-                "count": 340,
-                "mAP": 0.7695480585098267,
-                "delta": -0.12898162007331848
-              },
-              "covered_ranks2_8": {
-                "count": 104,
-                "mAP": 0.5685697793960571,
-                "delta": 0.04499807581305504
-              },
-              "covered_missing_top8": {
-                "count": 114,
-                "mAP": 0.30393993854522705,
-                "delta": 0.1572558581829071
-              },
-              "uncovered": {
-                "count": 466,
-                "mAP": 0.6237848997116089,
-                "delta": -0.03615063428878784
-              }
-            }
+            "condition": "balanced_class_cosine",
+            "mAP": 0.6848171949386597,
+            "precision": 0.6442480683326721,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.013166439719498158,
+            "paired_se": 0.008697274141013622
+          },
+          {
+            "condition": "disjoint_class_cosine",
+            "mAP": 0.681326150894165,
+            "precision": 0.6412255764007568,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.009675322100520134,
+            "paired_se": 0.008788472041487694
+          },
+          {
+            "condition": "mismatched_class_cosine",
+            "mAP": 0.6850569844245911,
+            "precision": 0.6450390815734863,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.013406266458332539,
+            "paired_se": 0.009376542642712593
           }
         ],
-        "controls": {
-          "tangent_mean_orthogonality": 6.245004513516506e-16,
-          "common_rotation_cosine": 9.992007221626409e-16,
-          "no_rotation_logmap_scalar_cancellation": 1.5543122344752192e-15,
-          "gallery_rotation_logmap_scalar_cancellation": 3.684552662974738e-15,
-          "separate_rotations_logmap_scalar_cancellation": 4.08006961549745e-15
-        },
-        "gallery_rotation_controls": {
-          "mean_mapping": 2.220446049250313e-16,
-          "orthogonality": 2.886579864025407e-15
-        },
-        "query_rotation_controls": {
-          "mean_mapping": 2.3592239273284576e-16,
-          "orthogonality": 3.552713678800501e-15
-        },
-        "population_dependence": {
-          "duplicate": "Append gallery[0] len(gallery) times; no labels or score-based selection",
-          "fixed_pair_max_change": 0.46694457576514464,
-          "fixed_pair_mean_absolute_change": 0.08880165445885606
+        "elapsed_seconds": 12.145832777023315,
+        "inference_eligibility": "Class means, class routing and population means are diagnostics only; no candidate promoted."
+      },
+      {
+        "split": "tuberlin",
+        "full_benchmark": false,
+        "sampled_queries": 1024,
+        "gallery_count": 27262,
+        "rank": 50,
+        "vocabulary": 601,
+        "diagnostic_only": true,
+        "evaluation": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
         "coverage": {
           "sketch": {
@@ -1265,23 +1005,228 @@
             "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
           }
         },
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        "reference_errors": {
+          "native_posterior": 0.0,
+          "tangent_cosine": 0.0,
+          "population_cosine": 0.0
         },
-        "baseline_bank_sha256": "c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e",
-        "training": false,
-        "gradients": false,
-        "augmentation": false,
-        "ensemble": false,
-        "labels_input_to_scores": false,
-        "parameters_selected_on_unseen": false,
-        "population_dependent_variants_eligible_for_final_method": false,
-        "seconds": 28.69744634628296,
-        "interpretation_limit": "Adaptation of the CLAY geometry to a fixed public bank, not a full reproduction. Population rotations are analysis-only and never strict-inductive results."
+        "geometry": {
+          "classes": 30,
+          "displacement_mean_norm": 0.6055133076420834,
+          "displacement_mean_individual_norm": 0.69493602387249,
+          "displacement_coherence": 0.871322376220902,
+          "displacement_pairwise_cosine": 0.7533643798219961,
+          "fold_displacement_cosine": 0.9827908286248235,
+          "query_marginal_balanced_cosine": 0.9999961167436222,
+          "gallery_marginal_balanced_cosine": 0.9969242233115471,
+          "query_class_mean_norm": 0.9465936256717652,
+          "gallery_class_mean_norm": 0.8454857796273602
+        },
+        "folds": [
+          {
+            "query_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ],
+            "anchor_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29
+            ],
+            "query_count": 512
+          },
+          {
+            "query_classes": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29
+            ],
+            "anchor_classes": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ],
+            "query_count": 512
+          }
+        ],
+        "norm_summary": {
+          "tangent": {
+            "min": 0.15976846602278857,
+            "max": 0.44610147368255104,
+            "mean": 0.2921741917757845,
+            "std": 0.043739824806245754,
+            "quantiles": [
+              0.23659426101487938,
+              0.26229380817671677,
+              0.290048666836106,
+              0.32104056416338655,
+              0.3514944691719652
+            ]
+          },
+          "population": {
+            "min": 0.1367745488890795,
+            "max": 0.41607238190833734,
+            "mean": 0.2626488029160408,
+            "std": 0.04170491171913247,
+            "quantiles": [
+              0.21059485958854815,
+              0.23211750825417907,
+              0.259780304881135,
+              0.2909845754111248,
+              0.31975581524317614
+            ]
+          }
+        },
+        "comparisons": {
+          "population_cosine minus tangent_cosine": {
+            "delta_mAP": 0.06449857354164124,
+            "paired_se": 0.0033362896647304296
+          },
+          "balanced_class_cosine minus population_cosine": {
+            "delta_mAP": 0.0029692447278648615,
+            "paired_se": 0.00039610755629837513
+          },
+          "disjoint_class_cosine minus balanced_class_cosine": {
+            "delta_mAP": 0.0018465786706656218,
+            "paired_se": 0.0006031013326719403
+          },
+          "mismatched_class_cosine minus disjoint_class_cosine": {
+            "delta_mAP": 0.010100104846060276,
+            "paired_se": 0.0007664242875762284
+          },
+          "tangent_no_gallery_norm minus tangent_cosine": {
+            "delta_mAP": -0.05451028794050217,
+            "paired_se": 0.003034435212612152
+          },
+          "population_no_gallery_norm minus population_cosine": {
+            "delta_mAP": -0.03898509591817856,
+            "paired_se": 0.002480648458003998
+          }
+        },
+        "results": [
+          {
+            "condition": "native_posterior",
+            "mAP": 0.6681674718856812,
+            "precision": 0.7146289348602295,
+            "map_k": 0,
+            "p_k": 100
+          },
+          {
+            "condition": "tangent_cosine",
+            "mAP": 0.5664687156677246,
+            "precision": 0.6701074838638306,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.10169874876737595,
+            "paired_se": 0.008004747331142426
+          },
+          {
+            "condition": "population_cosine",
+            "mAP": 0.6309672594070435,
+            "precision": 0.7273339629173279,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.03720017150044441,
+            "paired_se": 0.007260328158736229
+          },
+          {
+            "condition": "tangent_no_gallery_norm",
+            "mAP": 0.5119584798812866,
+            "precision": 0.6131054759025574,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.1562090367078781,
+            "paired_se": 0.008707691915333271
+          },
+          {
+            "condition": "population_no_gallery_norm",
+            "mAP": 0.5919821858406067,
+            "precision": 0.6858496069908142,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.07618527114391327,
+            "paired_se": 0.007966233417391777
+          },
+          {
+            "condition": "balanced_class_cosine",
+            "mAP": 0.6339365243911743,
+            "precision": 0.7302343845367432,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.034230928868055344,
+            "paired_se": 0.007248701993376017
+          },
+          {
+            "condition": "disjoint_class_cosine",
+            "mAP": 0.6357831358909607,
+            "precision": 0.731748104095459,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.03238435089588165,
+            "paired_se": 0.007339865434914827
+          },
+          {
+            "condition": "mismatched_class_cosine",
+            "mAP": 0.6458832025527954,
+            "precision": 0.7482129335403442,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.022284243255853653,
+            "paired_se": 0.007320052478462458
+          }
+        ],
+        "elapsed_seconds": 34.02458667755127,
+        "inference_eligibility": "Class means, class routing and population means are diagnostics only; no candidate promoted."
       }
-    ],
-    "decision": "Fixed text projections improve raw image cosine but remain below native posterior on all three diagnostic splits. Separate sketch/photo population rotations improve over a common rotation, but only exceed native posterior on Sketchy-Ext-2 and are ineligible for inductive inference. For a fixed tangent basis, normalized log-map projection equals direct projection to within 5.3e-15; the scalar log-map factor cannot explain ranking changes. Duplicating a fixed gallery item changes unchanged-pair scores substantially, confirming population dependence. Reject promotion and do not tune rank on these outcomes.",
-    "goal_achieved": false
+    ]
   }
 }
