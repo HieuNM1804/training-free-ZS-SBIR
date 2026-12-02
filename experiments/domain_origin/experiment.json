@@ -1,0 +1,15 @@
+{
+  "id": "domain-origin-v1",
+  "type": "observational diagnostic, no candidate method",
+  "hypothesis": "The coherent sketch-photo displacement observed across disjoint classes could arise in a narrow architectural component, from shared input appearance, or from generic embedding geometry. Attribute the exact native feature displacement before any causal intervention.",
+  "model": "original frozen CLIP ViT-B/32",
+  "samples": "Reuse the exact1024 sketch and1024 photo canonical paths from layer-evidence-v1 on each official split; no performance-based selection.",
+  "observations": ["normalized centered CLS across13 states", "normalized projected CLS across12 layers", "exact26 additive contributions to final normalized image features", "equal-class and marginal sketch-photo displacement", "three fixed synthetic constants: white, black, and CLIP RGB mean", "alignment with source-minus-target public text means"],
+  "labels": "Class labels enter aggregation only after each frozen forward. All outputs are diagnostic; no population data or labels may enter a final method.",
+  "checks": ["exact native cache reproduction at batch32", "parameter digest before and after", "sum of direct contributions reconstructs native vector", "all official classes represented", "aggregate contribution sum reconstructs balanced domain displacement"],
+  "limits": "Additive attribution is observational and sensitive to LayerNorm scale; it does not establish a causal intervention. Blank alignment alone does not establish a nuisance direction. No unseen rank, coefficient or layer tuning is allowed.",
+  "training": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
