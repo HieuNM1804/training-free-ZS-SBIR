@@ -1,0 +1,17 @@
+{
+  "id": "text-route-full-v1",
+  "method": "Remove the final text-block EOS value contribution from template tokens in the601 sketch prompt bank. Keep original attention weights, residual and downstream MLP. Use the unchanged native100/top8 posterior and baseline text synthesis to score RGB cosine.",
+  "fixed_source": "text-route-v1 banks.pt no_template_value; normalize each row in float64 exactly as in the diagnostic.",
+  "selection_disclosure": "This intervention was selected for full evaluation after exploratory unseen diagnostics. No coefficient, layer, prompt or rank search is added. Full evaluation is descriptive, not an untouched-test claim.",
+  "scope": "Every query and gallery image in all three official KD-SBIR splits, using the unchanged official metric body.",
+  "controls": ["Full native posterior replay against archived reference", "Full selected baseline replay against exact package reference", "Frozen text bank construction hashes", "Query batch and order independence", "Original protocol and gallery coverage"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "gallery_population_statistics": false,
+  "labels_in_inference": false,
+  "inductive": true,
+  "full_benchmark": true,
+  "novelty": "Unproven. A small gain does not establish the targeted research contribution or approximately10point improvement."
+}
