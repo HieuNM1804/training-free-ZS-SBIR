@@ -1,0 +1,20 @@
+{
+  "name": "Local text-derived orthogonal transport",
+  "kind": "diagnostic_only",
+  "hypothesis": "Collapsing a sketch to a text barycenter discards continuous information. A query-local domain rotation may retain useful information while avoiding a global mapping's arbitrary treatment of irrelevant concepts.",
+  "construction": "Same601 frozen sketch/photo text pairs; same native top8 and posterior scale100. Weighted Procrustes in the union of the selected anchor spans, with identity-nearest null-space completion and identity outside that union. No fitted visual parameters.",
+  "controls": ["Native posterior", "Raw image cosine", "Raw text barycenter", "Global601 text-derived rotation", "Single top1 anchor minimal rotation", "Local8 text-derived rotation", "Local rotation with unconstrained component removed"],
+  "geometry_checks": ["Orthogonality and query norm preservation", "No anchor-pair error increase", "Identity when source equals target", "Inverse mapping", "Anchor-order invariance"],
+  "sample": "Same1024 hash-selected sketches per split; full official galleries and KD-SBIR evaluator",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "gallery_statistics": false,
+  "labels_input_to_method": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "novelty": "Not claimed. Global text-only domain Procrustes is prior art in CLAIR; single-concept spherical transport was tested before this goal. The local multi-anchor construction is tested for a distinct information-preservation mechanism, not presented as automatically novel.",
+  "gate": "Reject as main direction if local transport does not improve consistently over global transport and native posterior, or retaining the unconstrained component provides no supported benefit. Do not tune a blend coefficient or k on the unseen scores.",
+  "sources": ["https://arxiv.org/html/2508.12290v1", "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08759.pdf"]
+}
