@@ -1,0 +1,29 @@
+{
+  "name": "Concept support, weighting and RGB semantic compatibility audit",
+  "kind": "diagnostic_only",
+  "reference": "native-posterior-v1 derived from the selected 601-word k8 baseline",
+  "sample": "Same 1024 hash-selected original sketches per split as layer-evidence-v1; complete original RGB galleries",
+  "hypotheses": [
+    "Incorrect weights within an otherwise sufficient top8 support are a substantial source of lost AP",
+    "Missing or incorrect lexical support is more important than the final CLIP block",
+    "Mixing text vectors is a weaker semantic match than independently testing both images against the same fixed concept bank"
+  ],
+  "conditions": [
+    {"name": "native_posterior", "definition": "Frozen current reference, no changes"},
+    {"name": "top8_support_oracle", "definition": "On covered queries whose true concept is already in native top8, replace the weights by a point mass on that concept; otherwise use original posterior", "uses_labels": true},
+    {"name": "covered_name_oracle", "definition": "For every query with an exact public concept-name match, replace weights by a point mass there; otherwise retain original posterior", "uses_labels": true},
+    {"name": "independent_posterior_overlap", "definition": "Dot product of native sketch top8 distribution and per-photo full 601-concept posterior, using the pretrained logit scale. No gallery statistics", "uses_labels": false},
+    {"name": "independent_bhattacharyya", "definition": "Sum of square roots of matching concept probabilities; no mixture with the original score", "uses_labels": false}
+  ],
+  "text_assets": "Existing 601 public sketch/photo prompt embeddings; no new prompts, no WordNet",
+  "inference_controls": "Fixed checkpoint scale100, k8, coefficients mass8 and unchanged output geometry for vector-query conditions. Photo-to-text comparisons are included only as an explicitly marked diagnostic of the RGB side.",
+  "evaluator": "Original KD-SBIR function with only return changed to retain query AP. Posterior overlap is embedded into unit vectors using an extra orthogonal gallery coordinate, so ranking agrees exactly with probability overlap.",
+  "subgroups": ["covered and top1 correct", "covered and true concept only in ranks2-8", "covered but true concept outside top8", "no exact public-name match"],
+  "novelty": "None claimed for probability kernels. This isolates a bottleneck; label oracles are nondeployable and do not constitute method results.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "goal_complete": false
+}
