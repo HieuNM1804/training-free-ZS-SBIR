@@ -1,4 +1,4 @@
-"""Geometry controls for the fixed text subspace audit."""
+"""Geometry controls, named separately from the baseline geometry module."""
 import torch
 from torch.nn.functional import normalize
 
