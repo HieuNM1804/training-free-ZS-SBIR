@@ -1,0 +1,21 @@
+{
+  "name": "Eight-step nonnegative orthogonal pursuit",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "vocabulary_size": 601,
+  "max_atoms": 8,
+  "objective": "Greedily reduce sketch reconstruction residual by a new positive atom, then solve NNLS on all selected atoms.",
+  "solver": "Enumerate all active sets; check KKT and monotone residual after each step.",
+  "coefficient_mass": 8,
+  "softmax": false,
+  "wordnet": false,
+  "final_residual": 0,
+  "temperature": null,
+  "regularization": 0,
+  "training": false,
+  "gradients": false,
+  "labels_used_for_configuration": false,
+  "configuration_fixed_before_evaluation": true,
+  "source": "https://arxiv.org/abs/2402.10376",
+  "novelty": "Nonnegative pursuit is established prior art; this is a controlled candidate-selection test against the same top8 reconstruction objective.",
+  "hypothesis": "Selecting every atom using the original cosine can miss useful concepts in the unexplained residual."
+}
