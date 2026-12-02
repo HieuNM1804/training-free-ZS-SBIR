@@ -1,0 +1,19 @@
+{
+  "id": "caption-genre-v1",
+  "hypothesis": "Depiction words compete with object content during sketch-to-caption retrieval. Their strong enrichment is observational; test a controlled caption edit before attributing omissions to style shortcuts.",
+  "fixed_terms": ["cartoon", "drawing", "icon", "illustration", "logo", "outline", "silhouette", "sketch", "vector"],
+  "intervention": "Delete exact whole-word occurrences of the nine previously defined generic depiction terms from each fixed public caption, collapse whitespace, and encode the resulting single caption using the original CLIP tokenizer. Keep all100000 caption row identities; preserve original601 lexical support matrix. Every caption is edited independently without images or target names.",
+  "conditions": ["native_posterior", "original_caption_filter", "genre_deleted_caption_filter", "genre_deleted_top1_text"],
+  "controls": ["Unchanged caption rows encode identically within batch rounding", "Public caption hash and row ordering unchanged", "Original caption retrieval and AP replay", "Original and edited caption candidates share identical lexical support", "All model weights frozen", "No prompt averaging or image augmentation"],
+  "interpretation": "Deleting words also changes sentence syntax. A gain would support sensitivity to depiction content, not prove a unique causal mechanism. This is not a new claimed method or a CaSED reproduction.",
+  "sample_scope": "Same1024 diagnostic queries per split and full official galleries.",
+  "parameters": {"caption_count": 100000, "retrieved_captions": 8, "concept_topk": 8, "logit_scale": 100},
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "ensemble": false,
+  "augmentation": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "Reject causal genre explanation if edited retrieval does not recover more true names or if filtering remains worse. No changes to the term list, corpus size or caption count after outcomes."
+}
