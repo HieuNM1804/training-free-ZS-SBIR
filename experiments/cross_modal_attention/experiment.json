@@ -1,0 +1,26 @@
+{
+  "name": "fixed bidirectional attention for public concept selection",
+  "source": "https://github.com/ZiyuGuo99/CALIP",
+  "source_commit": "83e21b6b9859",
+  "attention_scale": 2,
+  "branch_coefficients": [
+    1,
+    1,
+    1
+  ],
+  "text_vocabulary": 601,
+  "k": 8,
+  "wordnet": false,
+  "final_residual": 0,
+  "text_aggregation": "unweighted_sum",
+  "formula": "A=2*P*T.T; adapted text=softmax_patches(A).T*P; adapted visual=softmax_words(A)*T; pooled adapted visual=mean+max; sum original, text-adapted and visual-adapted cosine-like scores before top8.",
+  "adaptation": "Both native patch and global vectors use the fixed public-text input geometry of the baseline. Final output geometry and rank128 transport remain unchanged.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "labels_used_for_configuration": false,
+  "parameters_fixed_before_evaluation": true,
+  "gallery_text_scores": false,
+  "novelty": "CALIP attention is prior art; this query-only sketch concept selector is an adaptation, not a full method reproduction.",
+  "caveat": "Previously inspected benchmarks; no untouched-test generalization claim."
+}
