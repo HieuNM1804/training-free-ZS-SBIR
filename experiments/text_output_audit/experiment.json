@@ -1,0 +1,21 @@
+{
+  "name": "Selection versus output geometry diagnostic",
+  "scope": "Four fixed conditions over full KD-SBIR queries and galleries",
+  "selection": [
+    "predicted_top8",
+    "exact_name_label_oracle"
+  ],
+  "output": [
+    "baseline_geometry",
+    "raw_photo_text"
+  ],
+  "oracle_definition": "Repeat the matching public concept eight times when the ground-truth class name exactly matches a public word; retain baseline otherwise.",
+  "class_matching": "lowercase alphanumeric only; no synonyms or manual additions",
+  "coefficient_mass": 8,
+  "training": false,
+  "gradients": false,
+  "labels_used_for_analysis_only": true,
+  "oracle_not_deployable": true,
+  "baseline_changed": false,
+  "interpretation": "Compare oracle and predicted conditions within the same covered subset; label oracle is not a proven performance upper bound."
+}
