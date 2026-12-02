@@ -1,0 +1,16 @@
+{
+  "name": "Final-block mediation of layout evidence",
+  "parent": "layout-evidence-v1",
+  "trigger": "Both fixed permutations show decreasing corresponding-patch sensitivity late in the network while the projected CLS becomes much more sensitive in the final block. This observation contradicts using patch stability as proof of lost global layout information, but does not yet identify the responsible stream.",
+  "question": "At the final-block input, is native concept evidence recoverable from the incoming patch states, the incoming CLS state, or their interaction?",
+  "factorial": "For each of the two already fixed position permutations, independently swap the incoming CLS and all patch states between native and permuted passes. Propagate each mixed state through the unchanged last block, post-LN and projection.",
+  "controls": ["native-native and permuted-permuted reproduce original complete forward features", "sum of two factorial Shapley contributions equals the total native-minus-permuted concept response", "parameter digest unchanged", "same1024 paths and concept ids"],
+  "outcomes": "Exact-name recognition for each mixed state, cosine recovery toward the native feature, and exact factorial contributions to native top8 concept responses. Names and labels are loaded only after all mixed outputs are fixed.",
+  "limits": "This is activation patching under an artificial layout intervention. It diagnoses the readout route for the fixed experiment, not universal information availability, semantic shape understanding, or an inference method. Shapley allocation divides an interaction by convention and is not a unique mechanistic attribution.",
+  "training": false,
+  "gradients": false,
+  "ensemble": false,
+  "augmentation_averaging": false,
+  "parameters_selected_on_unseen": false,
+  "new_retrieval_rule": false
+}
