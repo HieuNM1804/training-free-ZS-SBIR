@@ -1,0 +1,17 @@
+{
+  "id": "spatial-spectrum-v1",
+  "hypothesis": "A falling non-DC energy fraction in patch features may reflect growth of spatially shared components rather than disappearance of spatial differences. Distinguish these quantities in unchanged CLIP before frequency intervention.",
+  "observations": ["Absolute RMS of spatial mean and spatially centered patches", "Non-DC fraction verified by orthonormal Fourier Parseval identity", "Frequency centroid excluding DC without a selected cutoff", "Neighbor variation normalized by non-DC energy", "Mean cosine between distinct patch tokens"],
+  "stages": "Transformer input and all12 residual outputs; all12 attention updates and MLP updates separately.",
+  "sampling": "Reuse exact1024 sketches and1024 photos per split from layer-evidence-v1, native batch32; also one fixed white image.",
+  "analysis": "Report all layers and correlations with native retrieval AP, never select a layer, gain or frequency cutoff based on unseen outcomes.",
+  "controls": ["Bit-exact native cache replay", "parameter hash before and after", "Parseval spatial and Fourier non-DC fractions agree", "constant spatial tensor has zero non-DC energy", "common offset changes denominator but leaves absolute non-DC energy unchanged"],
+  "model": "original frozen CLIP ViT-B/32",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inference_intervention": false,
+  "full_benchmark": false,
+  "interpretation": "Spatial feature variation is not synonymous with semantic information. Observational correlations cannot prove that amplifying spatial variation helps SBIR. No claim of FM-ViT or FE-CLIP reproduction."
+}
