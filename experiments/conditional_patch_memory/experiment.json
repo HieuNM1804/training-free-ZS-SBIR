@@ -1,0 +1,25 @@
+{
+  "name": "Candidate-conditioned patch memory for sketch-to-text retrieval",
+  "hypothesis": "Independent sketch-to-text compression may lose visual distinctions useful only when compared with a particular RGB candidate. The frozen final visual attention could provide this conditional evidence without a learned cross-modal module.",
+  "mechanism": "Use the sketch's final CLS query to read the candidate photo's final-layer patch keys and values. Preserve the sketch's original CLS self mass, self value, residual and MLP. Use the resulting feature only to select and weight the601 fixed public text concepts, then compare the same baseline text geometry with the original RGB vector.",
+  "fixed_settings": "Original frozen CLIP ViT-B/32, final block only, same601 words, top8, checkpoint scale100, baseline output geometry and original-sketch transport. No new blending coefficients.",
+  "conditions": ["native_posterior", "sketch_conditioned_memory", "donor_attention_control"],
+  "control": "The donor-attention control uses the photo's own conditional patch weights instead of the sketch query. All other computations are identical. If this matches the proposed score, the evidence does not support query-conditioned visual correspondence.",
+  "prior_art": {
+    "url": "https://www.pure.ed.ac.uk/ws/files/348590547/Zero_Shot_LIN_DOA27022023_AFV_CC_BY.pdf",
+    "title": "Zero-Shot Everything Sketch-Based Image Retrieval, and in Explainable Style (CVPR2023)",
+    "read": ["3.3 cross-modal attention", "3.5 learned relation score", "3.6 training losses", "4.1 component ablations and table3"],
+    "distinction": "Prior work learns cross-modal attention and a relation network. We do not import its trained weights or architecture; this is a diagnostic of whether native CLIP attention supports related conditional computation. Its trained ablations do not prove our frozen hypothesis."
+  },
+  "checks": ["self-memory reproduces original CLS", "native query synthesis matches reference", "unchanged checkpoint digest", "official metric adapter reproduces native result", "pair score independent of chunk and unrelated gallery entries"],
+  "evaluation": "Same1024 diagnostic sketches per split, every original gallery photo, official KD-SBIR metrics. Freeze all outputs before label-based analysis. Promote only after a consistent improvement and evidence that sketch conditioning matters.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "gallery_population_statistics": false,
+  "parameters_selected_on_unseen": false,
+  "full_benchmark": false,
+  "novelty": "Unproven; query exchange is established prior art. Any claim requires a distinct frozen-CLIP finding and causal control."
+}
