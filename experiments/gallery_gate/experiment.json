@@ -1,0 +1,20 @@
+{
+  "id": "gallery-gate-v1",
+  "hypothesis": "Candidate-to-query gate transfer loses retrieval quality on both Sketchy splits despite gains with class-average privileged donors. Test the reverse direction to distinguish changing query meaning from reading candidate evidence with a query-conditioned gate.",
+  "method": "Keep the native601/top8 text query fixed. In the candidate final MLP, replace only sigmoid(1.702*z_photo) by the gate from the sketch. Keep candidate preactivations, attention output, residual, weights, output projection and normalization. Score by cosine with fixed query text.",
+  "conditions": ["native_posterior", "sketch_gate_gallery", "white_gate_gallery"],
+  "white_control": "A single fixed white224 image supplies the replacement gate, independent of all benchmark images.",
+  "relation_to_previous": "Same causal factorization as mlp-gate-v1 and pair-gate-v1, but the recipient and query-text invariance differ. Previous conditional-gallery-memory changed attention routing, not MLP gates. No combination of those interventions.",
+  "scope": "1024 fixed diagnostic queries per official split, full candidate galleries. This is an exploratory diagnostic after prior outcomes, not an untouched-test generalization estimate.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "population_statistics": false,
+  "labels_in_inference": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "checks": ["original parameter hash before and after", "native32 sample replay", "candidate cache agreement", "own candidate gate reconstructs its output", "chunk and order invariance", "official precomputed-score metric adapter"],
+  "decision": "Reject if there is no consistent improvement over native and the fixed white control. Do not mix query-conditioned and candidate-conditioned scores or select different variants by dataset."
+}
