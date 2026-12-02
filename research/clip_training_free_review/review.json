@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-02",
+  "entries": [
+    {
+      "name": "SCLIP",
+      "mechanism": "Self-correlative QQ and KK attention replaces final QK attention; native residual and MLP remain in the inspected implementation.",
+      "assessment": "Eligible frozen building block; dense localization success is not evidence of global SBIR improvement.",
+      "source": {
+        "repo": "wangf3014/SCLIP",
+        "commit": "3608360267b6130c1ef18090d7289f17c771cb90",
+        "url": "https://raw.githubusercontent.com/wangf3014/SCLIP/3608360267b6130c1ef18090d7289f17c771cb90/README.md",
+        "sha256": "8d2c267cfc53c163be64daa5bee69775b4d1999457504278b982d0822e24e789",
+        "local_file": "wangf3014--SCLIP.txt"
+      },
+      "code_sources": [
+        {
+          "repo": "wangf3014/SCLIP",
+          "commit": "3608360267b6130c1ef18090d7289f17c771cb90",
+          "path": "clip/model.py",
+          "url": "https://raw.githubusercontent.com/wangf3014/SCLIP/3608360267b6130c1ef18090d7289f17c771cb90/clip/model.py",
+          "sha256": "f90c1d6fd73009009dd92bd7dcf0e02db361314746c224fd0805da52af21788e",
+          "local_file": "wangf3014--SCLIP--clip--model.py"
+        }
+      ]
+    },
+    {
+      "name": "ClearCLIP",
+      "mechanism": "Final-layer self-self attention is read without the residual and feed-forward paths.",
+      "assessment": "Eligible architecture hypothesis. Test the importance of those paths for CLS before adopting a dense readout.",
+      "source": {
+        "repo": "mc-lan/ClearCLIP",
+        "commit": "ad68a404d55d48d27330b93554eb64a234ff717f",
+        "url": "https://raw.githubusercontent.com/mc-lan/ClearCLIP/ad68a404d55d48d27330b93554eb64a234ff717f/README.md",
+        "sha256": "69af3475da1ab79508ad6ad9733b529d05048c4592a9662abf76a88c7d5b3518",
+        "local_file": "mc-lan--ClearCLIP.txt"
+      },
+      "code_sources": [
+        {
+          "repo": "mc-lan/ClearCLIP",
+          "commit": "ad68a404d55d48d27330b93554eb64a234ff717f",
+          "path": "open_clip/transformer.py",
+          "url": "https://raw.githubusercontent.com/mc-lan/ClearCLIP/ad68a404d55d48d27330b93554eb64a234ff717f/open_clip/transformer.py",
+          "sha256": "8aee6f4a0afb52a05d90d724ff69e2115b5f30bbdceb41dfbbffe8a35d9222af",
+          "local_file": "mc-lan--ClearCLIP--open_clip--transformer.py"
+        }
+      ]
+    },
+    {
+      "name": "SC-CLIP",
+      "mechanism": "Local outlier handling and intermediate-layer affinity calibrate dense features.",
+      "assessment": "Several coupled mechanisms and constants. Existing B32 norm-outlier audits were negative; verify its own anomaly premise before use.",
+      "source": {
+        "repo": "SuleBai/SC-CLIP",
+        "commit": "f2ea2e2c28d2a9cdacd17327d6ab0ebdd2c8945e",
+        "url": "https://raw.githubusercontent.com/SuleBai/SC-CLIP/f2ea2e2c28d2a9cdacd17327d6ab0ebdd2c8945e/README.md",
+        "sha256": "9862909ff69384a73e7c87b5a556c965b8469cc759db1c2f1ae422dbebc15ea4",
+        "local_file": "SuleBai--SC-CLIP.txt"
+      },
+      "code_sources": [
+        {
+          "repo": "SuleBai/SC-CLIP",
+          "commit": "f2ea2e2c28d2a9cdacd17327d6ab0ebdd2c8945e",
+          "path": "clip/model.py",
+          "url": "https://raw.githubusercontent.com/SuleBai/SC-CLIP/f2ea2e2c28d2a9cdacd17327d6ab0ebdd2c8945e/clip/model.py",
+          "sha256": "38c567bc9ec13e125b2c886ca9b329b5ce8a2fc4fb12aec4d755525519fbdabe",
+          "local_file": "SuleBai--SC-CLIP--clip--model.py"
+        }
+      ]
+    },
+    {
+      "name": "NACLIP",
+      "mechanism": "Key-key attention is combined with a spatial Gaussian neighbourhood term and a reduced architecture.",
+      "assessment": "CLIP-only core is eligible; segmentation defaults and spatial priors are not automatically appropriate for sparse sketches.",
+      "source": {
+        "repo": "sinahmr/NACLIP",
+        "commit": "7f2bb0ab8389e270bae1c4750ffcfe161a73e42c",
+        "url": "https://raw.githubusercontent.com/sinahmr/NACLIP/7f2bb0ab8389e270bae1c4750ffcfe161a73e42c/README.md",
+        "sha256": "df7ae0363a6f567c2855e6987c629481e43b0ec479cf8ccf20fbe762f0437894",
+        "local_file": "sinahmr--NACLIP.txt"
+      },
+      "code_sources": [
+        {
+          "repo": "sinahmr/NACLIP",
+          "commit": "7f2bb0ab8389e270bae1c4750ffcfe161a73e42c",
+          "path": "clip/model.py",
+          "url": "https://raw.githubusercontent.com/sinahmr/NACLIP/7f2bb0ab8389e270bae1c4750ffcfe161a73e42c/clip/model.py",
+          "sha256": "5e7c9b7130915bc8911b832aca41a0b475d9e61b65c8201200f7258dab14fe5f",
+          "local_file": "sinahmr--NACLIP--clip--model.py"
+        }
+      ]
+    },
+    {
+      "name": "GEM",
+      "mechanism": "Training-free adaptation of vision-language transformers for localization.",
+      "assessment": "Read project documentation; detailed implementation audit is still pending. Do not claim a reproduced B32 retrieval method.",
+      "source": {
+        "repo": "WalBouss/GEM",
+        "commit": "a7d55f213619e9e85506b59e559a42bf25bb1a6e",
+        "url": "https://raw.githubusercontent.com/WalBouss/GEM/a7d55f213619e9e85506b59e559a42bf25bb1a6e/README.md",
+        "sha256": "ad2e8252e501d7d9f07261405c207981a89e74aef6d70342aefe5425f91a28fc",
+        "local_file": "WalBouss--GEM.txt"
+      },
+      "code_sources": []
+    },
+    {
+      "name": "CALIP",
+      "mechanism": "Parameter-free cross-modal attention exchanges spatial image and text information.",
+      "assessment": "The inspected script combines several logits and searches coefficients. A frozen core is eligible, but importing benchmark-specific weights or class prompts is not.",
+      "source": {
+        "repo": "ZiyuGuo99/CALIP",
+        "commit": "83e21b6b985934dce6e8414c26300671b4825841",
+        "url": "https://raw.githubusercontent.com/ZiyuGuo99/CALIP/83e21b6b985934dce6e8414c26300671b4825841/README.md",
+        "sha256": "6926f90f840779acdb770c5599ecccc646361dc3b189a7d4c9eb4d5f0dbb1dce",
+        "local_file": "ZiyuGuo99--CALIP.txt"
+      },
+      "code_sources": [
+        {
+          "repo": "ZiyuGuo99/CALIP",
+          "commit": "83e21b6b985934dce6e8414c26300671b4825841",
+          "path": "run_imagenet.py",
+          "url": "https://raw.githubusercontent.com/ZiyuGuo99/CALIP/83e21b6b985934dce6e8414c26300671b4825841/run_imagenet.py",
+          "sha256": "2b7327ec88e3547d6f78b4b0a0ce60caefba59dcf7de9edb3db7979d7d9d0e4e",
+          "local_file": "ZiyuGuo99--CALIP--run_imagenet.py"
+        },
+        {
+          "repo": "ZiyuGuo99/CALIP",
+          "commit": "83e21b6b985934dce6e8414c26300671b4825841",
+          "path": "utils.py",
+          "url": "https://raw.githubusercontent.com/ZiyuGuo99/CALIP/83e21b6b985934dce6e8414c26300671b4825841/utils.py",
+          "sha256": "cf37b79dd7cc009cabf52057d4e766e4dcdcf2dd8ead49f3fc21d6a8a7f37111",
+          "local_file": "ZiyuGuo99--CALIP--utils.py"
+        }
+      ]
+    },
+    {
+      "name": "CLIP_Surgery",
+      "mechanism": "Addresses opposite visual explanations and noisy activations through architecture and feature surgery.",
+      "assessment": "A query-only adaptation must avoid photo-vocabulary scores and gallery-derived statistics.",
+      "source": {
+        "repo": "xmed-lab/CLIP_Surgery",
+        "commit": "d4696d47f49cfe70f49140afe5eb94f94c5f59bc",
+        "url": "https://raw.githubusercontent.com/xmed-lab/CLIP_Surgery/d4696d47f49cfe70f49140afe5eb94f94c5f59bc/README.md",
+        "sha256": "bf3f7895d6ea5fc79004a2650c513206c74268a42e0fb2550ba729c6ddeadb16",
+        "local_file": "xmed-lab--CLIP_Surgery.txt"
+      },
+      "code_sources": []
+    },
+    {
+      "name": "Tip-Adapter",
+      "mechanism": "A training-free classifier uses a labelled support cache; its F variant is trained.",
+      "assessment": "Excluded from strict unseen inference as implemented because labelled support examples are required.",
+      "source": {
+        "repo": "gaopengcuhk/Tip-Adapter",
+        "commit": "d0e2d6f8c5feb8b6ce937b757810761f7155d4d5",
+        "url": "https://raw.githubusercontent.com/gaopengcuhk/Tip-Adapter/d0e2d6f8c5feb8b6ce937b757810761f7155d4d5/README.md",
+        "sha256": "084dafd2675f17e02740b8da2dd8c2532a7dc4fbec1580176ab67307f308b503",
+        "local_file": "gaopengcuhk--Tip-Adapter.txt"
+      },
+      "code_sources": []
+    },
+    {
+      "name": "CaFo",
+      "mechanism": "A few-shot pipeline combines multiple foundation models and generated examples.",
+      "assessment": "Excluded from the single frozen CLIP B32 setting; model and support-data assumptions differ.",
+      "source": {
+        "repo": "ZrrSkywalker/CaFo",
+        "commit": "3a771807a37d71a5c52f081b8e0d38533435cdab",
+        "url": "https://raw.githubusercontent.com/ZrrSkywalker/CaFo/3a771807a37d71a5c52f081b8e0d38533435cdab/README.md",
+        "sha256": "550ba2258f952f7c51ae2299c3003a9d933ffb8fa2c9b5de5fa4873d4ad20cab",
+        "local_file": "ZrrSkywalker--CaFo.txt"
+      },
+      "code_sources": []
+    },
+    {
+      "name": "ResCLIP",
+      "source_url": "https://arxiv.org/abs/2411.15851",
+      "mechanism": "Uses intermediate cross-correlation attention to refine final dense attention; includes semantic feedback.",
+      "assessment": "Abstract and author repository inspected; direct global retrieval transfer remains unproven."
+    },
+    {
+      "name": "FreeDom",
+      "source_url": "https://arxiv.org/abs/2412.03297",
+      "mechanism": "Nonparametric image-to-text inversion uses external visual and word memories.",
+      "assessment": "Useful CIR framing; its visual-memory and fusion assumptions differ from the fixed 601-word query-only baseline."
+    },
+    {
+      "name": "MaskCLIP",
+      "source_url": "https://arxiv.org/abs/2112.01071",
+      "mechanism": "Extracts dense labels from CLIP representations.",
+      "assessment": "Historical pooled value-readout adaptation already failed; not a fresh hypothesis."
+    },
+    {
+      "name": "SpLiCE",
+      "source_url": "https://arxiv.org/abs/2402.10376",
+      "mechanism": "Sparse concept decomposition of CLIP embeddings.",
+      "assessment": "Prior sparse-reconstruction adaptations exist locally; do not relabel another coefficient sweep as novelty."
+    }
+  ],
+  "scope": "Broader primary-source review, not an exhaustive survey.",
+  "next_step": "Decompose the native last block on fixed sketch queries before choosing an architectural intervention.",
+  "baseline": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "constraints": [
+    "CLIP ViT-B/32 only",
+    "No gradients or model training",
+    "No augmentation ensemble",
+    "No gallery vocabulary scores",
+    "No unseen-based configuration selection for a new claimed zero-shot method"
+  ]
+}

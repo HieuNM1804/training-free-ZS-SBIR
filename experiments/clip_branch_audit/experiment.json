@@ -1,0 +1,26 @@
+{
+  "type": "mechanism diagnostic, not method selection",
+  "query_sample": 512,
+  "selection": "lowest path SHA256 values",
+  "readouts": [
+    "residual",
+    "attention",
+    "residual_attention",
+    "mlp",
+    "native"
+  ],
+  "architecture": "Original CLIP ViT-B/32, original final-block attention",
+  "hypothesis": "Localization-inspired removal of residual/MLP may destroy globally discriminative sketch information.",
+  "predeclared_measurements": [
+    "Within-image patch cosine",
+    "Patch-to-CLS cosine",
+    "Component hidden norms",
+    "Query retrieval AP with fixed baseline"
+  ],
+  "restrictions": [
+    "No model changes or gradients",
+    "No gallery text scores",
+    "No augmented images",
+    "No inference-setting selection from diagnostic metrics"
+  ]
+}
