@@ -16,7 +16,7 @@ def main():
             jobs=[]
             for split,gpu in batch:
                 with (O/(split+'.log')).open('x') as log:
-                    p=subprocess.Popen([sys.executable,'-u',str(snapshot/'run.py'),split],cwd=snapshot,env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(gpu)),stdout=log,stderr=subprocess.STDOUT)
+                    p=subprocess.Popen([sys.executable,'-u',str(snapshot/'run.py'),split],cwd=snapshot,env=dict(os.environ,CUDA_VISIBLE_DEVICES='1'),stdout=log,stderr=subprocess.STDOUT)
                 jobs.append((split,p))
             state('running',workers={s:p.pid for s,p in jobs},source=str(snapshot))
             codes=[p.wait() for _,p in jobs];assert codes==[0]*len(jobs),codes
