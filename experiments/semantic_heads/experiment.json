@@ -1,0 +1,24 @@
+{
+  "name": "Frozen text-aware head selection",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "method": "high_semantic",
+  "controls": [
+    "native_cls",
+    "low_semantic"
+  ],
+  "heads_retained": 6,
+  "total_heads": 12,
+  "head_output_scale": 2,
+  "selection": "Compute each single-head CLS readout with residual and MLP. Rank by average source cosine to the native sketch top8 public concepts; combine the highest six head contributions.",
+  "single_head_scale": 12,
+  "source": "DIH-CLIP motivated head selection; text-based criterion is a controlled adaptation.",
+  "vocabulary_size": 601,
+  "k": 8,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "labels_used_for_configuration": false,
+  "parameters_fixed_before_evaluation": true,
+  "gallery_text_scores": false,
+  "novelty": "No novelty claim before evidence; entropy and text alignment are being distinguished as head quality signals."
+}
