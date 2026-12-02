@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 37,
+  "completed_groups": 38,
   "full_benchmark_groups": 1,
-  "diagnostic_groups": 36,
+  "diagnostic_groups": 37,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -29077,6 +29077,241 @@
             "seconds": 18.779332876205444
           },
           "seconds": 18.423025131225586
+        }
+      ]
+    },
+    {
+      "id": "text-route-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Final EOS attention value routes ablated individually for SOT, template, noun and EOS self, retaining original attention probabilities.",
+      "finding": "Template-value removal gives small consistent diagnostic gains; SOT and noun removal harm every split. EOS self removal is nearly neutral. Template removal proceeds to full official evaluation without tuning; no novelty or untouched-test claim.",
+      "evidence_directory": "docs/results/text-route-v1",
+      "evidence_sha256": "c3f9aa3ea7f1535c76eba5944266936565b85c65f2ac832e3f335918da02def7",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6575173735618591,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "top1_covered": 0.54347825050354,
+              "top8_covered": 0.7975543737411499
+            },
+            {
+              "condition": "no_sot_value",
+              "mAP": 0.6552573442459106,
+              "precision": 0.6920312643051147,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.0022600488737225533,
+              "top1_covered": 0.532608687877655,
+              "top8_covered": 0.7961956262588501
+            },
+            {
+              "condition": "no_template_value",
+              "mAP": 0.6588460206985474,
+              "precision": 0.6974023580551147,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0013286239700391889,
+              "top1_covered": 0.55298912525177,
+              "top8_covered": 0.7961956262588501
+            },
+            {
+              "condition": "no_noun_value",
+              "mAP": 0.6384455561637878,
+              "precision": 0.6760938167572021,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.019071761518716812,
+              "top1_covered": 0.49320653080940247,
+              "top8_covered": 0.773097813129425
+            },
+            {
+              "condition": "no_eos_self_value",
+              "mAP": 0.6579015254974365,
+              "precision": 0.6949804425239563,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0003841471334453672,
+              "top1_covered": 0.5461956262588501,
+              "top8_covered": 0.7948369383811951
+            }
+          ],
+          "native_error": 2.4586915969848633e-07,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "seconds": 20.940499305725098
+        },
+        {
+          "split": "sketchy_2",
+          "queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6716510057449341,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0,
+              "top1_covered": 0.4225146174430847,
+              "top8_covered": 0.7543859481811523
+            },
+            {
+              "condition": "no_sot_value",
+              "mAP": 0.6681851744651794,
+              "precision": 0.6532617807388306,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.00346579821780324,
+              "top1_covered": 0.4181286692619324,
+              "top8_covered": 0.7514619827270508
+            },
+            {
+              "condition": "no_template_value",
+              "mAP": 0.6766561269760132,
+              "precision": 0.6601025462150574,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.005005156621336937,
+              "top1_covered": 0.4152046740055084,
+              "top8_covered": 0.75
+            },
+            {
+              "condition": "no_noun_value",
+              "mAP": 0.6600950360298157,
+              "precision": 0.6436328291893005,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.011556001380085945,
+              "top1_covered": 0.3801169693470001,
+              "top8_covered": 0.7266082167625427
+            },
+            {
+              "condition": "no_eos_self_value",
+              "mAP": 0.6726776361465454,
+              "precision": 0.6576464772224426,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0010266297031193972,
+              "top1_covered": 0.41959065198898315,
+              "top8_covered": 0.7543859481811523
+            }
+          ],
+          "native_error": 2.905726432800293e-07,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "seconds": 11.185950756072998
+        },
+        {
+          "split": "tuberlin",
+          "queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "inductive": true,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6681691408157349,
+              "precision": 0.7146191596984863,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "top1_covered": 0.6093189716339111,
+              "top8_covered": 0.7956989407539368
+            },
+            {
+              "condition": "no_sot_value",
+              "mAP": 0.6655696630477905,
+              "precision": 0.7121288776397705,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.0025994465686380863,
+              "top1_covered": 0.6182795763015747,
+              "top8_covered": 0.7921146750450134
+            },
+            {
+              "condition": "no_template_value",
+              "mAP": 0.6682000160217285,
+              "precision": 0.7147070169448853,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 3.086114884354174e-05,
+              "top1_covered": 0.6075268983840942,
+              "top8_covered": 0.801075279712677
+            },
+            {
+              "condition": "no_noun_value",
+              "mAP": 0.6535762548446655,
+              "precision": 0.6956347823143005,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.014592844061553478,
+              "top1_covered": 0.5716845989227295,
+              "top8_covered": 0.774193525314331
+            },
+            {
+              "condition": "no_eos_self_value",
+              "mAP": 0.6679352521896362,
+              "precision": 0.7141796946525574,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.00023387423425447196,
+              "top1_covered": 0.6075268983840942,
+              "top8_covered": 0.7956989407539368
+            }
+          ],
+          "native_error": 2.942979335784912e-07,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "seconds": 28.27371597290039
         }
       ]
     }

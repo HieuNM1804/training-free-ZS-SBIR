@@ -258,11 +258,12 @@
       "candidate-null-v1",
       "vocabulary-distraction-v1",
       "caption-context-v1",
-      "caption-genre-v1"
+      "caption-genre-v1",
+      "text-route-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "caption-genre-v1",
-    "next": "Close caption hard filtering. Investigate whether text competitor errors reflect semantic specificity and constituent composition, using direct score decomposition and fixed public text."
+    "latest_diagnostic": "text-route-v1",
+    "next": "Full official evaluation of frozen template-value removal is running; preserve exact baseline and native posterior controls."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -527,12 +528,12 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "id": "caption-genre-v1",
+    "id": "text-route-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Controlled deletion of nine generic depiction words in a fixed public caption corpus; unchanged lexical support and native text bridge.",
-    "finding": "Edited caption filtering scores59.917/60.509/61.567 versus original58.490/59.958/60.718 and native65.752/67.165/66.817. Wording changes matter but retention falls on Ext2; no consistent explanation by genre alone and no eligible improvement over native. Reject this hard filtering method without additional parameter search.",
-    "evidence_directory": "docs/results/caption-genre-v1",
-    "evidence_sha256": "2af8a635cf24702beef9211278b9bdc5fe11ea28ff91bb546a2a8220cec2ae6c",
+    "description": "Final EOS attention value routes ablated individually for SOT, template, noun and EOS self, retaining original attention probabilities.",
+    "finding": "Template-value removal gives small consistent diagnostic gains; SOT and noun removal harm every split. EOS self removal is nearly neutral. Template removal proceeds to full official evaluation without tuning; no novelty or untouched-test claim.",
+    "evidence_directory": "docs/results/text-route-v1",
+    "evidence_sha256": "c3f9aa3ea7f1535c76eba5944266936565b85c65f2ac832e3f335918da02def7",
     "results_by_split": [
       {
         "split": "sketchy_1",
@@ -540,51 +541,59 @@
         "gallery": 17100,
         "full_benchmark": false,
         "inductive": true,
-        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
-            "mAP": 0.6575173139572144,
+            "mAP": 0.6575173735618591,
             "precision": 0.6942773461341858,
             "map_k": 0,
             "p_k": 100,
             "delta_native": 0.0,
-            "paired_se": 0.0
+            "top1_covered": 0.54347825050354,
+            "top8_covered": 0.7975543737411499
           },
           {
-            "condition": "original_caption_filter",
-            "mAP": 0.5848993062973022,
-            "precision": 0.6120606064796448
-          },
-          {
-            "condition": "genre_deleted_caption_filter",
-            "mAP": 0.5991733074188232,
-            "precision": 0.6261523365974426,
+            "condition": "no_sot_value",
+            "mAP": 0.6552573442459106,
+            "precision": 0.6920312643051147,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.05834402143955231,
-            "paired_se": 0.006865456234663725
+            "delta_native": -0.0022600488737225533,
+            "top1_covered": 0.532608687877655,
+            "top8_covered": 0.7961956262588501
           },
           {
-            "condition": "genre_deleted_top1_text",
-            "mAP": 0.49508655071258545,
-            "precision": 0.5731934309005737,
+            "condition": "no_template_value",
+            "mAP": 0.6588460206985474,
+            "precision": 0.6974023580551147,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.1624307632446289,
-            "paired_se": 0.009908621199429035
+            "delta_native": 0.0013286239700391889,
+            "top1_covered": 0.55298912525177,
+            "top8_covered": 0.7961956262588501
+          },
+          {
+            "condition": "no_noun_value",
+            "mAP": 0.6384455561637878,
+            "precision": 0.6760938167572021,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.019071761518716812,
+            "top1_covered": 0.49320653080940247,
+            "top8_covered": 0.773097813129425
+          },
+          {
+            "condition": "no_eos_self_value",
+            "mAP": 0.6579015254974365,
+            "precision": 0.6949804425239563,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": 0.0003841471334453672,
+            "top1_covered": 0.5461956262588501,
+            "top8_covered": 0.7948369383811951
           }
         ],
-        "selection": {
-          "fallback_count": 10,
-          "mean_support": 4.3046875,
-          "covered_truth_retention": 0.61548912525177,
-          "recovered_count": 32,
-          "lost_count": 20,
-          "covered_top1": 0.5380434989929199,
-          "covered_top8": 0.61548912525177
-        },
-        "native_reconstruction_error": 1.8189894035458565e-12,
+        "native_error": 2.4586915969848633e-07,
         "coverage": {
           "sketch": {
             "count": 14179,
@@ -599,72 +608,7 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "construction": {
-          "caption_count": 100000,
-          "changed_captions": 4646,
-          "unchanged_rows_exact": true,
-          "support_unchanged": true,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "corpus": {
-            "sources": [
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                "rows": 1659167
-              },
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                "rows": 1659166
-              }
-            ],
-            "rows": 3318333,
-            "selected": 100000,
-            "selection": "smallest SHA256 of unique exact caption text",
-            "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-            "images_downloaded": false,
-            "benchmark_access": false,
-            "model_used": false
-          },
-          "original_construction": {
-            "corpus": {
-              "sources": [
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                  "rows": 1659167
-                },
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                  "rows": 1659166
-                }
-              ],
-              "rows": 3318333,
-              "selected": 100000,
-              "selection": "smallest SHA256 of unique exact caption text",
-              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-              "images_downloaded": false,
-              "benchmark_access": false,
-              "model_used": false
-            },
-            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-            "caption_count": 100000,
-            "vocabulary": 601,
-            "bank_reconstruction": {
-              "source": 0.0,
-              "target": 0.0
-            },
-            "truncated": 0,
-            "lexical_support_fraction": 0.5059900283813477,
-            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-            "seconds": 229.6146855354309
-          },
-          "truncated": 0,
-          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
-          "seconds": 18.779332876205444
-        },
-        "seconds": 13.678636312484741
+        "seconds": 20.940499305725098
       },
       {
         "split": "sketchy_2",
@@ -672,51 +616,59 @@
         "gallery": 12552,
         "full_benchmark": false,
         "inductive": true,
-        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
-            "mAP": 0.6716510653495789,
+            "mAP": 0.6716510057449341,
             "precision": 0.6567138433456421,
             "map_k": 200,
             "p_k": 200,
             "delta_native": 0.0,
-            "paired_se": 0.0
+            "top1_covered": 0.4225146174430847,
+            "top8_covered": 0.7543859481811523
           },
           {
-            "condition": "original_caption_filter",
-            "mAP": 0.5995840430259705,
-            "precision": 0.5880517959594727
-          },
-          {
-            "condition": "genre_deleted_caption_filter",
-            "mAP": 0.6050946712493896,
-            "precision": 0.5928662419319153,
+            "condition": "no_sot_value",
+            "mAP": 0.6681851744651794,
+            "precision": 0.6532617807388306,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.0665564239025116,
-            "paired_se": 0.008658239617943764
+            "delta_native": -0.00346579821780324,
+            "top1_covered": 0.4181286692619324,
+            "top8_covered": 0.7514619827270508
           },
           {
-            "condition": "genre_deleted_top1_text",
-            "mAP": 0.4898306429386139,
-            "precision": 0.45414063334465027,
+            "condition": "no_template_value",
+            "mAP": 0.6766561269760132,
+            "precision": 0.6601025462150574,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.18182043731212616,
-            "paired_se": 0.012081991881132126
+            "delta_native": 0.005005156621336937,
+            "top1_covered": 0.4152046740055084,
+            "top8_covered": 0.75
+          },
+          {
+            "condition": "no_noun_value",
+            "mAP": 0.6600950360298157,
+            "precision": 0.6436328291893005,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.011556001380085945,
+            "top1_covered": 0.3801169693470001,
+            "top8_covered": 0.7266082167625427
+          },
+          {
+            "condition": "no_eos_self_value",
+            "mAP": 0.6726776361465454,
+            "precision": 0.6576464772224426,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": 0.0010266297031193972,
+            "top1_covered": 0.41959065198898315,
+            "top8_covered": 0.7543859481811523
           }
         ],
-        "selection": {
-          "fallback_count": 12,
-          "mean_support": 4.3857421875,
-          "covered_truth_retention": 0.5277777910232544,
-          "recovered_count": 40,
-          "lost_count": 71,
-          "covered_top1": 0.3947368562221527,
-          "covered_top8": 0.5277777910232544
-        },
-        "native_reconstruction_error": 0.0,
+        "native_error": 2.905726432800293e-07,
         "coverage": {
           "sketch": {
             "count": 12694,
@@ -731,72 +683,7 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "construction": {
-          "caption_count": 100000,
-          "changed_captions": 4646,
-          "unchanged_rows_exact": true,
-          "support_unchanged": true,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "corpus": {
-            "sources": [
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                "rows": 1659167
-              },
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                "rows": 1659166
-              }
-            ],
-            "rows": 3318333,
-            "selected": 100000,
-            "selection": "smallest SHA256 of unique exact caption text",
-            "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-            "images_downloaded": false,
-            "benchmark_access": false,
-            "model_used": false
-          },
-          "original_construction": {
-            "corpus": {
-              "sources": [
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                  "rows": 1659167
-                },
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                  "rows": 1659166
-                }
-              ],
-              "rows": 3318333,
-              "selected": 100000,
-              "selection": "smallest SHA256 of unique exact caption text",
-              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-              "images_downloaded": false,
-              "benchmark_access": false,
-              "model_used": false
-            },
-            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-            "caption_count": 100000,
-            "vocabulary": 601,
-            "bank_reconstruction": {
-              "source": 0.0,
-              "target": 0.0
-            },
-            "truncated": 0,
-            "lexical_support_fraction": 0.5059900283813477,
-            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-            "seconds": 229.6146855354309
-          },
-          "truncated": 0,
-          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
-          "seconds": 18.779332876205444
-        },
-        "seconds": 8.305558919906616
+        "seconds": 11.185950756072998
       },
       {
         "split": "tuberlin",
@@ -804,51 +691,59 @@
         "gallery": 27262,
         "full_benchmark": false,
         "inductive": true,
-        "diagnostic_only": true,
         "results": [
           {
             "condition": "native",
-            "mAP": 0.6681676506996155,
+            "mAP": 0.6681691408157349,
             "precision": 0.7146191596984863,
             "map_k": 0,
             "p_k": 100,
             "delta_native": 0.0,
-            "paired_se": 0.0
+            "top1_covered": 0.6093189716339111,
+            "top8_covered": 0.7956989407539368
           },
           {
-            "condition": "original_caption_filter",
-            "mAP": 0.6071757078170776,
-            "precision": 0.6467480659484863
-          },
-          {
-            "condition": "genre_deleted_caption_filter",
-            "mAP": 0.6156651973724365,
-            "precision": 0.6609765291213989,
+            "condition": "no_sot_value",
+            "mAP": 0.6655696630477905,
+            "precision": 0.7121288776397705,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.052502475678920746,
-            "paired_se": 0.006647887639701366
+            "delta_native": -0.0025994465686380863,
+            "top1_covered": 0.6182795763015747,
+            "top8_covered": 0.7921146750450134
           },
           {
-            "condition": "genre_deleted_top1_text",
-            "mAP": 0.4827016592025757,
-            "precision": 0.5778417587280273,
+            "condition": "no_template_value",
+            "mAP": 0.6682000160217285,
+            "precision": 0.7147070169448853,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.18546605110168457,
-            "paired_se": 0.008687111549079418
+            "delta_native": 3.086114884354174e-05,
+            "top1_covered": 0.6075268983840942,
+            "top8_covered": 0.801075279712677
+          },
+          {
+            "condition": "no_noun_value",
+            "mAP": 0.6535762548446655,
+            "precision": 0.6956347823143005,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.014592844061553478,
+            "top1_covered": 0.5716845989227295,
+            "top8_covered": 0.774193525314331
+          },
+          {
+            "condition": "no_eos_self_value",
+            "mAP": 0.6679352521896362,
+            "precision": 0.7141796946525574,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": -0.00023387423425447196,
+            "top1_covered": 0.6075268983840942,
+            "top8_covered": 0.7956989407539368
           }
         ],
-        "selection": {
-          "fallback_count": 8,
-          "mean_support": 4.818359375,
-          "covered_truth_retention": 0.6720430254936218,
-          "recovered_count": 36,
-          "lost_count": 22,
-          "covered_top1": 0.5985662937164307,
-          "covered_top8": 0.6720430254936218
-        },
-        "native_reconstruction_error": 1.8189894035458565e-12,
+        "native_error": 2.942979335784912e-07,
         "coverage": {
           "sketch": {
             "count": 2130,
@@ -863,72 +758,7 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "construction": {
-          "caption_count": 100000,
-          "changed_captions": 4646,
-          "unchanged_rows_exact": true,
-          "support_unchanged": true,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "corpus": {
-            "sources": [
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                "rows": 1659167
-              },
-              {
-                "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                "rows": 1659166
-              }
-            ],
-            "rows": 3318333,
-            "selected": 100000,
-            "selection": "smallest SHA256 of unique exact caption text",
-            "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-            "images_downloaded": false,
-            "benchmark_access": false,
-            "model_used": false
-          },
-          "original_construction": {
-            "corpus": {
-              "sources": [
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
-                  "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
-                  "rows": 1659167
-                },
-                {
-                  "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
-                  "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
-                  "rows": 1659166
-                }
-              ],
-              "rows": 3318333,
-              "selected": 100000,
-              "selection": "smallest SHA256 of unique exact caption text",
-              "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
-              "images_downloaded": false,
-              "benchmark_access": false,
-              "model_used": false
-            },
-            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-            "caption_count": 100000,
-            "vocabulary": 601,
-            "bank_reconstruction": {
-              "source": 0.0,
-              "target": 0.0
-            },
-            "truncated": 0,
-            "lexical_support_fraction": 0.5059900283813477,
-            "caption_bank_sha256": "fd2b9c9d02a0c5fe7f89992e3e7d218bbb87136622995ebd0d3667743633b112",
-            "seconds": 229.6146855354309
-          },
-          "truncated": 0,
-          "caption_bank_sha256": "8b71734a5f9e1a6ddff3acebcad95de20ec53cfcd9a4398af82d276cab83bd4f",
-          "seconds": 18.779332876205444
-        },
-        "seconds": 18.423025131225586
+        "seconds": 28.27371597290039
       }
     ]
   }
