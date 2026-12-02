@@ -1,0 +1,37 @@
+{
+  "name": "text_only_mmr_fixed_lambda0.7",
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "hypothesis": "Top-eight text redundancy may suppress complementary sketch evidence.",
+  "intervention": "Greedy MMR over fixed public text atoms; retain an unweighted sum of eight targets.",
+  "lambda_value": 0.7,
+  "lambda_selection": "Fixed before observing this experiment; no sweep or test-based retuning.",
+  "first_concept": "Highest sketch-text cosine",
+  "next_concept": "argmax 0.7*query_cosine - 0.3*maximum_cosine_to_selected_text",
+  "k": 8,
+  "vocabulary_size": 601,
+  "softmax": false,
+  "wordnet": false,
+  "sketch_residual": 0,
+  "transport_weight": 0.1,
+  "text_weight": 0.9,
+  "gallery_adaptation": false,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "prior_art": [
+    {
+      "title": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+      "year": 1998,
+      "url": "https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf"
+    }
+  ],
+  "novelty_claim": "None for MMR. This is a controlled test of redundancy in sketch-to-text concept selection.",
+  "analysis": [
+    "Paired official AP per sketch",
+    "Text-only redundancy before and after",
+    "Query relevance before and after",
+    "AP changes grouped by baseline redundancy quartile"
+  ],
+  "evaluation": "All three complete KD-SBIR splits; original evaluator; diagnostics do not choose inference settings.",
+  "caveat": "Previously inspected unseen benchmarks; exploratory evidence, not untouched-test generalization."
+}
