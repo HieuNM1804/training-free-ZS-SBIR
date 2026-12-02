@@ -238,11 +238,12 @@
       "qk-geometry-v1",
       "penultimate-local-v1",
       "hypothesis-geometry-v1",
-      "concept-roles-v1"
+      "concept-roles-v1",
+      "patch-necessity-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "concept-roles-v1 completed; no fixed-rank removal improves all-query average",
-    "next": "Distinguish exact-name uncertainty from useful proxy concepts using label-free evidence; no new inference rule has yet been justified."
+    "latest_diagnostic": "patch-necessity-v1 completed; reject patch-necessity weighting as the main mechanism",
+    "next": "Test pair-conditioned visual memory using the original CLIP final block, with native query memory and donor-only attention controls; do not assume a trained cross-attention result transfers to a frozen model."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -507,50 +508,502 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "name": "concept-roles-v1",
-    "sampled_queries_per_split": 1024,
+    "name": "patch-necessity-v1",
     "full_benchmark": false,
     "diagnostic_only": true,
-    "finding": "Dropping any fixed rank worsens average retrieval on all three diagnostic splits. When the true name is rank1, the full mixture slightly dilutes it; when it is ranks2-8, the mixture protects against incorrect top1 selection. When the true name is absent from the 601-word bank, multiple proxy concepts also help. These are label-stratified diagnostics, not an inference rule, and do not establish universal semantic complementarity.",
-    "values": {
+    "sampled_queries_per_split": 1024,
+    "finding": "Patch necessity observables have weaker global and within-query association with concept retrieval utility than the native posterior. Ink-position necessity fraction is approximately uninformative. Some within-rank associations exist, but no reliable inference rule or consistent new advantage is established; reject as the main weighting mechanism.",
+    "associations": {
       "sketchy_1": {
-        "native": 0.6575173139572144,
-        "top1_only": 0.5846714973449707,
-        "drop_rank1": 0.5699691772460938,
-        "drop_rank2": 0.6397367119789124,
-        "drop_rank3": 0.6495300531387329,
-        "drop_rank4": 0.6524512767791748,
-        "drop_rank5": 0.6568135619163513,
-        "drop_rank6": 0.6546499729156494,
-        "drop_rank7": 0.6559234857559204,
-        "drop_rank8": 0.6558887958526611
+        "native_cosine": {
+          "utility_pearson": 0.15824374087754622,
+          "utility_within_query_pearson": 0.29019670371215023,
+          "utility_within_rank_pearson": [
+            0.1237214348832747,
+            0.016598600895218467,
+            -0.010844762264000121,
+            0.014648132497116485,
+            -0.002556372961513295,
+            -0.057506006418632585,
+            0.011123696078172941,
+            -0.011266296611594489
+          ],
+          "utility_positive_auc": 0.5596172974317466,
+          "exact_name_argmax_within_top8": 0.681430995464325,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.30845932280974897,
+            "covered_ranks2_8": 0.30836321279656354,
+            "covered_missing_top8": 0.3074728700392026,
+            "uncovered": 0.31200338391376875
+          }
+        },
+        "posterior": {
+          "utility_pearson": 0.32625849095364456,
+          "utility_within_query_pearson": 0.33979520236265487,
+          "utility_within_rank_pearson": [
+            0.23948326367398598,
+            0.08967609972994514,
+            0.07088682521856224,
+            0.08626046417852969,
+            -0.03226570959067673,
+            0.07508587354298267,
+            0.04023539942204985,
+            0.05776662948856003
+          ],
+          "utility_positive_auc": 0.5320717511376979,
+          "exact_name_argmax_within_top8": 0.681430995464325,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.125,
+            "covered_ranks2_8": 0.125,
+            "covered_missing_top8": 0.125,
+            "uncovered": 0.125
+          }
+        },
+        "ink_signed": {
+          "utility_pearson": 0.08951439347668469,
+          "utility_within_query_pearson": 0.22516310300433764,
+          "utility_within_rank_pearson": [
+            -0.010417905271417087,
+            0.1145573547040618,
+            0.030014768763717534,
+            0.07485715770715654,
+            0.02604453991711977,
+            0.042149213608634654,
+            0.06247721235021679,
+            -0.008542263320069608
+          ],
+          "utility_positive_auc": 0.5402589353941596,
+          "exact_name_argmax_within_top8": 0.49233388900756836,
+          "exact_name_argmax_when_rank2_8": 0.2139037400484085,
+          "mean_by_group": {
+            "covered_top1": -0.004614865752506209,
+            "covered_ranks2_8": 0.0010100970821767508,
+            "covered_missing_top8": 0.008257054175117485,
+            "uncovered": 0.0016840088623435783
+          }
+        },
+        "ink_positive": {
+          "utility_pearson": 0.09928179837680368,
+          "utility_within_query_pearson": 0.2006455472509694,
+          "utility_within_rank_pearson": [
+            -0.00010704122587875713,
+            0.16587218983088584,
+            0.010656335882742906,
+            0.11125917619958853,
+            0.029081746476266362,
+            0.03696116876208756,
+            0.10351418532377321,
+            -2.3764084431635824e-05
+          ],
+          "utility_positive_auc": 0.5368849985182803,
+          "exact_name_argmax_within_top8": 0.4275979697704315,
+          "exact_name_argmax_when_rank2_8": 0.24598930776119232,
+          "mean_by_group": {
+            "covered_top1": 0.007797720798329538,
+            "covered_ranks2_8": 0.010295450387806502,
+            "covered_missing_top8": 0.013951185595381124,
+            "uncovered": 0.010513300049804115
+          }
+        },
+        "ink_absolute_fraction": {
+          "utility_pearson": -0.007097022021773684,
+          "utility_within_query_pearson": -0.03589205757511754,
+          "utility_within_rank_pearson": [
+            -0.04331788308257919,
+            0.04837260165064631,
+            0.0017315547133644658,
+            0.05695711265415662,
+            0.009139307993136461,
+            -0.008202378904497687,
+            0.07847565298840246,
+            0.015946295501251324
+          ],
+          "utility_positive_auc": 0.4898353248738717,
+          "exact_name_argmax_within_top8": 0.1209540069103241,
+          "exact_name_argmax_when_rank2_8": 0.11229946464300156,
+          "mean_by_group": {
+            "covered_top1": 0.8397155247410792,
+            "covered_ranks2_8": 0.8390841306048811,
+            "covered_missing_top8": 0.8389126098250677,
+            "uncovered": 0.8226773372430648
+          }
+        },
+        "ink_positive_fraction": {
+          "utility_pearson": 0.04352469837891612,
+          "utility_within_query_pearson": 0.15015792991995536,
+          "utility_within_rank_pearson": [
+            -0.11018299718001895,
+            0.05576018802561811,
+            0.026711981724939455,
+            0.06446860664280163,
+            0.005177043812773111,
+            0.024597746662640408,
+            0.036936494781096625,
+            -0.013202992013012721
+          ],
+          "utility_positive_auc": 0.5390450049915351,
+          "exact_name_argmax_within_top8": 0.4327086806297302,
+          "exact_name_argmax_when_rank2_8": 0.16577540338039398,
+          "mean_by_group": {
+            "covered_top1": 0.4061080999828186,
+            "covered_ranks2_8": 0.5238936138465116,
+            "covered_missing_top8": 0.7033287174877046,
+            "uncovered": 0.565469218238889
+          }
+        },
+        "effective_positive_ink_support": {
+          "utility_pearson": 0.058994965341919295,
+          "utility_within_query_pearson": 0.10429155118299882,
+          "utility_within_rank_pearson": [
+            0.03030297530200098,
+            0.0658918682765472,
+            -0.007793829869956735,
+            0.001253587401824793,
+            0.029018244727605284,
+            0.0031019063424717786,
+            0.02059639440195003,
+            -0.026605697979123617
+          ],
+          "utility_positive_auc": 0.5187339973623047,
+          "exact_name_argmax_within_top8": 0.2947189211845398,
+          "exact_name_argmax_when_rank2_8": 0.16042780876159668,
+          "mean_by_group": {
+            "covered_top1": 5.22432126560037,
+            "covered_ranks2_8": 4.962819242289992,
+            "covered_missing_top8": 5.591794283262199,
+            "uncovered": 5.724732379110343
+          }
+        }
       },
       "sketchy_2": {
-        "native": 0.671650767326355,
-        "top1_only": 0.60989910364151,
-        "drop_rank1": 0.6015065312385559,
-        "drop_rank2": 0.6607300043106079,
-        "drop_rank3": 0.6674332618713379,
-        "drop_rank4": 0.6693692803382874,
-        "drop_rank5": 0.6703630089759827,
-        "drop_rank6": 0.6679169535636902,
-        "drop_rank7": 0.6697525978088379,
-        "drop_rank8": 0.6703138947486877
+        "native_cosine": {
+          "utility_pearson": 0.10596695348089924,
+          "utility_within_query_pearson": 0.1724505594207816,
+          "utility_within_rank_pearson": [
+            0.08542337909061061,
+            0.04356219956210008,
+            -0.004531128173325249,
+            -0.011223369142524569,
+            -0.0058114210894162485,
+            -0.02172842573253993,
+            0.005693759162895875,
+            -0.030232715505833545
+          ],
+          "utility_positive_auc": 0.5252334658074322,
+          "exact_name_argmax_within_top8": 0.5600775480270386,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.3176010787672701,
+            "covered_ranks2_8": 0.3133316217803348,
+            "covered_missing_top8": 0.3062002612849507,
+            "uncovered": 0.3070719755983381
+          }
+        },
+        "posterior": {
+          "utility_pearson": 0.2011725638167898,
+          "utility_within_query_pearson": 0.21210676361982023,
+          "utility_within_rank_pearson": [
+            0.1406810659601025,
+            0.02654573346155724,
+            0.009916816388762162,
+            -0.018208034661915236,
+            0.01993270999332059,
+            0.07867182090791629,
+            0.06799060902376015,
+            0.04007327518680782
+          ],
+          "utility_positive_auc": 0.5309895973526292,
+          "exact_name_argmax_within_top8": 0.5600775480270386,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.125,
+            "covered_ranks2_8": 0.125,
+            "covered_missing_top8": 0.125,
+            "uncovered": 0.125
+          }
+        },
+        "ink_signed": {
+          "utility_pearson": 0.059764615188593495,
+          "utility_within_query_pearson": 0.1275811084799894,
+          "utility_within_rank_pearson": [
+            0.031240784485781083,
+            0.06914530167123671,
+            -0.015367925856013067,
+            0.007997144176647448,
+            0.004370258974264922,
+            0.005512837205835807,
+            0.03210354453231678,
+            -0.005047986553581949
+          ],
+          "utility_positive_auc": 0.4983118260842029,
+          "exact_name_argmax_within_top8": 0.4961240291595459,
+          "exact_name_argmax_when_rank2_8": 0.22466960549354553,
+          "mean_by_group": {
+            "covered_top1": 0.003494987693066622,
+            "covered_ranks2_8": 0.0038928659015420586,
+            "covered_missing_top8": 0.007347889155149809,
+            "uncovered": -0.0016865684428445278
+          }
+        },
+        "ink_positive": {
+          "utility_pearson": 0.07246176442227271,
+          "utility_within_query_pearson": 0.12690967209715448,
+          "utility_within_rank_pearson": [
+            0.04150323648572687,
+            0.07778917619826764,
+            0.0019159024632324933,
+            0.04015071362566785,
+            -0.031001927961028068,
+            0.015112691674732016,
+            0.03283079225976217,
+            -0.02328482010683438
+          ],
+          "utility_positive_auc": 0.4894046582326583,
+          "exact_name_argmax_within_top8": 0.47480618953704834,
+          "exact_name_argmax_when_rank2_8": 0.23348017036914825,
+          "mean_by_group": {
+            "covered_top1": 0.010891552007897164,
+            "covered_ranks2_8": 0.011075038459179768,
+            "covered_missing_top8": 0.013296764308317024,
+            "uncovered": 0.009054506895358796
+          }
+        },
+        "ink_absolute_fraction": {
+          "utility_pearson": -0.008712844309056935,
+          "utility_within_query_pearson": -0.022231598694857694,
+          "utility_within_rank_pearson": [
+            -0.019052187387940053,
+            -0.01739665102298069,
+            -0.015808785691491377,
+            0.051730977837325116,
+            -0.0024586520870055143,
+            0.010013168202651761,
+            0.014871890486938863,
+            0.0023421552171355208
+          ],
+          "utility_positive_auc": 0.4769115062463385,
+          "exact_name_argmax_within_top8": 0.11434108763933182,
+          "exact_name_argmax_when_rank2_8": 0.10572687536478043,
+          "mean_by_group": {
+            "covered_top1": 0.8224123140334983,
+            "covered_ranks2_8": 0.829613105300557,
+            "covered_missing_top8": 0.8297719326310995,
+            "uncovered": 0.8345344324296847
+          }
+        },
+        "ink_positive_fraction": {
+          "utility_pearson": 0.04226135390911597,
+          "utility_within_query_pearson": 0.09797160939606973,
+          "utility_within_rank_pearson": [
+            0.00012838215034374176,
+            0.06485026945986334,
+            -0.026516129832161065,
+            -0.0011087267413225448,
+            0.016287645330863115,
+            0.01126775072804173,
+            0.037954197627406115,
+            0.0015280427394966645
+          ],
+          "utility_positive_auc": 0.4985502002945042,
+          "exact_name_argmax_within_top8": 0.408914715051651,
+          "exact_name_argmax_when_rank2_8": 0.1938326060771942,
+          "mean_by_group": {
+            "covered_top1": 0.5915160084127348,
+            "covered_ranks2_8": 0.602178484245576,
+            "covered_missing_top8": 0.6904823949251879,
+            "uncovered": 0.47915345639920687
+          }
+        },
+        "effective_positive_ink_support": {
+          "utility_pearson": 0.06100437800392152,
+          "utility_within_query_pearson": 0.06875289608614016,
+          "utility_within_rank_pearson": [
+            0.07867633885417494,
+            0.07941161096099435,
+            0.013778607538386674,
+            0.001650706751286161,
+            0.058256004414668085,
+            -0.015421155858907914,
+            0.013652846304622537,
+            -0.018560181817657125
+          ],
+          "utility_positive_auc": 0.4931182608420286,
+          "exact_name_argmax_within_top8": 0.2616279125213623,
+          "exact_name_argmax_when_rank2_8": 0.13656388223171234,
+          "mean_by_group": {
+            "covered_top1": 6.490949324471911,
+            "covered_ranks2_8": 5.839801017933667,
+            "covered_missing_top8": 5.595008981945499,
+            "uncovered": 5.403224709349077
+          }
+        }
       },
       "tuberlin": {
-        "native": 0.6681687831878662,
-        "top1_only": 0.6116042137145996,
-        "drop_rank1": 0.5594931840896606,
-        "drop_rank2": 0.6568517684936523,
-        "drop_rank3": 0.6630041599273682,
-        "drop_rank4": 0.6657038927078247,
-        "drop_rank5": 0.664539098739624,
-        "drop_rank6": 0.6675641536712646,
-        "drop_rank7": 0.6660974621772766,
-        "drop_rank8": 0.6657755970954895
+        "native_cosine": {
+          "utility_pearson": 0.1546654183805805,
+          "utility_within_query_pearson": 0.29486480291702444,
+          "utility_within_rank_pearson": [
+            0.12517782513582337,
+            -0.029562702672197867,
+            -0.06344442342234144,
+            -0.08018536257182796,
+            0.0032582314062025277,
+            -0.01489542441109272,
+            -0.04542696434499205,
+            -0.04935931541591594
+          ],
+          "utility_positive_auc": 0.5338500450827165,
+          "exact_name_argmax_within_top8": 0.7657657861709595,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.32423231402578734,
+            "covered_ranks2_8": 0.32513671837252767,
+            "covered_missing_top8": 0.31827007900203585,
+            "uncovered": 0.3210047353942247
+          }
+        },
+        "posterior": {
+          "utility_pearson": 0.3597412818676499,
+          "utility_within_query_pearson": 0.3754353322830251,
+          "utility_within_rank_pearson": [
+            0.24327559345087418,
+            0.08607536307052875,
+            0.059228239460210066,
+            0.026250927203540254,
+            0.1334826170403566,
+            0.029506528183606353,
+            0.09757660221440588,
+            0.16738939714174347
+          ],
+          "utility_positive_auc": 0.524854092130764,
+          "exact_name_argmax_within_top8": 0.7657657861709595,
+          "exact_name_argmax_when_rank2_8": 0.0,
+          "mean_by_group": {
+            "covered_top1": 0.125,
+            "covered_ranks2_8": 0.125,
+            "covered_missing_top8": 0.125,
+            "uncovered": 0.125
+          }
+        },
+        "ink_signed": {
+          "utility_pearson": 0.09793082338987273,
+          "utility_within_query_pearson": 0.196001905716579,
+          "utility_within_rank_pearson": [
+            0.029541998470258558,
+            0.0021031034974789194,
+            0.0029607747588897503,
+            0.00965070346082411,
+            0.06088167496795869,
+            -0.028709706703038643,
+            0.06139384259165941,
+            0.09122501889769119
+          ],
+          "utility_positive_auc": 0.5019616854968132,
+          "exact_name_argmax_within_top8": 0.5540540814399719,
+          "exact_name_argmax_when_rank2_8": 0.17307692766189575,
+          "mean_by_group": {
+            "covered_top1": 0.0022629912086566057,
+            "covered_ranks2_8": 0.006717717800939382,
+            "covered_missing_top8": 0.008608208366456921,
+            "uncovered": 0.0036840907281194585
+          }
+        },
+        "ink_positive": {
+          "utility_pearson": 0.08983253268101908,
+          "utility_within_query_pearson": 0.15873840960446484,
+          "utility_within_rank_pearson": [
+            -0.021069535220520307,
+            0.04324217141394759,
+            0.06526571887861253,
+            0.02168543147576748,
+            0.08918136536356726,
+            -0.011168066190470918,
+            0.09594176861658683,
+            0.1376580774707225
+          ],
+          "utility_positive_auc": 0.5022171407215341,
+          "exact_name_argmax_within_top8": 0.5067567825317383,
+          "exact_name_argmax_when_rank2_8": 0.20192307233810425,
+          "mean_by_group": {
+            "covered_top1": 0.010015623496877697,
+            "covered_ranks2_8": 0.014044336907510288,
+            "covered_missing_top8": 0.014626297619628078,
+            "uncovered": 0.011977044420670884
+          }
+        },
+        "ink_absolute_fraction": {
+          "utility_pearson": -0.011347448589934655,
+          "utility_within_query_pearson": -0.04776156113323401,
+          "utility_within_rank_pearson": [
+            -0.06772956742711927,
+            0.08830039831459188,
+            0.03485048406917048,
+            0.009108996353607238,
+            0.014331087133404308,
+            0.0059342396199106385,
+            0.04824292944083232,
+            0.046064103290819926
+          ],
+          "utility_positive_auc": 0.48588204827563675,
+          "exact_name_argmax_within_top8": 0.10135135054588318,
+          "exact_name_argmax_when_rank2_8": 0.125,
+          "mean_by_group": {
+            "covered_top1": 0.8253392057213605,
+            "covered_ranks2_8": 0.8582663715045603,
+            "covered_missing_top8": 0.8654242021085635,
+            "uncovered": 0.8442598535612944
+          }
+        },
+        "ink_positive_fraction": {
+          "utility_pearson": 0.09603480595681815,
+          "utility_within_query_pearson": 0.18275249280071482,
+          "utility_within_rank_pearson": [
+            0.08717794048067098,
+            -0.016888074593653653,
+            0.008821602220830458,
+            -0.002076540005340175,
+            0.03626931052243166,
+            -0.024665707633147876,
+            0.04834096906417455,
+            0.07606163245426709
+          ],
+          "utility_positive_auc": 0.5060341170443993,
+          "exact_name_argmax_within_top8": 0.5,
+          "exact_name_argmax_when_rank2_8": 0.17307692766189575,
+          "mean_by_group": {
+            "covered_top1": 0.5645597900342871,
+            "covered_ranks2_8": 0.6585518597110348,
+            "covered_missing_top8": 0.7072469770296154,
+            "uncovered": 0.5865152734390437
+          }
+        },
+        "effective_positive_ink_support": {
+          "utility_pearson": 0.07379554412977553,
+          "utility_within_query_pearson": 0.13630307936071703,
+          "utility_within_rank_pearson": [
+            0.07257503326968791,
+            -0.02961399330773429,
+            -0.05172466355149395,
+            0.0031811926249630438,
+            -0.018343142021407043,
+            -0.02053656981246162,
+            0.011344271951569621,
+            0.03562819395894464
+          ],
+          "utility_positive_auc": 0.5137463804884056,
+          "exact_name_argmax_within_top8": 0.36711710691452026,
+          "exact_name_argmax_when_rank2_8": 0.08653846383094788,
+          "mean_by_group": {
+            "covered_top1": 8.579171609070691,
+            "covered_ranks2_8": 9.170385104337761,
+            "covered_missing_top8": 8.190205477523211,
+            "uncovered": 7.946441953824674
+          }
+        }
       }
     },
-    "decision": "No new method or full-benchmark promotion; diagnostic stratification only",
-    "comparison_limit": "Do not compare sampled values directly against full benchmark values."
+    "decision": "No new method result or full benchmark promotion"
   }
 }
