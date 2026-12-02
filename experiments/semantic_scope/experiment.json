@@ -1,0 +1,20 @@
+{
+  "name": "Whole-object versus partial-object semantic scope diagnostic",
+  "kind": "diagnostic_only",
+  "hypothesis": "A sketch can depict only part of an object while the fixed concept bank assumes a complete object. Explicit partial-object scope may recover absent concept support.",
+  "templates": {
+    "native": "a sketch of a {word}.",
+    "partial": "a sketch of part of a {word}."
+  },
+  "vocabulary": "Unchanged fixed public 601 terms; no aliases, class-derived additions or WordNet",
+  "evaluation": "Existing 1024 hash-selected queries per split against full unchanged RGB galleries",
+  "readout": "One source bank per independent condition; frozen scale100 and k8; original baseline output geometry",
+  "diagnostics": ["Covered-name top1 and top8 transitions", "Retrieval by native support group", "Paired AP difference"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "prompt_averaging": false,
+  "parameters_selected_on_unseen": false,
+  "novelty": "None claimed for wording changes. This tests a semantic-scope explanation of visually inspected failures. A positive result alone would not establish novelty or prove part grounding."
+}
