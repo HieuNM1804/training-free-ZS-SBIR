@@ -1,0 +1,169 @@
+{
+  "split": "tuberlin",
+  "sampled_queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native_posterior",
+      "mAP": 0.6681687831878662,
+      "precision": 0.7146289348602295,
+      "map_k": 0,
+      "p_k": 100,
+      "label_oracle": false,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8985297679901123
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5235718488693237
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14668409526348114
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599382758140564
+        }
+      }
+    },
+    {
+      "condition": "independent_posterior_overlap",
+      "mAP": 0.7051679491996765,
+      "precision": 0.7339159846305847,
+      "map_k": 0,
+      "p_k": 100,
+      "label_oracle": false,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.9051809906959534
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.6922865509986877
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14637112617492676
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6988118290901184
+        }
+      }
+    },
+    {
+      "condition": "independent_bhattacharyya",
+      "mAP": 0.7031632661819458,
+      "precision": 0.7253027558326721,
+      "map_k": 0,
+      "p_k": 100,
+      "label_oracle": false,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.9006503820419312
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.6796044707298279
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.1439080387353897
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.7011454105377197
+        }
+      }
+    },
+    {
+      "condition": "top8_support_oracle",
+      "mAP": 0.7034708261489868,
+      "precision": 0.7507128715515137,
+      "map_k": 0,
+      "p_k": 100,
+      "label_oracle": true,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.9019885063171387
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.8598538637161255
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14668409526348114
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599382758140564
+        }
+      }
+    },
+    {
+      "condition": "covered_name_oracle",
+      "mAP": 0.7907901406288147,
+      "precision": 0.8380957245826721,
+      "map_k": 0,
+      "p_k": 100,
+      "label_oracle": true,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.9019885063171387
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.8598538637161255
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.9310252070426941
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599382758140564
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "official_evaluator": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "gallery_statistics_used": false,
+  "photo_text_scores_for_diagnosis": true,
+  "parameters_selected_on_unseen": false,
+  "label_oracles_are_not_methods": true,
+  "native_query_error": 2.980232238769531e-07,
+  "overlap_identity_error": 6.938893903907228e-18,
+  "photo_recognition": {
+    "covered": 13427,
+    "top1": 0.6346912980079651,
+    "top8": 0.9324495792388916
+  },
+  "seconds": 29.093456745147705
+}

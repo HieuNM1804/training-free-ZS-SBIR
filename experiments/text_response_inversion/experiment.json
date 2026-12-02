@@ -1,0 +1,19 @@
+{
+  "name": "Text-response inversion versus barycentric text synthesis",
+  "type": "diagnostic_only",
+  "motivation": "The same native top8 support has substantially better retrieval when alternative concept evidence is preserved. Check whether nonorthogonality of photo-text vectors causes interference in a single-vector query, before attributing the difference to a better image encoder.",
+  "reference": "native-posterior-v1 derived from user-selected 601-word k8-sum baseline",
+  "construction": "Let T contain the 601 raw unit photo-text vectors and Tc=T-mean(T). Define the canonical dual D=pinv(Tc).T in float64. Query z=normalize(p @ D), where p is the unchanged native top8 CLIP posterior. This is a minimum-norm linear reconstruction of centered concept responses; no model fitting or parameter updates.",
+  "conditions": ["native_posterior", "raw_text_barycenter", "centered_text_barycenter", "canonical_dual"],
+  "oracle_control": "On exact public-name covered queries, also compare one-hot concept queries for each geometry. These label-assisted results are diagnostic only.",
+  "sampling": "Same 1024 path-hash selected sketches per split; full unchanged RGB galleries",
+  "settings": {"words": 601, "k": 8, "scale": 100, "ridge": 0, "pinv_cutoff": "max(shape)*float64_epsilon numerical rank only"},
+  "invariants": ["Native posterior exactly matches reference query", "No gallery text scores in any candidate", "One sketch at a time inference", "All images and public text encoded with original frozen ViT-B/32"],
+  "falsifier": "If canonical-dual self-response discrimination improves but single-concept oracle RGB retrieval collapses, text-text orthogonality is an unsuitable surrogate for image-text alignment; reject exact inversion rather than selecting its spectrum on unseen data.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "novelty": "No claim for a pseudoinverse. The intended evidence is whether concept-response interference explains SBIR failure and whether a faithful single text query can repair it.",
+  "context_sources": ["https://arxiv.org/html/2502.04263v1", "https://arxiv.org/html/2603.19862v1"]
+}
