@@ -1,0 +1,23 @@
+{
+  "name": "Keep text hypotheses separate under matched baseline geometry",
+  "kind": "diagnostic_only",
+  "hypothesis": "A single text barycenter can score a compromise between incompatible interpretations. Existing max/marginal controls changed target normalization and geometry. Isolate hypothesis collapse while retaining the selected baseline's complete query geometry.",
+  "construction": "Same native601/top8 posterior. Construct each component with exactly the reference target transform, mass8 and inherited0.1 text-derived transport. Normalize components and compensate their prior weights by component norm, so their weighted mean reproduces the native-posterior query direction exactly.",
+  "conditions": ["Native posterior barycenter", "Log-sum-exp over separate hypothesis cosine scores with norm-compensated prior", "MAP over the same joint scores", "Top1 hypothesis"],
+  "scale": "100 from frozen CLIP checkpoint; no temperature sweep. This is not assumed calibrated after the baseline's geometric transforms.",
+  "diagnostic_axes": ["Fixed quartiles of text-component angular dispersion", "Fixed quartiles of posterior entropy", "Existing exact-name coverage groups"],
+  "sample": "Same1024 sketch queries per split and full official galleries",
+  "verification": "Norm-compensated component mean equals native query to1e-6; official score-metric adapter equals native cosine metric exactly",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "gallery_population_statistics": false,
+  "gallery_vocabulary": false,
+  "parameters_selected_on_unseen": false,
+  "historical_overlap": ["research/public_text_query/matched_readout.py already has maximum and marginal hypotheses", "research/public_text_query/strict_text_index.py normalizes candidate photo evidence over vocabulary"],
+  "novelty": "Max/marginal retrieval is not new. This is a matched mechanism diagnostic of the current baseline, not relabeling old hypothesis matching as a novel method.",
+  "gate": "Only consider full evaluation if the fixed mixture improves consistently, and inspect whether its gains track measured hypothesis dispersion. No post-result temperature or support-size tuning.",
+  "sources": ["https://arxiv.org/html/2412.03297v1", "https://arxiv.org/html/2608.25305v1"]
+}
