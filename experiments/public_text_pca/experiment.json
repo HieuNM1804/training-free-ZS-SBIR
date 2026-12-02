@@ -1,0 +1,23 @@
+{
+  "id": "public-text-pca-v1",
+  "hypothesis": "A fixed public noun subspace may emphasize category information without selecting a specific word or using visual population statistics. Compare against the native text bridge and the latest template-route method.",
+  "source": "Herzog and Wang, Reevaluating the Intra-Modal Misalignment Hypothesis in CLIP, CVPR2026, section3.3 and AppendixB Eq11.",
+  "geometry": "Center normalized public photo-text embeddings to calculate covariance eigenvectors, take the first256 components, then project original unit sketch and photo embeddings directly. Do not subtract any mean from image embeddings. Cosine is computed in the256-dimensional projected coordinates.",
+  "banks": ["1000 ImageNet names extracted literally from the public OpenAI CLIP notebook", "existing601 public OpenImages names"],
+  "prompt": "a photo of a {name}.",
+  "conditions": ["native_posterior", "template_value_removed", "raw_image", "imagenet_pca256", "openimages_pca256"],
+  "rank": 256,
+  "rank_source": "Half the512-dimensional embedding, fixed by the primary paper rather than selected on SBIR.",
+  "scope": "Same1024 diagnostic queries per split and all official gallery images.",
+  "checks": ["Frozen original CLIP parameter hash", "Original public601 photo bank replay", "Orthogonal retained basis", "Equivalent cosine before and after lifting to512 dimensions", "Official evaluator and path coverage"],
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "population_statistics": false,
+  "target_names_used_for_construction": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "interpretation": "A primary-paper control with the required B32 backbone, not a claim to reproduce the paper's original benchmarks or a new SBIR method. Existing rank50 CLAY-related audit used different geometry and purpose. No WordNet expansion or class-tree construction."
+}
