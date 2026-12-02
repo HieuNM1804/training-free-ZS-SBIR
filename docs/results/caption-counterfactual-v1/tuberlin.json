@@ -1,0 +1,103 @@
+{
+  "split": "tuberlin",
+  "queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "inductive": true,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6681691408157349,
+      "precision": 0.7146191596984863,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.6093189716339111,
+      "top8_covered": 0.7956989407539368
+    },
+    {
+      "condition": "canonical_erasure",
+      "mAP": 0.6549726128578186,
+      "precision": 0.7005957365036011,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.013196481391787529,
+      "paired_se": 0.003958180081099272,
+      "top1_covered": 0.5286738276481628,
+      "top8_covered": 0.7992831468582153
+    },
+    {
+      "condition": "selected_raw_caption",
+      "mAP": 0.6438351273536682,
+      "precision": 0.6875195503234863,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.024334004148840904,
+      "paired_se": 0.004213530570268631,
+      "top1_covered": 0.5591397881507874,
+      "top8_covered": 0.781361997127533
+    },
+    {
+      "condition": "selected_erasure",
+      "mAP": 0.624330461025238,
+      "precision": 0.6728613972663879,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.043838657438755035,
+      "paired_se": 0.00641174940392375,
+      "top1_covered": 0.5071684718132019,
+      "top8_covered": 0.7616487741470337
+    }
+  ],
+  "canonical_context_fraction": 0.7869322896003723,
+  "native_error": 2.942979335784912e-07,
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "construction": {
+    "public_corpus": {
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00000-of-00002.parquet?download=true",
+          "sha256": "d6c39ef1013b2b87292c4e36d99f1a2c8b3f9505eb5e415d4c12a6921ded818c",
+          "rows": 1659167
+        },
+        {
+          "url": "https://huggingface.co/datasets/google-research-datasets/conceptual_captions/resolve/main/unlabeled/train-00001-of-00002.parquet?download=true",
+          "sha256": "beb0e44e069b5e2c59ee1f3f3b50d7a19df10fd8bd1f88354c0167caa81a8ab2",
+          "rows": 1659166
+        }
+      ],
+      "rows": 3318333,
+      "selected": 100000,
+      "selection": "smallest SHA256 of unique exact caption text",
+      "captions_sha256": "a8fa68837271d85f746455ff1830ac63f09f3b6368fb3c52280b251eb0da3d9c",
+      "images_downloaded": false,
+      "benchmark_access": false,
+      "model_used": false
+    },
+    "concepts": 601,
+    "context_pairs": 66917,
+    "excluded_zero_difference": 0,
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "canonical_replay_exact": true,
+    "truncated": 0,
+    "min_positive_difference_norm": 0.03241774393618261,
+    "bank_sha256": "c69fb3285f761127d85e7d0893d7ed120a35f302e7fcce4e1e74e6e641db4dc5",
+    "seconds": 151.29370546340942
+  },
+  "seconds": 25.095810413360596
+}

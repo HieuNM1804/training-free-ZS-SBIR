@@ -1,0 +1,32 @@
+[
+  {
+    "split": "sketchy_1",
+    "native_mAP": 0.6575173139572144,
+    "normalized_bank_mAP": 0.6575173735618591,
+    "mean_delta": -2.7666828827932477e-08,
+    "max_query_AP_difference": 8.64267349243164e-06,
+    "affected_queries": 338,
+    "precision_max_difference": 0.0,
+    "cause": "Counterfactual selection normalizes the already float32-normalized source bank again in float64; reference uses stored source rows directly. Tiny output roundoff can change tied gallery ordering."
+  },
+  {
+    "split": "sketchy_2",
+    "native_mAP": 0.6716510653495789,
+    "normalized_bank_mAP": 0.6716510057449341,
+    "mean_delta": 6.076879799365997e-08,
+    "max_query_AP_difference": 6.222724914550781e-05,
+    "affected_queries": 1,
+    "precision_max_difference": 0.0,
+    "cause": "Counterfactual selection normalizes the already float32-normalized source bank again in float64; reference uses stored source rows directly. Tiny output roundoff can change tied gallery ordering."
+  },
+  {
+    "split": "tuberlin",
+    "native_mAP": 0.6681676506996155,
+    "normalized_bank_mAP": 0.6681691408157349,
+    "mean_delta": -1.431128566764528e-06,
+    "max_query_AP_difference": 0.0008553862571716309,
+    "affected_queries": 338,
+    "precision_max_difference": 0.0,
+    "cause": "Counterfactual selection normalizes the already float32-normalized source bank again in float64; reference uses stored source rows directly. Tiny output roundoff can change tied gallery ordering."
+  }
+]
