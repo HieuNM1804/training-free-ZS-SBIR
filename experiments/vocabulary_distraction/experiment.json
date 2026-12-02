@@ -1,0 +1,17 @@
+{
+  "id": "vocabulary-distraction-v1",
+  "hypothesis": "Incorrect public concept selection can result from failure to recognize the target category or competition from additional vocabulary concepts. Separate these mechanisms with explicitly label-aware candidate-set diagnostics.",
+  "scope": "Diagnostic only; target class names and target-specific word restrictions cannot enter an inductive method.",
+  "samples": "Same1024 sketch queries per split, all cached original photos; use existing native AP vectors for subgroup analysis.",
+  "text": "Original CLIP ViT-B/32, one unchanged sketch/photo template. Dataset class strings have underscores and hyphens replaced by spaces mechanically; no aliases, WordNet or prompt averaging.",
+  "comparisons": ["Public601 exact-name accuracy on covered examples", "Restrict identical public embeddings to covered target names", "Class-name-only classification including categories absent from601", "Union of public words and previously absent class names"],
+  "analysis": ["Covered target recognition recovered by removing public distractors", "Native AP for recovered and unrecovered groups", "Top public distractors and their exact counts", "Sketch versus photo class margins"],
+  "controls": ["Original public text bank re-encoding matches within1e-6", "No model weights or inputs optimized", "Class subset restriction preserves logits and can only remove competitors", "Correct alignment of cached sample paths and native AP", "All vocabulary-dependent diagnoses explicitly ineligible for inference"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "Use only to locate a failure mechanism; do not report closed-set or label-restricted performance as a new method. No automatic promotion even if class-set accuracy is high."
+}
