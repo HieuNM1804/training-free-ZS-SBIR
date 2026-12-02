@@ -1,6 +1,6 @@
 """Fixed class-composition and candidate-norm diagnostics on Kaggle only."""
 from pathlib import Path
-import json,os,sys,time
+import hashlib,json,os,sys,time
 import torch
 from torch.nn.functional import normalize
 P=Path('/kaggle/working/clip-rank');B=P/'baseline-k8-sum-branch/package';O=P/'alignment-composition-v1'
@@ -18,19 +18,21 @@ from audit_run import run_diagnostics
 @torch.inference_mode()
 def main(split):
     start=time.time();torch.set_num_threads(2)
-    audit=protocol(P,B)
-    q0,g0,ql_all,gl,coverage=load_split(P,split)
+    torch.backends.cuda.matmul.allow_tf32=False
+    audit=protocol()
+    q0,g0,ql_all,gl,coverage=load_split(split)
     previous=P/'subspace-alignment-v1'
     reference=json.loads((previous/(split+'.json')).read_text())
     saved=torch.load(P/'semantic-bottleneck-v1'/(split+'-ap.pt'),weights_only=False)
     sel=saved['indices'].long();ql=ql_all[sel]
-    q_native=torch.load(P/'layer-evidence-v1'/(split+'-sketch.pt'),weights_only=False)['native'].cuda()
+    q_native=q0[sel]
     assert len(q_native)==len(sel)==1024
     q=normalize(q_native.double(),dim=-1);qa=normalize(q0.double(),dim=-1);g=normalize(g0.double(),dim=-1)
     bank=torch.load(B/'raw-text-bank.pt',map_location='cuda',weights_only=True)
-    source=normalize(bank['source'].double(),dim=-1)
-    columns,mu,spectrum=basis(source,50,True)
-    model=NativePosterior(B/'constants.pt',source,100.0)
+    assert hashlib.sha256((B/'raw-text-bank.pt').read_bytes()).hexdigest()=='c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e'
+    target=normalize(bank['target'].double(),dim=-1)
+    columns,mu,spectrum=basis(target,50,True)
+    model=NativePosterior(torch.load(B/'constants.pt',map_location='cuda',weights_only=True),bank['source'],100.0)
     metrics=per_query_metrics();precomputed=score_metrics()
     ids=torch.arange(len(sel));records=[];aps={};precisions={};norms={}
     def evaluate(name,blocks,no_gallery_norm=False):
