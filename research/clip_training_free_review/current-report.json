@@ -242,11 +242,13 @@
       "patch-necessity-v1",
       "conditional-patch-memory-v1",
       "head-geometry-v1",
-      "conditional-gallery-memory-v1"
+      "conditional-gallery-memory-v1",
+      "layout-evidence-v1",
+      "content-free-readout-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "conditional-gallery-memory-v1 completed on all three diagnostic splits; no consistent gain or evidence for query-specific routing benefit",
-    "next": "Continue mechanism-led primary-source review and failure analysis. No new method has been selected for full benchmark promotion; avoid repeating rejected local routing, head-feasibility and concept-mixture interventions."
+    "latest_diagnostic": "content-free-readout-v1 completed on all three diagnostic splits; neither whole CLS reset nor query-only rerouting gives a consistent improvement",
+    "next": "Reassess the semantic decoding bottleneck without assuming late spatial information is absent or incoming CLS is globally harmful. Avoid additional neutral-state mixtures, confidence gates or layer sweeps unsupported by the completed controls."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -511,11 +513,11 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "name": "conditional-gallery-memory-v1",
+    "name": "content-free-readout-v1",
     "full_benchmark": false,
     "diagnostic_only": true,
     "sampled_queries_per_split": 1024,
-    "finding": "Reject as a main method: sampled AP changes by -0.326, -0.157 and +0.120 points relative to native posterior on Sketchy-Ext-1, Sketchy-Ext-2 and TU-Berlin-Ext. The fixed white-image routing control beats sketch routing on two splits. Query-specific routing has no consistent demonstrated benefit.",
+    "finding": "Reject: whole-CLS replacement reduces sampled AP by0.421,0.373,2.317 points. Query-only rerouting changes AP by+0.239,-0.278,+0.185 points and is not consistent. Missing-top8 subsets sometimes benefit but confidence/entropy have only weak descriptive association with benefit; no justified selector or full benchmark promotion.",
     "results_by_split": [
       {
         "split": "sketchy_1",
@@ -524,83 +526,109 @@
         "full_benchmark": false,
         "results": [
           {
-            "condition": "native_posterior",
+            "condition": "native",
             "mAP": 0.6575173139572144,
             "precision": 0.6942773461341858,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "sketch_routed_gallery",
-            "mAP": 0.6542589068412781,
-            "precision": 0.6942480802536011,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.003258395940065384,
-            "paired_query_se": 0.000459465867606923,
+            "delta_native": 0.0,
+            "paired_query_se": 0.0,
+            "top1_covered": 0.54347825050354,
+            "top8_covered": 0.7975543737411499,
             "groups": {
               "covered_top1": {
                 "count": 400,
-                "mAP": 0.9671857357025146,
-                "delta": -0.004385758191347122
+                "mAP": 0.9715715050697327,
+                "delta": 0.0
               },
               "covered_ranks2_8": {
                 "count": 187,
-                "mAP": 0.6922755837440491,
-                "delta": 0.002035964047536254
+                "mAP": 0.6902397871017456,
+                "delta": 0.0
               },
               "covered_missing_top8": {
                 "count": 149,
-                "mAP": 0.11734160035848618,
-                "delta": -0.00021666988322976977
+                "mAP": 0.11755827814340591,
+                "delta": 0.0
               },
               "uncovered": {
                 "count": 288,
-                "mAP": 0.47273391485214233,
-                "delta": -0.006703943479806185
+                "mAP": 0.4794379472732544,
+                "delta": 0.0
               }
             }
           },
           {
-            "condition": "blank_routed_gallery",
-            "mAP": 0.6554025411605835,
-            "precision": 0.693300724029541,
+            "condition": "blank_cls",
+            "mAP": 0.6533063650131226,
+            "precision": 0.6942481398582458,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": -0.002114740666002035,
-            "paired_query_se": 0.00045220463653095067,
+            "delta_native": -0.004210996441543102,
+            "paired_query_se": 0.005157425533980131,
+            "top1_covered": 0.48097825050354004,
+            "top8_covered": 0.7540760636329651,
             "groups": {
               "covered_top1": {
                 "count": 400,
-                "mAP": 0.9683486819267273,
-                "delta": -0.0032228240743279457
+                "mAP": 0.9411723613739014,
+                "delta": -0.0303991436958313
               },
               "covered_ranks2_8": {
                 "count": 187,
-                "mAP": 0.6916791200637817,
-                "delta": 0.0014393938472494483
+                "mAP": 0.670071542263031,
+                "delta": -0.020168229937553406
               },
               "covered_missing_top8": {
                 "count": 149,
-                "mAP": 0.11665364354848862,
-                "delta": -0.000904618704225868
+                "mAP": 0.13982270658016205,
+                "delta": 0.022264430299401283
               },
               "uncovered": {
                 "count": 288,
-                "mAP": 0.47592830657958984,
-                "delta": -0.003509524744004011
+                "mAP": 0.508263111114502,
+                "delta": 0.028825197368860245
+              }
+            }
+          },
+          {
+            "condition": "blank_query_only",
+            "mAP": 0.6599108576774597,
+            "precision": 0.69677734375,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": 0.0023934892378747463,
+            "paired_query_se": 0.0015336780343204737,
+            "top1_covered": 0.51902174949646,
+            "top8_covered": 0.80027174949646,
+            "groups": {
+              "covered_top1": {
+                "count": 400,
+                "mAP": 0.9705632925033569,
+                "delta": -0.0010081897489726543
+              },
+              "covered_ranks2_8": {
+                "count": 187,
+                "mAP": 0.6929778456687927,
+                "delta": 0.0027380178216844797
+              },
+              "covered_missing_top8": {
+                "count": 149,
+                "mAP": 0.12982365489006042,
+                "delta": 0.012265373952686787
+              },
+              "uncovered": {
+                "count": 288,
+                "mAP": 0.4812248945236206,
+                "delta": 0.0017870087176561356
               }
             }
           }
         ],
-        "errors": {
-          "self_memory": 2.980232238769531e-07,
-          "photo_native_routing": 1.1920928955078125e-07,
-          "photo_cache": 3.6228448152542114e-06,
-          "chunk": 4.470348358154297e-08
-        },
-        "official_metric_adapter_exact": true
+        "controls": {
+          "native_forward": 0.0,
+          "native_qkv": 2.384185791015625e-07
+        }
       },
       {
         "split": "sketchy_2",
@@ -609,83 +637,109 @@
         "full_benchmark": false,
         "results": [
           {
-            "condition": "native_posterior",
-            "mAP": 0.6716508269309998,
+            "condition": "native",
+            "mAP": 0.671650767326355,
             "precision": 0.6567138433456421,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "sketch_routed_gallery",
-            "mAP": 0.6700844764709473,
-            "precision": 0.6528173685073853,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.0015663155354559422,
-            "paired_query_se": 0.0006670942530035973,
+            "delta_native": 0.0,
+            "paired_query_se": 0.0,
+            "top1_covered": 0.4225146174430847,
+            "top8_covered": 0.7543859481811523,
             "groups": {
               "covered_top1": {
                 "count": 289,
-                "mAP": 0.9819787740707397,
-                "delta": 0.0005991027574054897
+                "mAP": 0.9813796281814575,
+                "delta": 0.0
               },
               "covered_ranks2_8": {
                 "count": 227,
-                "mAP": 0.7416365146636963,
-                "delta": 0.0003320329124107957
+                "mAP": 0.7413044571876526,
+                "delta": 0.0
               },
               "covered_missing_top8": {
                 "count": 168,
-                "mAP": 0.2247391939163208,
-                "delta": 0.0028023365885019302
+                "mAP": 0.22193683683872223,
+                "delta": 0.0
               },
               "uncovered": {
                 "count": 340,
-                "mAP": 0.5772557258605957,
-                "delta": -0.00683297635987401
+                "mAP": 0.5840887427330017,
+                "delta": 0.0
               }
             }
           },
           {
-            "condition": "blank_routed_gallery",
-            "mAP": 0.668968141078949,
-            "precision": 0.6532617211341858,
+            "condition": "blank_cls",
+            "mAP": 0.667924165725708,
+            "precision": 0.6516308784484863,
             "map_k": 200,
             "p_k": 200,
-            "delta_native": -0.002682602033019066,
-            "paired_query_se": 0.0007583097321912646,
+            "delta_native": -0.0037266439758241177,
+            "paired_query_se": 0.008590735495090485,
+            "top1_covered": 0.39327484369277954,
+            "top8_covered": 0.7368420958518982,
             "groups": {
               "covered_top1": {
                 "count": 289,
-                "mAP": 0.9815517663955688,
-                "delta": 0.00017210248915944248
+                "mAP": 0.9487319588661194,
+                "delta": -0.032647754997015
               },
               "covered_ranks2_8": {
                 "count": 227,
-                "mAP": 0.7377989888191223,
-                "delta": -0.003505405969917774
+                "mAP": 0.7550642490386963,
+                "delta": 0.013759820722043514
               },
               "covered_missing_top8": {
                 "count": 168,
-                "mAP": 0.22334398329257965,
-                "delta": 0.0014071316691115499
+                "mAP": 0.2790077328681946,
+                "delta": 0.05707086995244026
               },
               "uncovered": {
                 "count": 340,
-                "mAP": 0.5775082111358643,
-                "delta": -0.006580567453056574
+                "mAP": 0.5632291436195374,
+                "delta": -0.0208596121519804
+              }
+            }
+          },
+          {
+            "condition": "blank_query_only",
+            "mAP": 0.6688703894615173,
+            "precision": 0.6517431735992432,
+            "map_k": 200,
+            "p_k": 200,
+            "delta_native": -0.0027803920675069094,
+            "paired_query_se": 0.002248100470751524,
+            "top1_covered": 0.4239766001701355,
+            "top8_covered": 0.75,
+            "groups": {
+              "covered_top1": {
+                "count": 289,
+                "mAP": 0.9702942371368408,
+                "delta": -0.011085502803325653
+              },
+              "covered_ranks2_8": {
+                "count": 227,
+                "mAP": 0.7383039593696594,
+                "delta": -0.00300038605928421
+              },
+              "covered_missing_top8": {
+                "count": 168,
+                "mAP": 0.2300589382648468,
+                "delta": 0.008122095838189125
+              },
+              "uncovered": {
+                "count": 340,
+                "mAP": 0.5831274390220642,
+                "delta": -0.0009612805442884564
               }
             }
           }
         ],
-        "errors": {
-          "self_memory": 3.203749656677246e-07,
-          "photo_native_routing": 1.1920928955078125e-07,
-          "photo_cache": 4.039611667394638e-06,
-          "chunk": 1.862645149230957e-08
-        },
-        "official_metric_adapter_exact": true
+        "controls": {
+          "native_forward": 0.0,
+          "native_qkv": 2.384185791015625e-07
+        }
       },
       {
         "split": "tuberlin",
@@ -694,85 +748,111 @@
         "full_benchmark": false,
         "results": [
           {
-            "condition": "native_posterior",
-            "mAP": 0.6681674718856812,
+            "condition": "native",
+            "mAP": 0.6681687831878662,
             "precision": 0.7146289348602295,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "sketch_routed_gallery",
-            "mAP": 0.6693721413612366,
-            "precision": 0.7186816930770874,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": 0.0012047389755025506,
-            "paired_query_se": 0.0007093495805747807,
+            "delta_native": 0.0,
+            "paired_query_se": 0.0,
+            "top1_covered": 0.6093189716339111,
+            "top8_covered": 0.7956989407539368,
             "groups": {
               "covered_top1": {
                 "count": 340,
-                "mAP": 0.8954645395278931,
-                "delta": -0.003065161406993866
+                "mAP": 0.8985297679901123,
+                "delta": 0.0
               },
               "covered_ranks2_8": {
                 "count": 104,
-                "mAP": 0.5410264730453491,
-                "delta": 0.017454763874411583
+                "mAP": 0.5235718488693237,
+                "delta": 0.0
               },
               "covered_missing_top8": {
                 "count": 114,
-                "mAP": 0.15383325517177582,
-                "delta": 0.007149164564907551
+                "mAP": 0.14668409526348114,
+                "delta": 0.0
               },
               "uncovered": {
                 "count": 466,
-                "mAP": 0.6591748595237732,
-                "delta": -0.0007607134757563472
+                "mAP": 0.6599382758140564,
+                "delta": 0.0
               }
             }
           },
           {
-            "condition": "blank_routed_gallery",
-            "mAP": 0.6716554164886475,
-            "precision": 0.72035151720047,
+            "condition": "blank_cls",
+            "mAP": 0.644999623298645,
+            "precision": 0.6985644102096558,
             "map_k": 0,
             "p_k": 100,
-            "delta_native": 0.003488027025014162,
-            "paired_query_se": 0.0007999991066753864,
+            "delta_native": -0.023169144988059998,
+            "paired_query_se": 0.006152509246021509,
+            "top1_covered": 0.40860214829444885,
+            "top8_covered": 0.7688171863555908,
             "groups": {
               "covered_top1": {
                 "count": 340,
-                "mAP": 0.8968655467033386,
-                "delta": -0.0016640517860651016
+                "mAP": 0.8305230736732483,
+                "delta": -0.06800667196512222
               },
               "covered_ranks2_8": {
                 "count": 104,
-                "mAP": 0.5377562642097473,
-                "delta": 0.014184528961777687
+                "mAP": 0.4996025264263153,
+                "delta": -0.023969309404492378
               },
               "covered_missing_top8": {
                 "count": 114,
-                "mAP": 0.15417590737342834,
-                "delta": 0.007491831202059984
+                "mAP": 0.21523968875408173,
+                "delta": 0.06855560839176178
               },
               "uncovered": {
                 "count": 466,
-                "mAP": 0.6638158559799194,
-                "delta": 0.003880381351336837
+                "mAP": 0.6472227573394775,
+                "delta": -0.012715594843029976
+              }
+            }
+          },
+          {
+            "condition": "blank_query_only",
+            "mAP": 0.6700166463851929,
+            "precision": 0.7159765958786011,
+            "map_k": 0,
+            "p_k": 100,
+            "delta_native": 0.001847831066697836,
+            "paired_query_se": 0.002021761843934655,
+            "top1_covered": 0.6182795763015747,
+            "top8_covered": 0.7974910140037537,
+            "groups": {
+              "covered_top1": {
+                "count": 340,
+                "mAP": 0.8972151875495911,
+                "delta": -0.0013146146666258574
+              },
+              "covered_ranks2_8": {
+                "count": 104,
+                "mAP": 0.5263861417770386,
+                "delta": 0.0028142924420535564
+              },
+              "covered_missing_top8": {
+                "count": 114,
+                "mAP": 0.14511653780937195,
+                "delta": -0.0015675543108955026
+              },
+              "uncovered": {
+                "count": 466,
+                "mAP": 0.6647133827209473,
+                "delta": 0.0047750286757946014
               }
             }
           }
         ],
-        "errors": {
-          "self_memory": 3.129243850708008e-07,
-          "photo_native_routing": 1.1920928955078125e-07,
-          "photo_cache": 3.1813979148864746e-06,
-          "chunk": 3.725290298461914e-09
-        },
-        "official_metric_adapter_exact": true
+        "controls": {
+          "native_forward": 0.0,
+          "native_qkv": 2.1606683731079102e-07
+        }
       }
     ],
-    "decision": "No full benchmark promotion; goal remains active and the approximately ten-point improvement has not been achieved."
+    "decision": "Rejected for full benchmark promotion. Approximately ten-point improvement is not achieved; goal remains active."
   }
 }
