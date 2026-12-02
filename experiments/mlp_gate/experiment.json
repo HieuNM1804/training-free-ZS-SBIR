@@ -1,0 +1,18 @@
+{
+  "id": "mlp-gate-v1",
+  "scope": "Diagnostic on the existing1024 sketch/photo samples per split and complete RGB gallery; no final method selected.",
+  "hypothesis": "A final MLP can help globally while its input-dependent nonlinear gates misroute ambiguous sketch evidence. Separate gate values from preactivation amplitudes before attributing failures to the entire MLP.",
+  "factorization": "Original QuickGELU(z)=z*sigmoid(1.702*z). Keep each sketch preactivation z, attention output, residual, all weights and projection fixed; intervene only on sigmoid gate.",
+  "conditions": ["native", "half_gate", "white_gate", "matched_photo_gate", "mismatched_photo_gate"],
+  "half_gate": "Fixed0.5 gate, corresponding to sigmoid at zero; no fitted scale.",
+  "white_gate": "Gate from one fixed white224 image encoded by the same model.",
+  "matched_photo_gate": "Mean gate of the1024 diagnostic photos belonging to the query class. Privileged label-dependent diagnostic, ineligible for inference.",
+  "mismatched_photo_gate": "Mean gate of the next class in a fixed sorted class cycle. Negative diagnostic control with identical donor construction.",
+  "controls": ["Exact unchanged model output against previous batch32 cache", "QuickGELU factorization against original activation", "reconstructed final feature agrees with native", "weight hash before and after", "labels only route explicitly diagnostic photo gates", "no parameter search"],
+  "prior_art": "Geva et al., Transformer Feed-Forward Layers Are Key-Value Memories, https://arxiv.org/html/2012.14913v2, sections2-5. Their language-model interpretation motivates a decomposition only; it does not establish CLIP gate failure.",
+  "decision": "Do not treat label-dependent improvements as an eligible result. Reject gate replacement if even correctly matched photo gates fail to recover consistently, or if mismatched donors explain the same gain. Fixed controls require separate causal interpretation and full evaluation before any promotion.",
+  "training": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
