@@ -1,5 +1,6 @@
 """Weighted geometric median with explicit vertex optimality checks."""
 import torch
+from refine import refine
 
 @torch.inference_mode()
 def geometric_median(points,weights):
@@ -18,7 +19,7 @@ def geometric_median(points,weights):
     index=vertices.to(torch.int64).argmax(-1)
     result[fixed]=points[torch.arange(len(points),device=points.device)[fixed],index[fixed]]
     live=torch.where(~fixed)[0];iterations=0
-    while len(live) and iterations<2048:
+    while len(live) and iterations<128:
         p=points[live];w=weights[live];z=result[live]
         offsets=p-z[:,None,:];dist=offsets.norm(dim=-1)
         near=dist<=1e-12
@@ -35,6 +36,9 @@ def geometric_median(points,weights):
         gradient=(w[:,:,None]*delta/norm.clamp_min(1e-10)[:,:,None]*(~touching)[:,:,None]).sum(1).norm(dim=-1)
         violation=(gradient-(w*touching).sum(-1)).clamp_min(0)
         live=live[violation>1e-7];iterations+=1
+    if len(live):
+        updated,newton_steps=refine(points[live],weights[live],result[live])
+        result[live]=updated;iterations+=newton_steps
     difference=points-result[:,None,:];distance=difference.norm(dim=-1)
     near=distance<=1e-9
     gradient=(weights[:,:,None]*difference/distance.clamp_min(1e-9)[:,:,None]*(~near)[:,:,None]).sum(1).norm(dim=-1)
