@@ -41,11 +41,11 @@ def main(split):
             if no_gallery_norm:
                 scores=(normalize(x,dim=-1)@y.T).float()
                 assert float(scores.abs().max())<=1.000001
-                aa,pp,mk,pk=precomputed(scores,ql[indices],y.float(),gl,split)
+                aa,pp,mk,pk=precomputed(scores,y.float(),ql[indices],gl,split)
             elif name=='native_posterior':
-                aa,pp,mk,pk=metrics(x,ql[indices],y,gl,split)
+                aa,pp,mk,pk=metrics(x,y,ql[indices],gl,split)
             else:
-                aa,pp,mk,pk=metrics(normalize(x,dim=-1).float(),ql[indices],normalize(y,dim=-1).float(),gl,split)
+                aa,pp,mk,pk=metrics(normalize(x,dim=-1).float(),normalize(y,dim=-1).float(),ql[indices],gl,split)
             ap[indices]=aa;pr[indices]=pp
         row=dict(condition=name,mAP=float(ap.mean()),precision=float(pr.mean()),map_k=mk,p_k=pk)
         if aps:
@@ -55,7 +55,7 @@ def main(split):
     native=model(q_native)
     evaluate('native_posterior',[(ids,native,g0)])
     check=torch.stack([torch.nn.functional.cosine_similarity(v[None],g0,dim=-1).cpu() for v in native[:16]])
-    checked=precomputed(check,ql[:16],g0,gl,split)[0]
+    checked=precomputed(check,g0,ql[:16],gl,split)[0]
     assert torch.equal(checked,aps['native_posterior'][:16]),'Metric adapter differs'
     run_diagnostics(locals())
 
