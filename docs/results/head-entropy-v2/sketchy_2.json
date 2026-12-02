@@ -1,0 +1,79 @@
+{
+  "split": "sketchy_2",
+  "results": [
+    {
+      "readout": "native_cls",
+      "mAP": 0.6742901802062988,
+      "precision": 0.6512324810028076,
+      "map_k": 200,
+      "p_k": 200,
+      "head_statistics": [
+        3.403369665145874,
+        0.10849292576313019
+      ]
+    },
+    {
+      "readout": "low_entropy",
+      "mAP": 0.6665182113647461,
+      "precision": 0.6444261074066162,
+      "map_k": 200,
+      "p_k": 200,
+      "head_statistics": [
+        3.283160448074341,
+        0.12430929392576218
+      ]
+    },
+    {
+      "readout": "high_entropy",
+      "mAP": 0.5728731751441956,
+      "precision": 0.5490775108337402,
+      "map_k": 200,
+      "p_k": 200,
+      "head_statistics": [
+        3.5235793590545654,
+        0.0926765501499176
+      ]
+    }
+  ],
+  "retained_heads": 6,
+  "total_heads": 12,
+  "gate_scale": 2.0,
+  "statistic_names": [
+    "spatial_attention_entropy",
+    "ink_concentration_diagnostic_only"
+  ],
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "cache_native_error": 6.742775440216064e-07,
+  "full_benchmark": true,
+  "official_evaluator": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "wordnet": false,
+  "softmax_text_weights": false,
+  "vocabulary_size": 601,
+  "k": 8,
+  "residual": 0,
+  "query_batch_independent": true,
+  "query_order_independent": true,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "parameters_fixed_before_evaluation": true,
+  "checkpoint_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "seconds": 118.90232634544373
+}

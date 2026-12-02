@@ -1,0 +1,48 @@
+{
+  "baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
+  "baseline_changed": false,
+  "findings": [
+    {
+      "experiment": "text-mmr-fixed-v1",
+      "finding": "Greedy diversity selection reduced query relevance and full retrieval performance on all three splits.",
+      "limit": "Rejects the tested fixed MMR configuration; does not prove redundancy is universally beneficial."
+    },
+    {
+      "experiment": "last-block-audit-v1",
+      "finding": "Native final CLS outperformed isolated last-block components on the fixed diagnostic samples; attention-only projected patches had very high pair similarity.",
+      "limit": "Diagnostic sample of 512 sketches per split; component projection through native layernorm is not a faithful semantic decomposition."
+    },
+    {
+      "experiment": "correlative-readout-v1",
+      "finding": "SCLIP-style attention improved patch pooling over native patch pooling but remained below native CLS on all full benchmarks.",
+      "limit": "Adapted global readout; not a reproduction of segmentation results."
+    },
+    {
+      "experiment": "correlative-readout-v1/complementarity",
+      "finding": "Oracle selection of the better CLS or correlated-pool result gave at most about four to six mAP points on these evaluated queries.",
+      "limit": "Uses labels and cannot be deployed as an inference method."
+    },
+    {
+      "experiment": "head-entropy-v2",
+      "finding": "Low-entropy heads concentrated more on ink, but keeping six did not consistently improve retrieval; native CLS remains necessary.",
+      "limit": "Only one predeclared half-head configuration tested."
+    },
+    {
+      "experiment": "cross-modal-attention-v1",
+      "finding": "Bidirectional public-text attention gave small gains, with adapted score variation far below original score variation.",
+      "limit": "Fixed adaptation of CALIP, not its complete classifier or its tuned coefficients."
+    },
+    {
+      "experiment": "pretrained-attention-scale-v1",
+      "finding": "Using checkpoint logit scale made both adapted branches much stronger but degraded all three full retrieval metrics.",
+      "limit": "This rejects this specific native-patch bidirectional attention transfer, not all temperature calibration."
+    },
+    {
+      "experiment": "top8-nnls-v1",
+      "finding": "Exact nonnegative reconstruction on the unchanged top8 improved all three full metrics without gradients or a tuned penalty.",
+      "limit": "Improvement remains below the target; reconstruction weights are not a new mechanism and the vocabulary candidate selection is unchanged."
+    }
+  ],
+  "next_experiment": null,
+  "next_experiment_state": "NNLS completed; inspect vocabulary-related failures before further intervention."
+}

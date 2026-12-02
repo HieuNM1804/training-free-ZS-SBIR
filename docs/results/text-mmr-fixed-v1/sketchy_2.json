@@ -1,0 +1,93 @@
+{
+  "method": "text_only_mmr_lambda0.7_k8_sum",
+  "split": "sketchy_2",
+  "mAP": 0.5395073294639587,
+  "precision": 0.49636051058769226,
+  "baseline_mAP": 0.6742901802062988,
+  "delta_mAP": -0.1347828507423401,
+  "map_k": 200,
+  "p_k": 200,
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+  "diagnostics": {
+    "text_statistics": {
+      "redundancy": {
+        "baseline": 0.19643827091495794,
+        "method": -0.005730566173023382
+      },
+      "query_relevance": {
+        "baseline": 0.11316017891764363,
+        "method": 0.08018271439009499
+      },
+      "top8_overlap": {
+        "baseline": 1.0,
+        "method": 0.3045730266267528
+      }
+    },
+    "baseline_redundancy_quartiles": [
+      {
+        "queries": 3174,
+        "redundancy_mean": 0.07798946303940374,
+        "baseline_mAP": 0.4865647554397583,
+        "method_mAP": 0.3913978338241577,
+        "delta_mAP": -0.09516694396734238
+      },
+      {
+        "queries": 3174,
+        "redundancy_mean": 0.1551440987301142,
+        "baseline_mAP": 0.6639683246612549,
+        "method_mAP": 0.5277187824249268,
+        "delta_mAP": -0.1362495869398117
+      },
+      {
+        "queries": 3173,
+        "redundancy_mean": 0.2387551027989875,
+        "baseline_mAP": 0.7547909617424011,
+        "method_mAP": 0.6069967746734619,
+        "delta_mAP": -0.14779417216777802
+      },
+      {
+        "queries": 3173,
+        "redundancy_mean": 0.313914763553999,
+        "baseline_mAP": 0.7918989062309265,
+        "method_mAP": 0.6319664120674133,
+        "delta_mAP": -0.1599326729774475
+      }
+    ],
+    "improved_queries": 3661,
+    "degraded_queries": 8220,
+    "unchanged_queries": 813,
+    "interpretation_limit": "These are descriptive unseen diagnostics; correlation does not prove causation."
+  },
+  "full_benchmark": true,
+  "official_evaluator": true,
+  "control_exact": true,
+  "query_batch_independent": true,
+  "query_order_independent": true,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "training": false,
+  "gradient": false,
+  "vocabulary_size": 601,
+  "k": 8,
+  "softmax": false,
+  "wordnet": false,
+  "residual": 0,
+  "lambda_fixed_before_evaluation": 0.7,
+  "seconds": 77.54977631568909
+}
