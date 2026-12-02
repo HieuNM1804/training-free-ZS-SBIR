@@ -1,0 +1,84 @@
+{
+  "split": "tuberlin",
+  "mAP": 0.6511563658714294,
+  "precision": 0.6859248280525208,
+  "map_k": 0,
+  "p_k": 100,
+  "baseline_mAP": 0.6264021396636963,
+  "native_posterior_mAP": 0.6771629452705383,
+  "delta_mAP": 0.024754226207733154,
+  "queries": 2130,
+  "gallery": 27262,
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "full_benchmark": true,
+  "official_evaluator": true,
+  "baseline_control_exact": true,
+  "native_posterior_control_error": 0.0,
+  "query_batch_error": 0.0,
+  "query_order_error": 0.0,
+  "vocabulary_size": 601,
+  "k": 8,
+  "wordnet": false,
+  "final_residual": 0,
+  "transport_weight": 0.1,
+  "cutoffs": [
+    150,
+    50
+  ],
+  "construction": {
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "operator_error": 1.0000680839006293e-15,
+    "text_operator_error": 2.67057426520112e-14,
+    "real_preprojection_error": 4.877357157040407e-08,
+    "rank": 512,
+    "retained": 312,
+    "remove_top": 150,
+    "remove_bottom": 50,
+    "spectral_summary": {
+      "largest": 0.29177208230049834,
+      "band_start": 0.11194249971318018,
+      "band_end": 0.07400668466385638,
+      "smallest": 3.4792642136815975e-08
+    },
+    "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
+    "logit_scale": 100.0,
+    "labels_used": false,
+    "gallery_used": false,
+    "training": false,
+    "gradients": false
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "parameters_selected_on_unseen": false,
+  "concept_diagnostics": [
+    {
+      "name": "native",
+      "covered": 1140,
+      "top1": 0.6131579279899597,
+      "top8": 0.8035088181495667
+    },
+    {
+      "name": "isoclip",
+      "covered": 1140,
+      "top1": 0.5456140637397766,
+      "top8": 0.7929824590682983
+    }
+  ],
+  "seconds": 35.573010206222534
+}

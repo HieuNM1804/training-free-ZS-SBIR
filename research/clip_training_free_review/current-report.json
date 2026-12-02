@@ -221,15 +221,270 @@
     "novelty": "Controlled use of the pretrained classifier distribution; no novelty claim."
   },
   "active_research": {
-    "experiment": "layer-evidence-v1",
-    "branch": "research/clip-layer-evidence",
-    "commit": "7926f65ac82c60cc80d82c9d43ab4378f4ad053a",
-    "type": "observational mechanism diagnostic",
-    "full_benchmark": false,
-    "results_pending": true
+    "observational_audit": "layer-evidence-v1 completed and cache verified",
+    "causal_audit": "last-block-causal-v1 completed",
+    "next": "separate concept support/weight errors from RGB ranking with fixed public text"
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal"
+  "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
+  "latest_completed_full_method": {
+    "name": "isoclip-concept-bridge-v1",
+    "results": [
+      {
+        "split": "sketchy_1",
+        "mAP": 0.6129621863365173,
+        "precision": 0.6347993612289429,
+        "map_k": 0,
+        "p_k": 100,
+        "baseline_mAP": 0.6224220395088196,
+        "native_posterior_mAP": 0.6729541420936584,
+        "delta_mAP": -0.009459853172302246,
+        "queries": 14179,
+        "gallery": 17100,
+        "coverage": {
+          "sketch": {
+            "count": 14179,
+            "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+          },
+          "photo": {
+            "count": 17100,
+            "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "baseline_control_exact": true,
+        "native_posterior_control_error": 0.0,
+        "query_batch_error": 0.0,
+        "query_order_error": 0.0,
+        "vocabulary_size": 601,
+        "k": 8,
+        "wordnet": false,
+        "final_residual": 0,
+        "transport_weight": 0.1,
+        "cutoffs": [
+          150,
+          50
+        ],
+        "construction": {
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "operator_error": 1.0000680839006293e-15,
+          "text_operator_error": 2.67057426520112e-14,
+          "real_preprojection_error": 4.877357157040407e-08,
+          "rank": 512,
+          "retained": 312,
+          "remove_top": 150,
+          "remove_bottom": 50,
+          "spectral_summary": {
+            "largest": 0.29177208230049834,
+            "band_start": 0.11194249971318018,
+            "band_end": 0.07400668466385638,
+            "smallest": 3.4792642136815975e-08
+          },
+          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
+          "logit_scale": 100.0,
+          "labels_used": false,
+          "gallery_used": false,
+          "training": false,
+          "gradients": false
+        },
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "gallery_input_to_method": false,
+        "labels_input_to_method": false,
+        "parameters_selected_on_unseen": false,
+        "concept_diagnostics": [
+          {
+            "name": "native",
+            "covered": 10214,
+            "top1": 0.5337771773338318,
+            "top8": 0.8109457492828369
+          },
+          {
+            "name": "isoclip",
+            "covered": 10214,
+            "top1": 0.4549637734889984,
+            "top8": 0.7625807523727417
+          }
+        ],
+        "seconds": 158.36647367477417
+      },
+      {
+        "split": "sketchy_2",
+        "mAP": 0.6052392721176147,
+        "precision": 0.588494598865509,
+        "map_k": 200,
+        "p_k": 200,
+        "baseline_mAP": 0.6742901802062988,
+        "native_posterior_mAP": 0.6786208748817444,
+        "delta_mAP": -0.06905090808868408,
+        "queries": 12694,
+        "gallery": 12552,
+        "coverage": {
+          "sketch": {
+            "count": 12694,
+            "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+          },
+          "photo": {
+            "count": 12552,
+            "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "baseline_control_exact": true,
+        "native_posterior_control_error": 0.0,
+        "query_batch_error": 0.0,
+        "query_order_error": 0.0,
+        "vocabulary_size": 601,
+        "k": 8,
+        "wordnet": false,
+        "final_residual": 0,
+        "transport_weight": 0.1,
+        "cutoffs": [
+          150,
+          50
+        ],
+        "construction": {
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "operator_error": 1.0000680839006293e-15,
+          "text_operator_error": 2.67057426520112e-14,
+          "real_preprojection_error": 4.877357157040407e-08,
+          "rank": 512,
+          "retained": 312,
+          "remove_top": 150,
+          "remove_bottom": 50,
+          "spectral_summary": {
+            "largest": 0.29177208230049834,
+            "band_start": 0.11194249971318018,
+            "band_end": 0.07400668466385638,
+            "smallest": 3.4792642136815975e-08
+          },
+          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
+          "logit_scale": 100.0,
+          "labels_used": false,
+          "gallery_used": false,
+          "training": false,
+          "gradients": false
+        },
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "gallery_input_to_method": false,
+        "labels_input_to_method": false,
+        "parameters_selected_on_unseen": false,
+        "concept_diagnostics": [
+          {
+            "name": "native",
+            "covered": 8460,
+            "top1": 0.41513001918792725,
+            "top8": 0.7421985864639282
+          },
+          {
+            "name": "isoclip",
+            "covered": 8460,
+            "top1": 0.3100472688674927,
+            "top8": 0.6835697293281555
+          }
+        ],
+        "seconds": 71.09017992019653
+      },
+      {
+        "split": "tuberlin",
+        "mAP": 0.6511563658714294,
+        "precision": 0.6859248280525208,
+        "map_k": 0,
+        "p_k": 100,
+        "baseline_mAP": 0.6264021396636963,
+        "native_posterior_mAP": 0.6771629452705383,
+        "delta_mAP": 0.024754226207733154,
+        "queries": 2130,
+        "gallery": 27262,
+        "coverage": {
+          "sketch": {
+            "count": 2130,
+            "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+          },
+          "photo": {
+            "count": 27262,
+            "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+          }
+        },
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "full_benchmark": true,
+        "official_evaluator": true,
+        "baseline_control_exact": true,
+        "native_posterior_control_error": 0.0,
+        "query_batch_error": 0.0,
+        "query_order_error": 0.0,
+        "vocabulary_size": 601,
+        "k": 8,
+        "wordnet": false,
+        "final_residual": 0,
+        "transport_weight": 0.1,
+        "cutoffs": [
+          150,
+          50
+        ],
+        "construction": {
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "operator_error": 1.0000680839006293e-15,
+          "text_operator_error": 2.67057426520112e-14,
+          "real_preprojection_error": 4.877357157040407e-08,
+          "rank": 512,
+          "retained": 312,
+          "remove_top": 150,
+          "remove_bottom": 50,
+          "spectral_summary": {
+            "largest": 0.29177208230049834,
+            "band_start": 0.11194249971318018,
+            "band_end": 0.07400668466385638,
+            "smallest": 3.4792642136815975e-08
+          },
+          "maps_sha256": "c477ee7b23f45d4514ebc3e73808fcf76ae0c1418173ee7c7b2984699c505203",
+          "logit_scale": 100.0,
+          "labels_used": false,
+          "gallery_used": false,
+          "training": false,
+          "gradients": false
+        },
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "gallery_input_to_method": false,
+        "labels_input_to_method": false,
+        "parameters_selected_on_unseen": false,
+        "concept_diagnostics": [
+          {
+            "name": "native",
+            "covered": 1140,
+            "top1": 0.6131579279899597,
+            "top8": 0.8035088181495667
+          },
+          {
+            "name": "isoclip",
+            "covered": 1140,
+            "top1": 0.5456140637397766,
+            "top8": 0.7929824590682983
+          }
+        ],
+        "seconds": 35.573010206222534
+      }
+    ],
+    "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
+  }
 }
