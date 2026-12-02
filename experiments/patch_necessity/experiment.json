@@ -1,0 +1,20 @@
+{
+  "name": "Patch necessity versus selected concept utility",
+  "kind": "diagnostic_only",
+  "hypothesis": "Useful non-top1 text concepts may depend on image-specific patch messages differently from harmful alternatives, beyond the native posterior confidence.",
+  "mechanism": "Remove one bias-free, attention-weighted patch value message at a time from the final CLS update. Keep QK probabilities, CLS residual, affine attention bias and all other messages fixed; recompute the final MLP, layer norm and projection.",
+  "reference": "https://proceedings.iclr.cc/paper_files/paper/2024/file/5085a2b8c298edeadc46b9ffe6df5f64-Paper-Conference.pdf",
+  "distinction": "The ICLR decomposition and our layer-evidence audit measure additive direct effects. This diagnostic recomputes nonlinear downstream computation after each of 49 separate value-message removals. Historical concept-circuit tests instead removed text-selected MLP neurons at block9.",
+  "observables_fixed_before_labels": ["native cosine", "native top8 posterior", "signed ink message necessity", "positive ink message necessity", "fraction of absolute necessity carried by ink positions", "positive evidence fraction at ink positions", "effective number of positively contributing ink positions"],
+  "outcomes": "Associate each precomputed observable with leave-one-concept-out retrieval utility from concept-roles-v1, globally, within query and within rank. Also measure recognition restricted to the original top8 when the exact public name is present.",
+  "controls": ["native forward reconstruction", "attention message reconstruction", "zero removal replay", "same path and query index alignment as concept-roles-v1", "original posterior association", "unchanged frozen parameter digest"],
+  "limits": "A late patch token already contains globally mixed information. Ink-position dependence is not proof that a word is visually present. No fitted decision rule, inference reweighting, label-derived assets or benchmark parameter sweep is authorized by this diagnostic.",
+  "sample": "Same1024 sketches per split; no new retrieval scoring in this diagnostic. Retrieval utility comes from the archived official-metric concept removal experiment.",
+  "training": false,
+  "gradients": false,
+  "extra_model": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "next_gate": "Pursue concept grounding only if measured necessity gives information beyond posterior/rank. Otherwise reject it as a new weighting mechanism."
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Methodology and ablations checked before importing a mechanism into frozen B/32 SBIR",
+  "entries": [
+    {
+      "name": "SeMoBridge",
+      "url": "https://arxiv.org/html/2509.26036v1",
+      "read": ["3.2 equations1-3", "3.3 inference", "3.4 supervised version", "5 ablations tables3-4"],
+      "finding": "The untrained inverse/reprojection simplifies to a positive scalar times the original feature when the projection has full output rank. The inference combines three logits using labeled few-shot supports and validation-tuned weights. The trained version optimizes the inverse and class biases.",
+      "implication": "Our algebraic inference: normalized cosine removes the scalar, so this closed-form construction alone cannot supply a new query direction. Few-shot supports, tuned fusion and trained biases are outside this goal. No SBIR run is justified by calling the scaled feature a new modality."
+    },
+    {
+      "name": "PeakPatch",
+      "url": "https://arxiv.org/html/2607.23271v1",
+      "read": ["3.1-3.2 divergence and alignment measurements", "method overview", "4.3 component and layer ablations", "4.4 paraphrase and unrelated-text controls"],
+      "finding": "Measures intermediate negation separation and final alignment, then trains embedding and score correction networks. Its ablations distinguish retrieval benefits from multiple-choice benefits and test negation against paraphrase and unrelated controls.",
+      "implication": "Frozen CLIP is not sufficient for training-free eligibility: the added networks are trained. The diagnostic lesson is to isolate a specific lost distinction with controls; it does not establish a general intermediate-layer fix for sketch concepts."
+    },
+    {
+      "name": "ABE-CLIP",
+      "url": "https://arxiv.org/html/2512.17178v1",
+      "read": ["3.1 token-patch alignment", "3.2 semantic refinement", "3.3 score fusion", "4.2.1 and4.2.2", "4.2.3 component and patch-count ablations"],
+      "finding": "Uses Stanza parsing, neighbor-derived attribute directions and local/global score fusion. Most large gains and component ablations use FG-CLIP; ordinary CLIP gains are much smaller. Fusion is grid-searched on the reported datasets.",
+      "implication": "Its headline gains are not evidence that vanilla B/32 patch features are sufficiently aligned. The parser, enhanced backbone and tuned fused score are not imported. Our own intact-local gallery and sketch tests already distinguish this limitation."
+    }
+  ],
+  "next_diagnostic": "Measure whether native patch-message necessity provides concept utility information beyond posterior weight. This is a forward-only nonlinear causal diagnostic, not another local/global fusion.",
+  "goal_achieved": false
+}
