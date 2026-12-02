@@ -9,7 +9,7 @@ from original_data import load_split
 from predict import load_model
 from ablation_protocol import protocol
 from selector import score,construct
-from evaluate import evaluate
+from erasure_metrics import evaluate
 
 
 @torch.inference_mode()

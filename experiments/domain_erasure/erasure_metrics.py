@@ -1,4 +1,4 @@
-"""Official retrieval and exact-name diagnostics after output construction."""
+"""Official retrieval diagnostics, isolated from the baseline evaluator module."""
 from pathlib import Path
 import json,time,torch
 from diagnostics import per_query_metrics
