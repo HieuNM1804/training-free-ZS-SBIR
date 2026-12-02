@@ -1,0 +1,238 @@
+{
+  "id": "patch-common-v1",
+  "evaluation_scope": "diagnostic",
+  "description": "Separate shared patch content and spatial contrast at the input of the final CLIP block, with fixed white reference.",
+  "finding": "Mean-only, zero-mean and white-mean replacement all decrease retrieval on all splits. Both shared patch content and variation matter to the native readout. Reject unconditional mean removal or replacement; falling relative spatial energy alone does not identify a removable nuisance.",
+  "evidence_directory": "docs/results/patch-common-v1",
+  "evidence_sha256": "2b3f7acd127f493989c30222e14ebd2952e32f3e03b1321a85f5d34a5c4c1163",
+  "results_by_split": [
+    {
+      "split": "sketchy_1",
+      "queries": 1024,
+      "gallery": 17100,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6575173139572144,
+          "precision": 0.6942773461341858,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.54347825050354,
+          "top8_covered": 0.7975543737411499
+        },
+        {
+          "condition": "mean_only",
+          "mAP": 0.3659698963165283,
+          "precision": 0.39905276894569397,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.2915474474430084,
+          "paired_se": 0.011296233162283897,
+          "top1_covered": 0.16304348409175873,
+          "top8_covered": 0.29483696818351746
+        },
+        {
+          "condition": "zero_mean",
+          "mAP": 0.598394513130188,
+          "precision": 0.6421093940734863,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.05912286788225174,
+          "paired_se": 0.006287110038101673,
+          "top1_covered": 0.40353259444236755,
+          "top8_covered": 0.7038043737411499
+        },
+        {
+          "condition": "white_mean",
+          "mAP": 0.5454867482185364,
+          "precision": 0.5867773294448853,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.11203064769506454,
+          "paired_se": 0.008149777539074421,
+          "top1_covered": 0.33559781312942505,
+          "top8_covered": 0.60597825050354
+        }
+      ],
+      "errors": {
+        "patch_reconstruction": 9.5367431640625e-07,
+        "native_replay": 0.0,
+        "final_patch_output_invariance": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 14179,
+          "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+        },
+        "photo": {
+          "count": 17100,
+          "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 28.73024821281433
+    },
+    {
+      "split": "sketchy_2",
+      "queries": 1024,
+      "gallery": 12552,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6716510653495789,
+          "precision": 0.6567138433456421,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.4225146174430847,
+          "top8_covered": 0.7543859481811523
+        },
+        {
+          "condition": "mean_only",
+          "mAP": 0.4030264616012573,
+          "precision": 0.37696290016174316,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.26862460374832153,
+          "paired_se": 0.011929957196116447,
+          "top1_covered": 0.1593567281961441,
+          "top8_covered": 0.32309940457344055
+        },
+        {
+          "condition": "zero_mean",
+          "mAP": 0.6094281673431396,
+          "precision": 0.5904932022094727,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.06222289428114891,
+          "paired_se": 0.008113165386021137,
+          "top1_covered": 0.32163742184638977,
+          "top8_covered": 0.652046799659729
+        },
+        {
+          "condition": "white_mean",
+          "mAP": 0.5430651903152466,
+          "precision": 0.5244385004043579,
+          "map_k": 200,
+          "p_k": 200,
+          "delta_native": -0.12858587503433228,
+          "paired_se": 0.009977085515856743,
+          "top1_covered": 0.24707601964473724,
+          "top8_covered": 0.542397677898407
+        }
+      ],
+      "errors": {
+        "patch_reconstruction": 9.5367431640625e-07,
+        "native_replay": 0.0,
+        "final_patch_output_invariance": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 12694,
+          "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+        },
+        "photo": {
+          "count": 12552,
+          "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 20.40716052055359
+    },
+    {
+      "split": "tuberlin",
+      "queries": 1024,
+      "gallery": 27262,
+      "inductive": true,
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "results": [
+        {
+          "condition": "native",
+          "mAP": 0.6681676506996155,
+          "precision": 0.7146191596984863,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": 0.0,
+          "paired_se": 0.0,
+          "top1_covered": 0.6093189716339111,
+          "top8_covered": 0.7956989407539368
+        },
+        {
+          "condition": "mean_only",
+          "mAP": 0.5292819738388062,
+          "precision": 0.5791992545127869,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.1388857215642929,
+          "paired_se": 0.008922056294977665,
+          "top1_covered": 0.36021506786346436,
+          "top8_covered": 0.6146953701972961
+        },
+        {
+          "condition": "zero_mean",
+          "mAP": 0.6036087274551392,
+          "precision": 0.6560449004173279,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.06455893069505692,
+          "paired_se": 0.007349659688770771,
+          "top1_covered": 0.4749104082584381,
+          "top8_covered": 0.7204301357269287
+        },
+        {
+          "condition": "white_mean",
+          "mAP": 0.5089272260665894,
+          "precision": 0.5561327934265137,
+          "map_k": 0,
+          "p_k": 100,
+          "delta_native": -0.1592404544353485,
+          "paired_se": 0.00882156565785408,
+          "top1_covered": 0.3100358545780182,
+          "top8_covered": 0.5681003332138062
+        }
+      ],
+      "errors": {
+        "patch_reconstruction": 9.5367431640625e-07,
+        "native_replay": 0.0,
+        "final_patch_output_invariance": 0.0
+      },
+      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+      "native_cache_exact": true,
+      "coverage": {
+        "sketch": {
+          "count": 2130,
+          "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+        },
+        "photo": {
+          "count": 27262,
+          "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "seconds": 33.621559381484985
+    }
+  ]
+}
