@@ -1,0 +1,23 @@
+{
+  "name": "query-local final-head entropy selection",
+  "source": "https://github.com/duan-song/DiH-CLIP",
+  "controls": [
+    "native_cls",
+    "high_entropy"
+  ],
+  "method": "low_entropy",
+  "heads_kept": 6,
+  "heads_total": 12,
+  "scale": 2.0,
+  "selection": "Lowest spatial entropy of original CLS attention to 49 patch tokens, independently for each image.",
+  "scope": "Original final block; retain residual, original MLP and projection.",
+  "text_query": "Fixed 601-word k8 sum baseline",
+  "hypothesis": "Low entropy heads may concentrate useful sketch evidence better than averaging all heads.",
+  "diagnostic_only_signal": "Ink coverage per patch is measured but never selects or weights a head.",
+  "configuration_fixed_before_evaluation": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "novelty": "Adaptation of a known entropy-selection idea to native CLS global SBIR readout; no new mechanism claimed.",
+  "claim_limit": "Previously inspected unseen benchmarks; single-query inference does not imply untouched-test validation."
+}
