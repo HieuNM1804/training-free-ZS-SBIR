@@ -255,11 +255,12 @@
       "gallery-gate-v1",
       "spatial-spectrum-v1",
       "patch-common-v1",
-      "candidate-null-v1"
+      "candidate-null-v1",
+      "vocabulary-distraction-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "candidate-null-v1",
-    "next": "Return to semantic failure anatomy and distinguish text encoder competition from visual recognition failures; gate-transfer and global-offset corrections are rejected."
+    "latest_diagnostic": "vocabulary-distraction-v1",
+    "next": "Identify public text geometry signals for harmful competitors without using target class identities; compare against historical concept-selection and vocabulary controls before proposing changes."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -524,225 +525,1240 @@
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
   },
   "latest_diagnostic_result": {
-    "id": "candidate-null-v1",
+    "id": "vocabulary-distraction-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Fixed blank-query counterfactual diagnoses candidate attraction and exact null subtraction for pair-gate scores.",
-    "finding": "Blank scores correlate with mean false matches0.550/0.644/0.390. Fixed null subtraction achieves51.884/57.993/48.140, below native on all splits and below raw pair-gate on two. Candidate prior correlation does not justify a universal correction; reject without coefficient tuning.",
-    "evidence_directory": "docs/results/candidate-null-v1",
-    "evidence_sha256": "216400e3aec231d176af6f2f2fb0be1f44708dabad017d6504bba03e45e9ac04",
+    "description": "Label-aware restriction of an unchanged public text bank separates competitor effects from closed-class recognition.",
+    "finding": "Restricting public candidates to covered target names raises sketch covered-name accuracy from54.35/42.25/60.93percent to84.38/82.75/86.20percent. Class-name-only accuracy on all queries is81.15/73.73/81.54percent, while adding missing names to the public bank leaves only49.90/34.08/49.12percent top1. Candidate competition is substantial, but restriction uses target identities and cannot define an inductive method.",
+    "evidence_directory": "docs/results/vocabulary-distraction-v1",
+    "evidence_sha256": "070aba31de8a9cf3239a4dd08b2fd96c6dfe82f04c345f463279cec4d7a835e1",
     "results_by_split": [
       {
         "split": "sketchy_1",
-        "queries": 1024,
-        "gallery": 17100,
         "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
-        "results": [
-          {
-            "condition": "native_posterior",
-            "mAP": 0.6575173139572144,
-            "precision": 0.6942773461341858,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "candidate_gate",
-            "mAP": 0.5787414312362671,
-            "precision": 0.6263867020606995,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.07877589762210846,
-            "paired_se": 0.0061085945926606655
-          },
-          {
-            "condition": "blank_candidate_score",
-            "mAP": 0.05654490739107132,
-            "precision": 0.034160155802965164,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.6009724140167236,
-            "paired_se": 0.012249462306499481
-          },
-          {
-            "condition": "candidate_minus_blank",
-            "mAP": 0.5188385248184204,
-            "precision": 0.6171289086341858,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.13867883384227753,
-            "paired_se": 0.006353050470352173
-          }
+        "inference_eligible": false,
+        "classes": [
+          "airplane",
+          "bell",
+          "butterfly",
+          "camel",
+          "chicken",
+          "cup",
+          "deer",
+          "harp",
+          "horse",
+          "parrot",
+          "pineapple",
+          "ray",
+          "rifle",
+          "scissors",
+          "snail",
+          "squirrel",
+          "swan",
+          "tank",
+          "teddy_bear",
+          "tree",
+          "umbrella",
+          "volcano",
+          "wheelchair",
+          "windmill",
+          "wine_bottle"
         ],
-        "null_diagnostic": {
-          "blank_mean": 0.037364598363637924,
-          "blank_std": 0.059959039092063904,
-          "blank_min": -0.14001281559467316,
-          "blank_max": 0.27931317687034607,
-          "false_score_correlation": 0.5502239886105263,
-          "positive_score_correlation": 0.2174804577961091,
-          "mean_positive": 0.14654861390590668,
-          "mean_negative": 0.01045060995966196
-        },
-        "coverage": {
-          "sketch": {
-            "count": 14179,
-            "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+        "sketch": {
+          "samples": 1024,
+          "covered_examples": 736,
+          "public_covered_top1": 0.5434782608695652,
+          "restricted_covered_top1": 0.84375,
+          "closed_all_top1": 0.8115234375,
+          "union_all_top1": 0.4990234375,
+          "mean_closed_margin": 0.03185437021419982,
+          "groups": {
+            "public_correct": {
+              "count": 400,
+              "native_mAP": 0.9715715646743774
+            },
+            "recovered_by_restriction": {
+              "count": 221,
+              "native_mAP": 0.5826621055603027
+            },
+            "still_wrong_after_restriction": {
+              "count": 115,
+              "native_mAP": 0.15498033165931702
+            },
+            "absent_name_closed_correct": {
+              "count": 229,
+              "native_mAP": 0.5776832699775696
+            },
+            "absent_name_closed_wrong": {
+              "count": 59,
+              "native_mAP": 0.0981120765209198
+            }
           },
-          "photo": {
-            "count": 17100,
-            "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
-          }
+          "frequent_public_predictions": [
+            {
+              "truth": "wine_bottle",
+              "predicted": "bottle",
+              "count": 26
+            },
+            {
+              "truth": "volcano",
+              "predicted": "ski",
+              "count": 26
+            },
+            {
+              "truth": "airplane",
+              "predicted": "fixed-wing aircraft",
+              "count": 22
+            },
+            {
+              "truth": "cup",
+              "predicted": "mug",
+              "count": 19
+            },
+            {
+              "truth": "windmill",
+              "predicted": "bow and arrow",
+              "count": 16
+            },
+            {
+              "truth": "swan",
+              "predicted": "goose",
+              "count": 12
+            },
+            {
+              "truth": "cup",
+              "predicted": "coffee cup",
+              "count": 11
+            },
+            {
+              "truth": "deer",
+              "predicted": "antelope",
+              "count": 10
+            },
+            {
+              "truth": "tree",
+              "predicted": "palm tree",
+              "count": 9
+            },
+            {
+              "truth": "squirrel",
+              "predicted": "cat",
+              "count": 8
+            },
+            {
+              "truth": "rifle",
+              "predicted": "handgun",
+              "count": 7
+            },
+            {
+              "truth": "rifle",
+              "predicted": "bow and arrow",
+              "count": 7
+            },
+            {
+              "truth": "volcano",
+              "predicted": "scale",
+              "count": 6
+            },
+            {
+              "truth": "pineapple",
+              "predicted": "garden asparagus",
+              "count": 6
+            },
+            {
+              "truth": "ray",
+              "predicted": "computer mouse",
+              "count": 6
+            },
+            {
+              "truth": "harp",
+              "predicted": "spatula",
+              "count": 5
+            },
+            {
+              "truth": "wheelchair",
+              "predicted": "stationary bicycle",
+              "count": 5
+            },
+            {
+              "truth": "wine_bottle",
+              "predicted": "wine",
+              "count": 5
+            },
+            {
+              "truth": "camel",
+              "predicted": "dog",
+              "count": 5
+            },
+            {
+              "truth": "bell",
+              "predicted": "punching bag",
+              "count": 5
+            },
+            {
+              "truth": "parrot",
+              "predicted": "penguin",
+              "count": 4
+            },
+            {
+              "truth": "squirrel",
+              "predicted": "alpaca",
+              "count": 4
+            },
+            {
+              "truth": "windmill",
+              "predicted": "cocktail shaker",
+              "count": 4
+            },
+            {
+              "truth": "ray",
+              "predicted": "pear",
+              "count": 4
+            },
+            {
+              "truth": "bell",
+              "predicted": "hat",
+              "count": 4
+            },
+            {
+              "truth": "parrot",
+              "predicted": "bird",
+              "count": 4
+            },
+            {
+              "truth": "windmill",
+              "predicted": "tripod",
+              "count": 4
+            },
+            {
+              "truth": "bell",
+              "predicted": "lamp",
+              "count": 4
+            },
+            {
+              "truth": "swan",
+              "predicted": "duck",
+              "count": 4
+            },
+            {
+              "truth": "harp",
+              "predicted": "fork",
+              "count": 4
+            }
+          ]
         },
+        "photo": {
+          "samples": 17100,
+          "covered_examples": 12407,
+          "public_covered_top1": 0.8021278310631096,
+          "restricted_covered_top1": 0.9771902958007577,
+          "closed_all_top1": 0.964093567251462,
+          "union_all_top1": 0.7323976608187135,
+          "mean_closed_margin": 0.06131883822271554,
+          "groups": {
+            "public_correct": {
+              "count": 9952,
+              "native_mAP": null
+            },
+            "recovered_by_restriction": {
+              "count": 2172,
+              "native_mAP": null
+            },
+            "still_wrong_after_restriction": {
+              "count": 283,
+              "native_mAP": null
+            },
+            "absent_name_closed_correct": {
+              "count": 4409,
+              "native_mAP": null
+            },
+            "absent_name_closed_wrong": {
+              "count": 284,
+              "native_mAP": null
+            }
+          },
+          "frequent_public_predictions": [
+            {
+              "truth": "airplane",
+              "predicted": "aircraft",
+              "count": 566
+            },
+            {
+              "truth": "wine_bottle",
+              "predicted": "wine",
+              "count": 399
+            },
+            {
+              "truth": "bell",
+              "predicted": "chime",
+              "count": 242
+            },
+            {
+              "truth": "rifle",
+              "predicted": "shotgun",
+              "count": 226
+            },
+            {
+              "truth": "windmill",
+              "predicted": "tower",
+              "count": 203
+            },
+            {
+              "truth": "ray",
+              "predicted": "rays and skates",
+              "count": 189
+            },
+            {
+              "truth": "cup",
+              "predicted": "coffee cup",
+              "count": 171
+            },
+            {
+              "truth": "swan",
+              "predicted": "goose",
+              "count": 136
+            },
+            {
+              "truth": "tree",
+              "predicted": "palm tree",
+              "count": 129
+            },
+            {
+              "truth": "airplane",
+              "predicted": "fixed-wing aircraft",
+              "count": 119
+            },
+            {
+              "truth": "cup",
+              "predicted": "mug",
+              "count": 106
+            },
+            {
+              "truth": "tank",
+              "predicted": "land vehicle",
+              "count": 99
+            },
+            {
+              "truth": "volcano",
+              "predicted": "torch",
+              "count": 97
+            },
+            {
+              "truth": "wine_bottle",
+              "predicted": "bottle",
+              "count": 92
+            },
+            {
+              "truth": "bell",
+              "predicted": "lantern",
+              "count": 83
+            },
+            {
+              "truth": "ray",
+              "predicted": "squid",
+              "count": 81
+            },
+            {
+              "truth": "cup",
+              "predicted": "coffee (drink)",
+              "count": 78
+            },
+            {
+              "truth": "ray",
+              "predicted": "sea turtle",
+              "count": 71
+            },
+            {
+              "truth": "volcano",
+              "predicted": "hiking equipment",
+              "count": 71
+            },
+            {
+              "truth": "cup",
+              "predicted": "tableware",
+              "count": 70
+            },
+            {
+              "truth": "cup",
+              "predicted": "tea",
+              "count": 68
+            },
+            {
+              "truth": "wine_bottle",
+              "predicted": "wine rack",
+              "count": 67
+            },
+            {
+              "truth": "tree",
+              "predicted": "maple",
+              "count": 63
+            },
+            {
+              "truth": "ray",
+              "predicted": "shark",
+              "count": 62
+            },
+            {
+              "truth": "ray",
+              "predicted": "marine invertebrates",
+              "count": 61
+            },
+            {
+              "truth": "deer",
+              "predicted": "antelope",
+              "count": 59
+            },
+            {
+              "truth": "swan",
+              "predicted": "duck",
+              "count": 56
+            },
+            {
+              "truth": "windmill",
+              "predicted": "wheel",
+              "count": 56
+            },
+            {
+              "truth": "volcano",
+              "predicted": "sombrero",
+              "count": 54
+            },
+            {
+              "truth": "horse",
+              "predicted": "mule",
+              "count": 53
+            }
+          ]
+        },
+        "bank_reconstruction": {
+          "source": 0.0,
+          "target": 0.0
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "photo_cache_error": 3.6228448152542114e-06,
-        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-        "raw_replay_exact": true,
-        "seconds": 67.62434983253479
+        "seconds": 11.813127040863037
       },
       {
         "split": "sketchy_2",
-        "queries": 1024,
-        "gallery": 12552,
         "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
-        "results": [
-          {
-            "condition": "native_posterior",
-            "mAP": 0.6716510653495789,
-            "precision": 0.6567138433456421,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "candidate_gate",
-            "mAP": 0.5743975639343262,
-            "precision": 0.5542236566543579,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.0972534716129303,
-            "paired_se": 0.008260718546807766
-          },
-          {
-            "condition": "blank_candidate_score",
-            "mAP": 0.05696593597531319,
-            "precision": 0.04725585877895355,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.6146851181983948,
-            "paired_se": 0.01356119941920042
-          },
-          {
-            "condition": "candidate_minus_blank",
-            "mAP": 0.5799273252487183,
-            "precision": 0.5402636528015137,
-            "map_k": 200,
-            "p_k": 200,
-            "delta_native": -0.0917237401008606,
-            "paired_se": 0.007512279786169529
-          }
+        "inference_eligible": false,
+        "classes": [
+          "bat",
+          "cabin",
+          "cow",
+          "dolphin",
+          "door",
+          "giraffe",
+          "helicopter",
+          "mouse",
+          "pear",
+          "raccoon",
+          "rhinoceros",
+          "saw",
+          "scissors",
+          "seagull",
+          "skyscraper",
+          "songbird",
+          "sword",
+          "tree",
+          "wheelchair",
+          "windmill",
+          "window"
         ],
-        "null_diagnostic": {
-          "blank_mean": 0.042642150074243546,
-          "blank_std": 0.07008243352174759,
-          "blank_min": -0.14001281559467316,
-          "blank_max": 0.2872752547264099,
-          "false_score_correlation": 0.6435232562360461,
-          "positive_score_correlation": 0.37812565553192196,
-          "mean_positive": 0.13499349355697632,
-          "mean_negative": 0.009075005538761616
-        },
-        "coverage": {
-          "sketch": {
-            "count": 12694,
-            "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+        "sketch": {
+          "samples": 1024,
+          "covered_examples": 684,
+          "public_covered_top1": 0.4225146198830409,
+          "restricted_covered_top1": 0.827485380116959,
+          "closed_all_top1": 0.7373046875,
+          "union_all_top1": 0.3408203125,
+          "mean_closed_margin": 0.02224962995550945,
+          "groups": {
+            "public_correct": {
+              "count": 289,
+              "native_mAP": 0.9813796281814575
+            },
+            "recovered_by_restriction": {
+              "count": 277,
+              "native_mAP": 0.6863477826118469
+            },
+            "still_wrong_after_restriction": {
+              "count": 118,
+              "native_mAP": 0.13087671995162964
+            },
+            "absent_name_closed_correct": {
+              "count": 224,
+              "native_mAP": 0.6935332417488098
+            },
+            "absent_name_closed_wrong": {
+              "count": 116,
+              "native_mAP": 0.37274792790412903
+            }
           },
-          "photo": {
-            "count": 12552,
-            "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
-          }
+          "frequent_public_predictions": [
+            {
+              "truth": "cow",
+              "predicted": "cattle",
+              "count": 42
+            },
+            {
+              "truth": "cabin",
+              "predicted": "house",
+              "count": 27
+            },
+            {
+              "truth": "windmill",
+              "predicted": "bow and arrow",
+              "count": 20
+            },
+            {
+              "truth": "mouse",
+              "predicted": "computer mouse",
+              "count": 17
+            },
+            {
+              "truth": "seagull",
+              "predicted": "goose",
+              "count": 16
+            },
+            {
+              "truth": "bat",
+              "predicted": "bat (animal)",
+              "count": 16
+            },
+            {
+              "truth": "songbird",
+              "predicted": "bird",
+              "count": 15
+            },
+            {
+              "truth": "songbird",
+              "predicted": "canary",
+              "count": 15
+            },
+            {
+              "truth": "seagull",
+              "predicted": "duck",
+              "count": 12
+            },
+            {
+              "truth": "seagull",
+              "predicted": "bird",
+              "count": 11
+            },
+            {
+              "truth": "tree",
+              "predicted": "palm tree",
+              "count": 11
+            },
+            {
+              "truth": "saw",
+              "predicted": "kitchen knife",
+              "count": 10
+            },
+            {
+              "truth": "door",
+              "predicted": "light switch",
+              "count": 10
+            },
+            {
+              "truth": "giraffe",
+              "predicted": "camel",
+              "count": 9
+            },
+            {
+              "truth": "raccoon",
+              "predicted": "cat",
+              "count": 9
+            },
+            {
+              "truth": "mouse",
+              "predicted": "hamster",
+              "count": 9
+            },
+            {
+              "truth": "sword",
+              "predicted": "bow and arrow",
+              "count": 9
+            },
+            {
+              "truth": "saw",
+              "predicted": "hammer",
+              "count": 8
+            },
+            {
+              "truth": "skyscraper",
+              "predicted": "ladder",
+              "count": 7
+            },
+            {
+              "truth": "rhinoceros",
+              "predicted": "cattle",
+              "count": 7
+            },
+            {
+              "truth": "giraffe",
+              "predicted": "horse",
+              "count": 6
+            },
+            {
+              "truth": "wheelchair",
+              "predicted": "stationary bicycle",
+              "count": 6
+            },
+            {
+              "truth": "skyscraper",
+              "predicted": "tower",
+              "count": 6
+            },
+            {
+              "truth": "sword",
+              "predicted": "dagger",
+              "count": 6
+            },
+            {
+              "truth": "raccoon",
+              "predicted": "pig",
+              "count": 6
+            },
+            {
+              "truth": "dolphin",
+              "predicted": "marine mammal",
+              "count": 6
+            },
+            {
+              "truth": "giraffe",
+              "predicted": "cattle",
+              "count": 5
+            },
+            {
+              "truth": "sword",
+              "predicted": "fork",
+              "count": 5
+            },
+            {
+              "truth": "helicopter",
+              "predicted": "fixed-wing aircraft",
+              "count": 5
+            },
+            {
+              "truth": "saw",
+              "predicted": "facial tissue holder",
+              "count": 4
+            }
+          ]
         },
+        "photo": {
+          "samples": 12552,
+          "covered_examples": 8225,
+          "public_covered_top1": 0.7640121580547112,
+          "restricted_covered_top1": 0.9446808510638298,
+          "closed_all_top1": 0.9179413639260675,
+          "union_all_top1": 0.6482632249840663,
+          "mean_closed_margin": 0.05773768359678413,
+          "groups": {
+            "public_correct": {
+              "count": 6284,
+              "native_mAP": null
+            },
+            "recovered_by_restriction": {
+              "count": 1486,
+              "native_mAP": null
+            },
+            "still_wrong_after_restriction": {
+              "count": 455,
+              "native_mAP": null
+            },
+            "absent_name_closed_correct": {
+              "count": 3833,
+              "native_mAP": null
+            },
+            "absent_name_closed_wrong": {
+              "count": 494,
+              "native_mAP": null
+            }
+          },
+          "frequent_public_predictions": [
+            {
+              "truth": "bat",
+              "predicted": "bat (animal)",
+              "count": 493
+            },
+            {
+              "truth": "songbird",
+              "predicted": "canary",
+              "count": 446
+            },
+            {
+              "truth": "saw",
+              "predicted": "chainsaw",
+              "count": 370
+            },
+            {
+              "truth": "cow",
+              "predicted": "cattle",
+              "count": 264
+            },
+            {
+              "truth": "seagull",
+              "predicted": "bird",
+              "count": 253
+            },
+            {
+              "truth": "cabin",
+              "predicted": "house",
+              "count": 249
+            },
+            {
+              "truth": "windmill",
+              "predicted": "tower",
+              "count": 203
+            },
+            {
+              "truth": "cabin",
+              "predicted": "tree house",
+              "count": 199
+            },
+            {
+              "truth": "cow",
+              "predicted": "bull",
+              "count": 172
+            },
+            {
+              "truth": "tree",
+              "predicted": "palm tree",
+              "count": 129
+            },
+            {
+              "truth": "sword",
+              "predicted": "dagger",
+              "count": 121
+            },
+            {
+              "truth": "songbird",
+              "predicted": "bird",
+              "count": 118
+            },
+            {
+              "truth": "seagull",
+              "predicted": "goose",
+              "count": 111
+            },
+            {
+              "truth": "door",
+              "predicted": "window",
+              "count": 105
+            },
+            {
+              "truth": "seagull",
+              "predicted": "swan",
+              "count": 104
+            },
+            {
+              "truth": "door",
+              "predicted": "porch",
+              "count": 102
+            },
+            {
+              "truth": "songbird",
+              "predicted": "sparrow",
+              "count": 90
+            },
+            {
+              "truth": "cow",
+              "predicted": "rhinoceros",
+              "count": 73
+            },
+            {
+              "truth": "cow",
+              "predicted": "hippopotamus",
+              "count": 67
+            },
+            {
+              "truth": "tree",
+              "predicted": "maple",
+              "count": 63
+            },
+            {
+              "truth": "windmill",
+              "predicted": "wheel",
+              "count": 56
+            },
+            {
+              "truth": "dolphin",
+              "predicted": "marine mammal",
+              "count": 55
+            },
+            {
+              "truth": "mouse",
+              "predicted": "hamster",
+              "count": 53
+            },
+            {
+              "truth": "seagull",
+              "predicted": "duck",
+              "count": 49
+            },
+            {
+              "truth": "windmill",
+              "predicted": "bow and arrow",
+              "count": 48
+            },
+            {
+              "truth": "window",
+              "predicted": "window blind",
+              "count": 47
+            },
+            {
+              "truth": "sword",
+              "predicted": "bow and arrow",
+              "count": 44
+            },
+            {
+              "truth": "door",
+              "predicted": "window blind",
+              "count": 42
+            },
+            {
+              "truth": "dolphin",
+              "predicted": "whale",
+              "count": 41
+            },
+            {
+              "truth": "seagull",
+              "predicted": "eagle",
+              "count": 40
+            }
+          ]
+        },
+        "bank_reconstruction": {
+          "source": 0.0,
+          "target": 0.0
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "photo_cache_error": 4.039611667394638e-06,
-        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-        "raw_replay_exact": true,
-        "seconds": 48.83506393432617
+        "seconds": 11.681396961212158
       },
       {
         "split": "tuberlin",
-        "queries": 1024,
-        "gallery": 27262,
         "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
-        "results": [
-          {
-            "condition": "native_posterior",
-            "mAP": 0.6681676506996155,
-            "precision": 0.7146191596984863,
-            "delta_native": 0.0
-          },
-          {
-            "condition": "candidate_gate",
-            "mAP": 0.5582064390182495,
-            "precision": 0.6237597465515137,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.10996125638484955,
-            "paired_se": 0.006996992975473404
-          },
-          {
-            "condition": "blank_candidate_score",
-            "mAP": 0.04672756791114807,
-            "precision": 0.033271484076976776,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.6214401125907898,
-            "paired_se": 0.010906198993325233
-          },
-          {
-            "condition": "candidate_minus_blank",
-            "mAP": 0.48140278458595276,
-            "precision": 0.5876367688179016,
-            "map_k": 0,
-            "p_k": 100,
-            "delta_native": -0.1867649108171463,
-            "paired_se": 0.007707073353230953
-          }
+        "inference_eligible": false,
+        "classes": [
+          "airplane",
+          "baseball bat",
+          "bus",
+          "butterfly",
+          "cell phone",
+          "church",
+          "couch",
+          "cup",
+          "eyeglasses",
+          "floor lamp",
+          "hammer",
+          "helicopter",
+          "horse",
+          "hot air balloon",
+          "house",
+          "mermaid",
+          "mosquito",
+          "motorbike",
+          "mug",
+          "palm tree",
+          "panda",
+          "pear",
+          "sailboat",
+          "skull",
+          "suv",
+          "toilet",
+          "truck",
+          "tv",
+          "wineglass",
+          "wrist-watch"
         ],
-        "null_diagnostic": {
-          "blank_mean": 0.03298405557870865,
-          "blank_std": 0.05750378221273422,
-          "blank_min": -0.11963216215372086,
-          "blank_max": 0.26039937138557434,
-          "false_score_correlation": 0.38997213671908326,
-          "positive_score_correlation": 0.29688497994470847,
-          "mean_positive": 0.14548788964748383,
-          "mean_negative": 0.005507919937372208
-        },
-        "coverage": {
-          "sketch": {
-            "count": 2130,
-            "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+        "sketch": {
+          "samples": 1024,
+          "covered_examples": 558,
+          "public_covered_top1": 0.6093189964157706,
+          "restricted_covered_top1": 0.8620071684587813,
+          "closed_all_top1": 0.8154296875,
+          "union_all_top1": 0.4912109375,
+          "mean_closed_margin": 0.030741009896319046,
+          "groups": {
+            "public_correct": {
+              "count": 340,
+              "native_mAP": 0.8985283970832825
+            },
+            "recovered_by_restriction": {
+              "count": 141,
+              "native_mAP": 0.4382457137107849
+            },
+            "still_wrong_after_restriction": {
+              "count": 77,
+              "native_mAP": 0.12183667719364166
+            },
+            "absent_name_closed_correct": {
+              "count": 370,
+              "native_mAP": 0.7727794647216797
+            },
+            "absent_name_closed_wrong": {
+              "count": 96,
+              "native_mAP": 0.22501643002033234
+            }
           },
-          "photo": {
-            "count": 27262,
-            "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
-          }
+          "frequent_public_predictions": [
+            {
+              "truth": "eyeglasses",
+              "predicted": "glasses",
+              "count": 31
+            },
+            {
+              "truth": "sailboat",
+              "predicted": "boat",
+              "count": 28
+            },
+            {
+              "truth": "hot air balloon",
+              "predicted": "balloon",
+              "count": 24
+            },
+            {
+              "truth": "airplane",
+              "predicted": "aircraft",
+              "count": 22
+            },
+            {
+              "truth": "floor lamp",
+              "predicted": "lamp",
+              "count": 21
+            },
+            {
+              "truth": "tv",
+              "predicted": "television",
+              "count": 20
+            },
+            {
+              "truth": "cell phone",
+              "predicted": "mobile phone",
+              "count": 20
+            },
+            {
+              "truth": "panda",
+              "predicted": "teddy bear",
+              "count": 19
+            },
+            {
+              "truth": "cup",
+              "predicted": "coffee cup",
+              "count": 13
+            },
+            {
+              "truth": "motorbike",
+              "predicted": "motorcycle",
+              "count": 12
+            },
+            {
+              "truth": "wrist-watch",
+              "predicted": "watch",
+              "count": 11
+            },
+            {
+              "truth": "church",
+              "predicted": "house",
+              "count": 10
+            },
+            {
+              "truth": "tv",
+              "predicted": "computer monitor",
+              "count": 9
+            },
+            {
+              "truth": "suv",
+              "predicted": "car",
+              "count": 9
+            },
+            {
+              "truth": "mosquito",
+              "predicted": "insect",
+              "count": 8
+            },
+            {
+              "truth": "church",
+              "predicted": "building",
+              "count": 8
+            },
+            {
+              "truth": "suv",
+              "predicted": "vehicle",
+              "count": 7
+            },
+            {
+              "truth": "cup",
+              "predicted": "mug",
+              "count": 7
+            },
+            {
+              "truth": "hot air balloon",
+              "predicted": "light bulb",
+              "count": 6
+            },
+            {
+              "truth": "mug",
+              "predicted": "jug",
+              "count": 5
+            },
+            {
+              "truth": "mosquito",
+              "predicted": "ant",
+              "count": 5
+            },
+            {
+              "truth": "motorbike",
+              "predicted": "cart",
+              "count": 5
+            },
+            {
+              "truth": "mermaid",
+              "predicted": "seafood",
+              "count": 5
+            },
+            {
+              "truth": "motorbike",
+              "predicted": "bicycle",
+              "count": 5
+            },
+            {
+              "truth": "suv",
+              "predicted": "golf cart",
+              "count": 5
+            },
+            {
+              "truth": "panda",
+              "predicted": "bear",
+              "count": 4
+            },
+            {
+              "truth": "couch",
+              "predicted": "bed",
+              "count": 4
+            },
+            {
+              "truth": "baseball bat",
+              "predicted": "toothbrush",
+              "count": 4
+            },
+            {
+              "truth": "butterfly",
+              "predicted": "insect",
+              "count": 4
+            },
+            {
+              "truth": "pear",
+              "predicted": "bottle",
+              "count": 4
+            }
+          ]
         },
+        "photo": {
+          "samples": 27262,
+          "covered_examples": 13427,
+          "public_covered_top1": 0.6346912936620243,
+          "restricted_covered_top1": 0.9658896253816937,
+          "closed_all_top1": 0.93892597755117,
+          "union_all_top1": 0.6519697747780794,
+          "mean_closed_margin": 0.052112882574964416,
+          "groups": {
+            "public_correct": {
+              "count": 8522,
+              "native_mAP": null
+            },
+            "recovered_by_restriction": {
+              "count": 4447,
+              "native_mAP": null
+            },
+            "still_wrong_after_restriction": {
+              "count": 458,
+              "native_mAP": null
+            },
+            "absent_name_closed_correct": {
+              "count": 13180,
+              "native_mAP": null
+            },
+            "absent_name_closed_wrong": {
+              "count": 655,
+              "native_mAP": null
+            }
+          },
+          "frequent_public_predictions": [
+            {
+              "truth": "suv",
+              "predicted": "vehicle",
+              "count": 1271
+            },
+            {
+              "truth": "motorbike",
+              "predicted": "motorcycle",
+              "count": 1056
+            },
+            {
+              "truth": "hot air balloon",
+              "predicted": "balloon",
+              "count": 970
+            },
+            {
+              "truth": "wrist-watch",
+              "predicted": "watch",
+              "count": 929
+            },
+            {
+              "truth": "floor lamp",
+              "predicted": "lamp",
+              "count": 727
+            },
+            {
+              "truth": "eyeglasses",
+              "predicted": "glasses",
+              "count": 717
+            },
+            {
+              "truth": "mosquito",
+              "predicted": "insect",
+              "count": 710
+            },
+            {
+              "truth": "cell phone",
+              "predicted": "mobile phone",
+              "count": 629
+            },
+            {
+              "truth": "tv",
+              "predicted": "television",
+              "count": 580
+            },
+            {
+              "truth": "truck",
+              "predicted": "vehicle",
+              "count": 525
+            },
+            {
+              "truth": "sailboat",
+              "predicted": "boat",
+              "count": 476
+            },
+            {
+              "truth": "church",
+              "predicted": "building",
+              "count": 463
+            },
+            {
+              "truth": "sailboat",
+              "predicted": "watercraft",
+              "count": 416
+            },
+            {
+              "truth": "truck",
+              "predicted": "land vehicle",
+              "count": 411
+            },
+            {
+              "truth": "truck",
+              "predicted": "ambulance",
+              "count": 407
+            },
+            {
+              "truth": "suv",
+              "predicted": "land vehicle",
+              "count": 347
+            },
+            {
+              "truth": "tv",
+              "predicted": "computer monitor",
+              "count": 322
+            },
+            {
+              "truth": "baseball bat",
+              "predicted": "sports uniform",
+              "count": 268
+            },
+            {
+              "truth": "cup",
+              "predicted": "mug",
+              "count": 240
+            },
+            {
+              "truth": "airplane",
+              "predicted": "aircraft",
+              "count": 235
+            },
+            {
+              "truth": "hot air balloon",
+              "predicted": "parachute",
+              "count": 230
+            },
+            {
+              "truth": "toilet",
+              "predicted": "bidet",
+              "count": 230
+            },
+            {
+              "truth": "church",
+              "predicted": "tower",
+              "count": 178
+            },
+            {
+              "truth": "wineglass",
+              "predicted": "wine",
+              "count": 176
+            },
+            {
+              "truth": "church",
+              "predicted": "organ (musical instrument)",
+              "count": 168
+            },
+            {
+              "truth": "church",
+              "predicted": "castle",
+              "count": 129
+            },
+            {
+              "truth": "floor lamp",
+              "predicted": "cake stand",
+              "count": 108
+            },
+            {
+              "truth": "airplane",
+              "predicted": "fixed-wing aircraft",
+              "count": 104
+            },
+            {
+              "truth": "pear",
+              "predicted": "fruit",
+              "count": 99
+            },
+            {
+              "truth": "mosquito",
+              "predicted": "dragonfly",
+              "count": 93
+            }
+          ]
+        },
+        "bank_reconstruction": {
+          "source": 0.0,
+          "target": 0.0
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "photo_cache_error": 3.1813979148864746e-06,
-        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-        "raw_replay_exact": true,
-        "seconds": 104.99960660934448
+        "seconds": 11.06015157699585
       }
     ]
   }
