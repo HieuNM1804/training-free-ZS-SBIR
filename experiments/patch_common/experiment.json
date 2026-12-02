@@ -1,0 +1,16 @@
+{
+  "id": "patch-common-v1",
+  "hypothesis": "Growing common patch components may be useful shared semantics or harmful context. Relative spectral energy alone cannot distinguish these; intervene on shared content and variation before the final global readout.",
+  "conditions": ["native", "mean_only", "zero_mean", "white_mean"],
+  "intervention": "At the input to the final transformer block retain native CLS. For patch tensor X with spatial mean m, use m at every patch, X-m, or X-m+m_white respectively. Recompute the unchanged final block and native text bridge; no interpolation coefficient.",
+  "controls": ["original native feature equals stored batch32 output", "original parameter hash unchanged", "mean and contrast sum reconstruct original patches", "changing final output patch tokens does not alter CLS projection", "fixed white reference independent of data"],
+  "scope": "Same1024 diagnostic sketch queries per split and complete unchanged RGB gallery.",
+  "inductive": true,
+  "training": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "labels_in_inference": false,
+  "full_benchmark": false,
+  "decision": "Only consistent improvement can justify further method development; destructive ablations may identify information requirements but are not candidate improvements. No post-result gain or layer tuning."
+}

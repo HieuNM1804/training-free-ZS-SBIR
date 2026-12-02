@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {"title": "Non-Natural Image Understanding with Advancing Frequency-based Vision Encoders", "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Lin_Non-Natural_Image_Understanding_with_Advancing_Frequency-based_Vision_Encoders_CVPR_2025_paper.pdf", "read": "Method sections3.1-3.3 and equations1-8; Table6 component ablation, Figure5 layer analysis and Figure6 parameter sensitivity.", "finding": "Defines DC as spatial mean and AC as the complement, and learns modulation with sample adaptation. Its ablations support the trained design in its evaluated setting.", "eligibility": "Training and learned modulation are ineligible; no coefficients or modules imported."},
+    {"title": "FE-CLIP: Frequency Enhanced CLIP Model for Zero-Shot Anomaly Detection and Segmentation", "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Gong_FE-CLIP_Frequency_Enhanced_CLIP_Model_for_Zero-Shot_Anomaly_Detection_and_ICCV_2025_paper.pdf", "read": "Frequency and local spatial adapters, attention and text modifications, training objectives and Table3 component ablations.", "eligibility": "Adapters and training objectives are ineligible; no claimed reproduction."}
+  ],
+  "own_evidence": "spatial-spectrum-v1: all6144 images increase absolute AC RMS from transformer input to output, despite a falling relative AC fraction for most images. DC grows faster. Native features replay exactly; Fourier and spatial energies agree.",
+  "limit": "This does not disprove semantic information loss: activation magnitude is not information. Final patch outputs are not read by global CLS after the last block, so final patch homogenization alone cannot causally explain global retrieval.",
+  "next": "Test removal of spatial variation versus replacement of shared patch content at the input to the final CLS readout, with no scale or layer search.",
+  "goal_achieved": false
+}
