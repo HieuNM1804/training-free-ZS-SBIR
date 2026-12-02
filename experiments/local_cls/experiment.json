@@ -1,0 +1,26 @@
+{
+  "name": "Context-preserving local CLS evidence diagnostic",
+  "kind": "diagnostic_only",
+  "model": "Original frozen CLIP ViT-B/32",
+  "hypothesis": "The aligned final CLS prediction pools conflicting patch evidence. Correct concepts may be accessible through localized attention while keeping the pretrained CLS residual, final MLP and LayerNorm intact.",
+  "construction": "For each patch, condition each final-layer CLS attention head on just its CLS self token and that patch, renormalizing their original attention probabilities. Apply the unchanged attention output projection, native CLS residual, final MLP, LayerNorm and visual projection.",
+  "patch_support": "All 49 patch readouts are extracted; only ink-bearing patches are pooled for sketches, using the existing 1/255 white-background definition. A fully blank input falls back to all patches.",
+  "conditions": [
+    "native posterior",
+    "mean of local concept logits (linear-pooling control)",
+    "log mean exp of local concept logits (latent patch marginalization)"
+  ],
+  "logit_scale": "Frozen checkpoint value, 100; no fitted temperature",
+  "output": "Unchanged k8 posterior synthesis, target geometry and RGB gallery",
+  "sample": "Same 1024 hash-selected queries per split with complete gallery",
+  "diagnostics": ["True-concept rank within local patches", "Covered-name top1 and top8 transitions", "Retrieval by native error group", "Parameter hash and native CLS reconstruction"],
+  "training": false,
+  "gradients": false,
+  "image_augmentation": false,
+  "prompt_averaging": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "prior_art": ["https://arxiv.org/html/2607.26107v1", "https://arxiv.org/html/2310.05916v2", "https://arxiv.org/html/2407.05578v2"],
+  "distinction": "TraceCLIP reads additive attention contributions, whereas this diagnostic propagates a spatially restricted CLS attention result through the intact native residual and final MLP. Local readouts retain earlier global context and must not be claimed to depend only on the input patch.",
+  "novelty": "Unproven. Establish whether local conditional evidence recovers missing concepts before making a method claim."
+}
