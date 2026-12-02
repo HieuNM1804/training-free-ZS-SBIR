@@ -9,7 +9,7 @@ from original_data import load_split
 from ablation_protocol import protocol
 from native_posterior import NativePosterior
 from diagnostics import per_query_metrics
-from geometry import local_transport, one_anchor_transport
+from transport_geometry import local_transport, one_anchor_transport
 
 
 @torch.inference_mode()

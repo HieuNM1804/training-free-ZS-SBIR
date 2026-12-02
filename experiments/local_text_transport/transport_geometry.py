@@ -1,4 +1,4 @@
-"""Analytic orthogonal transport from frozen paired public text anchors."""
+"""Analytic orthogonal transport from frozen paired public text anchors (unique module name)."""
 import torch
 
 
