@@ -1,0 +1,17 @@
+{
+  "id": "text-route-mediation-v1",
+  "parent_group": "text-route-v1",
+  "hypothesis": "The small verified full improvement from template value removal may arise from changed concept support, changed within-support weights, or their interaction.",
+  "design": "A2x2 diagnostic uses native versus intervened top8 indices and native versus intervened cosine logits on the chosen indices. Frozen scale100 and all downstream geometry remain identical. Report every cell, without selecting a new configuration.",
+  "conditions": ["native_support_native_weights", "changed_support_native_weights", "native_support_changed_weights", "changed_support_changed_weights"],
+  "scope": "Existing1024 queries per official split with full galleries. These repeated unseen diagnostics cannot establish untouched-test generalization.",
+  "checks": ["Native posterior output replay", "Final intervention equals archived diagnostic", "Top8 support size remains8", "Probability sum is one", "Official metric body", "No labels before output construction"],
+  "analysis": ["Paired AP deltas", "Factorial average effects and interaction", "Top8 overlap and top1 changes", "Exact-name recovery and loss among covered queries"],
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "method_promotion": false,
+  "full_benchmark": false
+}
