@@ -1,0 +1,226 @@
+{
+  "split": "tuberlin",
+  "sampled_queries": 1024,
+  "gallery": 27262,
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6681674718856812,
+      "precision": 0.7146289348602295,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.0,
+      "paired_query_se": 0.0,
+      "top1": 0.6093189716339111,
+      "top8": 0.7956989407539368,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.898529589176178,
+          "delta": 0.0
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5235717296600342,
+          "delta": 0.0
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.14668409526348114,
+          "delta": 0.0
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6599355340003967,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "condition": "penultimate_direct",
+      "mAP": 0.21564142405986786,
+      "precision": 0.2518066167831421,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": -0.4525260031223297,
+      "paired_query_se": 0.011958278715610504,
+      "top1": 0.06630824506282806,
+      "top8": 0.36917561292648315,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.2843606472015381,
+          "delta": -0.6141689419746399
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.12843163311481476,
+          "delta": -0.3951401114463806
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.0606682263314724,
+          "delta": -0.08601586520671844
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.22287797927856445,
+          "delta": -0.4370575547218323
+        }
+      }
+    },
+    {
+      "condition": "penultimate_decoded",
+      "mAP": 0.672421932220459,
+      "precision": 0.7199121713638306,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.004254446364939213,
+      "paired_query_se": 0.002757116686552763,
+      "top1": 0.6039426326751709,
+      "top8": 0.8100358247756958,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8915048837661743,
+          "delta": -0.007024651393294334
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5320311784744263,
+          "delta": 0.008459432050585747
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.16794918477535248,
+          "delta": 0.021265098825097084
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6673194766044617,
+          "delta": 0.00738397566601634
+        }
+      }
+    },
+    {
+      "condition": "final_local",
+      "mAP": 0.6788228154182434,
+      "precision": 0.7302441596984863,
+      "map_k": 0,
+      "p_k": 100,
+      "delta_native": 0.01065539289265871,
+      "paired_query_se": 0.004481916781514883,
+      "top1": 0.5896057486534119,
+      "top8": 0.801075279712677,
+      "groups": {
+        "covered_top1": {
+          "count": 340,
+          "mAP": 0.8801966905593872,
+          "delta": -0.018332868814468384
+        },
+        "covered_ranks2_8": {
+          "count": 104,
+          "mAP": 0.5563721060752869,
+          "delta": 0.03280034288764
+        },
+        "covered_missing_top8": {
+          "count": 114,
+          "mAP": 0.1808643937110901,
+          "delta": 0.034180305898189545
+        },
+        "uncovered": {
+          "count": 466,
+          "mAP": 0.6810439229011536,
+          "delta": 0.021108383312821388
+        }
+      }
+    }
+  ],
+  "local_oracle": {
+    "penultimate_direct": {
+      "covered": 558,
+      "any_patch_top1": 0.1989247351884842,
+      "any_patch_top8": 0.5394265055656433,
+      "missing_recovered_top1": 0,
+      "missing_recovered_top8": 13,
+      "oracle_is_not_method": true
+    },
+    "penultimate_decoded": {
+      "covered": 558,
+      "any_patch_top1": 0.7293906807899475,
+      "any_patch_top8": 0.8888888955116272,
+      "missing_recovered_top1": 10,
+      "missing_recovered_top8": 52,
+      "oracle_is_not_method": true
+    },
+    "final_local": {
+      "covered": 558,
+      "any_patch_top1": 0.7706093192100525,
+      "any_patch_top8": 0.9229390621185303,
+      "missing_recovered_top1": 19,
+      "missing_recovered_top8": 71,
+      "oracle_is_not_method": true
+    }
+  },
+  "checks": {
+    "native_decoder_error": 2.980232238769531e-07,
+    "explicit_decoder_error": 1.7881393432617188e-07,
+    "early_expectation_error": 4.76837158203125e-07,
+    "late_expectation_error": 7.152557373046875e-07,
+    "previous_final_local_map_error": 0.0
+  },
+  "self_mass_by_layer_head": [
+    [
+      0.5121221542358398,
+      0.5039709210395813,
+      0.7341064214706421,
+      0.810921311378479,
+      0.3833402395248413,
+      0.5568034648895264,
+      0.6032915711402893,
+      0.48776841163635254,
+      0.516509473323822,
+      0.443572461605072,
+      0.4688776135444641,
+      0.6430517435073853
+    ],
+    [
+      0.3766944110393524,
+      0.3229203522205353,
+      0.449312686920166,
+      0.505760133266449,
+      0.45807188749313354,
+      0.4423152804374695,
+      0.38700148463249207,
+      0.3941570520401001,
+      0.7674192190170288,
+      0.5120465159416199,
+      0.6282954812049866,
+      0.6413857936859131
+    ]
+  ],
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "labels_input_to_method": false,
+  "seconds": 35.237597703933716
+}

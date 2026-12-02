@@ -135,7 +135,7 @@
     {
       "name": "CLIP_Surgery",
       "mechanism": "Addresses opposite visual explanations and noisy activations through architecture and feature surgery.",
-      "assessment": "A query-only adaptation must avoid photo-vocabulary scores and gallery-derived statistics.",
+      "assessment": "Inspect architecture and feature surgery separately. Any population-derived calibration is transductive and may be diagnostic only; independent per-image text scores are not categorically prohibited.",
       "source": {
         "repo": "xmed-lab/CLIP_Surgery",
         "commit": "d4696d47f49cfe70f49140afe5eb94f94c5f59bc",
@@ -209,13 +209,16 @@
     }
   ],
   "scope": "Broader primary-source review, not an exhaustive survey.",
-  "next_step": "Decompose the native last block on fixed sketch queries before choosing an architectural intervention.",
+  "next_step": "See current-report.json and goal-experiment-inventory.json; historical next-step notes are superseded.",
   "baseline": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "constraints": [
-    "CLIP ViT-B/32 only",
-    "No gradients or model training",
-    "No augmentation ensemble",
-    "No gallery vocabulary scores",
-    "No unseen-based configuration selection for a new claimed zero-shot method"
-  ]
+    "Original frozen CLIP ViT-B/32 only; no extra model",
+    "Training-free; no parameter fitting or gradient-based optimization",
+    "No augmentation averaging, model ensembles, trick stacks or random parameter sweeps",
+    "Strict inductive inference: no cross-query or gallery-population adaptation; individual photo encodings or text comparisons are not inherently prohibited",
+    "Unseen data and labels may enter explicitly separated diagnostics, never deployable inference or per-benchmark parameter selection",
+    "Official KD-SBIR splits and metrics; no untouched-test claim after repeated diagnostic inspection",
+    "Do not relabel historical WordNet or semantic-posterior-dot methods as new baseline-derived contributions"
+  ],
+  "scope_note": "Historical review entries predate the current goal; the latest user objective is authoritative for current constraints."
 }

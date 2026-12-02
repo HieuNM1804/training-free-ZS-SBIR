@@ -1,0 +1,54 @@
+{
+  "purpose": "Distinguish new architectural hypotheses from mechanisms already tested before this goal",
+  "sources": [
+    {
+      "title": "Anatomy of Attention Sinks in Vision Transformers",
+      "url": "https://owenzlz.github.io/blog/2026/ViT-sink/",
+      "type": "Author's empirical research post, not treated as a peer-reviewed paper",
+      "read": ["Cross-model taxonomy", "DINOv2 direction versus norm controls", "CLIP class embedding and patch-sink ablations"],
+      "finding": "Reports CLIP sinks without residual norm explosions and patch sinks whose deletion leaves classification approximately unchanged.",
+      "limit": "No exact checkpoint-specific B/32 conclusion is inferred from the post. High attention and high norms are separate measurements; neither proves harmful semantic content."
+    },
+    {
+      "title": "A Unifying View of Attention Sinks: Two Algorithms, Two Solutions",
+      "url": "https://arxiv.org/html/2606.08105v1",
+      "read": ["3.1 adaptive no-op signatures", "3.2 broadcast signatures", "4 empirical model and head analysis", "5 mitigation and classification control"],
+      "finding": "Distinguishes low-value-norm sinks from nonzero low-rank broadcast updates. The reported mitigation retrains LeJEPA variants and primarily benefits dense probes; global classification remains approximately unchanged.",
+      "limit": "Trained gates or registers cannot be imported. The presence of a sink does not establish a removable error mechanism in frozen SBIR."
+    },
+    {
+      "title": "SegDebias: Test-Time Bias Mitigation for ViT-Based CLIP via Segmentation",
+      "url": "https://arxiv.org/html/2511.00523v1",
+      "read": ["3.1 background-only correlation diagnostic", "3.2 detector, segmentation and perturbation optimization"],
+      "finding": "Uses external segmentation/grounding and optimizes a perturbation to make background features equally similar to candidate classes.",
+      "limit": "The external models and per-input optimization violate this goal. Background-only correlation is motivation for a causal test, not evidence that simply removing background helps sketches."
+    },
+    {
+      "title": "Training-Free Test-Time Adaptation via Shape and Style Guidance for Vision-Language Models",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/hash/e07ad202df8672e3cf9d0203d86f5a55-Abstract-Conference.html",
+      "read": ["Primary abstract and indexed methodology excerpt"],
+      "finding": "Uses shape/style corruptions, multiple augmented test views and an updated visual cache.",
+      "limit": "Not a fully audited or reproduced method. Its augmented-view/cache inference is outside the current inductive single-image constraints."
+    }
+  ],
+  "historical_overlap": [
+    {
+      "path": "research/mechanism_audit/cls-feedback-intervention",
+      "mechanism": "Replace CLS-to-patch value broadcasts with zero or a blank-image reference, retaining QK probabilities; start blocks0,4,8 plus terminal control",
+      "finding": "Every nontrivial tested variant degraded the historical evaluation on both Sketchy splits.",
+      "limit": "Historical protocol uses a different semantic scorer and flip averaging; not a current method result. Nevertheless this mechanism already exists and should not be relabeled as a new discovery."
+    },
+    {
+      "path": "research/mechanism_audit/mlp-path-audit",
+      "mechanism": "All12 single-layer CLS/patch MLP path interventions",
+      "finding": "Already exhaustively tested historically. Broad MLP removal is not a new research direction."
+    },
+    {
+      "path": "research/patch_projection/reader.py",
+      "mechanism": "B/32 patch projection resizing and positional interpolation",
+      "finding": "Already tested; cannot present a smaller patch grid made by resizing the B/32 weights as a fresh backbone-compatible idea."
+    }
+  ],
+  "next_distinct_test": "Penultimate patch-conditioned CLS decoded by the actual final frozen block, contrasted with projecting the same state directly. This asks about suffix decoding, not merely selecting an earlier logit-lens layer.",
+  "goal_achieved": false
+}

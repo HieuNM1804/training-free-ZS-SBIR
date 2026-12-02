@@ -4,35 +4,59 @@
     {
       "title": "Do Generalised Classifiers really work on Human Drawn Sketches?",
       "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07293.pdf",
-      "read": ["Methodology sections 4.1 and 4.2", "Inference 4.3", "Implementation and ablation Table 2"],
+      "read": [
+        "Methodology sections 4.1 and 4.2",
+        "Inference 4.3",
+        "Implementation and ablation Table 2"
+      ],
       "finding": "Sketch abstraction is a separate generalization axis; this work models it using learned prompts and codebooks.",
       "constraint": "B/16 with prompt, LayerNorm and auxiliary-module training is not eligible here. Its abstraction interpretation motivates diagnosis, not importing its method."
     },
     {
       "title": "TIE: Training-free CLIP Embedding Guidance for Compositional Text-to-Image Alignment",
       "url": "https://arxiv.org/html/2610.32407v1",
-      "read": ["3.1 token entropy and controlled rotations", "3.2 first-layer binding and distance controls", "4.1 spectral concentration", "Table 2 component ablation"],
+      "read": [
+        "3.1 token entropy and controlled rotations",
+        "3.2 first-layer binding and distance controls",
+        "4.1 spectral concentration",
+        "Table 2 component ablation"
+      ],
       "finding": "Text geometry and first-layer attention carry distinct signals in compositional generation; token distance substantially confounds raw binding evidence.",
       "constraint": "Multi-token diffusion conditioning on CLIP-L/G is different from B/32 pooled retrieval. Spectral concentration or text self-discrimination does not by itself preserve image alignment."
     },
     {
       "title": "Looking Beyond the Window: Global-Local Aligned CLIP for Training-free Open-Vocabulary Semantic Segmentation",
       "url": "https://arxiv.org/html/2603.23030v1",
-      "read": ["3.2 key-value extension", "3.3 proxy anchor", "3.4 dynamic normalization", "4.1 settings", "5.1 ablation"],
+      "read": [
+        "3.2 key-value extension",
+        "3.3 proxy anchor",
+        "3.4 dynamic normalization",
+        "4.1 settings",
+        "5.1 ablation"
+      ],
       "finding": "Few relevant tokens make small objects vulnerable to irrelevant-token competition in cross-window dense inference.",
       "constraint": "Main model uses DINO, B/16 and overlapping windows; cannot import it into this goal. A direct B/32 spatial-support diagnostic shows only small, inconsistent global retrieval effects."
     },
     {
       "title": "FALIP: Visual Prompt as Foveal Attention Boosts CLIP Zero-Shot Performance",
       "url": "https://arxiv.org/html/2407.05578v2",
-      "read": ["3.2 CLS-row attention mask", "3.3 task inputs", "4.5 mask and hyperparameter ablations"],
+      "read": [
+        "3.2 CLS-row attention mask",
+        "3.3 task inputs",
+        "4.5 mask and hyperparameter ablations"
+      ],
       "finding": "Attention can be spatially restricted through the CLS row while retaining patch-token contents; its mask form matters.",
       "constraint": "Uses supplied region boxes and fitted mask constants, and some reported variants use ensemble or negative captions. We use none of these. Merely restricting attention is not new."
     },
     {
       "title": "TraceCLIP: Recovering Local Semantics from Patch-to-CLS Contributions",
       "url": "https://arxiv.org/html/2607.26107v1",
-      "read": ["Contribution equations 1-2", "Region and pointing diagnostics", "Table 2 late-block component analysis", "Semantic-geodesic reconstruction equations 4-8"],
+      "read": [
+        "Contribution equations 1-2",
+        "Region and pointing diagnostics",
+        "Table 2 late-block component analysis",
+        "Semantic-geodesic reconstruction equations 4-8"
+      ],
       "finding": "Patch-to-CLS attention contributions expose local semantics more directly than final patch states in the studied B/16 and L/14 models.",
       "constraint": "Our earlier pooled contribution control already exists. The new test conditions the actual final CLS on individual patches and propagates through its intact residual and MLP. This distinction is not yet an established contribution."
     }
@@ -44,5 +68,12 @@
     "MaskCLIP patch residual readouts and pooled TraceCLIP contributions already exist"
   ],
   "goal_complete": false,
-  "pending_evidence": ["Semantic-scope diagnostic after restoring original tokenizer assets", "Intact local-CLS diagnostic"]
+  "pending_evidence": [],
+  "completed_evidence": [
+    "semantic-scope-v1",
+    "local-cls-v1",
+    "local-cls-mass-v1",
+    "local-cls-posterior-v1"
+  ],
+  "status_note": "All listed diagnostics completed; see goal-experiment-inventory.json for results and limitations."
 }

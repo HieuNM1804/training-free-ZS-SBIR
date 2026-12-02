@@ -234,11 +234,14 @@
       "local-cls-posterior-v1",
       "soft-text-input-v1",
       "local-text-transport-v1",
-      "gallery-local-readout-v1"
+      "gallery-local-readout-v1",
+      "qk-geometry-v1",
+      "penultimate-local-v1",
+      "hypothesis-geometry-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "gallery-local-readout-v1 completed; tested local photo readout rejected",
-    "next": "qk-geometry-v1 running: separate exact alignment from finite polar contraction"
+    "latest_diagnostic": "hypothesis-geometry-v1 completed; matched log-sum-exp mixture rejected",
+    "next": "Diagnose the causal roles of the eight selected concepts before changing synthesis again. Alternative-hypothesis interpretation is not supported by the matched mixture experiment."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -501,5 +504,26 @@
       }
     ],
     "decision": "Reject published spectral-band transfer to concept selection; both recognition and retrieval fall relative to native posterior on all splits"
+  },
+  "latest_diagnostic_result": {
+    "name": "hypothesis-geometry-v1/mixture",
+    "sampled_queries_per_split": 1024,
+    "full_benchmark": false,
+    "values": {
+      "sketchy_1": {
+        "method": 0.6262227296829224,
+        "native_posterior_matched_reference": 0.6575173139572144
+      },
+      "sketchy_2": {
+        "method": 0.6166790723800659,
+        "native_posterior_matched_reference": 0.6716508269309998
+      },
+      "tuberlin": {
+        "method": 0.6232306361198425,
+        "native_posterior_matched_reference": 0.6681674718856812
+      }
+    },
+    "decision": "Reject; no full promotion",
+    "comparison_limit": "Do not compare sampled values directly against full benchmark values."
   }
 }
