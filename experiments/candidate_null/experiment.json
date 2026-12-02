@@ -1,0 +1,18 @@
+{
+  "id": "candidate-null-v1",
+  "hypothesis": "Candidate gates may raise their own retrieval score without evidence from the sketch. Measure this using one fixed white query before interpreting candidate-conditioned scores as compatibility.",
+  "scope": "Diagnostic follow-up to pair-gate-v1; same1024 query sample and full galleries. No additional benchmark queries or label-selected references.",
+  "conditions": ["native_posterior", "candidate_gate", "blank_candidate_score", "candidate_minus_blank"],
+  "blank": "One fixed white224 RGB image. Substitute its residual and preactivation amplitudes into the already defined pair reader, keeping each candidate photo gate and fixed text bridge.",
+  "correction": "Half of candidate-conditioned cosine minus blank-query candidate-conditioned cosine. Division by2 maps the theoretical range to[-1,1] without changing ranking. Coefficient1 is the exact null subtraction, not a fitted or swept gain.",
+  "analysis": ["Correlation between blank scores and mean false-match scores", "Positive and negative score means", "Official retrieval AP before and after subtraction", "Blank-query score distribution"],
+  "checks": ["Recover original uncompressed score backing storage only after shape and preview checks", "Official raw AP replay matches prior saved vectors", "Recompute a fixed pair against saved preview", "Frozen parameter hash", "No input augmentation or learned calibration"],
+  "limits": "A score difference is not automatically a likelihood ratio or probability. This is not a reproduction of VCD. VCD uses distorted LVLM inputs, plausibility constraints and a contrastive weight; none is imported here.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameters_selected_on_unseen": false,
+  "full_benchmark": false
+}
