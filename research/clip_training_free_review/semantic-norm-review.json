@@ -1,0 +1,36 @@
+{
+  "id": "semantic-norm-v1",
+  "status": "Preregistered, no norm results observed",
+  "sources": [
+    {
+      "title": "Optimization Dynamics Imprint Semantic Specificity in Contrastive Embedding Norms",
+      "url": "https://arxiv.org/html/2606.30625v1",
+      "read": [
+        "3 assumptions",
+        "4.1 stationary norm law",
+        "4.2 drift and variance regimes",
+        "4.3-4.4 scoring and optimizer caveats",
+        "5.3 retrieval",
+        "AppendixC and D",
+        "AppendixH virtual-gradient protocol"
+      ],
+      "mechanism": "The stationary radius depends on both radial drift and task-update variance; only in a suitable regime can raw norm proxy uncertainty. Norm-discounted retrieval is proposed.",
+      "limits": "The large CLIP retrieval gains are text-to-text with exponent sweeps, not image SBIR. The B/32 CIFAR table measures virtual-gradient variance: correlation0.234 with model entropy,0.050 with human entropy,0.350 with norm; it does not directly establish norm-human uncertainty. Virtual SGD, other models, synthetic LLM data and exponent sweeps are not imported."
+    },
+    {
+      "title": "Beyond Cosine Similarity: Magnitude-Aware CLIP for No-Reference Image Quality Assessment",
+      "url": "https://arxiv.org/html/2511.09948v1",
+      "read": [
+        "Method equations7-15",
+        "ablation Tables3-6",
+        "lambda sensitivity",
+        "B/32 backbone comparison"
+      ],
+      "mechanism": "Absolute-coordinate standardization and Box-Cox transform plus adaptive fusion with quality prompts.",
+      "limits": "This is IQA and combines two cues with chosen parameters. Own algebraic observation: abs(z)/std(abs(z)) is invariant to positive global scaling apart from epsilon, so its branch is a coordinate-shape signal and does not recover a raw radial variable discarded by cosine. No fusion is imported."
+    }
+  ],
+  "own_question": "Does native projected norm explain error within class and across the sketch/photo domains before any score modification?",
+  "overlap": "Projection-completion tested discarded hidden nullspace, not radial norms. Radial-abstraction used distance from the empty-text origin, not pre-normalization length. Caption-counterfactual magnitude used noun difference norms, not native image norms.",
+  "goal_achieved": false
+}

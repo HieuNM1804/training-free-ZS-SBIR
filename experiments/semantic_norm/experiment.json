@@ -1,0 +1,18 @@
+{
+  "id": "semantic-norm-v1",
+  "kind": "read_only_mechanism_diagnostic",
+  "question": "Does the unnormalized frozen CLIP output norm provide a reproducible semantic-uncertainty signal beyond category composition in SBIR? A scalar norm cannot change rankings within one fixed image query without modifying candidate weights or the text construction.",
+  "hypotheses": ["The projected image norm is positively associated with uncertainty over the fixed601 public concepts and negatively associated with exact-name correctness within each diagnostic class.", "Any such relation is shared between original sketches and original RGB photos, rather than a domain-mean artifact.", "Text embedding norms may reflect word specificity or tokenization; inspect length and public hierarchy relation before treating norm as a semantic prior."],
+  "scope": "Use hash-verified post-LayerNorm image states already extracted for projection-completion-v1:1024 fixed sketches and all original official gallery photos per split. Recompute only the fixed601 sketch/photo text prompts with the same frozen CLIP. No new images, augmentation, virtual-gradient steps or training.",
+  "measurements": ["Raw projected norm and preprojection hidden norm", "Norm of exact native public text embeddings", "Entropy, maximum probability and top1-top2 margin over the unchanged601-word bank", "Covered exact-name top1/top8", "Query norm versus archived NativePosterior AP", "Overall and within-class Pearson/Spearman correlations", "Raw norm quartiles with class-macro outcomes", "Text norm versus BPE length and public IsA edge direction"],
+  "controls": ["Hash verification of hidden caches and frozen projector", "Normalized reconstructed embeddings equal native caches within previously established extraction tolerance", "Public text bank replay equals cached source/target", "No parameters or tensor gradients enabled", "Reported correlation uses independent scipy implementation", "Within-class residualization is analysis only and never enters any query or score", "Native output score and retrieval are unchanged"],
+  "decision": "Do not introduce a norm penalty unless the proposed sign is consistent within class for sketch and photo on all three splits. Mixed or weak descriptive evidence rejects a universal uncertainty interpretation. Even consistent association would require a separate preregistered causal score test; no exponent sweep is performed here.",
+  "prior_boundaries": "The norm-specificity paper's strong retrieval gains concern text-to-text retrieval and diagnostic exponent sweeps. Its virtual SGD probes are prohibited here. The MA-CLIP IQA equation divides absolute coordinates by their standard deviation before Box-Cox; apart from epsilon this cancels global embedding scale, so that branch is not direct evidence for useful raw L2 norm in SBIR.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inference_changed": false,
+  "full_benchmark": false,
+  "labels_for_analysis_only": true
+}
