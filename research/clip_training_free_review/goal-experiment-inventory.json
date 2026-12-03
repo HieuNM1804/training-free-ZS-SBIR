@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 77,
+  "completed_groups": 78,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 74,
+  "diagnostic_groups": 75,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88437,6 +88437,14 @@
       "finding": "Independent reconstruction confirms patch memory dominates final CLS query on both selected Sketchy cohorts. Class-macro Shapley AP effects for query are minus0.9065/minus0.8201points, patch memory44.0675/32.2661points, and residual-self8.5832/12.8132points. Query-minus-memory descriptive class t intervals exclude zero for AP and true-versus-original-rival margin on both splits. These are privileged36/43-pair diagnostics, not benchmark gains or a deployable method. All8 independent MultiheadAttention reconstructions agree within2.54e-7, exact query and per-query metric replay, and independent permutation Shapley residual below3.34e-16.",
       "evidence_directory": "docs/results/sibling-read-factorial-v1",
       "evidence_sha256": "9049c2dee7ff65e99bee754ac776929a7eac946dfcb25a4c34b9d86516e955b5"
+    },
+    {
+      "id": "cls-edge-mask-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "All-layer patch-query CLS-key masking with renormalization, contrasted with zero CLS value broadcasts and final-block structural controls.",
+      "finding": "Normalized CLS-edge masking collapses fixed1024-query mAP to6.4466/9.2731/6.8858percent. Zero-broadcast retains53.3780/54.2693/54.8852percent, still below native. Incoming final patch pair cosine rises from0.5716/0.5813/0.5199 to0.7828/0.7887/0.7588. This contradicts transferring global-to-local masking as a remedy for original B32 SBIR; it does not establish that native errors are caused by excessive mixing. Independent PyTorch features agree within3.88e-7 and all query/AP/precision replays are exact. No novelty or full-benchmark gain claimed.",
+      "evidence_directory": "docs/results/cls-edge-mask-v1",
+      "evidence_sha256": "5ed8329ec0ad05885d45458d4a1a09b98afef49f9cf7396b80c27c93afe65478"
     }
   ],
   "supplementary_analysis": [
