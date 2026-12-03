@@ -1,0 +1,32 @@
+{
+  "id": "value-transfer-specificity-v1",
+  "kind": "privileged diagnostic control",
+  "question": "Is natural sibling value rescue specific to the original depiction, or does it inject donor semantics?",
+  "cohort": "Fixed original36/43 source-photo sibling pairs; retain every pair with a correct different-source same-class and correct different-class donor among the archived1024 sketches. Report any exclusions explicitly.",
+  "donors": [
+    "native bad sketch",
+    "correct same-source sibling",
+    "correct same-class different-source sketch",
+    "correct different-class sketch"
+  ],
+  "selection": "Stable SHA256 of recipient path plus donor path; for cross-class first select donor class by minimum hash of recipient path and class identifier, then donor within class by path hash. Require distinct public truth indices for cross-class. No AP or margin selection.",
+  "construction": "Change only final patch values using each native donor incoming final-block state. Preserve recipient query, keys, self value, residual, final MLP and output normalization. Original recipient text transport remains fixed.",
+  "evaluation": "For every recipient and condition, exclude original source photo and source photos of every donor from the same gallery. Report original-class AP, top1/top8, original versus rival margin, donor-class adoption, and cross-donor versus original-class margin.",
+  "controls": [
+    "Exact native and same-source feature replay from sibling-key-value-v1",
+    "Independent native final MultiheadAttention with distinct value input",
+    "Independent donor eligibility and hash-order replay",
+    "Exact all query vectors and official per-query metric replay"
+  ],
+  "interpretation": "Comparable same-class different-source rescue or cross-class donor adoption limits the claim of restoring information that was already present in the original sketch. It does not invalidate the measured value intervention, but changes its interpretation.",
+  "limits": [
+    "Label-assisted donors cannot be used at inference",
+    "Small selected Sketchy cohorts only",
+    "No TU claim",
+    "No method, parameter search, or full-benchmark gain"
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false,
+  "full_benchmark": false
+}
