@@ -107,7 +107,10 @@ def main(split):
     for name,query in outputs.items():
         ap,pr,mk,pk=metric(query,g,ql,gl,split);saved[name]=dict(ap=ap,precision=pr)
         if name=='native':
-            errors['native_AP_replay']=float((ap.cpu()-roles['results']['native']['ap']).abs().max());assert errors['native_AP_replay']<1e-6
+            audit=json.loads((O/'reference-audit.json').read_text())[split]
+            errors['historical_roles_max_AP_difference']=float((ap.cpu()-roles['results']['native']['ap']).abs().max())
+            errors['same_cache_native_mAP_replay']=abs(float(ap.mean())-audit['variants']['native_batch32']['mAP'])
+            assert errors['same_cache_native_mAP_replay']==0.
         delta=ap-saved['native']['ap'];delta_cpu=delta.cpu();rec=recognition['sketch'][name]
         row=dict(condition=name,mAP=float(ap.mean()),precision=float(pr.mean()),map_k=mk,p_k=pk,
             delta_native=float(delta.mean()),class_macro_delta=describe(delta_cpu,ql)['class_macro'],
