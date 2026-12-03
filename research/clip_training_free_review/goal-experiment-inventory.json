@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 98,
-  "full_benchmark_groups": 7,
+  "completed_groups": 99,
+  "full_benchmark_groups": 8,
   "diagnostic_groups": 91,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88605,6 +88605,14 @@
       "finding": "The partition scores 73.4246/71.8817/73.3849%, a change of -0.4816/-0.3843/+0.2596 points against the native 601 reference. Queries with exact names found only in the expanded bank gain 6.4987/0.7676/6.9202 points. Queries with exact names already present lose 3.0183/2.3846/2.7737 points. The reference reproduces every AP and precision value.",
       "evidence_directory": "docs/results/partitioned-text-catalog-v1",
       "evidence_sha256": "77bcdcace41652b86935278f3c097b9a73b70c2db7761b1929bb098771aba9f1"
+    },
+    {
+      "id": "conditional-catalog-scope-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Preserve the coarse text posterior and condition fine concept agreement on independently inferred granularity in each view.",
+      "finding": "Balanced generic and detailed scope scores 74.8773/73.3978/74.1918%, +8.2252/+4.9544/+6.1262 points above the exact beta30 baseline. Relative to the 601 reference it gains 0.9711/1.1318/1.0665 points. It gains 4.4478/2.1992/4.3956 points where only the 20,000-word catalog has the exact name and reduces the generic-name loss to 0.2691/0.4055/0.1626 points. The balanced setting has the highest three-split mean. The word-count prior wins on TU-Berlin, so the preregistered requirement to beat that control on every split was partly met. The full 601 reference and numerical identities were verified.",
+      "evidence_directory": "docs/results/conditional-catalog-scope-v1",
+      "evidence_sha256": "647a3e10514674f5e4dc13cfe6fe27d4c0f81fb7ed05a271ad965ca2d737def6"
     }
   ],
   "supplementary_analysis": [

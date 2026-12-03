@@ -1,15 +1,11 @@
 {
-  "best_baseline_derived_method": "native-text-calibration-v1/native_entropy_matched",
+  "best_baseline_derived_method": "conditional-catalog-scope-v1/balanced_branch_prior",
   "criterion": "Descriptive mean of three full metrics under one fixed configuration; no inference-time or per-split selection",
   "results": [
     {
       "split": "sketchy_1",
       "queries": 14179,
       "gallery": 17100,
-      "protocol": {
-        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-      },
       "coverage": {
         "sketch": {
           "count": 14179,
@@ -20,23 +16,25 @@
           "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
         }
       },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7390612363815308,
-      "precision": 0.7518393993377686,
+      "mAP": 0.7487726211547852,
+      "precision": 0.7703596353530884,
       "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": 0.07254070043563843,
+      "delta_mAP": 0.08225208520889282,
+      "previous_best_mAP": 0.7390612363815308,
+      "delta_previous_best": 0.009711365215480328,
       "inductive": true
     },
     {
       "split": "sketchy_2",
       "queries": 12694,
       "gallery": 12552,
-      "protocol": {
-        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-      },
       "coverage": {
         "sketch": {
           "count": 12694,
@@ -47,23 +45,25 @@
           "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
         }
       },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.7226598858833313,
-      "precision": 0.7012899518013,
+      "mAP": 0.733978271484375,
+      "precision": 0.7146182656288147,
       "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": 0.03822559118270874,
+      "delta_mAP": 0.04954397678375244,
+      "previous_best_mAP": 0.7226598858833313,
+      "delta_previous_best": 0.011318439617753029,
       "inductive": true
     },
     {
       "split": "tuberlin",
       "queries": 2130,
       "gallery": 27262,
-      "protocol": {
-        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-      },
       "coverage": {
         "sketch": {
           "count": 2130,
@@ -74,21 +74,29 @@
           "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
         }
       },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7312530279159546,
-      "precision": 0.7516525983810425,
+      "mAP": 0.7419184446334839,
+      "precision": 0.7730751037597656,
       "baseline_mAP": 0.680656909942627,
-      "delta_mAP": 0.05059611797332764,
+      "delta_mAP": 0.061261534690856934,
+      "previous_best_mAP": 0.7312530279159546,
+      "delta_previous_best": 0.010665345005691051,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "Native cosine posterior at entropy of the beta30 reference",
-    "words": 601,
-    "sketch_calibration": "per-query entropy match using only fixed 601-word text geometry",
-    "photo_scale": "frozen OpenAI CLIP ViT-B/32 scale",
+    "name": "Per-image generic or detailed scope in a mass-preserving fixed catalog",
+    "words": 20000,
+    "anchors": 601,
+    "scope_prior": "equal generic and detailed branch prior",
+    "sketch_calibration": "native cosine with per-query entropy matched to the original transformed 601-word posterior at beta 30",
+    "photo_scale": "frozen OpenAI CLIP ViT-B/32 logit scale",
     "training": false,
     "gradients": false,
     "augmentation": false,
@@ -97,8 +105,8 @@
     "models": [
       "OpenAI CLIP ViT-B/32"
     ],
-    "wordnet": false,
-    "test_selection_policy": "Diagnostic-driven fixed configuration; previously inspected unseen splits are not an untouched holdout."
+    "gallery_population_statistics": false,
+    "test_selection_policy": "The three-split descriptive mean uses one fixed configuration. The unseen splits were previously examined during diagnostics."
   },
   "active_research": {
     "completed_since_goal": [
@@ -199,18 +207,19 @@
       "spatial-text-cooccurrence-v1",
       "text-mismatch-likelihood-v1",
       "native-text-calibration-v1",
-      "partitioned-text-catalog-v1"
+      "partitioned-text-catalog-v1",
+      "conditional-catalog-scope-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "spatial-text-cooccurrence-v1",
-    "next": "Test whether agreement on alternative words should require evidence for detailed scope in both views. Compare a balanced branch prior, the individual-word prior, the verified 601 reference and the original partition.",
+    "next": "Use retrospective diagnostics to distinguish uncertainty of anchor assignment from weak CLIP evidence within a group on the remaining errors.",
     "latest_verified_mechanism": {
-      "id": "native-text-calibration-v1",
+      "id": "conditional-catalog-scope-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "Native sketch-to-text scores at matched entropy, with exact rank-only transfer and checkpoint-scale controls.",
-      "finding": "The primary configuration scores 73.9061/72.2660/73.1253%, improving 1.1558/1.2326/0.3481 points over complete overlap. Assigning the same original weight multiset in native cosine order improves all three. Covered true-name top8 from native ranks is 81.0946/74.2199/80.3509% vs transformed 78.0987/71.2766/79.3860%. The loss is particularly concentrated on covered queries outside the transformed top8. Bisection was independently replayed with max scale error below 2e-12 and all original per-query reference metrics match.",
-      "evidence_directory": "docs/results/native-text-calibration-v1",
-      "evidence_sha256": "28e10ad119fd93e618fd252c83636e957d83b695f3c634a9b5d66c7da0936836"
+      "description": "Preserve the coarse text posterior and condition fine concept agreement on independently inferred granularity in each view.",
+      "finding": "Balanced generic and detailed scope scores 74.8773/73.3978/74.1918%, +8.2252/+4.9544/+6.1262 points above the exact beta30 baseline. Relative to the 601 reference it gains 0.9711/1.1318/1.0665 points. It gains 4.4478/2.1992/4.3956 points where only the 20,000-word catalog has the exact name and reduces the generic-name loss to 0.2691/0.4055/0.1626 points. The balanced setting has the highest three-split mean. The word-count prior wins on TU-Berlin, so the preregistered requirement to beat that control on every split was partly met. The full 601 reference and numerical identities were verified.",
+      "evidence_directory": "docs/results/conditional-catalog-scope-v1",
+      "evidence_sha256": "647a3e10514674f5e4dc13cfe6fe27d4c0f81fb7ed05a271ad965ca2d737def6"
     }
   },
   "published_sota_reproduction": null,
@@ -218,7 +227,7 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "partitioned-text-catalog-v1/partition_preserving_mass",
+    "name": "conditional-catalog-scope-v1/balanced_branch_prior",
     "results": [
       {
         "split": "sketchy_1",
@@ -234,18 +243,19 @@
             "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
           }
         },
-        "full_benchmark": true,
-        "map_k": 0,
-        "p_k": 100,
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "mAP": 0.7342455387115479,
-        "precision": 0.7697242498397827,
+        "full_benchmark": true,
+        "map_k": 0,
+        "p_k": 100,
+        "mAP": 0.7487726211547852,
+        "precision": 0.7703596353530884,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.06772500276565552,
-        "delta_current_best": -0.004815783351659775,
+        "delta_mAP": 0.08225208520889282,
+        "previous_best_mAP": 0.7390612363815308,
+        "delta_previous_best": 0.009711365215480328,
         "inductive": true
       },
       {
@@ -262,18 +272,19 @@
             "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
           }
         },
-        "full_benchmark": true,
-        "map_k": 200,
-        "p_k": 200,
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "mAP": 0.7188170552253723,
-        "precision": 0.7060189843177795,
+        "full_benchmark": true,
+        "map_k": 200,
+        "p_k": 200,
+        "mAP": 0.733978271484375,
+        "precision": 0.7146182656288147,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.034382760524749756,
-        "delta_current_best": -0.003842798760160804,
+        "delta_mAP": 0.04954397678375244,
+        "previous_best_mAP": 0.7226598858833313,
+        "delta_previous_best": 0.011318439617753029,
         "inductive": true
       },
       {
@@ -290,27 +301,38 @@
             "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
           }
         },
-        "full_benchmark": true,
-        "map_k": 0,
-        "p_k": 100,
         "protocol": {
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "mAP": 0.733849048614502,
-        "precision": 0.7750093340873718,
+        "full_benchmark": true,
+        "map_k": 0,
+        "p_k": 100,
+        "mAP": 0.7419184446334839,
+        "precision": 0.7730751037597656,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.053192138671875,
-        "delta_current_best": 0.0025959541089832783,
+        "delta_mAP": 0.061261534690856934,
+        "previous_best_mAP": 0.7312530279159546,
+        "delta_previous_best": 0.010665345005691051,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/partitioned-text-catalog-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/partitioned-text-catalog-v1/sketchy_2.json",
-      "tuberlin": "docs/results/partitioned-text-catalog-v1/tuberlin.json"
+      "sketchy_1": "docs/results/conditional-catalog-scope-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/conditional-catalog-scope-v1/sketchy_2.json",
+      "tuberlin": "docs/results/conditional-catalog-scope-v1/tuberlin.json"
+    },
+    "preregistered_gate": {
+      "sketchy_1": true,
+      "sketchy_2": true,
+      "tuberlin": false
+    },
+    "word_count_prior_mAP": {
+      "sketchy_1": 0.7426477670669556,
+      "sketchy_2": 0.7293334603309631,
+      "tuberlin": 0.7450655102729797
     }
   },
   "latest_diagnostic_result": {
@@ -988,6 +1010,108 @@
         "novel_score": false
       },
       "evidence": "docs/results/photo-text-competition-v1"
+    },
+    "native-text-calibration-v1/native_entropy_matched": {
+      "results": [
+        {
+          "split": "sketchy_1",
+          "queries": 14179,
+          "gallery": 17100,
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "full_benchmark": true,
+          "map_k": 0,
+          "p_k": 100,
+          "mAP": 0.7390612363815308,
+          "precision": 0.7518393993377686,
+          "baseline_mAP": 0.6665205359458923,
+          "delta_mAP": 0.07254070043563843,
+          "inductive": true
+        },
+        {
+          "split": "sketchy_2",
+          "queries": 12694,
+          "gallery": 12552,
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "full_benchmark": true,
+          "map_k": 200,
+          "p_k": 200,
+          "mAP": 0.7226598858833313,
+          "precision": 0.7012899518013,
+          "baseline_mAP": 0.6844342947006226,
+          "delta_mAP": 0.03822559118270874,
+          "inductive": true
+        },
+        {
+          "split": "tuberlin",
+          "queries": 2130,
+          "gallery": 27262,
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "full_benchmark": true,
+          "map_k": 0,
+          "p_k": 100,
+          "mAP": 0.7312530279159546,
+          "precision": 0.7516525983810425,
+          "baseline_mAP": 0.680656909942627,
+          "delta_mAP": 0.05059611797332764,
+          "inductive": true
+        }
+      ],
+      "configuration": {
+        "name": "Native cosine posterior at entropy of the beta30 reference",
+        "words": 601,
+        "sketch_calibration": "per-query entropy match using only fixed 601-word text geometry",
+        "photo_scale": "frozen OpenAI CLIP ViT-B/32 scale",
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "ensemble": false,
+        "inductive_inference": true,
+        "models": [
+          "OpenAI CLIP ViT-B/32"
+        ],
+        "wordnet": false,
+        "test_selection_policy": "Diagnostic-driven fixed configuration; previously inspected unseen splits are not an untouched holdout."
+      },
+      "evidence": "docs/results/native-text-calibration-v1"
     }
   },
   "latest_completed_diagnostic": {
@@ -1000,5 +1124,5 @@
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/native-text-calibration-v1"
+  "evidence": "docs/results/conditional-catalog-scope-v1"
 }
