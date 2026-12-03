@@ -3,6 +3,7 @@ import hashlib,json,zipfile
 import numpy as np
 import torch
 from scipy.stats import binomtest
+from statsmodels.stats.multitest import multipletests
 P=Path('/kaggle/working/clip-rank');O=P/'native-patch-mixing-v1'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
@@ -19,7 +20,7 @@ def main():
     value=a[(labels==c)&covered&~correct].mean()-a[(labels==c)&covered&correct].mean()
    else:
     pair=pairs.numpy();selected=labels[pair[:,1]]==c
-    value=(a[pair[selected,1]]-a[pair[selected,2]]).mean()
+    value=(a[pair[selected,2]]-a[pair[selected,1]]).mean()
    values.append(value)
   v=np.asarray(values);errors['effects']=max(errors['effects'],float(np.max(np.abs(v-row['effects']))))
   n=np.count_nonzero(v);k=np.count_nonzero(v>0)
@@ -27,6 +28,8 @@ def main():
   probabilities.append(p);errors['p_raw']=max(errors['p_raw'],abs(p-row['p_raw']))
  order=np.argsort(probabilities);adjusted=np.maximum.accumulate(np.minimum(1.,np.asarray(probabilities)[order]*np.arange(120,0,-1)))
  for rank,index in enumerate(order):errors['p_holm']=max(errors['p_holm'],abs(adjusted[rank]-rows[index]['p_holm']))
+ statsmodels_adjusted=multipletests(probabilities,alpha=.05,method='holm')[1]
+ errors['statsmodels_holm']=max(abs(float(v)-r['p_holm']) for v,r in zip(statsmodels_adjusted,rows))
  assert max(errors.values())<1e-12,errors
  significant=[r for r in rows if r['p_holm']<.05]
  full=['sketchy_1','sketchy_2','tuberlin'];favorable=lambda r:r['mean']*(1 if r['metric']=='pair_cosine' else -1)>0

@@ -24,7 +24,7 @@ def main():
    path=P/'sibling-state-interchange-v1'/(split+'-evidence.pt')
    assert sha(path)==deps['sibling'][split]['-evidence.pt']
    previous=torch.load(path,map_location='cpu',weights_only=True);pairs=previous['pairs']
-   bad=pairs[:,1];good=pairs[:,2]
+   bad=pairs[:,2];good=pairs[:,1]
    assert torch.equal(labels[bad],labels[good]) and torch.equal(labels[bad],previous['labels'])
    assert bool((~correct[bad]&correct[good]&covered[bad]&covered[good]).all())
    cohorts[split+'_siblings']=pairs
@@ -40,7 +40,7 @@ def main():
      else:
       selected=labels[pairs[:,1]]==c
       if not bool(selected.any()):continue
-      delta=(values[pairs[selected,1]]-values[pairs[selected,2]]).mean(0)
+      delta=(values[pairs[selected,2]]-values[pairs[selected,1]]).mean(0)
      classes.append(int(c));effects.append(delta)
     matrix=torch.stack(effects)
     for layer in range(12):
