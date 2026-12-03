@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 56,
+  "completed_groups": 57,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 53,
+  "diagnostic_groups": 54,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -62790,6 +62790,346 @@
         "full_benchmark_retrieval": false,
         "training": false,
         "inference_changed": false
+      }
+    },
+    {
+      "id": "support-contrast-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Label-assisted paired RGB assignment for every cross-class identical-top8-support pair; split visual contrast into source-logit-visible and orthogonal components, retaining separate standalone-query outcomes.",
+      "finding": "Source-logit-invisible residuals retain some category contrast, but they do not consistently recover NativePosterior-failed assignments. Only1of12 preregistered support/photo conditions passes both aggregate and failure-cohort screens; no method is promoted. High joint assignment accuracy is compatible with low success for both standalone queries. Three byte-identical cup/mug photo pairs account for TU tie cases; official gallery and evaluator are unchanged.",
+      "evidence_directory": "docs/results/support-contrast-v1",
+      "evidence_sha256": "f9d4fd716d6a1a18c1c820baa08dbfedb1cd334130ce0390f20fefabba6f880c",
+      "results": {
+        "id": "support-contrast-v1",
+        "status": "complete_not_promoted",
+        "pid": 889,
+        "process_state": "missing",
+        "per_pair_replay_exact": {
+          "sketchy_1": true,
+          "sketchy_2": true,
+          "tuberlin": true
+        },
+        "source_hashes_exact": true,
+        "rows": [
+          {
+            "split": "sketchy_1",
+            "support": "baseline",
+            "photos": "hash_photo",
+            "pairs": 2516,
+            "groups": 83,
+            "residual_success": 0.7818010767408267,
+            "posterior_success": 0.8665548132393254,
+            "residual_on_posterior_failures": {
+              "pairs": 313,
+              "success": 0.5271565495207667,
+              "support_groups": 32,
+              "support_macro_success": 0.5489259221035755,
+              "support_macro_se": 0.0692781219260185
+            },
+            "native_joint": 0.8672496025437202,
+            "native_both": 0.13950715421303655,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_1",
+            "support": "baseline",
+            "photos": "shared_text_photo",
+            "pairs": 2516,
+            "groups": 83,
+            "residual_success": 0.635789408410442,
+            "posterior_success": 0.7737198372313732,
+            "residual_on_posterior_failures": {
+              "pairs": 425,
+              "success": 0.4964705882352941,
+              "support_groups": 40,
+              "support_macro_success": 0.4427187990357968,
+              "support_macro_se": 0.06369576120813222
+            },
+            "native_joint": 0.8406200317965024,
+            "native_both": 0.06995230524642289,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_1",
+            "support": "native",
+            "photos": "hash_photo",
+            "pairs": 2059,
+            "groups": 101,
+            "residual_success": 0.7074129932473152,
+            "posterior_success": 0.8430925547076493,
+            "residual_on_posterior_failures": {
+              "pairs": 163,
+              "success": 0.5153374233128835,
+              "support_groups": 33,
+              "support_macro_success": 0.5301072299348161,
+              "support_macro_se": 0.06893500478161778
+            },
+            "native_joint": 0.8984944147644488,
+            "native_both": 0.21078193297717338,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_1",
+            "support": "native",
+            "photos": "shared_text_photo",
+            "pairs": 2059,
+            "groups": 101,
+            "residual_success": 0.582270958168997,
+            "posterior_success": 0.7217835555349921,
+            "residual_on_posterior_failures": {
+              "pairs": 314,
+              "success": 0.5222929936305732,
+              "support_groups": 47,
+              "support_macro_success": 0.4829883726540261,
+              "support_macro_se": 0.06173836811748611
+            },
+            "native_joint": 0.8120446818844099,
+            "native_both": 0.15007285089849443,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_2",
+            "support": "baseline",
+            "photos": "hash_photo",
+            "pairs": 1386,
+            "groups": 131,
+            "residual_success": 0.6629164918909015,
+            "posterior_success": 0.7555962109332176,
+            "residual_on_posterior_failures": {
+              "pairs": 354,
+              "success": 0.3615819209039548,
+              "support_groups": 57,
+              "support_macro_success": 0.5365083296549649,
+              "support_macro_se": 0.054749607705390904
+            },
+            "native_joint": 0.6818181818181818,
+            "native_both": 0.04112554112554113,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_2",
+            "support": "baseline",
+            "photos": "shared_text_photo",
+            "pairs": 1386,
+            "groups": 131,
+            "residual_success": 0.616438207321476,
+            "posterior_success": 0.7485147697460065,
+            "residual_on_posterior_failures": {
+              "pairs": 342,
+              "success": 0.5760233918128655,
+              "support_groups": 60,
+              "support_macro_success": 0.5715136946386946,
+              "support_macro_se": 0.054930653627043316
+            },
+            "native_joint": 0.7157287157287158,
+            "native_both": 0.06782106782106782,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_2",
+            "support": "native",
+            "photos": "hash_photo",
+            "pairs": 2156,
+            "groups": 153,
+            "residual_success": 0.6873711004613088,
+            "posterior_success": 0.7419307982465878,
+            "residual_on_posterior_failures": {
+              "pairs": 580,
+              "success": 0.31724137931034485,
+              "support_groups": 71,
+              "support_macro_success": 0.5295686895806225,
+              "support_macro_se": 0.05318646299575207
+            },
+            "native_joint": 0.6168831168831169,
+            "native_both": 0.038033395176252316,
+            "screen_passed": false
+          },
+          {
+            "split": "sketchy_2",
+            "support": "native",
+            "photos": "shared_text_photo",
+            "pairs": 2156,
+            "groups": 153,
+            "residual_success": 0.6592692956849455,
+            "posterior_success": 0.6888725761862107,
+            "residual_on_posterior_failures": {
+              "pairs": 615,
+              "success": 0.6422764227642277,
+              "support_groups": 78,
+              "support_macro_success": 0.6121150364519065,
+              "support_macro_se": 0.04832576249240232
+            },
+            "native_joint": 0.7091836734693877,
+            "native_both": 0.023191094619666047,
+            "screen_passed": true
+          },
+          {
+            "split": "tuberlin",
+            "support": "baseline",
+            "photos": "hash_photo",
+            "pairs": 97,
+            "groups": 29,
+            "residual_success": 0.6210707480484357,
+            "posterior_success": 0.772939332472801,
+            "residual_on_posterior_failures": {
+              "pairs": 27,
+              "success": 0.4444444444444444,
+              "support_groups": 11,
+              "support_macro_success": 0.48863636363636365,
+              "support_macro_se": 0.13740135454719857
+            },
+            "native_joint": 0.6597938144329897,
+            "native_both": 0.2268041237113402,
+            "screen_passed": false
+          },
+          {
+            "split": "tuberlin",
+            "support": "baseline",
+            "photos": "shared_text_photo",
+            "pairs": 97,
+            "groups": 29,
+            "residual_success": 0.7391665130001844,
+            "posterior_success": 0.6528674165591002,
+            "residual_on_posterior_failures": {
+              "pairs": 32,
+              "success": 0.53125,
+              "support_groups": 15,
+              "support_macro_success": 0.5333333333333333,
+              "support_macro_se": 0.10312575156051294
+            },
+            "native_joint": 0.7319587628865979,
+            "native_both": 0.18556701030927836,
+            "screen_passed": false
+          },
+          {
+            "split": "tuberlin",
+            "support": "native",
+            "photos": "hash_photo",
+            "pairs": 139,
+            "groups": 27,
+            "residual_success": 0.6256817256817258,
+            "posterior_success": 0.6611721611721612,
+            "residual_on_posterior_failures": {
+              "pairs": 47,
+              "success": 0.44680851063829785,
+              "support_groups": 15,
+              "support_macro_success": 0.3,
+              "support_macro_se": 0.11524071884721683
+            },
+            "native_joint": 0.697841726618705,
+            "native_both": 0.1366906474820144,
+            "screen_passed": false
+          },
+          {
+            "split": "tuberlin",
+            "support": "native",
+            "photos": "shared_text_photo",
+            "pairs": 139,
+            "groups": 27,
+            "residual_success": 0.5876271876271877,
+            "posterior_success": 0.5988875322208655,
+            "residual_on_posterior_failures": {
+              "pairs": 63,
+              "success": 0.47619047619047616,
+              "support_groups": 19,
+              "support_macro_success": 0.5017543859649123,
+              "support_macro_se": 0.08513543406021962
+            },
+            "native_joint": 0.7122302158273381,
+            "native_both": 0.04316546762589928,
+            "screen_passed": false
+          }
+        ],
+        "finding": "Source-logit-invisible residuals retain some category contrast, but they do not consistently recover NativePosterior-failed assignments. Only1of12 preregistered support/photo conditions passes both aggregate and failure-cohort screens; no method is promoted. High joint assignment accuracy is compatible with low success for both standalone queries.",
+        "tie_audit": {
+          "baseline_hash_photo": {
+            "tied": 0,
+            "zero_query_difference": 0,
+            "photo_pairs": []
+          },
+          "baseline_shared_text_photo": {
+            "tied": 10,
+            "zero_query_difference": 0,
+            "photo_pairs": [
+              {
+                "ids": [
+                  4624,
+                  14291
+                ],
+                "paths": [
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/cup/n03797390_1301.JPEG",
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/mug/n03797390_1301.JPEG"
+                ],
+                "feature_max_difference": 0.0,
+                "sha256": [
+                  "8912c8c8810d28682ab051197159c7b81f2d77dfe278456ec912c908d211ccbc",
+                  "8912c8c8810d28682ab051197159c7b81f2d77dfe278456ec912c908d211ccbc"
+                ]
+              }
+            ]
+          },
+          "native_hash_photo": {
+            "tied": 0,
+            "zero_query_difference": 0,
+            "photo_pairs": []
+          },
+          "native_shared_text_photo": {
+            "tied": 30,
+            "zero_query_difference": 0,
+            "photo_pairs": [
+              {
+                "ids": [
+                  4624,
+                  14291
+                ],
+                "paths": [
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/cup/n03797390_1301.JPEG",
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/mug/n03797390_1301.JPEG"
+                ],
+                "feature_max_difference": 0.0,
+                "sha256": [
+                  "8912c8c8810d28682ab051197159c7b81f2d77dfe278456ec912c908d211ccbc",
+                  "8912c8c8810d28682ab051197159c7b81f2d77dfe278456ec912c908d211ccbc"
+                ]
+              },
+              {
+                "ids": [
+                  4627,
+                  14294
+                ],
+                "paths": [
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/cup/n03797390_1367.JPEG",
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/mug/n03797390_1367.JPEG"
+                ],
+                "feature_max_difference": 0.0,
+                "sha256": [
+                  "4740aebf616e7cc5a2c3aaed9c54133cb9723bab2134323178a4f325f5f6e69d",
+                  "4740aebf616e7cc5a2c3aaed9c54133cb9723bab2134323178a4f325f5f6e69d"
+                ]
+              },
+              {
+                "ids": [
+                  4667,
+                  14334
+                ],
+                "paths": [
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/cup/n03797390_1960.JPEG",
+                  "/kaggle/working/clip-rank/tuberlin/input/photo/mug/n03797390_1960.JPEG"
+                ],
+                "feature_max_difference": 0.0,
+                "sha256": [
+                  "91069eb63678e68e82b0d8fcb1cb24d08d7667eb981e582815c3b6a8ecdd8545",
+                  "91069eb63678e68e82b0d8fcb1cb24d08d7667eb981e582815c3b6a8ecdd8545"
+                ]
+              }
+            ]
+          }
+        },
+        "limits": "Label-assisted paired diagnostics, not mAP and not eligible two-query inference. Exact-support cohorts are selected; support-level SE is descriptive because classes/photos are reused. Cup/mug image duplicates remain in the official gallery; no deduplication or label changes.",
+        "full_benchmark_retrieval": false,
+        "inference_changed": false,
+        "training": false,
+        "gradients": false
       }
     }
   ],

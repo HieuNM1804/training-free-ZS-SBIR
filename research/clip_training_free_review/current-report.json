@@ -257,11 +257,12 @@
       "text-norm-manifold-v1",
       "patch-information-v1",
       "continuity-diagnostic-v1",
-      "text-compression-audit-v1"
+      "text-compression-audit-v1",
+      "support-contrast-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "text-compression-audit-v1",
-    "next": "Develop the baseline compression direction around task-relevant evidence, not generic dimensional loss: test whether distinctions discarded by text synthesis discriminate correct versus wrong RGB candidates after controlling support and native confidence. NativePosterior already restores within-support variation, so preserving weights alone is not novelty. Respect previous negative local transport, canonical-dual, separate-hypothesis and conditional-visual results. No simple residual blend, sketch vote, gallery averaging or transductive adaptation."
+    "latest_diagnostic": "support-contrast-v1",
+    "next": "Separate source-side semantic misranking from target-side text synthesis distortions before choosing another repair. Audit prior implementations to avoid relabeling old local transport or canonical dual. Continue mechanism research with strict one-query/one-photo inference; no residual blend, joint matching, sketch vote, gallery averaging or transduction."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -945,5 +946,13 @@
         "novelty": "Controlled use of the pretrained classifier distribution; no novelty claim."
       }
     }
+  },
+  "latest_completed_diagnostic": {
+    "name": "support-contrast-v1",
+    "full_benchmark": false,
+    "inference_changed": false,
+    "decision": "Not promoted: only 1 of 12 preregistered conditions passes both overall and NativePosterior-failure-cohort screens.",
+    "evidence_directory": "docs/results/support-contrast-v1",
+    "evidence_sha256": "f9d4fd716d6a1a18c1c820baa08dbfedb1cd334130ce0390f20fefabba6f880c"
   }
 }
