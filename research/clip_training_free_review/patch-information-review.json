@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "question": "Can the original frozen B/32 tokenizer discard semantically useful sketch evidence that an unchanged kernel at additional locations can recover?",
+  "primary_source": {
+    "title": "Open Vocabulary Semantic Segmentation with Patch Aligned Contrastive Learning",
+    "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Mukhoti_Open_Vocabulary_Semantic_Segmentation_With_Patch_Aligned_Contrastive_Learning_CVPR_2023_paper.pdf",
+    "pdf_sha256": "75e4968e9d0f23e1b3969f6e0d44a332b415d5d944700df7ac5ec8d58e69bb22",
+    "read": "Primary indexed methodology pp4-6 and complete PDF pp6-8, including training procedure, stride trick, Tables2-5, and classification analysis.",
+    "method": "PACL trains a nonlinear patch embedder using image-text contrastive loss. The encoders can be frozen, but this is not training-free. The paper separately uses smaller convolution stride at inference without changing kernel weights.",
+    "analysis_and_ablation": "Patch semantic coherence does not by itself give patch-to-text alignment. Dataset/encoder ablations and linear-versus-nonlinear trained embedder comparison make clear that the published gains cannot be attributed to overlap alone. No isolated stride-only SBIR evidence was found in the inspected sections.",
+    "permitted_transfer": "Only the unchanged-kernel overlapping-window operator. No trained embedder, extra model, prompt ensemble or training data is imported."
+  },
+  "secondary_overlap": {
+    "title": "CLIP-ReID",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/download/25225/24997",
+    "read": "Primary indexed p5 methodology; direct PDF access returned403, so no full-paper reading claim.",
+    "finding": "Overlap is implemented by token-embedding stride, alongside supervised prompt/image adaptation. It is prior art for the operator, not evidence that frozen B/32 SBIR benefits."
+  },
+  "local_prior_audit": [
+    "docs/TOKEN_GRID_RESULTS_VI.md: enlarging existing224 sketches degraded retrieval; no new raster detail.",
+    "docs/PATCH_PROJECTION_RESULTS.md and research/patch_projection/reader.py: FlexiViT PI/linear16-pixel kernel transfer failed. This changes kernel support, unlike the present intervention.",
+    "../patch-phase-audit/docs/results/patch-phase-audit/encode.py: circular translations with compensated positions; does not jointly read overlapping tokens.",
+    "achromatic-geometry-v1: tokenizer grayscale rank analysis, not conditional information recovery by overlapping windows."
+  ],
+  "novelty_boundary": "Overlap and rank-nullity are known. Potential contribution is a validated SBIR-specific causal result separating new pixel information from token-grid effects, followed by a useful coherent repair if supported. No novelty or performance claim yet.",
+  "next_action": "Run one preregistered stride16 audit and two same-grid controls on Kaggle; do not tune stride or combine it with other interventions."
+}

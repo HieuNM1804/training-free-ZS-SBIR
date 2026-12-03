@@ -1,0 +1,25 @@
+{
+  "id": "patch-information-v1",
+  "kind": "causal_information_diagnostic_and_fixed_pilot",
+  "hypothesis": "The native B/32 patch projection discards image components before attention. Test whether directly reading additional overlapping windows recovers useful sketch semantics, as distinct from increasing token count or interpolating already available information.",
+  "primary": "Read the original 224x224 image with the unchanged pretrained32x32 convolution at stride16; process the resulting13x13 tokens through all original visual blocks and the original CLS projection. Keep all native7x7 token positions exactly. Interpolate learned positions at physical patch centers with align_corners=True. The original49 stem tokens are bitwise anchored in every dense arm. Use unchanged601-word NativePosterior text-query retrieval and original photo gallery.",
+  "conditions": ["native", "overlap", "interpolated_tokens", "overlap_row_only"],
+  "controls": {
+    "interpolated_tokens": "Bilinearly interpolate the native7x7 stem features to13x13 at the same physical centers. Same token count, positional embeddings and subsequent computation as primary; no additional pixel information.",
+    "overlap_row_only": "For raw-RGB contrast d from white, let A be the pretrained conv kernel composed with CLIP normalization. Replace each native patch by its orthogonal row-space projection d_R onto A. A d_R=A d, so the native49 tokens cannot distinguish these inputs. Read additional windows from d_R. No clipping: this is an artificial causal control, not a deployable image preprocessing rule. Preserve original49 stem tokens exactly as in primary."
+  },
+  "observations": ["rank and conditioning of fixed patch projection", "discarded raw-RGB contrast energy", "additional-token contrast attributable to discarded components", "interpolated versus measured token discrepancy", "off-range control pixels", "native and changed exact-public-name recognition in sketch and photo domains", "per-query official AP and paired differences"],
+  "scope": "Existing1024 original sketches per split and unchanged complete official galleries. The established deterministic1024 photo sample is encoded for domain diagnostics only, never used for adaptation. All embeddings and601-word predictions are fixed before labels enter evaluation.",
+  "checks": ["native output replays archived1024 sketch features exactly", "row-space projection preserves native convolution and native global feature", "independent float64 null-convolution identity", "original49 token and position equality across dense arms", "model parameter hash before/after", "singleton/order invariance", "official evaluator AST unchanged except vector return", "source and input SHA-256"],
+  "decision": "Promote only if primary improves native mAP by more than one point on every fixed sample, beats both information controls on each split, and corrects more covered-name errors than it introduces on every split. Otherwise reject this fixed repair; no stride, position interpolation or mixture-weight sweep. The result cannot establish useful null-space information merely from nonzero null energy.",
+  "prior_overlap": "PACL already changes convolution stride at inference, but its successful segmentation alignment is trained. CLIP-ReID also uses overlap in a trained system. Prior local token-grid enlarged the image; patch-projection resized weights to16x16; patch-phase audited circular translations; none tests unchanged-pixel/native32-kernel overlap with same-grid interpolation and exact native-information controls. This is low-novelty operator transfer with a proposed SBIR causal audit, not a first overlapping-patch method.",
+  "limitations": "The dense grid changes the pretrained sequence distribution. Row-space-only pixels can be off the natural-image manifold; their effect alone cannot prove a general semantic defect. Primary success would require independent further evidence and full benchmark evaluation. Repeated unseen analysis is exploratory, not untouched-test generalization.",
+  "training": false,
+  "gradients": false,
+  "extra_models": false,
+  "image_resize_or_crop_variants": false,
+  "augmentation_averaging": false,
+  "ensemble": false,
+  "inductive": true,
+  "full_benchmark": false
+}
