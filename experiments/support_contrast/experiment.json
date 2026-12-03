@@ -1,0 +1,27 @@
+{
+  "id": "support-contrast-v1",
+  "kind": "label_assisted_diagnostic_only",
+  "question": "Do distinctions discarded inside an identical top8 word set retain cross-domain category information, or merely visual variation?",
+  "scope": "Enumerate every different-class sketch pair sharing exactly the same sorted8-word support in the all-query compression audit, separately for user-selected baseline support and native support. Expected2516/1386/97 baseline pairs and2059/2156/139 native pairs. This is a selected cohort, not a full retrieval benchmark.",
+  "photo_controls": [
+    "One original photo per class chosen by SHA-256 path order, independently of scores.",
+    "One original photo per class with largest cosine to the shared unweighted text-only vector. This common query is the same for both sketches, so photograph selection does not use their differing visual evidence or posterior weights."
+  ],
+  "instance_control": "For Sketchy, exclude photos whose source filename matches either sketch in the pair. TU has no corresponding source-instance identifier in the supplied benchmark, so make no source-instance exclusion claim there. No image or feature averaging.",
+  "measurements": [
+    "For native visual, inherited baseline query and NativePosterior query, calculate both individual photo preferences and the2x2 correct-minus-swapped assignment margin. A positive joint assignment does not imply both standalone queries retrieve correctly.",
+    "For each support, orthogonally split the native sketch difference into span of the7 independent source-text differences and its complement. Their raw RGB assignment margins sum exactly to the original visual margin. The complement is invisible to within-support source logit differences, not necessarily to the inherited transport or to all601 logits.",
+    "Compare residual, visible and whole visual signs to the NativePosterior assignment and its failed cohort. Do not add any residual score to a method."
+  ],
+  "grouping": "Report pair-micro and support-macro outcomes. Since pairs reuse sketches/photos, do not treat pair count as independent sample size. The preregistered screen uses per-support mean residual success minus0.5, averaged across support groups, with descriptive SE over groups. Both photo controls must be positive beyond1.96 group SE on each split, both overall and among failed NativePosterior assignments with at least10 support groups, to motivate a later preservation method. No independent-test significance claim; groups also share classes/photos.",
+  "labels": "True labels determine the diagnostic cohort and photo-class membership only. No fitted class map, new inference code using another sketch, transduction, gallery mean or sketch vote is produced.",
+  "checks": ["Archived full-query feature/support hashes", "Original shard coverage and path order", "Pair counts match independently archived class-count combinatorics", "Native response residual orthogonal to support differences", "Projection idempotence and basis-order invariance", "Margin components sum to native visual assignment", "Explicit2x2 score sum equals difference-dot-difference", "Source instances excluded when identifiable", "Text-only shared-support margin is numerically zero", "No gradients or model training"],
+  "limits": "Exact support collisions are a restricted subset and may have genuine visual ambiguity. Joint assignment is an analysis tool that uses two queries; it is not an inductive retrieval method. Natural score variability and residual energy alone do not prove task-relevant recoverable information.",
+  "prior_overlap": "Joint matching is prior art. Earlier intrinsic-patch-relations selected one query's hard positive/negative, while local text transport changed a retrieval mapping. This diagnostic holds discrete text support identical across two natural sketches and identifies whether relative RGB evidence survives outside its source-logit span. No new matching method or residual-fusion novelty is claimed.",
+  "training": false,
+  "gradients": false,
+  "inference_changed": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark_retrieval": false
+}
