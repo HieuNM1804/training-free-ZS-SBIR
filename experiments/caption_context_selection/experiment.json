@@ -1,0 +1,20 @@
+{
+  "id": "caption-context-selection-v1",
+  "parent_group": "caption-counterfactual-v1",
+  "hypothesis": "Selecting a caption by complete-sentence cosine can reward its remaining context more than its named concept. The magnitude follow-up removed one confound but retained this selector. Test whether selecting the single context by noun-deletion evidence instead improves concept decisions.",
+  "conditions": ["native", "original_selected_delta", "erased_selected_delta", "delta_selected_delta"],
+  "bank": "Exactly the reconstructed67518 public caption-concept rows including601 canonical fallbacks from caption-counterfactual-magnitude-v1. No new words, captions, model or prompt.",
+  "selectors": "For each concept, choose one row by highest query cosine to original caption, by highest cosine to erased caption as a context-only control, or by highest raw cosine difference original minus erased. Score the chosen row by raw cosine difference in all three conditions.",
+  "downstream": "Identical native100/top8 text bridge; no magnitude normalization, score fusion, average over contexts or parameter search.",
+  "checks": ["Exact original-selected context replay", "Exact original-selected retrieval replay", "Bank and checkpoint provenance", "The selected difference is at least the canonical difference for every concept under delta selection", "Batch and order-independent query calculation"],
+  "diagnostics": "Report selector agreement, caption count per concept and exact-name recognition after scores are fixed. Many available contexts can produce an extreme-value bias; do not reinterpret a failure as license for frequency/temperature tuning.",
+  "scope": "Existing1024 diagnostic sketches per split and unchanged complete official galleries.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "Promote only if independently useful noun-conditioned selection consistently beats the current native reference. Otherwise reject selected public caption deletion as the main method family under this corpus and vocabulary."
+}
