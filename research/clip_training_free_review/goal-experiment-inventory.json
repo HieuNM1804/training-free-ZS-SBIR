@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 51,
+  "completed_groups": 52,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 48,
+  "diagnostic_groups": 49,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -60557,6 +60557,585 @@
         "augmentation": false,
         "ensemble": false,
         "seconds": 17.32225513458252
+      }
+    },
+    {
+      "id": "text-norm-utility-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Control BPE length and parent fan-out in public text norm; compare reciprocal norm to archived concept-deletion AP utility beyond posterior and matched permutation.",
+      "finding": "Public text norm retains hierarchy information after BPE controls: parent norm exceeds child on96.36%/98.55% of275 equal-length source/target edges; balancing59 parents gives95.54%/98.16%, versus48.61%/47.68% for the fixed length-preserving permutation. This does not establish retrieval utility: reciprocal source norm has posterior-and-length partial correlations0.0441/0.0580/0.00148, while within-query posterior partial correlations are0.00475/0.0757/-0.0235. The weak necessary sign/control condition passes, but utility is tiny on TU and reverses under the within-query control. No norm-based retrieval method is promoted or exponent tuned.",
+      "evidence_directory": "docs/results/text-norm-utility-v1",
+      "evidence_sha256": "762bd5ad61859c00ed1dc080f07a385d7fa5e277f102d4be66931683e2de33c6",
+      "results": {
+        "id": "text-norm-utility-v1",
+        "full_benchmark": false,
+        "inference_changed": false,
+        "training": false,
+        "gradients": false,
+        "public_edges": {
+          "source": {
+            "actual": {
+              "all": {
+                "edges": 557,
+                "parents": 76,
+                "parent_minus_child": 0.7615284695251695,
+                "parent_larger_fraction": 0.9245960502692998,
+                "parent_balanced_difference": 0.5851066033378153,
+                "parent_balanced_larger_fraction": 0.8852108689203361
+              },
+              "equal_length": {
+                "edges": 275,
+                "parents": 59,
+                "parent_minus_child": 0.8075836930267939,
+                "parent_larger_fraction": 0.9636363636363636,
+                "parent_balanced_difference": 0.7087412705106049,
+                "parent_balanced_larger_fraction": 0.9554223802023879
+              },
+              "parent_shorter": {
+                "edges": 121,
+                "parents": 52,
+                "parent_minus_child": 0.8981602089577203,
+                "parent_larger_fraction": 0.9586776859504132,
+                "parent_balanced_difference": 0.8898141318684076,
+                "parent_balanced_larger_fraction": 0.9512820512820512
+              },
+              "parent_longer": {
+                "edges": 161,
+                "parents": 26,
+                "parent_minus_child": 0.5801767494364409,
+                "parent_larger_fraction": 0.8322981366459627,
+                "parent_balanced_difference": 0.3666019764143945,
+                "parent_balanced_larger_fraction": 0.7618839493839494
+              }
+            },
+            "length_permutation": {
+              "all": {
+                "edges": 557,
+                "parents": 76,
+                "parent_minus_child": 0.01998426233316356,
+                "parent_larger_fraction": 0.5170556552962298,
+                "parent_balanced_difference": 0.03462028129655472,
+                "parent_balanced_larger_fraction": 0.538296248772912
+              },
+              "equal_length": {
+                "edges": 275,
+                "parents": 59,
+                "parent_minus_child": -0.014067926012383531,
+                "parent_larger_fraction": 0.509090909090909,
+                "parent_balanced_difference": -0.1008540050150758,
+                "parent_balanced_larger_fraction": 0.4861129258876235
+              },
+              "parent_shorter": {
+                "edges": 121,
+                "parents": 52,
+                "parent_minus_child": 0.40676723741794274,
+                "parent_larger_fraction": 0.7851239669421488,
+                "parent_balanced_difference": 0.34267787610608524,
+                "parent_balanced_larger_fraction": 0.7485347985347985
+              },
+              "parent_longer": {
+                "edges": 161,
+                "parents": 26,
+                "parent_minus_child": -0.21253988791672979,
+                "parent_larger_fraction": 0.32919254658385094,
+                "parent_balanced_difference": -0.23101070305129565,
+                "parent_balanced_larger_fraction": 0.320492007992008
+              }
+            }
+          },
+          "target": {
+            "actual": {
+              "all": {
+                "edges": 557,
+                "parents": 76,
+                "parent_minus_child": 1.1241195050216912,
+                "parent_larger_fraction": 0.9497307001795332,
+                "parent_balanced_difference": 0.8658296616245129,
+                "parent_balanced_larger_fraction": 0.9238897210279808
+              },
+              "equal_length": {
+                "edges": 275,
+                "parents": 59,
+                "parent_minus_child": 1.1893828894215512,
+                "parent_larger_fraction": 0.9854545454545455,
+                "parent_balanced_difference": 1.073922959217125,
+                "parent_balanced_larger_fraction": 0.981638418079096
+              },
+              "parent_shorter": {
+                "edges": 121,
+                "parents": 52,
+                "parent_minus_child": 1.1618675623238224,
+                "parent_larger_fraction": 0.9669421487603306,
+                "parent_balanced_difference": 1.1546977709799093,
+                "parent_balanced_larger_fraction": 0.9608974358974358
+              },
+              "parent_longer": {
+                "edges": 161,
+                "parents": 26,
+                "parent_minus_child": 0.9842751221426885,
+                "parent_larger_fraction": 0.8757763975155279,
+                "parent_balanced_difference": 0.7381087158202095,
+                "parent_balanced_larger_fraction": 0.8170745920745921
+              }
+            },
+            "length_permutation": {
+              "all": {
+                "edges": 557,
+                "parents": 76,
+                "parent_minus_child": 0.07807053065772962,
+                "parent_larger_fraction": 0.5457809694793537,
+                "parent_balanced_difference": 0.08649605169809134,
+                "parent_balanced_larger_fraction": 0.5355297930438642
+              },
+              "equal_length": {
+                "edges": 275,
+                "parents": 59,
+                "parent_minus_child": 0.032602032878724596,
+                "parent_larger_fraction": 0.5381818181818182,
+                "parent_balanced_difference": -0.07954565793586517,
+                "parent_balanced_larger_fraction": 0.4767541148122232
+              },
+              "parent_shorter": {
+                "edges": 121,
+                "parents": 52,
+                "parent_minus_child": 0.5247775675242602,
+                "parent_larger_fraction": 0.7355371900826446,
+                "parent_balanced_difference": 0.4279576994473399,
+                "parent_balanced_larger_fraction": 0.6807234432234431
+              },
+              "parent_longer": {
+                "edges": 161,
+                "parents": 26,
+                "parent_minus_child": -0.17998980829645553,
+                "parent_larger_fraction": 0.4161490683229814,
+                "parent_balanced_difference": -0.1909952774514803,
+                "parent_balanced_larger_fraction": 0.3744172494172494
+              }
+            }
+          }
+        },
+        "results": {
+          "sketchy_1": {
+            "associations": {
+              "source": {
+                "actual": {
+                  "utility": 0.01925332153379123,
+                  "within_length": 0.05478108179228347,
+                  "partial_posterior_and_length": 0.04412333843170768,
+                  "within_query": 0.012319498636023192,
+                  "partial_posterior_within_query": 0.004749757470416891,
+                  "by_native_rank": [
+                    -0.0003384775217094427,
+                    0.07338479408712109,
+                    0.033640323046125874,
+                    0.038367540715008176,
+                    -0.030199905609260336,
+                    0.049315010440813635,
+                    -0.014206805330487507,
+                    0.015937794575048854
+                  ]
+                },
+                "shuffled": {
+                  "utility": 0.005121588548267169,
+                  "within_length": 0.05259250319183364,
+                  "partial_posterior_and_length": 0.03629418755546263,
+                  "within_query": 0.021850037315569143,
+                  "partial_posterior_within_query": 0.010892548944850132,
+                  "by_native_rank": [
+                    0.005831638535781206,
+                    0.021734009398785278,
+                    -0.005928121094291894,
+                    -0.030435879673229478,
+                    -0.044541259363765365,
+                    -0.037524205323948366,
+                    -0.0457869816235947,
+                    -0.03101281013898443
+                  ]
+                }
+              },
+              "target": {
+                "actual": {
+                  "utility": -0.03274182349495273,
+                  "within_length": 0.002609559181625328,
+                  "partial_posterior_and_length": 0.00811795286606159,
+                  "within_query": -0.046973062620699224,
+                  "partial_posterior_within_query": -0.036161957832640604,
+                  "by_native_rank": [
+                    -0.09634026795387451,
+                    0.014462118563940817,
+                    -0.013317181127649956,
+                    -0.008414091546342418,
+                    -0.028609559736100222,
+                    0.010956652936879578,
+                    -0.05715913725550279,
+                    0.01746186767193296
+                  ]
+                },
+                "shuffled": {
+                  "utility": -0.03238120108721811,
+                  "within_length": 0.007488306666742094,
+                  "partial_posterior_and_length": 0.0012137628605346305,
+                  "within_query": -0.021878877764394143,
+                  "partial_posterior_within_query": -0.023201810050658682,
+                  "by_native_rank": [
+                    -0.07445463135480436,
+                    -0.04186514484249462,
+                    -0.006098920561933735,
+                    -0.035223874142983565,
+                    -0.027059776023944018,
+                    -0.03212585068108189,
+                    -0.035540433684453594,
+                    -0.02603138950285685
+                  ]
+                }
+              }
+            },
+            "rivals": {
+              "source": {
+                "all_present": {
+                  "count": 587,
+                  "true_minus_wrong_mean": -0.04963283904190818,
+                  "true_lower_norm_fraction": 0.5826235093696763
+                },
+                "true_rank1": {
+                  "count": 400,
+                  "true_minus_wrong_mean": -0.0635731626932167,
+                  "true_lower_norm_fraction": 0.61
+                },
+                "true_ranks2_8": {
+                  "count": 187,
+                  "true_minus_wrong_mean": -0.019813964921462177,
+                  "true_lower_norm_fraction": 0.5240641711229946
+                },
+                "equal_length_present": {
+                  "count": 398,
+                  "true_minus_wrong_mean": -0.13898744322714057,
+                  "true_lower_norm_fraction": 0.6306532663316583
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 117,
+                  "true_minus_wrong_mean": -0.198814869913581,
+                  "true_lower_norm_fraction": 0.6581196581196581
+                }
+              },
+              "target": {
+                "all_present": {
+                  "count": 587,
+                  "true_minus_wrong_mean": 0.13549221511020368,
+                  "true_lower_norm_fraction": 0.44122657580919933
+                },
+                "true_rank1": {
+                  "count": 400,
+                  "true_minus_wrong_mean": 0.13647932902820503,
+                  "true_lower_norm_fraction": 0.4525
+                },
+                "true_ranks2_8": {
+                  "count": 187,
+                  "true_minus_wrong_mean": 0.1333807414888105,
+                  "true_lower_norm_fraction": 0.41711229946524064
+                },
+                "equal_length_present": {
+                  "count": 398,
+                  "true_minus_wrong_mean": 0.07390605106004107,
+                  "true_lower_norm_fraction": 0.4472361809045226
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 117,
+                  "true_minus_wrong_mean": -0.049706267041212955,
+                  "true_lower_norm_fraction": 0.5555555555555556
+                }
+              }
+            },
+            "posterior_utility": 0.32625849095364456,
+            "queries": 1024
+          },
+          "sketchy_2": {
+            "associations": {
+              "source": {
+                "actual": {
+                  "utility": 0.06836150482240715,
+                  "within_length": 0.0664593262252789,
+                  "partial_posterior_and_length": 0.05798681997678589,
+                  "within_query": 0.08364684773557594,
+                  "partial_posterior_within_query": 0.07566185844159855,
+                  "by_native_rank": [
+                    0.16906131615652326,
+                    0.08139446142360413,
+                    0.050849390827820425,
+                    0.04484736893077166,
+                    0.03038070510639302,
+                    0.025941312189145898,
+                    -0.02063945124207763,
+                    0.06297779230291092
+                  ]
+                },
+                "shuffled": {
+                  "utility": 0.05654420839849492,
+                  "within_length": 0.04843393591147432,
+                  "partial_posterior_and_length": 0.044515941939589174,
+                  "within_query": 0.06003682839491293,
+                  "partial_posterior_within_query": 0.05546407075252655,
+                  "by_native_rank": [
+                    0.17116013038021038,
+                    0.02562015534634729,
+                    -0.012765534844061186,
+                    0.0197011177815322,
+                    0.03780417262080159,
+                    -0.01966832553909368,
+                    0.0022111171071378206,
+                    0.003984612156852485
+                  ]
+                }
+              },
+              "target": {
+                "actual": {
+                  "utility": 0.03197040069899052,
+                  "within_length": 0.027444652462938923,
+                  "partial_posterior_and_length": 0.02237045868304119,
+                  "within_query": 0.04648757800051728,
+                  "partial_posterior_within_query": 0.042539504080600796,
+                  "by_native_rank": [
+                    0.07921801394603843,
+                    0.05171514976530206,
+                    0.006201640683227521,
+                    0.012479069903060067,
+                    0.022578244738304973,
+                    -0.009674951395066654,
+                    -0.018761325934301576,
+                    0.0493039389081946
+                  ]
+                },
+                "shuffled": {
+                  "utility": 0.048106243891030805,
+                  "within_length": 0.04150246754174753,
+                  "partial_posterior_and_length": 0.03589773007177489,
+                  "within_query": 0.05258099490324217,
+                  "partial_posterior_within_query": 0.04661226806744306,
+                  "by_native_rank": [
+                    0.14625613508833113,
+                    0.019386187370286863,
+                    -0.022903479898703172,
+                    0.013195435611865649,
+                    0.03201564127248093,
+                    -0.001515907742538215,
+                    0.016439064614484137,
+                    0.015362363568704088
+                  ]
+                }
+              }
+            },
+            "rivals": {
+              "source": {
+                "all_present": {
+                  "count": 516,
+                  "true_minus_wrong_mean": -0.015462693695938742,
+                  "true_lower_norm_fraction": 0.48643410852713176
+                },
+                "true_rank1": {
+                  "count": 289,
+                  "true_minus_wrong_mean": -0.024693159849999834,
+                  "true_lower_norm_fraction": 0.4913494809688581
+                },
+                "true_ranks2_8": {
+                  "count": 227,
+                  "true_minus_wrong_mean": -0.0037111310592706473,
+                  "true_lower_norm_fraction": 0.4801762114537445
+                },
+                "equal_length_present": {
+                  "count": 196,
+                  "true_minus_wrong_mean": -0.17795037360263027,
+                  "true_lower_norm_fraction": 0.5969387755102041
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 94,
+                  "true_minus_wrong_mean": -0.25702465592223306,
+                  "true_lower_norm_fraction": 0.648936170212766
+                }
+              },
+              "target": {
+                "all_present": {
+                  "count": 516,
+                  "true_minus_wrong_mean": 0.052446189263099005,
+                  "true_lower_norm_fraction": 0.4166666666666667
+                },
+                "true_rank1": {
+                  "count": 289,
+                  "true_minus_wrong_mean": 0.0025533691570617163,
+                  "true_lower_norm_fraction": 0.45674740484429066
+                },
+                "true_ranks2_8": {
+                  "count": 227,
+                  "true_minus_wrong_mean": 0.11596612323069715,
+                  "true_lower_norm_fraction": 0.3656387665198238
+                },
+                "equal_length_present": {
+                  "count": 196,
+                  "true_minus_wrong_mean": -0.12039768089838045,
+                  "true_lower_norm_fraction": 0.4336734693877551
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 94,
+                  "true_minus_wrong_mean": -0.16757525439190263,
+                  "true_lower_norm_fraction": 0.4787234042553192
+                }
+              }
+            },
+            "posterior_utility": 0.20117256381678975,
+            "queries": 1024
+          },
+          "tuberlin": {
+            "associations": {
+              "source": {
+                "actual": {
+                  "utility": -0.0411728134053714,
+                  "within_length": -0.006201978442669813,
+                  "partial_posterior_and_length": 0.001476537324419096,
+                  "within_query": -0.0433661298061599,
+                  "partial_posterior_within_query": -0.023474794799176392,
+                  "by_native_rank": [
+                    -0.07945005133575336,
+                    -0.04229208527680694,
+                    0.03825814507753103,
+                    -0.021500712920167492,
+                    -0.0598089956174837,
+                    0.008388941045456205,
+                    -0.008102583228328563,
+                    -0.006954996736869201
+                  ]
+                },
+                "shuffled": {
+                  "utility": -0.04468237687960439,
+                  "within_length": -0.011877857905283075,
+                  "partial_posterior_and_length": -0.030758384398170576,
+                  "within_query": -0.059596029720695484,
+                  "partial_posterior_within_query": -0.0696957254752205,
+                  "by_native_rank": [
+                    -0.08982339834308525,
+                    -0.08048850134600881,
+                    -0.08385639547376258,
+                    -0.024399667743061213,
+                    -0.042362106114267106,
+                    -0.018141086640777026,
+                    -0.0008313733947953556,
+                    0.01179286207427471
+                  ]
+                }
+              },
+              "target": {
+                "actual": {
+                  "utility": -0.06604688991181248,
+                  "within_length": -0.0319830787612176,
+                  "partial_posterior_and_length": -0.0122677189587371,
+                  "within_query": -0.06332173753173742,
+                  "partial_posterior_within_query": -0.029229284137484896,
+                  "by_native_rank": [
+                    -0.11509170530845819,
+                    -0.06806882041054543,
+                    0.02302501548639842,
+                    -0.018300231343985885,
+                    -0.08068293970031196,
+                    0.005454225784156526,
+                    -0.009676932277659651,
+                    -0.029791619869178873
+                  ]
+                },
+                "shuffled": {
+                  "utility": -0.04331212779863494,
+                  "within_length": -0.013384033448226317,
+                  "partial_posterior_and_length": -0.02678812250622573,
+                  "within_query": -0.0591300268564556,
+                  "partial_posterior_within_query": -0.0644456812931115,
+                  "by_native_rank": [
+                    -0.07544293796544384,
+                    -0.07169400899914007,
+                    -0.07897212868911559,
+                    -0.022404076544057072,
+                    -0.04965626422482915,
+                    -0.011252260516900947,
+                    -0.00624644078029356,
+                    0.014926632787725101
+                  ]
+                }
+              }
+            },
+            "rivals": {
+              "source": {
+                "all_present": {
+                  "count": 444,
+                  "true_minus_wrong_mean": -0.08977878857266117,
+                  "true_lower_norm_fraction": 0.5
+                },
+                "true_rank1": {
+                  "count": 340,
+                  "true_minus_wrong_mean": -0.09494400404211101,
+                  "true_lower_norm_fraction": 0.4970588235294118
+                },
+                "true_ranks2_8": {
+                  "count": 104,
+                  "true_minus_wrong_mean": -0.07289250723022898,
+                  "true_lower_norm_fraction": 0.5096153846153846
+                },
+                "equal_length_present": {
+                  "count": 241,
+                  "true_minus_wrong_mean": -0.10075813933249177,
+                  "true_lower_norm_fraction": 0.5601659751037344
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 65,
+                  "true_minus_wrong_mean": -0.12445216846764642,
+                  "true_lower_norm_fraction": 0.5846153846153846
+                }
+              },
+              "target": {
+                "all_present": {
+                  "count": 444,
+                  "true_minus_wrong_mean": -0.02249069828672681,
+                  "true_lower_norm_fraction": 0.44144144144144143
+                },
+                "true_rank1": {
+                  "count": 340,
+                  "true_minus_wrong_mean": -0.003935424107050867,
+                  "true_lower_norm_fraction": 0.4176470588235294
+                },
+                "true_ranks2_8": {
+                  "count": 104,
+                  "true_minus_wrong_mean": -0.08315217156643663,
+                  "true_lower_norm_fraction": 0.5192307692307693
+                },
+                "equal_length_present": {
+                  "count": 241,
+                  "true_minus_wrong_mean": -0.05461494664471107,
+                  "true_lower_norm_fraction": 0.48132780082987553
+                },
+                "equal_length_true_ranks2_8": {
+                  "count": 65,
+                  "true_minus_wrong_mean": -0.13188838577148104,
+                  "true_lower_norm_fraction": 0.5846153846153846
+                }
+              }
+            },
+            "posterior_utility": 0.3597412818676498,
+            "queries": 1024
+          }
+        },
+        "dependencies": {
+          "semantic-norm-v1/text-evidence.pt": "1377dda03b11f8bc5e9097f06924d46fe5e2508e50825fc569e0ae3836a22363",
+          "semantic-norm-v1/sketchy_1-evidence.pt": "93f06c00a7a5047320539e911ac7f7555676e69e11047517ad7caeac95f7c0ef",
+          "semantic-norm-v1/sketchy_2-evidence.pt": "8f94ef6cf65b78d9a5948ef9c59818a57f85fdf059fcded36468d9c60a488adc",
+          "semantic-norm-v1/tuberlin-evidence.pt": "1dae0a25aad744c50c7a972b76d1b2d8955a37cd2eb10e2398f33d9d836c6a41",
+          "concept-roles-v1/sketchy_1-evidence.pt": "a8a883a22885032652e58649fc51904ac0b1a47879e7340c7844b58c316fc658",
+          "concept-roles-v1/sketchy_2-evidence.pt": "71dcc96e8c3e14d1807c010ef81f6342c03c26f201d8d97883d99369c091d73b",
+          "concept-roles-v1/tuberlin-evidence.pt": "92209417245abe7c92397547a56c685e740844184a947dbf136db62a02844ea4"
+        },
+        "source_sha256": {
+          "text-utility-dependencies.json": "5d34b67a89097c56be29edfd9f19a5a22b0e2d1148f76da9cc43f0fed87f58e7",
+          "experiment.json": "97c3963138e01e82b550156184b158df885f3c17c321dc2fda2a0b075fcaa420",
+          "pipeline.py": "b1223897909fa3437256be1dfa8be8ffb3e681646478019311a89f0a95237131",
+          "provenance.json": "867f5a3a8c9a5511463ce04bcb0d0da9e9062cb994bab4ea2f12e7ee18812876",
+          "structure.json": "2d424bdc569b6b217dc1d684ed115f654457271cc13113613b77633ca6ab0a4a",
+          "run.py": "18e15ec2fbd80333d649b6d81dec7f49ed52409ef186766ca03cfd5f25d865eb"
+        },
+        "seconds": 0.4967041015625
       }
     }
   ],
