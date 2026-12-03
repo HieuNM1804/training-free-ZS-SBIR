@@ -1,0 +1,19 @@
+{
+  "id": "cls-redistribution-full-v1",
+  "parent_group": "cls-redistribution-v1",
+  "method": "Published final visual-block CLS redistribution: remove self probability and renormalize original patch probabilities per head. Preserve residual, MLP, normalization, projections and the601/native100/top8 text bridge.",
+  "source": "https://arxiv.org/html/2604.05971v1 section5.2",
+  "selection_disclosure": "Chosen after small positive deltas on all three previously examined diagnostic subsets. No coefficient, head, layer or dataset-specific choice is introduced. These benchmarks are not untouched tests.",
+  "scope": "Every official query and gallery image in Sketchy Ext1, Sketchy Ext2 and TU-Berlin with the original KD-SBIR evaluator.",
+  "reference": "Full selected k8 baseline and Native posterior must replay. The current best full text-route method remains an archived reference, not a component of this method.",
+  "checks": ["Original model parameter hash", "Full path coverage and order", "New native image features agree with recovered original cache within floating-point tolerance", "Independent masked-attention replay", "Native and k8 full metric replay", "Singleton/batch and permutation checks on full query construction"],
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "labels_in_inference": false,
+  "gallery_population_statistics": false,
+  "full_benchmark": true,
+  "novelty": "Redistribution is prior art. A positive full result alone would not establish the requested novel mechanism or approximately10point gain. The paired self-removal/gain diagnostic is a transfer analysis."
+}
