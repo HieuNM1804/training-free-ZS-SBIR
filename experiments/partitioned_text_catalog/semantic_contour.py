@@ -56,7 +56,9 @@ class Layout:
         return torch.stack((same, chord, mirrored), dim=-1).clamp(-1, 1)
 
     def descriptor(self, mass, relation):
-        joint = mass[:, self.left] * mass[:, self.right]
+        return self.pair_descriptor(mass[:, self.left] * mass[:, self.right], relation)
+
+    def pair_descriptor(self, joint, relation):
         stats = torch.cat((joint[..., None], joint[..., None] * relation), dim=-1)
         hist = stats.new_zeros((len(stats), self.distances, 4))
         hist.index_add_(1, self.bins, stats)
