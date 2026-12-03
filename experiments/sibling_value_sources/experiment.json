@@ -1,0 +1,32 @@
+{
+  "id": "sibling-value-sources-v1",
+  "kind": "privileged causal diagnostic",
+  "cohort": "Same36/43 source-photo sibling pairs and unchanged original source-photo-excluded galleries.",
+  "site": "Penultimate block10 produces incoming final-block11 patch states.",
+  "factors": {
+    "1": "Residual patch state entering block10",
+    "2": "Native block10 attention output including output bias",
+    "4": "Native block10 MLP output including output bias"
+  },
+  "construction": "Recombine all8 native donor component choices. Recompute final value LayerNorm and projection only for hybrid patch states. Keep original bad final CLS query, keys, self value, residual and original final MLP/LN. No component is scaled, trained or selected by labels during inference.",
+  "evaluation": "All8 AP and original rival cosine-margin outcomes; exact3-factor Shapley over all subsets and descriptive class t95 intervals.",
+  "controls": [
+    "Reconstruct native incoming block11 states from all-bad and all-good components",
+    "Replay native and full good-value endpoints from sibling-key-value-v1",
+    "Independent recomputation using original penultimate block and final MultiheadAttention with native keys",
+    "Independent6-order Shapley enumeration and official per-query metric replay",
+    "Frozen parameter hash and disabled gradients"
+  ],
+  "prior_overlap": "Earlier whole-MLP deletion and query/key/value routing studies did not decompose natural sibling patch value rescue into penultimate residual, attention and MLP sources.",
+  "limits": [
+    "Selected small cohorts and privileged natural donors",
+    "Hybrid component sums can be outside the native state distribution",
+    "Large donor effects do not establish harmful native components",
+    "A dominant incoming residual would locate information upstream but not identify the layer of origin",
+    "No training-free method or full-benchmark improvement is implied"
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false,
+  "full_benchmark": false
+}
