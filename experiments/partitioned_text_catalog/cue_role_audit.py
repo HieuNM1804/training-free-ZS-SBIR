@@ -25,6 +25,13 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def cue_residual(banks):
+    shape_change = banks['shape'] - banks['texture']
+    shape_change -= shape_change.mean(0)
+    neutral = banks['neutral']
+    return shape_change - (shape_change * neutral).sum(-1, keepdim=True) * neutral
+
+
 def readout(words, config):
     sys.path.insert(0, str(CATALOG))
     from caption_encoder import CaptionEncoder, digest
@@ -39,12 +46,9 @@ def readout(words, config):
     raw = torch.load(raw_path, map_location='cuda', weights_only=True)
     banks = {name: normalize(encoder.encode([template.format(word) for word in words]).cuda().double(), dim=-1)
              for name, template in TEMPLATES.items()}
-    shape_change = banks['shape'] - banks['texture']
-    shape_change -= shape_change.mean(0)
-    neutral = banks['neutral']
-    residual = shape_change - (shape_change * neutral).sum(-1, keepdim=True) * neutral
+    residual = cue_residual(banks)
     assert (residual.norm(dim=-1) > 0).all()
-    orthogonality_error = float((residual * neutral).sum(-1).abs().max())
+    orthogonality_error = float((residual * banks['neutral']).sum(-1).abs().max())
     assert encoder.truncated == 0 and orthogonality_error < 1e-12
     assert digest(model) == config['clip_parameter_sha256']
     assert all(p.grad is None and not p.requires_grad for p in model.parameters())
