@@ -22,7 +22,9 @@ def partition(patches,k=7):
 class CoalitionReader:
  def __init__(self,model):
   self.model=model;self.v=model.visual
-  self.handle=self.v.transformer.register_forward_hook(self.capture)
+  # The checked baseline encoder iterates resblocks directly rather than invoking
+  # Transformer.forward. The final block is the same specified residual tap.
+  self.handle=self.v.transformer.resblocks[-1].register_forward_hook(self.capture)
   self.permutation=torch.randperm(49,generator=torch.Generator().manual_seed(137)).to(self.v.proj.device)
   mean=self.v.proj.new_tensor([.48145466,.4578275,.40821073])[None,:,None,None]
   std=self.v.proj.new_tensor([.26862954,.26130258,.27577711])[None,:,None,None]
