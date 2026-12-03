@@ -1,0 +1,14 @@
+{
+  "id": "text-norm-manifold-v1",
+  "kind": "public_text_only_geometry_audit",
+  "question": "Is native text embedding magnitude independent of the normalized text direction, or recoverable through the final affine LayerNorm and square projection?",
+  "derivation": "With row hidden state h=gamma*u+beta, sum(u)=0, and z=hP, let a solve P*a=1/gamma and c=sum(beta/gamma). Then z*a=c. For direction t=z/||z||, ||z||=c/(t*a) whenever the denominator is nonzero. The mean-zero constraint holds even with LayerNorm epsilon. The identity is exact for exact arithmetic and full-rank square P; finite precision and near-zero gamma or c can make recovery unstable.",
+  "protocol": "Original frozen CLIP ViT-B/32 and exactly601 public source/target prompts. No images, target identities, benchmarks, gradients, optimization, calibration fits, new prompts or changed inference. Check projector rank/condition, min absolute gamma, linear solve residual, constant c and denominator signs before claiming recovery.",
+  "controls": "Capture the actual final LayerNorm input at EOS and independently reconstruct LayerNorm in float64 with native gamma,beta,epsilon. Verify the affine hyperplane and radial recovery on this float64 construction. Separately report recovery error for actual float32 CLIP output and the archived float32 unit text bank; never conflate the exact algebra with finite-precision reconstruction.",
+  "outcomes": "Projector singular values/condition; raw versus recovered norm relative errors; exact-bank replay; norm-direction affine relation; positive global-rescaling and hyperplane residuals. No retrieval result or semantic gain is predicted by the identity.",
+  "decision": "If stable, document that text norm adds no algebraically independent degree of freedom under this architecture, while allowing that a new score using it can still change the geometry. If unstable or degenerate, report the limitation instead of claiming exact recovery from cached direction.",
+  "training": false,
+  "gradients": false,
+  "images": false,
+  "inference_changed": false
+}
