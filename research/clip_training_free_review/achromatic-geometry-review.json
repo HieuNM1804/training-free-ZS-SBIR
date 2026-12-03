@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "title": "Color in Visual-Language Models: CLIP deficiencies",
+      "url": "https://arxiv.org/html/2502.04470v1",
+      "read": "Sections2-4, synthetic foreground/background color experiments, Stroop controls, gray-versus-color neuron selectivity and activation categories.",
+      "finding": "Reports weak achromatic color naming and uses paired grayscale responses to assess color selectivity. The neuron analysis concerns a convolutional visual encoder; synthetic color-label accuracy does not prove loss of object recognition in B/32 sketches. The paper's explanation of CLIP pretraining is not adopted.",
+      "implication": "Use paired interventions on actual SBIR photos and inspect original B/32 weights; do not transfer a color-label or CNN result directly to object retrieval."
+    },
+    {
+      "title": "A Closer Look at the Robustness of Contrastive Language-Image Pre-Training",
+      "url": "https://arxiv.org/html/2402.07410v1",
+      "read": "Sections3.1-3.3 and4.1-4.2, ImageNet-X factor-level controls, cue-conflict shape bias and input-resolution fine-tuning ablation.",
+      "finding": "Color, shape and texture robustness differ across training sources and tasks; shape preference on cue-conflict stimuli is not equivalent to recognizing incomplete line drawings. Their resolution ablation concerns fine-tuning, which is excluded here.",
+      "implication": "Separate missing color from missing texture, shading and completeness. Equal-class descriptive comparisons cannot identify a causal fraction of the cross-domain performance gap."
+    },
+    {
+      "title": "Understanding and manipulating color representations in CLIP",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0925231226002870",
+      "code_url": "https://github.com/Nuisal/color_clip",
+      "read": "Publisher abstract/introduction and public repository description only; full methodology not accessible.",
+      "screening": "Transformation-matrix optimization and microscopy style alignment are outside this goal's strict no-optimization setting. Not reproduced or used as mechanistic evidence."
+    }
+  ],
+  "overlap_review": "Existing stem-canvas subtraction and late-layer spatial analyses are different interventions. Repository search found no paired RGB/achromatic photo diagnostic or weight-only gray-input rank audit in the current research code; this search does not establish literature novelty.",
+  "novelty": "Not claimed. A necessary mechanism diagnostic before considering any new method.",
+  "goal_achieved": false
+}
