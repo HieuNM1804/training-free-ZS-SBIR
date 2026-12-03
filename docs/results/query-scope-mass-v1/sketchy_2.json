@@ -1,0 +1,180 @@
+{
+  "split": "sketchy_2",
+  "results": {
+    "fixed": {
+      "mAP": 0.733978271484375,
+      "precision": 0.7146182656288147,
+      "delta": -0.012351981364190578,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.0003730432072188705
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.07435502111911774
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.0019718208350241184
+        }
+      }
+    },
+    "marginal_photo": {
+      "mAP": 0.7455300092697144,
+      "precision": 0.7297542095184326,
+      "delta": -0.0008003328111954033,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.00043782612192444503
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.0030918836127966642
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": -0.0034725626464933157
+        }
+      }
+    },
+    "marginal_both": {
+      "mAP": 0.741441547870636,
+      "precision": 0.7291988730430603,
+      "delta": -0.0048886993899941444,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.00554283894598484
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.020690424367785454
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.015011165291070938
+        }
+      }
+    },
+    "conditional": {
+      "mAP": 0.7463302612304688,
+      "precision": 0.7302379608154297,
+      "delta": 0.0,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.0
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": 0.0
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.0
+        }
+      }
+    },
+    "reassign_detail": {
+      "mAP": 0.744930624961853,
+      "precision": 0.7298574447631836,
+      "delta": -0.0013996041379868984,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.0015769017627462745
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.00845694076269865
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.007009151391685009
+        }
+      }
+    },
+    "reassign_generic": {
+      "mAP": 0.7450574636459351,
+      "precision": 0.7304222583770752,
+      "delta": -0.001272742752917111,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.0014775041490793228
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.011830104514956474
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.011054148897528648
+        }
+      }
+    },
+    "reassign_both": {
+      "mAP": 0.7417296171188354,
+      "precision": 0.7283129096031189,
+      "delta": -0.0046006846241652966,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.0037109903059899807
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.02721528522670269
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.016265936195850372
+        }
+      }
+    }
+  },
+  "checks": {
+    "photo": {
+      "flat_replay_error": 1.1102230246251565e-15,
+      "matching_likelihood_error": 4.440892098500626e-16,
+      "singleton_error": 0.0
+    },
+    "sketch": {
+      "flat_replay_error": 1.249000902703301e-16,
+      "matching_likelihood_error": 3.469446951953614e-17,
+      "singleton_error": 2.8189256484623115e-18
+    },
+    "redistribution": {
+      "fixed_scope_mass_error": 1.7600541468709707e-08,
+      "paired_sum_error": 7.216449660063518e-16
+    }
+  },
+  "references_exact": true,
+  "training": false,
+  "gradients": false,
+  "inductive_inference": true,
+  "augmentation": false,
+  "full_benchmark": true,
+  "queries": 12694,
+  "gallery": 12552,
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "map_k": 200,
+  "p_k": 200,
+  "evidence_sha256": "605400b5f34c78e69a1f263e215733c6a40c627c5e48509026d936bc9a4ea1fb",
+  "seconds": 144.17768838000484
+}

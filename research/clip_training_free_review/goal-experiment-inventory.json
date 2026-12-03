@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 104,
-  "full_benchmark_groups": 12,
+  "completed_groups": 105,
+  "full_benchmark_groups": 13,
   "diagnostic_groups": 92,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88653,6 +88653,14 @@
       "finding": "Neutralizing fine identity yields 74.5669/73.0099/73.2587%, down 3.0833/1.6231/1.6560 points. Pooling 3,186 pairs gives 77.5955/74.4592/74.8575%, below the conditional reference on all three and below shuffled word pairs on Ext2. Among original hard-pair errors, 3207/3554,3638/4154,544/583 persist when fine identity is removed. More strictly, 1585/3554,1947/4154,324/583 cannot reverse the same fixed pair under any nonnegative scalar multiplier of the original fine identity excess. This is a fixed-pair feasibility result. The nearest available coarse-score negatives have different degrees of matching across queries. Split labeling, per-query reference scores, projection identities and pair aggregates are verified.",
       "evidence_directory": "docs/results/fine-word-identity-v1",
       "evidence_sha256": "15618d622c5b53645c8b38a3531907c976a18213ad3ce4ef2343094a38854fff"
+    },
+    {
+      "id": "query-scope-mass-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Reallocate detailed sketch mass across groups using the modeled likelihood for the detailed branch, with fixed total scope mass and unchanged generic evidence.",
+      "finding": "Detailed reallocation scores 78.1633/74.4931/74.8318%, gains of 0.5131/-0.1400/-0.0829 points against the conditional reference. Its descriptive mean improves 0.0968 points. Its expanded-name cohort changes +2.0195/-0.8457/-0.3837 points. The change does not consistently improve retrieval. Both generic and detailed total masses are verified together with exact per-query replays of four reference scores.",
+      "evidence_directory": "docs/results/query-scope-mass-v1",
+      "evidence_sha256": "7deed57ac5e0b236b4a9382efe29a0a894ab836962de0f2a4d02a1f8a8949a47"
     }
   ],
   "supplementary_analysis": [
