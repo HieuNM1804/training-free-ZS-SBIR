@@ -1,0 +1,34 @@
+{
+  "id": "native-patch-mixing-v1",
+  "kind": "observational diagnostic",
+  "hypothesis": "Natural native concept-recognition failures show excess patch mixing: higher mean pairwise incoming patch cosine and lower patch-to-CLS attention mass. Intervention-induced collapse alone does not establish this hypothesis.",
+  "sources": [
+    "cls-edge-mask-v1 native observations on fixed1024 queries per split",
+    "sibling-state-interchange-v1 fixed36/43 same-source good/bad pairs"
+  ],
+  "metrics": [
+    "native_geometry component1: mean off-diagonal cosine across49 incoming patches",
+    "native_cls_mass: original patch-query attention mass on CLS key averaged over12heads and49queries"
+  ],
+  "contrasts": [
+    "All covered queries: wrong-minus-correct within each class, then class macro. Exclude classes missing either outcome.",
+    "Fixed source-photo sibling pairs: bad-minus-good within pair, then class macro."
+  ],
+  "family": "All120 contrasts:12layers x2metrics x5cohorts. Exact two-sided binomial sign tests over nonzero class effects; Holm correction over the entire family. Class t95 intervals are descriptive only.",
+  "gate": "A global native excessive-mixing explanation requires the predicted sign with Holm-adjusted p<0.05 on both metrics at some common layer in all3 full-query cohorts and no opposite-sign corrected result in either sibling cohort. This is an interpretation gate, never a hyperparameter selection rule.",
+  "controls": [
+    "Paths, query indices, class labels and public truth indices replay against original archived evidence.",
+    "Native observations for same queries are reused without any model recomputation.",
+    "Independent scipy.stats and statsmodels multiple-test replay, and numpy recomputation from per-query evidence."
+  ],
+  "limitations": [
+    "Class labels and correctness used only for analysis.",
+    "Recognition is evaluated only where public vocabulary has an exact covered name.",
+    "Selected sibling cohorts are small and not representative.",
+    "No causal claim, method gain or layer-tuned inference follows from correlation.",
+    "All arithmetic and statistics on offline Kaggle; local files are archival only."
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false
+}
