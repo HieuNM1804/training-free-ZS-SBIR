@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "title": "I Walk the Line: Examining the Role of Gestalt Continuity in Object Binding for Vision Transformers",
+      "url": "https://arxiv.org/html/2604.09942v1",
+      "pdf_sha256": "39c36906a70fdf6cfe7d16a1119d9732644b1010edbd0b629f084a7fe6afb1b2",
+      "read": "Sections3-7, AppendicesA-F; PDF Figure13 text extracted.",
+      "summary": "Synthetic continuity controls separate curve continuation from proximity and appearance. The authors identify attention heads, then mean-ablate selected sets and compare trained binding-probe accuracy with layer-count-matched random controls. CLIP B/32 is included and has some later continuity heads. Published causal evidence concerns learned binding probes, not semantic retrieval accuracy. Natural scenes combine several grouping cues, and the authors describe the ablation evidence as preliminary.",
+      "ineligible_components": "Training quadratic binding probes; importing probe weights; benchmark-selected head amplification.",
+      "transfer_question": "Can an independently specified continuity-sensitive operation explain natural-sketch semantic errors? Verify exact checkpoint/head compatibility before transferring published head indices."
+    },
+    {
+      "title": "Does Object Binding Naturally Emerge in Large Pretrained Vision Transformers?",
+      "url": "https://arxiv.org/html/2510.24709v1",
+      "read": "Sections3.1-3.3,4.1-4.2 and AppendixA.4-A.6.",
+      "summary": "Learned quadratic probes recover same-object relations better than simpler probes. Much detailed intervention evidence uses DINOv2-Large, supervised object masks and retrained segmentation heads. Late instance-binding loss can accompany class grouping, which need not harm category-level SBIR. Their trained subspace and image-population estimates are not eligible modules here.",
+      "own_boundary": "Do not assume patch cosine or raw attention equals the learned binding score, or that late instance confusion explains category-retrieval failures."
+    }
+  ],
+  "local_overlap": "layout-evidence-v1 already tested patch permutation and layout-mediation. Patch-information-v1 tested tokenizer loss. A new continuity diagnosis must isolate another causal variable, not rename those controls.",
+  "status": "Review only; no new method or head intervention authorized by evidence, implemented, or launched.",
+  "next": "Develop a falsifiable original-image continuity measurement with matched proximity/content controls, or reject it if it cannot be isolated without training. Do not select heads/layers from unseen scores."
+}
