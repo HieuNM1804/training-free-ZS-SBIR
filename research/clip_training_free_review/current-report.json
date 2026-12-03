@@ -218,11 +218,12 @@
       "scope-conditioned-photo-v1",
       "fine-word-identity-v1",
       "query-scope-mass-v1",
-      "cue-role-audit-v1"
+      "cue-role-audit-v1",
+      "role-corrected-scope-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "cue-role-audit-v1",
-    "next": "Test only generic sketch group logit correction from the raw shape-texture text contrast, with sign-reversed and permuted controls.",
+    "latest_diagnostic": "role-corrected-scope-v1/selector_feasibility",
+    "next": "Use a label-assisted missing-name intervention in a separate diagnostic copy to measure catalog coverage headroom versus sketch and photo recognition. Compare exact missing names to text-geometry-matched decoys with scores and representations otherwise fixed. Keep all privileged inputs separate from the eligible methods.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -238,7 +239,7 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "query-scope-mass-v1/reassign_detail",
+    "name": "role-corrected-scope-v1/shape_contrast",
     "results": [
       {
         "split": "sketchy_1",
@@ -261,12 +262,11 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7816327214241028,
-        "precision": 0.8068199753761292,
+        "mAP": 0.767687976360321,
+        "precision": 0.798171877861023,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.11511218547821045,
-        "previous_best_mAP": 0.7765017151832581,
-        "delta_previous_best": 0.005131058860570192,
+        "delta_mAP": 0.10116744041442871,
+        "delta_conditional": -0.008813761174678802,
         "inductive": true
       },
       {
@@ -290,12 +290,11 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.744930624961853,
-        "precision": 0.7298574447631836,
+        "mAP": 0.7498788237571716,
+        "precision": 0.7364747524261475,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.06049633026123047,
-        "previous_best_mAP": 0.7463302612304688,
-        "delta_previous_best": -0.0013996041379868984,
+        "delta_mAP": 0.06544452905654907,
+        "delta_conditional": 0.003548532724380493,
         "inductive": true
       },
       {
@@ -319,49 +318,45 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7483184337615967,
-        "precision": 0.7777981758117676,
+        "mAP": 0.7407054305076599,
+        "precision": 0.7739671468734741,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.06766152381896973,
-        "previous_best_mAP": 0.7491470575332642,
-        "delta_previous_best": -0.0008287060190923512,
+        "delta_mAP": 0.06004852056503296,
+        "delta_conditional": -0.00844165775924921,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/query-scope-mass-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/query-scope-mass-v1/sketchy_2.json",
-      "tuberlin": "docs/results/query-scope-mass-v1/tuberlin.json"
+      "sketchy_1": "docs/results/role-corrected-scope-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/role-corrected-scope-v1/sketchy_2.json",
+      "tuberlin": "docs/results/role-corrected-scope-v1/tuberlin.json"
     },
-    "scope_mass_ablation_mAP": {
+    "contrast_ablation_mAP": {
       "sketchy_1": {
         "fixed": 0.7487726211547852,
         "marginal_photo": 0.7713301777839661,
-        "marginal_both": 0.7747056484222412,
         "conditional": 0.7765017151832581,
-        "reassign_detail": 0.7816327214241028,
-        "reassign_generic": 0.7755304574966431,
-        "reassign_both": 0.7783455848693848
+        "shape_contrast": 0.767687976360321,
+        "texture_contrast": 0.7703225016593933,
+        "permuted_contrast": 0.7668498754501343
       },
       "sketchy_2": {
         "fixed": 0.733978271484375,
         "marginal_photo": 0.7455300092697144,
-        "marginal_both": 0.741441547870636,
         "conditional": 0.7463302612304688,
-        "reassign_detail": 0.744930624961853,
-        "reassign_generic": 0.7450574636459351,
-        "reassign_both": 0.7417296171188354
+        "shape_contrast": 0.7498788237571716,
+        "texture_contrast": 0.7347177267074585,
+        "permuted_contrast": 0.7372773885726929
       },
       "tuberlin": {
         "fixed": 0.7419184446334839,
         "marginal_photo": 0.7416960597038269,
-        "marginal_both": 0.741522490978241,
         "conditional": 0.7491470575332642,
-        "reassign_detail": 0.7483184337615967,
-        "reassign_generic": 0.749195396900177,
-        "reassign_both": 0.7473149299621582
+        "shape_contrast": 0.7407054305076599,
+        "texture_contrast": 0.7419024705886841,
+        "permuted_contrast": 0.7377458214759827
       }
     }
   },
