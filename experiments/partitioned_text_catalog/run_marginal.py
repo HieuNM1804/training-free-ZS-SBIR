@@ -119,7 +119,7 @@ def load_assets():
     return catalog, bank, model
 
 
-def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False):
+def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False, extra_scores=None):
     scope = Scope(partition)
     source_text, photo_text = bank['source'], bank['target']
     source32, photo32 = source_text.float(), photo_text.float()
@@ -148,7 +148,7 @@ def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False
     del unit_photos, p, photo_base
 
     evaluate = score_metrics()
-    result_batches = {name: [] for name in arms}
+    result_batches = {}
     sketch_trace = [] if with_trace else None
     safe_scale = 4 * int(partition.sizes.max()) + 32
     for lo in range(0, len(sketches), 32):
@@ -163,13 +163,18 @@ def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False
         if lo == 0:
             checks['sketch'] = check_marginal(scope, partition, anchor_logits[:7], words[:7])
         query = represent(scope, partition, coarse, anchor_logits, words, sketch_policies, sketch_trace)
+        scores = {}
         for name, (left, right) in arms.items():
             q, ds, vs = query[left]
             g, dp, vp = gallery[right]
-            score = match(q @ g.T, ds, dp, vs, vp) / safe_scale
+            scores[name] = match(q @ g.T, ds, dp, vs, vp)
+        if extra_scores is not None:
+            scores.update(extra_scores(query, gallery, scores))
+        for name, score in scores.items():
+            score = score / safe_scale
             assert torch.isfinite(score).all() and float(score.abs().max()) < 1
             ap, precision, map_k, p_k = evaluate(score.cpu(), photos, labels[lo:hi], photo_labels, split)
-            result_batches[name].append((ap, precision))
+            result_batches.setdefault(name, []).append((ap, precision))
         if lo % 3072 == 0:
             print('EVALUATED', split, min(hi, len(sketches)), flush=True)
 
