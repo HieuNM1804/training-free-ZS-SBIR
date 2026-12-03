@@ -6,17 +6,41 @@
   "representation": "For each original image, extract coefficients C[h,m] from its post-QuickGELU activations, actual attention probabilities and LayerNorm scales. Fixed checkpoint directions D[h,m] map each route into the512-dimensional joint space. The total path is sum(C*D). Preserve the3072-dimensional profile a[m]=sum_h C[h,m]*dot(D[h,m],t), where t is the query-derived public-text direction. Signed contributions are retained.",
   "text_condition": "Use original NativePosterior top8 and scale100 probabilities. For the sketch use the weighted source-text vector minus the fixed601-source mean; for the candidate use the corresponding target-text vector minus the fixed601-target mean. Centering defines evidence relative to the fixed public vocabulary. No image means, class names or fitted assets enter pair scoring.",
   "primary_score": "Cosine between sketch and candidate per-neuron text-conditioned profiles. One sketch, one original photo and fixed public text only. No fusion with baseline scores, voting or candidate population statistics.",
-  "controls": ["Original NativePosterior score", "Original image-image cosine", "Cosine of the same path after summing all neuron/head contributions into512 dimensions", "Cosine of unweighted flattened head-neuron coefficients", "Primary score with one fixed seed137 permutation of candidate neuron identities"],
+  "controls": [
+    "Original NativePosterior score",
+    "Original image-image cosine",
+    "Cosine of the same path after summing all neuron/head contributions into512 dimensions",
+    "Cosine of unweighted flattened head-neuron coefficients",
+    "Primary score with one fixed seed137 permutation of candidate neuron identities"
+  ],
   "oracle": "On queries whose exact public name exists, separately replace the query-derived direction by that public name for both domains. This uses labels only in an explicitly privileged diagnostic; it is never a deployable score or a selected configuration.",
   "pairs": "The same fixed1024 queries per split. For each, choose the highest-NativePosterior original positive and negative photo from the complete official gallery. Labels define this diagnostic comparison only. Exclude exact source-photo stems for Sketchy on both sides; no source-identity claim for TU. Preserve cross-class duplicates and ties. This is not a full retrieval benchmark or a test of all rankings.",
   "measurements": "Report positive-minus-negative margins and per-query/class-balanced success overall and on NativePosterior failures. Also report native-covered-correct, covered-wrong and uncovered cohorts. Ties count one-half with an explicit numerical tolerance. Classes/photos reused across comparisons make group-SE descriptive, not an independent-test claim.",
   "gate": "Before considering full retrieval, require primary class-balanced pair success to exceed NativePosterior overall on every split, exceed0.5 on its failed cohort on every split, and exceed raw-image, collapsed-path and coefficient-only controls on that failed cohort on every split. Require an advantage over the fixed neuron permutation. Otherwise reject this fixed representation without a layer, sign, threshold or score-fusion sweep.",
-  "checks": ["Original model and public asset hashes", "Exact native batch32 sketch replay", "Photo native replay within3e-6", "Per-neuron directions sum to an independently propagated complete MLP value message", "Channel-shift invariance", "Sum of profile equals total-path/text dot", "Pair scoring independent of query batch order and unrelated photos", "Same-profile self cosine", "No model parameter changes or gradients"],
+  "checks": [
+    "Original model and public asset hashes",
+    "Exact native batch32 sketch replay",
+    "Photo native replay within1e-5; exact batch32 sketch replay unchanged",
+    "Per-neuron directions sum to an independently propagated complete MLP value message",
+    "Channel-shift invariance",
+    "Sum of profile equals total-path/text dot",
+    "Pair scoring independent of query batch order and unrelated photos",
+    "Same-profile self cosine",
+    "No model parameter changes or gradients"
+  ],
   "prior_overlap": "Second-order neuron attribution is existing prior art. Earlier cross-domain lens experiments summed the paths into a512-vector; neuron-support-v1 measured concentration within one image. This diagnostic tests cross-domain correspondence of unsummed text-conditioned neuron identities. Generic activation matching is not claimed novel; the hypothesis requires evidence beyond its controls.",
   "limits": "Frozen-routing attribution omits effects through later QK and MLP computations. Neuron identity does not guarantee a universal visual concept. Correct hard-pair decisions do not imply mAP gains. Diagnostic pair selection is label-assisted; inference scores are not.",
   "training": false,
   "gradients": false,
   "augmentation": false,
   "ensemble": false,
-  "full_benchmark": false
+  "full_benchmark": false,
+  "numerical_revision": {
+    "initial_commit": "48c9de8488e7f52bc9b659da3c7172d65fcbceab",
+    "failed_pid": 950,
+    "before_any_pair_scores": true,
+    "reason": "Float32 batch-size roundoff. Identical batch repeats and reversal are bitwise exact; photo-cache difference3.1516e-6; coefficient singleton max absolute1.3575e-5 but relative L2 only3.7217e-6. All601 source-profile cosine distances below1.78e-11.",
+    "revision": "Photo native tolerance1e-5; per-image coefficient/feature relative L2 and unit-coordinate errors below1e-5, with raw absolute errors still recorded. No scorer, data, method or outcome gate changed.",
+    "evidence_remote": "/kaggle/working/clip-rank/neuron-correspondence-v1/initial-numerics.json"
+  }
 }

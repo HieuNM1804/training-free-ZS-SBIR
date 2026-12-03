@@ -24,23 +24,28 @@ def digest(model):
 
 @torch.inference_mode()
 def encode(reader,paths,reference,exact,split,role):
-    parts={};errors={};order_error=0.;singleton_error=0.;native_error=0.
+    parts={};errors={};order_error=0.;singleton_error=0.;native_error=0.;relative_error=0.;unit_error=0.
     for batch,pixels in enumerate(DataLoader(Images(paths),batch_size=32,num_workers=2,shuffle=False)):
         pixels=pixels.cuda();values,checks=reader(pixels);lo=32*batch
         error=float((values['native'].cpu()-reference[lo:lo+len(pixels)]).abs().max());native_error=max(native_error,error)
-        assert error<3e-6,(split,role,batch,error)
+        assert error<1e-5,(split,role,batch,error)
         if exact:assert error==0.
         if batch==0:
             reverse,_=reader(pixels.flip(0));single,_=reader(pixels[:1])
             for key,v in values.items():
                 oe=float((v-reverse[key].flip(0)).abs().max());se=float((v[:1]-single[key]).abs().max())
                 order_error=max(order_error,oe);singleton_error=max(singleton_error,se)
-                assert torch.allclose(v,reverse[key].flip(0),atol=3e-6,rtol=2e-5),key
-                assert torch.allclose(v[:1],single[key],atol=3e-6,rtol=2e-5),key
+                for left,right in [(v,reverse[key].flip(0)),(v[:1],single[key])]:
+                    left=left.double().flatten(1);right=right.double().flatten(1)
+                    relative=float(((left-right).norm(dim=-1)/left.norm(dim=-1).clamp_min(1e-20)).max())
+                    unit=float((normalize(left,dim=-1)-normalize(right,dim=-1)).abs().max())
+                    relative_error=max(relative_error,relative);unit_error=max(unit_error,unit)
+                    assert relative<1e-5 and unit<1e-5,(key,relative,unit)
         for k,v in values.items():parts.setdefault(k,[]).append(v.cpu())
         for k,v in checks.items():errors[k]=max(errors.get(k,0.),v)
         if batch%16==0:print('ENCODE',split,role,lo,len(paths),flush=True)
-    return {k:torch.cat(v) for k,v in parts.items()},dict(native=native_error,order=order_error,singleton=singleton_error,**errors)
+    return {k:torch.cat(v) for k,v in parts.items()},dict(native=native_error,order=order_error,singleton=singleton_error,
+        relative_l2=relative_error,unit_coordinate=unit_error,**errors)
 
 
 def success(m):return (m>1e-7).double()+.5*(m.abs()<=1e-7).double()
