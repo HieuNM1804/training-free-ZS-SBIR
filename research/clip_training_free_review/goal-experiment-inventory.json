@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 70,
+  "completed_groups": 71,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 67,
+  "diagnostic_groups": 68,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -81755,6 +81755,406 @@
         "full_benchmark": false,
         "inductive_pair_score": true,
         "limits": "Labels selected diagnostic hard pairs. Every pair score uses one sketch and one photo with fixed public text; no population statistics. Pair accuracy is not retrieval mAP. Candidate-conditioned concept adoption must not be mistaken for improved sketch recognition."
+      }
+    },
+    {
+      "id": "pair-context-interaction-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Fixed-white counterfactual decomposition of cross-image patch context into separate effects and interaction.",
+      "finding": "Fixed-white four-term interaction fails all three hard-pair screens. Class-macro pair accuracy is48.1318/43.7593/35.0136percent versus native69.1482/67.0489/71.3116. Native-failure cohort scores are higher but that cohort is conditioned on the baseline error; it cannot establish an independent corrective signal. Candidate-only subtraction also fails overall. All decompositions, prior contextual scores, and reported metrics replay exactly. No full retrieval benchmark or method promotion.",
+      "evidence_directory": "docs/results/pair-context-interaction-v1",
+      "evidence_sha256": "694a1d8e5a528e5bd167bbaaae3efc8b4ce94c90cf6ba057a9c6bfff316abc03",
+      "results": {
+        "id": "pair-context-interaction-v1",
+        "status": "complete",
+        "pipeline_pid": 1258,
+        "process_state": "missing",
+        "results": {
+          "sketchy_1": {
+            "id": "pair-context-interaction-v1",
+            "split": "sketchy_1",
+            "results": {
+              "native": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.697265625,
+                  "class_macro": 0.6914819862654356,
+                  "mean_margin": 0.04816408344731826
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.0,
+                  "class_macro": 0.0,
+                  "mean_margin": -0.05607028284050043
+                }
+              },
+              "contextual": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.7314453125,
+                  "class_macro": 0.7287714933040782,
+                  "mean_margin": 0.05130726487936954
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.3774193548387097,
+                  "class_macro": 0.42194079616036134,
+                  "mean_margin": -0.02772345631233146
+                }
+              },
+              "sketch_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.681640625,
+                  "class_macro": 0.6708015030980604,
+                  "mean_margin": 0.041430705131460854
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.2645161290322581,
+                  "class_macro": 0.30926655687307864,
+                  "mean_margin": -0.045935292629104466
+                }
+              },
+              "photo_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.548828125,
+                  "class_macro": 0.541456056387706,
+                  "mean_margin": 0.013291482279328193
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.36129032258064514,
+                  "class_macro": 0.38542662965054264,
+                  "mean_margin": -0.04380147874265188
+                }
+              },
+              "candidate_subtracted": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6162109375,
+                  "class_macro": 0.6166956518935405,
+                  "mean_margin": 0.03420458078858246
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.535483870967742,
+                  "class_macro": 0.5522731507622812,
+                  "mean_margin": 0.010357269432936465
+                }
+              },
+              "interaction": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.47265625,
+                  "class_macro": 0.48131833771288507,
+                  "mean_margin": -0.007226124342878393
+                },
+                "native_failure": {
+                  "count": 310,
+                  "success": 0.6870967741935484,
+                  "class_macro": 0.6885768304159608,
+                  "mean_margin": 0.05629256206204093
+                }
+              }
+            },
+            "errors": {
+              "joint_feature": 0.0,
+              "null_singleton": 1.7881393432617188e-07,
+              "joint_score": 0.0,
+              "identity": 0.0
+            },
+            "gate_passed": false,
+            "dependencies": {
+              "evidence": "236c6e337d096857ba668736e2b406c0eac77b454c15b73cd4d235a103767700",
+              "raw": "cf78042e2ad9c5a0501e626b89aeb70f993394808419d46bf42156c5730074d9"
+            },
+            "source_sha256": {
+              "provenance.json": "2f4e92d37e5cac340a97861e210f3251ba5d6a3dabcc605fd4be7f5ecbd2c28d",
+              "experiment.json": "11ffc167456e091cf9b5c1baea6d0f185eee0df27018ce1093f33156b024a83e",
+              "run.py": "bd282671d6bcf688c2d942bb75ca423e5b912285c65d18c033ad42985eabc8e4",
+              "pipeline.py": "8a441d0de0c0542735a9e6f64c711003ff774aecb8c0f3e6e2c1bd4a8234b3c4",
+              "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+              "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+              "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+              "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+              "dependencies.json": "5595d93be5ebdf56d35879051910d9a0a9c4da7267e9d4fbb351038c9075b2cd",
+              "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+              "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "parameters_unchanged": true,
+            "diagnostic_only": true,
+            "full_benchmark": false,
+            "training": false,
+            "gradients": false,
+            "seconds": 28.953620672225952
+          },
+          "sketchy_2": {
+            "id": "pair-context-interaction-v1",
+            "split": "sketchy_2",
+            "results": {
+              "native": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6669921875,
+                  "class_macro": 0.6704892324199692,
+                  "mean_margin": 0.03480795833456796
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.0,
+                  "class_macro": 0.0,
+                  "mean_margin": -0.0644149921856318
+                }
+              },
+              "contextual": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6875,
+                  "class_macro": 0.689030778752268,
+                  "mean_margin": 0.04126574611473188
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.3313782991202346,
+                  "class_macro": 0.3592350829220577,
+                  "mean_margin": -0.030949673652266564
+                }
+              },
+              "sketch_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6611328125,
+                  "class_macro": 0.6636340646955297,
+                  "mean_margin": 0.0326624801464277
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.2668621700879765,
+                  "class_macro": 0.2846417413119094,
+                  "mean_margin": -0.044182573270347636
+                }
+              },
+              "photo_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.5810546875,
+                  "class_macro": 0.5712223368528635,
+                  "mean_margin": 0.03595895757598555
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.41055718475073316,
+                  "class_macro": 0.3968150080545038,
+                  "mean_margin": -0.0355231640041093
+                }
+              },
+              "candidate_subtracted": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.4775390625,
+                  "class_macro": 0.49145856995320225,
+                  "mean_margin": 0.0029995109816809418
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.4633431085043988,
+                  "class_macro": 0.4922907197066861,
+                  "mean_margin": 0.0004947444019822781
+                }
+              },
+              "interaction": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.4296875,
+                  "class_macro": 0.43759297192571045,
+                  "mean_margin": -0.029662969164746755
+                },
+                "native_failure": {
+                  "count": 341,
+                  "success": 0.6158357771260997,
+                  "class_macro": 0.6393452466456668,
+                  "mean_margin": 0.044677317672329915
+                }
+              }
+            },
+            "errors": {
+              "joint_feature": 0.0,
+              "null_singleton": 2.7567148208618164e-07,
+              "joint_score": 0.0,
+              "identity": 0.0
+            },
+            "gate_passed": false,
+            "dependencies": {
+              "evidence": "a7364036f61a0021c25fc0c1ff2bcc74d6f4ee8049ae48d6b79a816c2beb79ac",
+              "raw": "c5483173b3ea1d3323158f3f7831d4e6f4d57931d77493167ee575ca0cd7a0ea"
+            },
+            "source_sha256": {
+              "provenance.json": "2f4e92d37e5cac340a97861e210f3251ba5d6a3dabcc605fd4be7f5ecbd2c28d",
+              "experiment.json": "11ffc167456e091cf9b5c1baea6d0f185eee0df27018ce1093f33156b024a83e",
+              "run.py": "bd282671d6bcf688c2d942bb75ca423e5b912285c65d18c033ad42985eabc8e4",
+              "pipeline.py": "8a441d0de0c0542735a9e6f64c711003ff774aecb8c0f3e6e2c1bd4a8234b3c4",
+              "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+              "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+              "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+              "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+              "dependencies.json": "5595d93be5ebdf56d35879051910d9a0a9c4da7267e9d4fbb351038c9075b2cd",
+              "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+              "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "parameters_unchanged": true,
+            "diagnostic_only": true,
+            "full_benchmark": false,
+            "training": false,
+            "gradients": false,
+            "seconds": 28.910646438598633
+          },
+          "tuberlin": {
+            "id": "pair-context-interaction-v1",
+            "split": "tuberlin",
+            "results": {
+              "native": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.708984375,
+                  "class_macro": 0.7131158491195871,
+                  "mean_margin": 0.03333367080085736
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.09146341463414634,
+                  "class_macro": 0.029644563918757465,
+                  "mean_margin": -0.046282094647744444
+                }
+              },
+              "contextual": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6796875,
+                  "class_macro": 0.6763820718171137,
+                  "mean_margin": 0.03600668251692696
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.3445121951219512,
+                  "class_macro": 0.3094583684289567,
+                  "mean_margin": -0.022905844231079355
+                }
+              },
+              "sketch_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.7001953125,
+                  "class_macro": 0.7014665105251647,
+                  "mean_margin": 0.03682484574983391
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.32926829268292684,
+                  "class_macro": 0.3149275083620434,
+                  "mean_margin": -0.030220405207861716
+                }
+              },
+              "photo_main": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.6689453125,
+                  "class_macro": 0.6668487470074137,
+                  "mean_margin": 0.04092861394906322
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.3567073170731707,
+                  "class_macro": 0.3344457814832577,
+                  "mean_margin": -0.04593412130616787
+                }
+              },
+              "candidate_subtracted": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.51953125,
+                  "class_macro": 0.5233642509759856,
+                  "mean_margin": -0.002497069777746219
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.5579268292682927,
+                  "class_macro": 0.582269965872907,
+                  "mean_margin": 0.018256247333228226
+                }
+              },
+              "interaction": {
+                "all": {
+                  "count": 1024,
+                  "success": 0.349609375,
+                  "class_macro": 0.3501359140873336,
+                  "mean_margin": -0.03932191552758013
+                },
+                "native_failure": {
+                  "count": 328,
+                  "success": 0.6341463414634146,
+                  "class_macro": 0.6780300608977079,
+                  "mean_margin": 0.04847665254108994
+                }
+              }
+            },
+            "errors": {
+              "joint_feature": 0.0,
+              "null_singleton": 7.525086402893066e-07,
+              "joint_score": 0.0,
+              "identity": 0.0
+            },
+            "gate_passed": false,
+            "dependencies": {
+              "evidence": "039d788d0d6710ff87e941136af806074b3e972b7fa740e040933056c4bf170c",
+              "raw": "e746f4a48a8917e21e6a279e6a74ac8d894c4dc55098ed309bc9519c1776b469"
+            },
+            "source_sha256": {
+              "provenance.json": "2f4e92d37e5cac340a97861e210f3251ba5d6a3dabcc605fd4be7f5ecbd2c28d",
+              "experiment.json": "11ffc167456e091cf9b5c1baea6d0f185eee0df27018ce1093f33156b024a83e",
+              "run.py": "bd282671d6bcf688c2d942bb75ca423e5b912285c65d18c033ad42985eabc8e4",
+              "pipeline.py": "8a441d0de0c0542735a9e6f64c711003ff774aecb8c0f3e6e2c1bd4a8234b3c4",
+              "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+              "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+              "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+              "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+              "dependencies.json": "5595d93be5ebdf56d35879051910d9a0a9c4da7267e9d4fbb351038c9075b2cd",
+              "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+              "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "parameters_unchanged": true,
+            "diagnostic_only": true,
+            "full_benchmark": false,
+            "training": false,
+            "gradients": false,
+            "seconds": 27.84313154220581
+          }
+        },
+        "verified": {
+          "sketchy_1": {
+            "interaction": 0.0,
+            "decomposition": 0.0,
+            "contextual_replay": 0.0
+          },
+          "sketchy_2": {
+            "interaction": 0.0,
+            "decomposition": 0.0,
+            "contextual_replay": 0.0
+          },
+          "tuberlin": {
+            "interaction": 0.0,
+            "decomposition": 0.0,
+            "contextual_replay": 0.0
+          }
+        },
+        "gate_passed": false,
+        "diagnostic_only": true,
+        "full_benchmark": false,
+        "limits": "Four-term interaction uses a fixed white null and removes additive effects without tuning. Hard pairs are label-selected and native-failure cohorts are conditioned on the baseline error, so success on that cohort alone is not evidence of an independent corrective signal. No full-retrieval claim."
       }
     }
   ],
