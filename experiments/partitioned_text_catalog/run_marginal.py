@@ -172,7 +172,7 @@ def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False
         if extra_scores is not None:
             scores.update(extra_scores(query, gallery, scores))
         if query_scores is not None:
-            scores.update(query_scores(query, gallery, word_logits, scores))
+            scores.update(query_scores(query, gallery, words, scores))
         for name, score in scores.items():
             score = score / safe_scale
             assert torch.isfinite(score).all() and float(score.abs().max()) < 1
