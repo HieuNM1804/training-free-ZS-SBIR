@@ -120,7 +120,7 @@ def load_assets():
 
 
 def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False, extra_scores=None,
-                     diagnostic=None):
+                     diagnostic=None, query_scores=None):
     scope = Scope(partition)
     source_text, photo_text = bank['source'], bank['target']
     source32, photo32 = source_text.float(), photo_text.float()
@@ -171,6 +171,8 @@ def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False
             scores[name] = match(q @ g.T, ds, dp, vs, vp)
         if extra_scores is not None:
             scores.update(extra_scores(query, gallery, scores))
+        if query_scores is not None:
+            scores.update(query_scores(query, gallery, word_logits, scores))
         for name, score in scores.items():
             score = score / safe_scale
             assert torch.isfinite(score).all() and float(score.abs().max()) < 1
