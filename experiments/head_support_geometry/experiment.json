@@ -1,0 +1,27 @@
+{
+  "id": "head-support-geometry-v1",
+  "kind": "diagnostic_only",
+  "question": "Do true public concepts have more spatially coherent headwise value support than native-score-matched non-target concepts?",
+  "construction": "For each of601 public concepts contrast with the native winning word, retain the49-patch argmax independently in all12 final value paths, exactly as reachability-specificity-v1. No labels enter candidate responses.",
+  "primary": "Negative Euclidean minimum spanning tree length of the12 maximizing patch centers on the native7x7 grid. Duplicate positions are retained as zero-length edges. Coordinates normalized by6. No learned weights, head votes, selection, threshold or fusion.",
+  "controls": [
+    "Native logits",
+    "Negative mean pairwise distance over distinct head pairs",
+    "Mean continuous ink darkness at selected locations, descriptive only"
+  ],
+  "sample": "Existing fixed1024 sketches on each of3 splits. Compare covered native-wrong true-name percentile and nearest-native-logit matched-word wins. Winner contrast is identically zero and excluded from comparisons.",
+  "gate": "Primary true-name class-macro percentile must improve over native logits on all3 splits and matched-control class-macro win must exceed0.5 on all3. Otherwise reject without graph or compactness tuning.",
+  "checks": [
+    "Original checkpoint and text hashes",
+    "Exact batch32 native feature replay",
+    "Affine response checks inherited from the verified reachability reader",
+    "Prim versus independent Kruskal including duplicate positions",
+    "Permutation and singleton invariance",
+    "Per-query rank verification"
+  ],
+  "limits": "Spatial compactness need not imply semantics; an object can cover many patches or have disjoint parts. Arbitrary value-path maxima can be nonphysical. A geometrical pattern alone is not novelty or a deployable method. No retrieval or full-benchmark score is claimed.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "full_benchmark": false
+}
