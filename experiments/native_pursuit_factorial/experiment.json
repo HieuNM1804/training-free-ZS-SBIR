@@ -1,0 +1,34 @@
+{
+  "id": "native-pursuit-factorial-v1",
+  "kind": "coordinate-confound diagnostic",
+  "question": "Do the earlier negative nonnegative-pursuit results persist when concept selection uses original CLIP geometry rather than calibrated source geometry?",
+  "primary": "Eight-step nonnegative orthogonal pursuit on the original601 source text vectors and native unit sketch. Select the unused atom with maximal residual inner product and solve exact NNLS after every addition. Normalize final coefficient mass, then use unchanged baseline output geometry.",
+  "conditions": [
+    "native support and native posterior weights",
+    "native support and NNLS weights",
+    "pursuit support and native posterior weights",
+    "pursuit support and NNLS weights"
+  ],
+  "controls": [
+    "Native query and per-query metric replay",
+    "Independent exhaustive active-set NNLS certificates at every step",
+    "Nonnegative coefficients, KKT and monotone reconstruction residual",
+    "Same public bank, k8,scale100 and target geometry",
+    "No source geometry calibration or gallery statistics"
+  ],
+  "gate": "Pursuit with NNLS must improve micro AP,class-macro AP and exact-name positive-weight coverage on all3splits, and exceed both crossed controls before any full benchmark. Reconstruction error reduction alone is insufficient.",
+  "prior": {
+    "url": "https://arxiv.org/html/2402.10376v2",
+    "read": "Sections3,4.1,5.1-5.3 and AppendixA.4",
+    "scope": "SpLiCE uses15k vocabulary,external image mean alignment and sparse LASSO. This is an8-step fixed dictionary diagnostic, not a reproduction or new algorithm. Old pursuit used calibrated source atoms; that confound is isolated here."
+  },
+  "limits": [
+    "Native image and text cones differ",
+    "Nonnegative reconstruction does not certify semantic correctness",
+    "No coefficient,penalty,k or spectrum tuning",
+    "No novelty claimed for pursuit"
+  ],
+  "training": false,
+  "gradients": false,
+  "full_benchmark": false
+}
