@@ -1,0 +1,38 @@
+{
+  "id": "sibling-value-geometry-v1",
+  "kind": "privileged causal diagnostic",
+  "cohort": "Same fixed36/43 source-photo sibling pairs, original bad QK, CLS residual, self value, final MLP and LN.",
+  "question": "Is the rescue from good sibling values explained by their magnitude or direction?",
+  "primary": "For each head and patch, subtract fixed effective value origin LN1.beta through Wv plus bv. Measure content norm after that head output projection. Cross donor norm and donor direction in all4 combinations, then restore the same origin. Norms include the output projection to avoid dependence on an arbitrary within-head reparameterization.",
+  "codes": {
+    "0": "bad amplitude and direction",
+    "1": "good amplitude, bad direction",
+    "2": "bad amplitude, good direction",
+    "3": "good amplitude and direction",
+    "raw_amplitude": "good norm, bad direction including the affine origin",
+    "raw_direction": "bad norm, good direction including the affine origin"
+  },
+  "controls": [
+    "Independent residual-space construction including output projection",
+    "Exact native and good-value endpoint replay from sibling-key-value-v1",
+    "Reject zero content norm rather than tune a numerical floor",
+    "Report raw-origin controls alongside the primary factorial",
+    "All query and per-query official metric replay"
+  ],
+  "analysis": "Symmetric2-factor effects, interaction, class-level descriptive t95 intervals, both AP and true-versus-original-rival margin.",
+  "prior": {
+    "url": "https://aclanthology.org/2020.emnlp-main.574.pdf",
+    "read": "Sections2-5 including value-output norm derivation and BERT/NMT analyses",
+    "scope": "Motivates considering transformed value magnitude. No BERT finding is assumed true for CLIP and no norm equalization method is inferred."
+  },
+  "limits": [
+    "Donors are privileged and cohort selection is label-assisted.",
+    "Norm and direction factorization depends on origin; raw controls expose that dependence.",
+    "Independent interventions may be off the native activation manifold.",
+    "No normalization method or full benchmark follows automatically."
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false,
+  "full_benchmark": false
+}
