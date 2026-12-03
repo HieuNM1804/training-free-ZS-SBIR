@@ -1,0 +1,20 @@
+{
+  "user_objective_addition": "Investigate loss in sketch-to-text-to-RGB retrieval and develop a mechanism-driven novel method; no sketch voting, transduction or RGB averaging.",
+  "source": {
+    "title": "Incremental Residual Concept Bottleneck Models",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shang_Incremental_Residual_Concept_Bottleneck_Models_CVPR_2024_paper.pdf",
+    "pdf_sha256": "94f5459bc66fbe83c87b507aa586f489ed6f4ef74d61aec7820cc9a9e5040564",
+    "read": "PDF pages3-4 formulation/residual training and pages6-7 comparison and ablations.",
+    "summary": "The model learns residual concept vectors and classification heads from labeled examples, then associates them with candidate textual concepts. Its bank includes task-class relations, and its reported improvements and vector-count ablations depend on training. This motivates checking concept completeness but does not supply an eligible training-free residual module.",
+    "not_imported": "Learned residual vectors, class-dependent concept bank, classifiers and residual-score fusion."
+  },
+  "local_overlap": [
+    "local-text-transport-v1 already preserved continuous sketch coordinates with a local orthogonal text-derived map and failed to beat the reference.",
+    "hypothesis-geometry-v1 already separated top8 alternatives with matched baseline geometry.",
+    "text-response-inversion-v1 reconstructed sparse target responses, improving text self-discrimination while damaging RGB alignment.",
+    "research/public_text_query/conditional_visual.py already adds raw or one-word-orthogonal visual similarity under a text hypothesis. Do not rename it."
+  ],
+  "own_diagnostic": "Separate the complete601 source cosine representation from selecting and collapsing top8. Test full-response linear injectivity and exact natural cross-class support collisions, including continuous distinctions retained by the inherited transport and by posterior weights.",
+  "limits": "This is a diagnostic, not a proposed pseudoinverse or lookup retrieval method. Few exact collisions do not exclude approximate collisions or grounding failures. Lower angular variance alone need not harm category retrieval.",
+  "next": "Use verified results to determine whether information preservation, evidence selection, or grounding has demonstrable remaining headroom before proposing another method."
+}
