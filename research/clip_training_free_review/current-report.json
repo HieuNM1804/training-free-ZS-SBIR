@@ -259,11 +259,12 @@
       "continuity-diagnostic-v1",
       "text-compression-audit-v1",
       "support-contrast-v1",
-      "decision-preservation-v1"
+      "decision-preservation-v1",
+      "visual-response-calibration-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "decision-preservation-v1",
-    "next": "Do not promote decision preservation or local inversion as the main direction: decision flips mostly affect already high-AP queries. Return to source-side semantic errors and assess a distinct, architecture-grounded mechanism against the extensive previous failures before preregistering another intervention."
+    "latest_diagnostic": "visual-response-calibration-v1",
+    "next": "Reject isotropic visual-head response calibration without exponent/scale/layer tuning. Prioritize a source-side mechanism that yields independent semantic evidence, not another geometric normalization. Audit whether information in separate pretrained computational paths can discriminate native-confused public concepts, with an explicit RGB utility control and no head-voting or tuned head selection. PHS and SITH already cover generic head selection and singular-direction edits; a distinct mechanism and evidence are required before another intervention."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -949,11 +950,10 @@
     }
   },
   "latest_completed_diagnostic": {
-    "name": "decision-preservation-v1",
+    "name": "visual-response-calibration-v1",
     "full_benchmark": false,
-    "inference_changed": false,
-    "decision": "Positive utility sign screen passes, but the affected group is already strong at RGB retrieval. Its maximum whole-pilot AP headroom is only0.1614/0.1027/0.4340 percentage points. A nearest-text decision flip is not a reliable indicator of a severe RGB retrieval failure; do not promote local inversion as the main ten-point direction.",
-    "evidence_directory": "docs/results/decision-preservation-v1",
-    "evidence_sha256": "5092f38e926b78eb599ee424443600a0303e167a2efb05f26c94b4597e6dba66"
+    "decision": "All three fixed corrections reduce retrieval and exact-name source recognition on every split. Combined visual offset-and-gain normalization changes mAP by-2.9706/-4.9317/-3.2793points; gain-only is substantially worse. Unequal visual-head response norms are real, but their isotropic-null equalization is not a supported remedy. Reject this construction without exponent, scale or layer search.",
+    "evidence_directory": "docs/results/visual-response-calibration-v1",
+    "evidence_sha256": "af03d1b9fceb7a373e90dcd8a6fbef40cee89e0500cfe854e6ae11f806e563b3"
   }
 }

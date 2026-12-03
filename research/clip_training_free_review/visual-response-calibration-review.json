@@ -18,5 +18,19 @@
   ],
   "distinct_question": "The existing unit601 text vectors induce unequal norm functionals after pulling them through the frozen visual output head. Test whether that architectural magnitude, rather than text output norms or projector-null information, explains part of source-side misselection.",
   "null_model": "An isotropic centered residual sphere yields an analytic response mean and variance. This is a falsifiable calibration assumption, not a claim about the empirical data distribution.",
-  "novelty": "Unproven. The proposed factorial is a diagnostic; normalization and affine removal themselves are established operations. No gain or causal root cause is claimed before evidence."
+  "novelty": "Unproven. The proposed factorial is a diagnostic; normalization and affine removal themselves are established operations. No gain or causal root cause is claimed before evidence.",
+  "outcome": {
+    "finding": "All three fixed corrections reduce retrieval and exact-name source recognition on every split. Combined visual offset-and-gain normalization changes mAP by-2.9706/-4.9317/-3.2793points; gain-only is substantially worse. Unequal visual-head response norms are real, but their isotropic-null equalization is not a supported remedy. Reject this construction without exponent, scale or layer search.",
+    "limits": "Fixed1024-query pilot against complete official galleries; not a full-query benchmark. Algebraic null covariance does not establish that real visual residuals are isotropic or that learned head magnitudes are nuisance.",
+    "evidence_sha256": "af03d1b9fceb7a373e90dcd8a6fbef40cee89e0500cfe854e6ae11f806e563b3"
+  },
+  "additional_overlap_review": {
+    "title": "Prompt-Guided Attention Head Selection for Focus-Oriented Image Retrieval",
+    "url": "https://arxiv.org/html/2504.01348v1",
+    "venue": "CVPR2025 workshop",
+    "read": "Sections3.2-3.3,4.9,AppendicesA1.2,A1.5-A1.8.",
+    "method": "Ranks last-layer heads by attention mass in a supplied visual ROI; selects a fixed count and scales retained heads. Query-DB variant applies the same mask to each candidate independently.",
+    "limits": "The default head count follows an explicit performance scan. Query-DB is not consistently better than query-only; ablations mostly use DINOv2. No new B/32 SBIR method follows from these results.",
+    "decision": "An ink-mask head selector or shared query/gallery head mask would be an adaptation of prior art, not sufficient novelty. Historical semantic-head and entropy-head controls already exist."
+  }
 }
