@@ -1,0 +1,35 @@
+{
+  "id": "sibling-read-factorial-v1",
+  "kind": "privileged causal diagnostic",
+  "cohort": "Exactly the archived36/43 source-photo sibling pairs; no new outcome filtering.",
+  "boundary": 11,
+  "factors": {
+    "Q": "Final CLS query projected from good or bad native incoming CLS.",
+    "P": "All49 patch keys and values from good or bad sketch, kept paired.",
+    "R": "CLS residual plus its own key and value from good or bad sketch."
+  },
+  "conditions": "All8 factor combinations. Native attention self mass is recomputed normally. Final MLP and output layer normalization are original.",
+  "question": "Can a naturally successful same-modality CLS query rescue unsuccessful patch memory, and does patch memory still dominate after separating query from CLS residual and self contribution?",
+  "evaluation": "Donor source photograph excluded from every gallery; official metrics; original bad-sketch text transport fixed. Also measure true versus original wrong concept cosine margin. Compute exact3-factor Shapley effects and class-level descriptive95percent t intervals.",
+  "controls": [
+    "Reconstruct all4 prior CLS/patch interchange endpoints, then reuse exact archived endpoint features.",
+    "Independently reproduce every condition with the original MultiheadAttention module.",
+    "Model parameter digest unchanged, gradients disabled.",
+    "All query vectors and all per-query metrics independently replayed."
+  ],
+  "interpretation": "Compare Q and P effects and uncertainty across both splits, with margin and AP reported together. Neither natural donor insertion nor a large selected-cohort effect establishes deployable improvement. No full benchmark follows from this oracle diagnostic.",
+  "prior": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/06a52a54c8ee03cd86771136bc91eb1f-Paper-Conference.pdf",
+    "read": "Sections2-6 including corruption and metric ablations",
+    "applicability": "Motivates natural replacement and inspecting contrastive margins alongside end-task metrics; language-model findings do not prove CLIP behavior."
+  },
+  "limits": [
+    "Small label-selected cohorts,14/13classes.",
+    "Same-photo sketches may differ in pose and depiction as well as recognizability.",
+    "Hybrid states are interventions, not proven in-distribution inputs.",
+    "Only final-block readout; cannot localize earlier information loss."
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false
+}
