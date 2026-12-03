@@ -1,0 +1,22 @@
+{
+  "id": "paired-support-weight-v1",
+  "kind": "privileged_diagnostic_only",
+  "question": "Does the paired-photo oracle help chiefly through the selected public concepts or through their relative weights?",
+  "data": "Reuse exactly the two Sketchy1024-query paired-reference samples and both-donor-excluded galleries. No TU source-photo identity is assumed.",
+  "factorial": "Support is the native sketch top8 or the individual reference-photo target-text top8. Weights are scale100 softmax of original sketch-source-text logits or reference-photo-target-text logits evaluated only on the chosen support. Evaluate all four combinations, plus uniform weights on each support. Original sketch transport and output geometry are fixed.",
+  "checks": [
+    "Exact reproduction of previous native-dense and reference-target queries",
+    "Independent per-query AP and precision replay for the two endpoints",
+    "All601 raw text logits are computed without labels",
+    "Support-weight factor efficiency identity",
+    "No changed gallery, source identity or settings across conditions"
+  ],
+  "analysis": "Measure per-query AP change, class/source means, four recognition cohorts, exact-word top8 coverage, support overlap and symmetric support-versus-weight attribution with interaction. Report per-query divergences where sparse support drops photo probability mass.",
+  "interpretation": "This decomposes a privileged oracle transfer, not a causal CLIP circuit. A large weight effect would motivate a semantic selection diagnostic; it does not authorize using the source photo or gallery posterior at inference. A support effect does not authorize target class vocabulary.",
+  "novelty": "None claimed for factorial attribution or oracle substitution. No deployable method and no full-benchmark result.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_sweep": false
+}
