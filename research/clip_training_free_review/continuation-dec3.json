@@ -4,25 +4,20 @@
   "runtime": "A fresh idle Kaggle runtime was detected by inspecting the filesystem and live processes. Original-image caches were rebuilt with the original frozen B/32 checkpoint and hash-verified. The100k public caption bank was reconstructed to the exact prior SHA256.",
   "recovery_evidence": "docs/results/runtime-recovery-dec3/evidence.zip",
   "recovery_sha256": "d70fa18d96b219d0b201acb3408211e3772db16b33aa98c3705e262c0878c040",
-  "experiments_in_progress": [
-    {
-      "id": "caption-context-selection-v1",
-      "parent_group": "caption-counterfactual-v1",
-      "pipeline_pid": 586,
-      "state_path": "/kaggle/working/clip-rank/caption-context-selection-v1/pipeline.json",
-      "scope": "Same fixed1024 diagnostics; matched noun-deletion scoring under three context selectors"
-    }
-  ],
+  "experiments_in_progress": [],
   "novelty_review": "research/clip_training_free_review/center-bias-and-openness-review.json",
   "goal_achieved": false,
   "completion_reason": "No method has demonstrated approximately ten points improvement with the required mechanism, novelty evidence and full benchmark verification.",
   "completed_diagnostics": [
     "caption-counterfactual-magnitude-v1",
-    "cls-redistribution-v1"
+    "cls-redistribution-v1",
+    "caption-context-selection-v1"
   ],
   "completed_full_benchmark": {
     "id": "cls-redistribution-full-v1",
     "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046",
     "decision": "Rejected;best full method remains text-route-full-v1"
-  }
+  },
+  "current_turn_classification": "Progress: recovered original runtime, completed controlled caption magnitude and context-selection followups, and verified and rejected a full three-split final-CLS redistribution method.",
+  "next_research": "Review remaining representation and semantic-decision evidence to select a mechanism independent of rejected global offsets, patch readout substitutions and selected-caption deletion. Goal remains active; no completion claim."
 }
