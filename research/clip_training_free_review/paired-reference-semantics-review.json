@@ -6,5 +6,7 @@
     "use": "Justifies a diagnostic based on actual source-photo identity; does not justify a deployable use of that identity."
   },
   "local_overlap": "Prior semantic-bottleneck measured sketch/photo classification marginally. Neuron correspondence excluded source identities from hard pairs. This diagnostic measures within-instance semantic disagreement and class-level retrieval utility with both privileged donor images removed.",
-  "novelty_limit": "Oracle transfer and paired error analysis are diagnostic tools. No novel retrieval method or ten-point achievable gain is claimed. Source-photo assignment and same-class donor selection must never enter the deployed model."
+  "novelty_limit": "Oracle transfer and paired error analysis are diagnostic tools. No novel retrieval method or ten-point achievable gain is claimed. Source-photo assignment and same-class donor selection must never enter the deployed model.",
+  "result": "Paired-source diagnostic supports a large sketch-side semantic deficit on Sketchy: after removing both privileged photos, source-photo text posteriors increase diagnostic mAP by21.8780/22.9442points; same-class other-photo posteriors give21.8159/22.8456points. Covered sketch-wrong/photo-correct counts243/291 dominate the reverse52/45. Sibling sketches disagree in top1 on63.41/67.49percent of sampled sibling pairs. This does not identify a causal circuit or prove an achievable gain. Oracle identity and class selection are prohibited inference inputs. Exact query and donor-excluded AP/precision replay pass. Samples overlap by132 sketches and117 source photos; TU has no paired-identity claim.",
+  "evidence_directory": "docs/results/paired-reference-semantics-v1"
 }
