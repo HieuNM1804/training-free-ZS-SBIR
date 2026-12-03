@@ -260,11 +260,12 @@
       "text-compression-audit-v1",
       "support-contrast-v1",
       "decision-preservation-v1",
-      "visual-response-calibration-v1"
+      "visual-response-calibration-v1",
+      "neuron-correspondence-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "visual-response-calibration-v1",
-    "next": "Reject isotropic visual-head response calibration without exponent/scale/layer tuning. Prioritize a source-side mechanism that yields independent semantic evidence, not another geometric normalization. Audit whether information in separate pretrained computational paths can discriminate native-confused public concepts, with an explicit RGB utility control and no head-voting or tuned head selection. PHS and SITH already cover generic head selection and singular-direction edits; a distinct mechanism and evidence are required before another intervention."
+    "latest_diagnostic": "neuron-correspondence-v1",
+    "next": "Do not turn the failed neuron matcher into a layer/head/sign/fusion sweep. Review mechanisms omitted by the frozen value-path lens, including QK and higher-order MLP interactions, against the existing QK/gate/causal experiments before choosing another diagnostic. Require an independently testable failure mechanism and retrieval-utility control before a new intervention; no next candidate is yet selected."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -427,304 +428,327 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "text-compression-audit-v1",
+    "id": "neuron-correspondence-v1",
     "evaluation_scope": "diagnostic",
-    "description": "All-query source-response injectivity and natural top8 support collisions; distinguishes unweighted text collapse from inherited transport and native posterior weighting, with independent explicit pair verification.",
-    "finding": "The public601x512 source bank has numerical rank512, condition1.3648436e6, and reconstructs original visual directions from their complete double-precision cosine responses with max error about2.3e-11. The full response map is injective in tested arithmetic, but ill-conditioned and not a retrieval method. For the selected unweighted k8 baseline,26.384%/25.209%/21.315% of queries share an exact support with another query. Mixed-class support buckets contain829/834/95 queries and have137/201/37 empirical majority-label conflicts. Within-support cross-class original visual cosine distances0.07037/0.06422/0.07019 collapse to about1.76e-5/1.46e-5/1.32e-5 in actual baseline query vectors, including transport. NativePosterior retains much more within-support angular variation through weights. Natural exact collisions document a real unweighted compression defect, but cannot explain all errors or prove approximate sufficiency. In-sample support lookup values are not mAP or deployable zero-shot results.",
-    "evidence_directory": "docs/results/text-compression-audit-v1",
-    "evidence_sha256": "fb6fc4980fc1297b00b5e86fbbf0ec1e7c9439967567d3908567f8b41ed9ef79",
+    "description": "Fixed1024-query label-assisted hard pairs test unsummed text-conditioned penultimate-neuron/final-value correspondence, with four identity/aggregation controls and a separate oracle direction.",
+    "finding": "Text-conditioned unsummed neuron matching fails the preregistered screen on every split. Class-balanced hard-pair accuracy is63.4011/52.0815/52.0327percent versus NativePosterior69.1482/67.0489/71.3116percent. On NativePosterior failures it is49.2706/52.0465/45.5014percent, without a consistent advantage over coefficient-only, collapsed-path or permuted-neuron controls. Retaining neuron identities is not sufficient evidence of recoverable cross-domain semantics. Independent float64 replay changes no decisions; no retrieval mAP or new full method is claimed.",
+    "evidence_directory": "docs/results/neuron-correspondence-v1",
+    "evidence_sha256": "227f3278698939d4c11948e6e6be9acf8224f99e5d6b0c669175e9c24108ae3d",
     "results": {
-      "id": "text-compression-audit-v1",
-      "phase": "complete",
-      "pid": 860,
+      "id": "neuron-correspondence-v1",
+      "status": "complete",
+      "pid": 1045,
       "process_state": "missing",
-      "validation_pid": 879,
-      "validation_process_state": "Z",
-      "geometry": {
-        "shape": [
-          601,
-          512
-        ],
-        "rank": 512,
-        "condition": 1364843.6008211642,
-        "singular_min": 1.5433142201615368e-05,
-        "singular_max": 21.063825374437787,
-        "left_identity_error": 3.8198777474462986e-11,
-        "reconstruction_identity_error": 3.5229097417044386e-11
+      "gate_passed": false,
+      "split_gates": {
+        "sketchy_1": false,
+        "sketchy_2": false,
+        "tuberlin": false
       },
-      "queries": {
-        "sketchy_1": 14179,
-        "sketchy_2": 12694,
-        "tuberlin": 2130
-      },
-      "results": {
+      "table": {
         "sketchy_1": {
-          "baseline": {
-            "queries": 14179,
-            "distinct_supports": 11287,
-            "singleton_queries": 10438,
-            "repeated_supports": 849,
-            "duplicate_queries": 3741,
-            "duplicate_fraction": 0.2638408914592002,
-            "mixed_class_supports": 83,
-            "queries_in_mixed_class_supports": 829,
-            "support_lookup_min_errors": 137,
-            "support_lookup_accuracy": 0.9903378235418577,
-            "duplicate_only_lookup_accuracy": 0.9633787757284149,
-            "pair_count": 30941,
-            "same_class_pairs": 28425,
-            "cross_class_pairs": 2516,
-            "cross_class_pair_fraction": 0.08131605313338289,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.053287741855007065,
-                "same": 0.05177593514524814,
-                "cross": 0.07036767258827892
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": -4.440892098500626e-16
-              },
-              "actual_query": {
-                "all": 1.2248620999133486e-05,
-                "same": 1.1775928147272907e-05,
-                "cross": 1.758896054748771e-05
-              }
-            },
-            "max_unweighted_text_coordinate_error": 2.220446049250313e-16
+          "neuron_text": {
+            "all": 0.6340112397992241,
+            "native_failure": 0.49270554614467654,
+            "covered_wrong": 0.5569123567363572
           },
-          "native": {
-            "queries": 14179,
-            "distinct_supports": 11037,
-            "singleton_queries": 10099,
-            "repeated_supports": 938,
-            "duplicate_queries": 4080,
-            "duplicate_fraction": 0.2877494886804429,
-            "mixed_class_supports": 101,
-            "queries_in_mixed_class_supports": 798,
-            "support_lookup_min_errors": 151,
-            "support_lookup_accuracy": 0.9893504478454052,
-            "duplicate_only_lookup_accuracy": 0.9629901960784314,
-            "pair_count": 29995,
-            "same_class_pairs": 27936,
-            "cross_class_pairs": 2059,
-            "cross_class_pair_fraction": 0.06864477412902151,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.0521001132146911,
-                "same": 0.050734833222104925,
-                "cross": 0.07062389265755731
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": -2.220446049250313e-16
-              },
-              "actual_query": {
-                "all": 0.085453353179198,
-                "same": 0.07326256085677851,
-                "cross": 0.25085499199371486
-              },
-              "weighted_text": {
-                "all": 0.08576181355918877,
-                "same": 0.07353244509438084,
-                "cross": 0.25168684388111584
-              }
-            },
-            "max_unweighted_text_coordinate_error": 1.6653345369377348e-16
+          "permuted_neurons": {
+            "all": 0.49236469975071345,
+            "native_failure": 0.5101451784930046,
+            "covered_wrong": 0.4760029205176601
+          },
+          "coefficients_only": {
+            "all": 0.5706900423121788,
+            "native_failure": 0.5470309210113559,
+            "covered_wrong": 0.5498407632448217
+          },
+          "collapsed_path": {
+            "all": 0.5855308043487226,
+            "native_failure": 0.4843093481397828,
+            "covered_wrong": 0.5054428082710827
+          },
+          "native_visual": {
+            "all": 0.5937163079760733,
+            "native_failure": 0.4536420321224668,
+            "covered_wrong": 0.5099392410484077
+          },
+          "native_posterior": {
+            "all": 0.6914819862654356,
+            "native_failure": 0.0,
+            "covered_wrong": 0.4419267831710623
+          },
+          "oracle_public_name": {
+            "all": 0.6007309856090564,
+            "native_failure": 0.42982303190636517,
+            "covered_wrong": 0.46960153083083495
           }
         },
         "sketchy_2": {
-          "baseline": {
-            "queries": 12694,
-            "distinct_supports": 10255,
-            "singleton_queries": 9494,
-            "repeated_supports": 761,
-            "duplicate_queries": 3200,
-            "duplicate_fraction": 0.2520876004411533,
-            "mixed_class_supports": 131,
-            "queries_in_mixed_class_supports": 834,
-            "support_lookup_min_errors": 201,
-            "support_lookup_accuracy": 0.98416574759729,
-            "duplicate_only_lookup_accuracy": 0.9371875000000001,
-            "pair_count": 17397,
-            "same_class_pairs": 16011,
-            "cross_class_pairs": 1386,
-            "cross_class_pair_fraction": 0.07966890843248836,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.05583699101931072,
-                "same": 0.055110994060875385,
-                "cross": 0.06422367016903008
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": 0.0
-              },
-              "actual_query": {
-                "all": 1.2728913342918702e-05,
-                "same": 1.2565666368202777e-05,
-                "cross": 1.4614733932272195e-05
-              }
-            },
-            "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+          "neuron_text": {
+            "all": 0.5208153571937244,
+            "native_failure": 0.5204652373770021,
+            "covered_wrong": 0.4726679529817385
           },
-          "native": {
-            "queries": 12694,
-            "distinct_supports": 10022,
-            "singleton_queries": 9199,
-            "repeated_supports": 823,
-            "duplicate_queries": 3495,
-            "duplicate_fraction": 0.27532692610682213,
-            "mixed_class_supports": 153,
-            "queries_in_mixed_class_supports": 831,
-            "support_lookup_min_errors": 238,
-            "support_lookup_accuracy": 0.9812509847171892,
-            "duplicate_only_lookup_accuracy": 0.9319027181688126,
-            "pair_count": 16606,
-            "same_class_pairs": 14450,
-            "cross_class_pairs": 2156,
-            "cross_class_pair_fraction": 0.1298325906298928,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.05598403095792703,
-                "same": 0.05551187881063224,
-                "cross": 0.05914850151841
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": 0.0
-              },
-              "actual_query": {
-                "all": 0.08822656832562348,
-                "same": 0.08353013913892438,
-                "cross": 0.11970309974853399
-              },
-              "weighted_text": {
-                "all": 0.08853866271147104,
-                "same": 0.08381893686096054,
-                "cross": 0.12017133364833443
-              }
-            },
-            "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+          "permuted_neurons": {
+            "all": 0.5169115841850713,
+            "native_failure": 0.4935286294004781,
+            "covered_wrong": 0.4591822357800766
+          },
+          "coefficients_only": {
+            "all": 0.4682521686519562,
+            "native_failure": 0.5000863165779131,
+            "covered_wrong": 0.4591289159264595
+          },
+          "collapsed_path": {
+            "all": 0.4564706483792554,
+            "native_failure": 0.47466142439881925,
+            "covered_wrong": 0.4082579930833972
+          },
+          "native_visual": {
+            "all": 0.6099733904172672,
+            "native_failure": 0.47044416057021093,
+            "covered_wrong": 0.6079046427296679
+          },
+          "native_posterior": {
+            "all": 0.6704892324199692,
+            "native_failure": 0.0,
+            "covered_wrong": 0.49833231628028757
+          },
+          "oracle_public_name": {
+            "all": 0.49197625091934594,
+            "native_failure": 0.38432885974902786,
+            "covered_wrong": 0.41844047512928395
           }
         },
         "tuberlin": {
-          "baseline": {
-            "queries": 2130,
-            "distinct_supports": 1823,
-            "singleton_queries": 1676,
-            "repeated_supports": 147,
-            "duplicate_queries": 454,
-            "duplicate_fraction": 0.2131455399061033,
-            "mixed_class_supports": 29,
-            "queries_in_mixed_class_supports": 95,
-            "support_lookup_min_errors": 37,
-            "support_lookup_accuracy": 0.9826291079812206,
-            "duplicate_only_lookup_accuracy": 0.9185022026431718,
-            "pair_count": 755,
-            "same_class_pairs": 658,
-            "cross_class_pairs": 97,
-            "cross_class_pair_fraction": 0.12847682119205298,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.054093573707513776,
-                "same": 0.051721387204757274,
-                "cross": 0.07018531307672538
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": 0.0
-              },
-              "actual_query": {
-                "all": 1.1356332379808265e-05,
-                "same": 1.1085364951646248e-05,
-                "cross": 1.3194441325858897e-05
-              }
-            },
-            "max_unweighted_text_coordinate_error": 1.6653345369377348e-16
+          "neuron_text": {
+            "all": 0.5203265831229351,
+            "native_failure": 0.4550137441622262,
+            "covered_wrong": 0.517075833523202
           },
-          "native": {
-            "queries": 2130,
-            "distinct_supports": 1803,
-            "singleton_queries": 1664,
-            "repeated_supports": 139,
-            "duplicate_queries": 466,
-            "duplicate_fraction": 0.2187793427230047,
-            "mixed_class_supports": 27,
-            "queries_in_mixed_class_supports": 119,
-            "support_lookup_min_errors": 39,
-            "support_lookup_accuracy": 0.9816901408450704,
-            "duplicate_only_lookup_accuracy": 0.9163090128755365,
-            "pair_count": 861,
-            "same_class_pairs": 722,
-            "cross_class_pairs": 139,
-            "cross_class_pair_fraction": 0.16144018583042974,
-            "mean_pair_cosine_distance": {
-              "native_visual": {
-                "all": 0.05459626571392173,
-                "same": 0.052467925187101416,
-                "cross": 0.06565138701150608
-              },
-              "unweighted_text": {
-                "all": 0.0,
-                "same": 0.0,
-                "cross": 0.0
-              },
-              "actual_query": {
-                "all": 0.061201105692119784,
-                "same": 0.052766381442569954,
-                "cross": 0.10501312661424211
-              },
-              "weighted_text": {
-                "all": 0.06137710019151765,
-                "same": 0.05291812102440674,
-                "cross": 0.10531510708830727
-              }
-            },
-            "max_unweighted_text_coordinate_error": 1.5265566588595902e-16
+          "permuted_neurons": {
+            "all": 0.5135246392380624,
+            "native_failure": 0.6206389349985175,
+            "covered_wrong": 0.5461498844722529
+          },
+          "coefficients_only": {
+            "all": 0.5167042175196739,
+            "native_failure": 0.5484033749474925,
+            "covered_wrong": 0.5534262338538654
+          },
+          "collapsed_path": {
+            "all": 0.5371001741965753,
+            "native_failure": 0.5399257931610872,
+            "covered_wrong": 0.5229842480253664
+          },
+          "native_visual": {
+            "all": 0.5555018477676553,
+            "native_failure": 0.4857567744118977,
+            "covered_wrong": 0.5036866733412786
+          },
+          "native_posterior": {
+            "all": 0.7131158491195871,
+            "native_failure": 0.029644563918757465,
+            "covered_wrong": 0.4087416284373521
+          },
+          "oracle_public_name": {
+            "all": 0.48184785536436636,
+            "native_failure": 0.3333565433749257,
+            "covered_wrong": 0.4452332663681348
           }
         }
       },
-      "errors": {
+      "checks": {
         "sketchy_1": {
-          "source_reconstruction": 2.49828213672032e-11,
-          "baseline": 0.0,
-          "posterior": 0.0
+          "score_max_error": {
+            "neuron_text": 9.744907913944445e-08,
+            "permuted_neurons": 1.5982123131863535e-08,
+            "coefficients_only": 0.0,
+            "collapsed_path": 0.0,
+            "native_visual": 7.771561172376096e-16,
+            "native_posterior": 0.0
+          },
+          "decision_disagreement": {
+            "neuron_text": 0,
+            "permuted_neurons": 0,
+            "coefficients_only": 0,
+            "collapsed_path": 0,
+            "native_visual": 0,
+            "native_posterior": 0
+          },
+          "metric_max_error": 0.0,
+          "source_exact": true
         },
         "sketchy_2": {
-          "source_reconstruction": 2.6403310093847665e-11,
-          "baseline": 0.0,
-          "posterior": 0.0
+          "score_max_error": {
+            "neuron_text": 9.744907913944445e-08,
+            "permuted_neurons": 3.120190539274148e-08,
+            "coefficients_only": 0.0,
+            "collapsed_path": 0.0,
+            "native_visual": 8.881784197001252e-16,
+            "native_posterior": 0.0
+          },
+          "decision_disagreement": {
+            "neuron_text": 0,
+            "permuted_neurons": 0,
+            "coefficients_only": 0,
+            "collapsed_path": 0,
+            "native_visual": 0,
+            "native_posterior": 0
+          },
+          "metric_max_error": 0.0,
+          "source_exact": true
         },
         "tuberlin": {
-          "source_reconstruction": 2.2715149206042895e-11,
-          "baseline": 0.0,
-          "posterior": 0.0
+          "score_max_error": {
+            "neuron_text": 1.2582780883896305e-07,
+            "permuted_neurons": 4.0691872048997935e-08,
+            "coefficients_only": 0.0,
+            "collapsed_path": 0.0,
+            "native_visual": 7.771561172376096e-16,
+            "native_posterior": 0.0
+          },
+          "decision_disagreement": {
+            "neuron_text": 0,
+            "permuted_neurons": 0,
+            "coefficients_only": 0,
+            "collapsed_path": 0,
+            "native_visual": 0,
+            "native_posterior": 0
+          },
+          "metric_max_error": 0.0,
+          "source_exact": true
         }
       },
-      "validated_pair_discrepancy": {
+      "raw_remote": {
         "sketchy_1": {
-          "baseline": 3.785741683041987e-10,
-          "native": 1.765538826248303e-10
+          "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/sketchy_1-raw.pt",
+          "bytes": 341487715,
+          "sha256": "012c46263cf2a7fa3268d220c91d89dde3f2fe324c94a69f571370a7447dc16a"
         },
         "sketchy_2": {
-          "baseline": 1.984189220652371e-10,
-          "native": 3.1232266772818207e-10
+          "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/sketchy_2-raw.pt",
+          "bytes": 338303779,
+          "sha256": "70acfc779fdbb50b8f99409018000be46b149a9ac770a16328d80744e3581429"
         },
         "tuberlin": {
-          "baseline": 3.029592517424896e-10,
-          "native": 5.86583046024991e-10
+          "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/tuberlin-raw.pt",
+          "bytes": 332232724,
+          "sha256": "c95491bf65a9a6552d50c96797172edcd491acdd840081e3ddcedd4fe4aa7631"
         }
       },
-      "interpretation": "Complete601 raw responses are algebraically injective but very ill-conditioned. Unweighted top8 synthesis collapses within-support distinctions; posterior weighting largely restores visible angular variation. Exact mixed-class support collisions are measurable but account for only137/201/37 empirical majority-label conflicts in all14179/12694/2130 queries. This count is not a retrieval-mAP upper bound, nor proof that approximate compression or grounding errors are absent. No new retrieval method or fitted support-label map is introduced.",
-      "full_benchmark_retrieval": false,
+      "encoding_checks": {
+        "sketchy_1": {
+          "sketch": {
+            "native": 0.0,
+            "order": 0.0,
+            "singleton": 9.417533874511719e-06,
+            "relative_l2": 2.7612007439486466e-06,
+            "unit_coordinate": 6.116333696529197e-07,
+            "attention_reconstruction": 1.9073486328125e-06,
+            "path_reconstruction": 1.043081283569336e-07,
+            "channel_shift": 1.1641532182693481e-08
+          },
+          "photo": {
+            "native": 3.1515955924987793e-06,
+            "order": 0.0,
+            "singleton": 4.887580871582031e-06,
+            "relative_l2": 2.788083254513555e-06,
+            "unit_coordinate": 4.5150744583388747e-07,
+            "attention_reconstruction": 2.86102294921875e-06,
+            "path_reconstruction": 1.043081283569336e-07,
+            "channel_shift": 1.1641532182693481e-08
+          }
+        },
+        "sketchy_2": {
+          "sketch": {
+            "native": 0.0,
+            "order": 0.0,
+            "singleton": 1.3574957847595215e-05,
+            "relative_l2": 3.7216692814312005e-06,
+            "unit_coordinate": 8.619796108139122e-07,
+            "attention_reconstruction": 1.9073486328125e-06,
+            "path_reconstruction": 1.043081283569336e-07,
+            "channel_shift": 1.1641532182693481e-08
+          },
+          "photo": {
+            "native": 1.8961727619171143e-06,
+            "order": 0.0,
+            "singleton": 9.298324584960938e-06,
+            "relative_l2": 3.68861282459175e-06,
+            "unit_coordinate": 6.715471916329818e-07,
+            "attention_reconstruction": 2.86102294921875e-06,
+            "path_reconstruction": 8.195638656616211e-08,
+            "channel_shift": 1.1641532182693481e-08
+          }
+        },
+        "tuberlin": {
+          "sketch": {
+            "native": 0.0,
+            "order": 0.0,
+            "singleton": 5.602836608886719e-06,
+            "relative_l2": 2.951437977568954e-06,
+            "unit_coordinate": 4.433305291762224e-07,
+            "attention_reconstruction": 1.9073486328125e-06,
+            "path_reconstruction": 8.940696716308594e-08,
+            "channel_shift": 1.1641532182693481e-08
+          },
+          "photo": {
+            "native": 1.5124678611755371e-06,
+            "order": 0.0,
+            "singleton": 3.6954879760742188e-06,
+            "relative_l2": 2.329475472992388e-06,
+            "unit_coordinate": 5.529494750966535e-07,
+            "attention_reconstruction": 1.9073486328125e-06,
+            "path_reconstruction": 1.043081283569336e-07,
+            "channel_shift": 1.1641532182693481e-08
+          }
+        }
+      },
+      "score_checks": {
+        "sketchy_1": {
+          "profile_sum": 1.862645149230957e-08,
+          "self_cosine": 1.2212453270876722e-15,
+          "pair_order": 0.0,
+          "pair_singleton": 9.12044562095815e-09
+        },
+        "sketchy_2": {
+          "profile_sum": 1.4901161193847656e-08,
+          "self_cosine": 8.881784197001252e-16,
+          "pair_order": 0.0,
+          "pair_singleton": 4.5442608120893624e-08
+        },
+        "tuberlin": {
+          "profile_sum": 1.862645149230957e-08,
+          "self_cosine": 9.992007221626409e-16,
+          "pair_order": 0.0,
+          "pair_singleton": 2.8853524458583024e-08
+        }
+      },
+      "query_counts": {
+        "sketchy_1": 1024,
+        "sketchy_2": 1024,
+        "tuberlin": 1024
+      },
+      "encoded_photos": {
+        "sketchy_1": 730,
+        "sketchy_2": 709,
+        "tuberlin": 669
+      },
+      "native_failed_counts": {
+        "sketchy_1": 310,
+        "sketchy_2": 341,
+        "tuberlin": 328
+      },
+      "full_benchmark": false,
+      "diagnostic_only": true,
+      "labels_used_for_pair_selection": true,
+      "labels_used_for_primary_score": false,
       "training": false,
-      "inference_changed": false
+      "gradients": false,
+      "augmentation": false,
+      "ensemble": false,
+      "limits": "Label-assisted best-positive versus best-negative pair selection; no retrieval mAP or full-ranking claim. Frozen value-routing attribution omits downstream nonlinear and QK effects. Class SE is descriptive. Benchmarks have been repeatedly inspected."
     }
   },
   "reference_methods": {

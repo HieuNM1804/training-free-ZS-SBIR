@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 59,
+  "completed_groups": 60,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 56,
+  "diagnostic_groups": 57,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -64124,6 +64124,330 @@
         "gradients": false,
         "augmentation": false,
         "ensemble": false
+      }
+    },
+    {
+      "id": "neuron-correspondence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Fixed1024-query label-assisted hard pairs test unsummed text-conditioned penultimate-neuron/final-value correspondence, with four identity/aggregation controls and a separate oracle direction.",
+      "finding": "Text-conditioned unsummed neuron matching fails the preregistered screen on every split. Class-balanced hard-pair accuracy is63.4011/52.0815/52.0327percent versus NativePosterior69.1482/67.0489/71.3116percent. On NativePosterior failures it is49.2706/52.0465/45.5014percent, without a consistent advantage over coefficient-only, collapsed-path or permuted-neuron controls. Retaining neuron identities is not sufficient evidence of recoverable cross-domain semantics. Independent float64 replay changes no decisions; no retrieval mAP or new full method is claimed.",
+      "evidence_directory": "docs/results/neuron-correspondence-v1",
+      "evidence_sha256": "227f3278698939d4c11948e6e6be9acf8224f99e5d6b0c669175e9c24108ae3d",
+      "results": {
+        "id": "neuron-correspondence-v1",
+        "status": "complete",
+        "pid": 1045,
+        "process_state": "missing",
+        "gate_passed": false,
+        "split_gates": {
+          "sketchy_1": false,
+          "sketchy_2": false,
+          "tuberlin": false
+        },
+        "table": {
+          "sketchy_1": {
+            "neuron_text": {
+              "all": 0.6340112397992241,
+              "native_failure": 0.49270554614467654,
+              "covered_wrong": 0.5569123567363572
+            },
+            "permuted_neurons": {
+              "all": 0.49236469975071345,
+              "native_failure": 0.5101451784930046,
+              "covered_wrong": 0.4760029205176601
+            },
+            "coefficients_only": {
+              "all": 0.5706900423121788,
+              "native_failure": 0.5470309210113559,
+              "covered_wrong": 0.5498407632448217
+            },
+            "collapsed_path": {
+              "all": 0.5855308043487226,
+              "native_failure": 0.4843093481397828,
+              "covered_wrong": 0.5054428082710827
+            },
+            "native_visual": {
+              "all": 0.5937163079760733,
+              "native_failure": 0.4536420321224668,
+              "covered_wrong": 0.5099392410484077
+            },
+            "native_posterior": {
+              "all": 0.6914819862654356,
+              "native_failure": 0.0,
+              "covered_wrong": 0.4419267831710623
+            },
+            "oracle_public_name": {
+              "all": 0.6007309856090564,
+              "native_failure": 0.42982303190636517,
+              "covered_wrong": 0.46960153083083495
+            }
+          },
+          "sketchy_2": {
+            "neuron_text": {
+              "all": 0.5208153571937244,
+              "native_failure": 0.5204652373770021,
+              "covered_wrong": 0.4726679529817385
+            },
+            "permuted_neurons": {
+              "all": 0.5169115841850713,
+              "native_failure": 0.4935286294004781,
+              "covered_wrong": 0.4591822357800766
+            },
+            "coefficients_only": {
+              "all": 0.4682521686519562,
+              "native_failure": 0.5000863165779131,
+              "covered_wrong": 0.4591289159264595
+            },
+            "collapsed_path": {
+              "all": 0.4564706483792554,
+              "native_failure": 0.47466142439881925,
+              "covered_wrong": 0.4082579930833972
+            },
+            "native_visual": {
+              "all": 0.6099733904172672,
+              "native_failure": 0.47044416057021093,
+              "covered_wrong": 0.6079046427296679
+            },
+            "native_posterior": {
+              "all": 0.6704892324199692,
+              "native_failure": 0.0,
+              "covered_wrong": 0.49833231628028757
+            },
+            "oracle_public_name": {
+              "all": 0.49197625091934594,
+              "native_failure": 0.38432885974902786,
+              "covered_wrong": 0.41844047512928395
+            }
+          },
+          "tuberlin": {
+            "neuron_text": {
+              "all": 0.5203265831229351,
+              "native_failure": 0.4550137441622262,
+              "covered_wrong": 0.517075833523202
+            },
+            "permuted_neurons": {
+              "all": 0.5135246392380624,
+              "native_failure": 0.6206389349985175,
+              "covered_wrong": 0.5461498844722529
+            },
+            "coefficients_only": {
+              "all": 0.5167042175196739,
+              "native_failure": 0.5484033749474925,
+              "covered_wrong": 0.5534262338538654
+            },
+            "collapsed_path": {
+              "all": 0.5371001741965753,
+              "native_failure": 0.5399257931610872,
+              "covered_wrong": 0.5229842480253664
+            },
+            "native_visual": {
+              "all": 0.5555018477676553,
+              "native_failure": 0.4857567744118977,
+              "covered_wrong": 0.5036866733412786
+            },
+            "native_posterior": {
+              "all": 0.7131158491195871,
+              "native_failure": 0.029644563918757465,
+              "covered_wrong": 0.4087416284373521
+            },
+            "oracle_public_name": {
+              "all": 0.48184785536436636,
+              "native_failure": 0.3333565433749257,
+              "covered_wrong": 0.4452332663681348
+            }
+          }
+        },
+        "checks": {
+          "sketchy_1": {
+            "score_max_error": {
+              "neuron_text": 9.744907913944445e-08,
+              "permuted_neurons": 1.5982123131863535e-08,
+              "coefficients_only": 0.0,
+              "collapsed_path": 0.0,
+              "native_visual": 7.771561172376096e-16,
+              "native_posterior": 0.0
+            },
+            "decision_disagreement": {
+              "neuron_text": 0,
+              "permuted_neurons": 0,
+              "coefficients_only": 0,
+              "collapsed_path": 0,
+              "native_visual": 0,
+              "native_posterior": 0
+            },
+            "metric_max_error": 0.0,
+            "source_exact": true
+          },
+          "sketchy_2": {
+            "score_max_error": {
+              "neuron_text": 9.744907913944445e-08,
+              "permuted_neurons": 3.120190539274148e-08,
+              "coefficients_only": 0.0,
+              "collapsed_path": 0.0,
+              "native_visual": 8.881784197001252e-16,
+              "native_posterior": 0.0
+            },
+            "decision_disagreement": {
+              "neuron_text": 0,
+              "permuted_neurons": 0,
+              "coefficients_only": 0,
+              "collapsed_path": 0,
+              "native_visual": 0,
+              "native_posterior": 0
+            },
+            "metric_max_error": 0.0,
+            "source_exact": true
+          },
+          "tuberlin": {
+            "score_max_error": {
+              "neuron_text": 1.2582780883896305e-07,
+              "permuted_neurons": 4.0691872048997935e-08,
+              "coefficients_only": 0.0,
+              "collapsed_path": 0.0,
+              "native_visual": 7.771561172376096e-16,
+              "native_posterior": 0.0
+            },
+            "decision_disagreement": {
+              "neuron_text": 0,
+              "permuted_neurons": 0,
+              "coefficients_only": 0,
+              "collapsed_path": 0,
+              "native_visual": 0,
+              "native_posterior": 0
+            },
+            "metric_max_error": 0.0,
+            "source_exact": true
+          }
+        },
+        "raw_remote": {
+          "sketchy_1": {
+            "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/sketchy_1-raw.pt",
+            "bytes": 341487715,
+            "sha256": "012c46263cf2a7fa3268d220c91d89dde3f2fe324c94a69f571370a7447dc16a"
+          },
+          "sketchy_2": {
+            "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/sketchy_2-raw.pt",
+            "bytes": 338303779,
+            "sha256": "70acfc779fdbb50b8f99409018000be46b149a9ac770a16328d80744e3581429"
+          },
+          "tuberlin": {
+            "path": "/kaggle/working/clip-rank/neuron-correspondence-v1/tuberlin-raw.pt",
+            "bytes": 332232724,
+            "sha256": "c95491bf65a9a6552d50c96797172edcd491acdd840081e3ddcedd4fe4aa7631"
+          }
+        },
+        "encoding_checks": {
+          "sketchy_1": {
+            "sketch": {
+              "native": 0.0,
+              "order": 0.0,
+              "singleton": 9.417533874511719e-06,
+              "relative_l2": 2.7612007439486466e-06,
+              "unit_coordinate": 6.116333696529197e-07,
+              "attention_reconstruction": 1.9073486328125e-06,
+              "path_reconstruction": 1.043081283569336e-07,
+              "channel_shift": 1.1641532182693481e-08
+            },
+            "photo": {
+              "native": 3.1515955924987793e-06,
+              "order": 0.0,
+              "singleton": 4.887580871582031e-06,
+              "relative_l2": 2.788083254513555e-06,
+              "unit_coordinate": 4.5150744583388747e-07,
+              "attention_reconstruction": 2.86102294921875e-06,
+              "path_reconstruction": 1.043081283569336e-07,
+              "channel_shift": 1.1641532182693481e-08
+            }
+          },
+          "sketchy_2": {
+            "sketch": {
+              "native": 0.0,
+              "order": 0.0,
+              "singleton": 1.3574957847595215e-05,
+              "relative_l2": 3.7216692814312005e-06,
+              "unit_coordinate": 8.619796108139122e-07,
+              "attention_reconstruction": 1.9073486328125e-06,
+              "path_reconstruction": 1.043081283569336e-07,
+              "channel_shift": 1.1641532182693481e-08
+            },
+            "photo": {
+              "native": 1.8961727619171143e-06,
+              "order": 0.0,
+              "singleton": 9.298324584960938e-06,
+              "relative_l2": 3.68861282459175e-06,
+              "unit_coordinate": 6.715471916329818e-07,
+              "attention_reconstruction": 2.86102294921875e-06,
+              "path_reconstruction": 8.195638656616211e-08,
+              "channel_shift": 1.1641532182693481e-08
+            }
+          },
+          "tuberlin": {
+            "sketch": {
+              "native": 0.0,
+              "order": 0.0,
+              "singleton": 5.602836608886719e-06,
+              "relative_l2": 2.951437977568954e-06,
+              "unit_coordinate": 4.433305291762224e-07,
+              "attention_reconstruction": 1.9073486328125e-06,
+              "path_reconstruction": 8.940696716308594e-08,
+              "channel_shift": 1.1641532182693481e-08
+            },
+            "photo": {
+              "native": 1.5124678611755371e-06,
+              "order": 0.0,
+              "singleton": 3.6954879760742188e-06,
+              "relative_l2": 2.329475472992388e-06,
+              "unit_coordinate": 5.529494750966535e-07,
+              "attention_reconstruction": 1.9073486328125e-06,
+              "path_reconstruction": 1.043081283569336e-07,
+              "channel_shift": 1.1641532182693481e-08
+            }
+          }
+        },
+        "score_checks": {
+          "sketchy_1": {
+            "profile_sum": 1.862645149230957e-08,
+            "self_cosine": 1.2212453270876722e-15,
+            "pair_order": 0.0,
+            "pair_singleton": 9.12044562095815e-09
+          },
+          "sketchy_2": {
+            "profile_sum": 1.4901161193847656e-08,
+            "self_cosine": 8.881784197001252e-16,
+            "pair_order": 0.0,
+            "pair_singleton": 4.5442608120893624e-08
+          },
+          "tuberlin": {
+            "profile_sum": 1.862645149230957e-08,
+            "self_cosine": 9.992007221626409e-16,
+            "pair_order": 0.0,
+            "pair_singleton": 2.8853524458583024e-08
+          }
+        },
+        "query_counts": {
+          "sketchy_1": 1024,
+          "sketchy_2": 1024,
+          "tuberlin": 1024
+        },
+        "encoded_photos": {
+          "sketchy_1": 730,
+          "sketchy_2": 709,
+          "tuberlin": 669
+        },
+        "native_failed_counts": {
+          "sketchy_1": 310,
+          "sketchy_2": 341,
+          "tuberlin": 328
+        },
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "labels_used_for_pair_selection": true,
+        "labels_used_for_primary_score": false,
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "ensemble": false,
+        "limits": "Label-assisted best-positive versus best-negative pair selection; no retrieval mAP or full-ranking claim. Frozen value-routing attribution omits downstream nonlinear and QK effects. Class SE is descriptive. Benchmarks have been repeatedly inspected."
       }
     }
   ],
