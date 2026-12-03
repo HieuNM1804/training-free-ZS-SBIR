@@ -270,11 +270,12 @@
       "sibling-patch-components-v1",
       "value-reachability-v1",
       "reachability-specificity-v1",
-      "routing-information-cost-v1"
+      "routing-information-cost-v1",
+      "pair-patch-context-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "routing-information-cost-v1",
-    "next": "Do not promote weak routing-cost specificity into a method or tune its thresholds. Review untested mechanisms for public-concept support selection. Patch transfer proves donor information matters, while maximal and KL-constrained routing have not supplied a robust label-free selector."
+    "latest_diagnostic": "pair-patch-context-v1",
+    "next": "Reject cross-image patch context without layer or strength tuning. Positive hard-pair changes on Sketchy do not generalize to TU and candidate-label adoption is a concrete failure. Review further mechanisms for recovering original sketch semantics under the strict frozen-model protocol."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -437,676 +438,323 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "routing-information-cost-v1",
+    "id": "pair-patch-context-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Frozen-readout minimum relative entropy to reverse a decision, with native-logit-matched concept and uniform-prior controls.",
-    "finding": "Native-prior minimum KL beats uniform prior descriptively but is weak at distinguishing true concepts from native-score-matched controls. Class-macro true wins52.8099/60.6147/50.7079percent; descriptive class intervals43.6642-61.9556/50.5483-70.6811/39.7538-61.6620percent. The preregistered sign screen passes, but is not sufficient evidence for a selector. Native-minus-uniform interval includes zero on TU. Independent SciPy root solving matches costs within3e-13; no new retrieval method or full benchmark.",
-    "evidence_directory": "docs/results/routing-information-cost-v1",
-    "evidence_sha256": "133becae70d551e24566834a2921554cdb60c5501dfaa3f35574a13e152165e3",
+    "description": "Individual-photo context for sketch patch recipients across frozen CLIP layers; CLS retains own-image attention.",
+    "finding": "Patch-recipient photo context fails the fixed screen: class-macro hard-pair accuracy changes69.1482 to72.8771,67.0489 to68.9031,71.3116 to67.6382percent. Native-failure accuracy remains below50percent on all3 splits. Positive-photo true-name top8 coverage falls and wrong-photo label adoption increases everywhere. Final-only intervention is an exact feature control; cosine reduction roundoff5.96e-8 changes no decisions. Independent score replay is exact. No full benchmark or method promotion.",
+    "evidence_directory": "docs/results/pair-patch-context-v1",
+    "evidence_sha256": "7616427738323b98c679b25d1aba8e0ddac5d8bd35302d4ed4cd687a2ee60e6d",
     "results": {
-      "id": "routing-information-cost-v1",
+      "id": "pair-patch-context-v1",
       "status": "complete",
-      "pipeline_pid": 1108,
+      "pipeline_pid": 1181,
       "process_state": "missing",
       "results": {
         "sketchy_1": {
-          "id": "routing-information-cost-v1",
+          "id": "pair-patch-context-v1",
           "split": "sketchy_1",
-          "summary": {
+          "results": {
             "native": {
-              "count": 336,
-              "classes": 18,
-              "true_win": 0.5297619047619048,
-              "class_macro_win": 0.528099064186189,
-              "finite_by_direction": [
-                336,
-                336
-              ],
-              "zero_by_direction": [
-                0,
-                0
-              ],
-              "median_finite_cost": [
-                0.45319130254499473,
-                0.5217370793491523
-              ],
-              "gap": 1.4210854715202004e-14,
-              "residual": 1.6653345369377348e-16,
-              "normalization": 1.1102230246251565e-15
+              "all": {
+                "count": 1024,
+                "success": 0.697265625,
+                "class_macro": 0.6914819862654356,
+                "mean_margin": 0.04816408344731826
+              },
+              "native_failure": {
+                "count": 310,
+                "success": 0.0,
+                "class_macro": 0.0,
+                "mean_margin": -0.05607028284050043
+              }
             },
-            "uniform": {
-              "count": 336,
-              "classes": 18,
-              "true_win": 0.2931547619047619,
-              "class_macro_win": 0.3050680987417931,
-              "finite_by_direction": [
-                336,
-                336
-              ],
-              "zero_by_direction": [
-                21,
-                60
-              ],
-              "median_finite_cost": [
-                0.5248256577980089,
-                0.16596215841705286
-              ],
-              "gap": 1.0658141036401503e-14,
-              "residual": 1.6653345369377348e-16,
-              "normalization": 8.881784197001252e-16
+            "all": {
+              "all": {
+                "count": 1024,
+                "success": 0.7314453125,
+                "class_macro": 0.7287714933040782,
+                "mean_margin": 0.05130726487936954
+              },
+              "native_failure": {
+                "count": 310,
+                "success": 0.3774193548387097,
+                "class_macro": 0.42194079616036134,
+                "mean_margin": -0.02772345631233146
+              }
+            },
+            "final": {
+              "all": {
+                "count": 1024,
+                "success": 0.697265625,
+                "class_macro": 0.6914819862654356,
+                "mean_margin": 0.048164083221763576
+              },
+              "native_failure": {
+                "count": 310,
+                "success": 0.0,
+                "class_macro": 0.0,
+                "mean_margin": -0.05607028286453457
+              }
             }
           },
-          "gate_passed": true,
-          "checks": {
-            "native_replay": 2.384185791015625e-07,
-            "affine": 2.44739111449066e-07,
-            "scale": 8.881784197001252e-15,
-            "shift": 1.2789769243681803e-13,
-            "prior_bound": 1.0685048685843412e-06
+          "recognition": {
+            "all": {
+              "positive_top8": 0.7663043478260869,
+              "negative_adoption": 0.041666666666666664
+            },
+            "final": {
+              "positive_top8": 0.7975543478260869,
+              "negative_adoption": 0.01171875
+            }
           },
-          "dependency_sha256": "61c2a62bf9b3bf2897e5e5fc77e97ac67391f125922b53e0a9fb80ce5d8ac9ee",
+          "gate_passed": false,
+          "errors": {
+            "photo_cache": 1.6577541828155518e-06,
+            "final_cache": 1.1324882507324219e-06,
+            "manual": 2.8312206268310547e-07,
+            "duplicate": 4.246830940246582e-07,
+            "final": 5.699694156646729e-07,
+            "singleton": 2.3096799850463867e-07,
+            "order": 0.0
+          },
+          "raw_remote": {
+            "path": "/kaggle/working/clip-rank/pair-patch-context-v1/sketchy_1-raw.pt",
+            "bytes": 8390549,
+            "sha256": "cf78042e2ad9c5a0501e626b89aeb70f993394808419d46bf42156c5730074d9"
+          },
+          "dependency_sha256": "fcdc99b7cee21bb47724493a78e842dbedad2c0bbabed5fd66d56ce0812b25be",
           "source_sha256": {
-            "provenance.json": "37444e17138b204e569ded46d9cc7c1621041aaf508257252d4c4541232ff1c1",
-            "experiment.json": "bce32f1206678d1bc1d7edadca9edbb20a6646251ddcefe8077ab6cd8766df77",
-            "run.py": "28510d07b3ea070e88ba26fc6c795a4fa08b8917b8ece102794764a6c88f518c",
-            "pipeline.py": "2bcbc236ac631690f924fcc8031d15bef6efbf5a0da5b13b06c78d3da359edcb",
-            "solver.py": "02175d470c6fa584110f1dfaa01750794f6e6b8136754434b7402f66459a271f",
-            "dependencies.json": "1e0d5ebc9894f457470853322ac9f113607933fa7b1523e6243ac18a12f2a0e6",
-            "base_reader.py": "099c21fa614c79ce774aa064b556870e676dc09e96a1860db19782ef1f15df49",
-            "reader.py": "0c6878920f60d2e4052c6ac394c179b5d61ba917730998a845b20e4277c5b5b8"
+            "provenance.json": "40fb8989f1e631d32ac241089093588d9c73d1f9fe2724fd952b41f82f5c4c5c",
+            "experiment.json": "9f00c92bed0418170bea0332cb15dd658f8d6ac6bf96b5f7abd05958d523187e",
+            "run.py": "abbc476654fcbe5a1f527740df86326c6e27dc836364f00b05406d845a7d9b3e",
+            "pipeline.py": "f178b62c0df1757428fb19998d9c24b07979f278eb8c0a558d5badccb5869c21",
+            "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+            "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+            "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+            "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+            "dependencies.json": "c29aac5a21a66cce71f1a4f1f2101a221249a1cc1ae2d7b6f67a0577b810f0b4",
+            "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+            "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
           },
           "diagnostic_only": true,
-          "deployable": false,
           "full_benchmark": false,
+          "inductive_pair_score": true,
           "training": false,
           "gradients": false,
-          "seconds": 12.38535451889038
+          "seconds": 30.831777095794678
         },
         "sketchy_2": {
-          "id": "routing-information-cost-v1",
+          "id": "pair-patch-context-v1",
           "split": "sketchy_2",
-          "summary": {
+          "results": {
             "native": {
-              "count": 395,
-              "classes": 14,
-              "true_win": 0.579746835443038,
-              "class_macro_win": 0.6061471591301688,
-              "finite_by_direction": [
-                395,
-                395
-              ],
-              "zero_by_direction": [
-                0,
-                0
-              ],
-              "median_finite_cost": [
-                0.4494449023296265,
-                0.7189779826494125
-              ],
-              "gap": 3.552713678800501e-15,
-              "residual": 1.6653345369377348e-16,
-              "normalization": 4.440892098500626e-16
+              "all": {
+                "count": 1024,
+                "success": 0.6669921875,
+                "class_macro": 0.6704892324199692,
+                "mean_margin": 0.03480795833456796
+              },
+              "native_failure": {
+                "count": 341,
+                "success": 0.0,
+                "class_macro": 0.0,
+                "mean_margin": -0.0644149921856318
+              }
             },
-            "uniform": {
-              "count": 395,
-              "classes": 14,
-              "true_win": 0.37341772151898733,
-              "class_macro_win": 0.3821234782876242,
-              "finite_by_direction": [
-                395,
-                395
-              ],
-              "zero_by_direction": [
-                34,
-                58
-              ],
-              "median_finite_cost": [
-                0.4511696095379939,
-                0.30621898889951416
-              ],
-              "gap": 3.552713678800501e-15,
-              "residual": 2.220446049250313e-16,
-              "normalization": 5.551115123125783e-16
+            "all": {
+              "all": {
+                "count": 1024,
+                "success": 0.6875,
+                "class_macro": 0.689030778752268,
+                "mean_margin": 0.04126574611473188
+              },
+              "native_failure": {
+                "count": 341,
+                "success": 0.3313782991202346,
+                "class_macro": 0.3592350829220577,
+                "mean_margin": -0.030949673652266564
+              }
+            },
+            "final": {
+              "all": {
+                "count": 1024,
+                "success": 0.6669921875,
+                "class_macro": 0.6704892324199692,
+                "mean_margin": 0.03480795836367179
+              },
+              "native_failure": {
+                "count": 341,
+                "success": 0.0,
+                "class_macro": 0.0,
+                "mean_margin": -0.06441499207638575
+              }
             }
           },
-          "gate_passed": true,
-          "checks": {
-            "native_replay": 2.384185791015625e-07,
-            "affine": 1.787109658035746e-07,
-            "scale": 7.105427357601002e-15,
-            "shift": 4.263256414560601e-14,
-            "prior_bound": 1.0562917629464152e-06
+          "recognition": {
+            "all": {
+              "positive_top8": 0.7149122807017544,
+              "negative_adoption": 0.045454545454545456
+            },
+            "final": {
+              "positive_top8": 0.7543859649122807,
+              "negative_adoption": 0.03146853146853147
+            }
           },
-          "dependency_sha256": "733cbd8e87bea481cc4c8ba873e38f7dcebbdda0a3422ec8972648f5070bf7be",
+          "gate_passed": false,
+          "errors": {
+            "photo_cache": 1.3262033462524414e-06,
+            "final_cache": 1.3969838619232178e-06,
+            "manual": 3.129243850708008e-07,
+            "duplicate": 3.073364496231079e-07,
+            "final": 5.327165126800537e-07,
+            "singleton": 2.086162567138672e-07,
+            "order": 0.0
+          },
+          "raw_remote": {
+            "path": "/kaggle/working/clip-rank/pair-patch-context-v1/sketchy_2-raw.pt",
+            "bytes": 8390549,
+            "sha256": "c5483173b3ea1d3323158f3f7831d4e6f4d57931d77493167ee575ca0cd7a0ea"
+          },
+          "dependency_sha256": "86fe3717c01edec2ff912148d720a8d0a484d1219a83d585a1d1c2e2f0aba91a",
           "source_sha256": {
-            "provenance.json": "37444e17138b204e569ded46d9cc7c1621041aaf508257252d4c4541232ff1c1",
-            "experiment.json": "bce32f1206678d1bc1d7edadca9edbb20a6646251ddcefe8077ab6cd8766df77",
-            "run.py": "28510d07b3ea070e88ba26fc6c795a4fa08b8917b8ece102794764a6c88f518c",
-            "pipeline.py": "2bcbc236ac631690f924fcc8031d15bef6efbf5a0da5b13b06c78d3da359edcb",
-            "solver.py": "02175d470c6fa584110f1dfaa01750794f6e6b8136754434b7402f66459a271f",
-            "dependencies.json": "1e0d5ebc9894f457470853322ac9f113607933fa7b1523e6243ac18a12f2a0e6",
-            "base_reader.py": "099c21fa614c79ce774aa064b556870e676dc09e96a1860db19782ef1f15df49",
-            "reader.py": "0c6878920f60d2e4052c6ac394c179b5d61ba917730998a845b20e4277c5b5b8"
+            "provenance.json": "40fb8989f1e631d32ac241089093588d9c73d1f9fe2724fd952b41f82f5c4c5c",
+            "experiment.json": "9f00c92bed0418170bea0332cb15dd658f8d6ac6bf96b5f7abd05958d523187e",
+            "run.py": "abbc476654fcbe5a1f527740df86326c6e27dc836364f00b05406d845a7d9b3e",
+            "pipeline.py": "f178b62c0df1757428fb19998d9c24b07979f278eb8c0a558d5badccb5869c21",
+            "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+            "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+            "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+            "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+            "dependencies.json": "c29aac5a21a66cce71f1a4f1f2101a221249a1cc1ae2d7b6f67a0577b810f0b4",
+            "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+            "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
           },
           "diagnostic_only": true,
-          "deployable": false,
           "full_benchmark": false,
+          "inductive_pair_score": true,
           "training": false,
           "gradients": false,
-          "seconds": 12.361472368240356
+          "seconds": 30.557865142822266
         },
         "tuberlin": {
-          "id": "routing-information-cost-v1",
+          "id": "pair-patch-context-v1",
           "split": "tuberlin",
-          "summary": {
+          "results": {
             "native": {
-              "count": 218,
-              "classes": 16,
-              "true_win": 0.47706422018348627,
-              "class_macro_win": 0.5070791918242575,
-              "finite_by_direction": [
-                218,
-                218
-              ],
-              "zero_by_direction": [
-                0,
-                0
-              ],
-              "median_finite_cost": [
-                0.6426946597827369,
-                0.5626607585019958
-              ],
-              "gap": 7.105427357601002e-15,
-              "residual": 1.6653345369377348e-16,
-              "normalization": 4.440892098500626e-16
+              "all": {
+                "count": 1024,
+                "success": 0.708984375,
+                "class_macro": 0.7131158491195871,
+                "mean_margin": 0.03333367080085736
+              },
+              "native_failure": {
+                "count": 328,
+                "success": 0.09146341463414634,
+                "class_macro": 0.029644563918757465,
+                "mean_margin": -0.046282094647744444
+              }
             },
-            "uniform": {
-              "count": 218,
-              "classes": 16,
-              "true_win": 0.3876146788990826,
-              "class_macro_win": 0.42015048867433735,
-              "finite_by_direction": [
-                218,
-                218
-              ],
-              "zero_by_direction": [
-                15,
-                22
-              ],
-              "median_finite_cost": [
-                0.5682494062287508,
-                0.2985002668089347
-              ],
-              "gap": 7.105427357601002e-15,
-              "residual": 1.6653345369377348e-16,
-              "normalization": 6.661338147750939e-16
+            "all": {
+              "all": {
+                "count": 1024,
+                "success": 0.6796875,
+                "class_macro": 0.6763820718171137,
+                "mean_margin": 0.03600668251692696
+              },
+              "native_failure": {
+                "count": 328,
+                "success": 0.3445121951219512,
+                "class_macro": 0.3094583684289567,
+                "mean_margin": -0.022905844231079355
+              }
+            },
+            "final": {
+              "all": {
+                "count": 1024,
+                "success": 0.708984375,
+                "class_macro": 0.7131158491195871,
+                "mean_margin": 0.0333336711209995
+              },
+              "native_failure": {
+                "count": 328,
+                "success": 0.09146341463414634,
+                "class_macro": 0.029644563918757465,
+                "mean_margin": -0.046282094715889996
+              }
             }
           },
-          "gate_passed": true,
-          "checks": {
-            "native_replay": 2.384185791015625e-07,
-            "affine": 1.3835080409085876e-07,
-            "scale": 8.881784197001252e-15,
-            "shift": 2.4868995751603507e-14,
-            "prior_bound": 9.026238992904112e-07
+          "recognition": {
+            "all": {
+              "positive_top8": 0.7508960573476703,
+              "negative_adoption": 0.1075050709939148
+            },
+            "final": {
+              "positive_top8": 0.7956989247311828,
+              "negative_adoption": 0.07707910750507099
+            }
           },
-          "dependency_sha256": "fd73f12f95d103b6d6fce22f5fe906f9e3aee696b6c9ac381e39991e61758d05",
+          "gate_passed": false,
+          "errors": {
+            "photo_cache": 1.0132789611816406e-06,
+            "final_cache": 1.475214958190918e-06,
+            "manual": 2.384185791015625e-07,
+            "duplicate": 2.384185791015625e-07,
+            "final": 4.6938657760620117e-07,
+            "singleton": 1.1443989933468401e-07,
+            "order": 0.0
+          },
+          "raw_remote": {
+            "path": "/kaggle/working/clip-rank/pair-patch-context-v1/tuberlin-raw.pt",
+            "bytes": 8390541,
+            "sha256": "e746f4a48a8917e21e6a279e6a74ac8d894c4dc55098ed309bc9519c1776b469"
+          },
+          "dependency_sha256": "228935b91e7430292df831b51f13c3f47f9175e4e2f2b89b200768224038a20b",
           "source_sha256": {
-            "provenance.json": "37444e17138b204e569ded46d9cc7c1621041aaf508257252d4c4541232ff1c1",
-            "experiment.json": "bce32f1206678d1bc1d7edadca9edbb20a6646251ddcefe8077ab6cd8766df77",
-            "run.py": "28510d07b3ea070e88ba26fc6c795a4fa08b8917b8ece102794764a6c88f518c",
-            "pipeline.py": "2bcbc236ac631690f924fcc8031d15bef6efbf5a0da5b13b06c78d3da359edcb",
-            "solver.py": "02175d470c6fa584110f1dfaa01750794f6e6b8136754434b7402f66459a271f",
-            "dependencies.json": "1e0d5ebc9894f457470853322ac9f113607933fa7b1523e6243ac18a12f2a0e6",
-            "base_reader.py": "099c21fa614c79ce774aa064b556870e676dc09e96a1860db19782ef1f15df49",
-            "reader.py": "0c6878920f60d2e4052c6ac394c179b5d61ba917730998a845b20e4277c5b5b8"
+            "provenance.json": "40fb8989f1e631d32ac241089093588d9c73d1f9fe2724fd952b41f82f5c4c5c",
+            "experiment.json": "9f00c92bed0418170bea0332cb15dd658f8d6ac6bf96b5f7abd05958d523187e",
+            "run.py": "abbc476654fcbe5a1f527740df86326c6e27dc836364f00b05406d845a7d9b3e",
+            "pipeline.py": "f178b62c0df1757428fb19998d9c24b07979f278eb8c0a558d5badccb5869c21",
+            "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+            "data.py": "57c136940d04fc5d546eec4c6f1eb34c5bdeb86b8f3ed680c082636f9a29e14d",
+            "norm_data.py": "37a408430a5b074abbcc006c5e0a128fe1347f1d03005843d98c47e86aefa7c4",
+            "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+            "dependencies.json": "c29aac5a21a66cce71f1a4f1f2101a221249a1cc1ae2d7b6f67a0577b810f0b4",
+            "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+            "reader.py": "b90099163d50aa4c7d851f2e4b354276982702f87935831e8146fe50eed72281"
           },
           "diagnostic_only": true,
-          "deployable": false,
           "full_benchmark": false,
+          "inductive_pair_score": true,
           "training": false,
           "gradients": false,
-          "seconds": 11.137858152389526
+          "seconds": 30.378763675689697
         }
       },
       "verified": {
         "sketchy_1": {
-          "native": 2.9309887850104133e-13,
-          "uniform": 2.4780177909633494e-13
+          "native": 0.0,
+          "all": 0.0,
+          "final": 0.0,
+          "final_control_roundoff": 5.960464477539063e-08
         },
         "sketchy_2": {
-          "native": 2.3092638912203256e-13,
-          "uniform": 2.1049828546892968e-13
+          "native": 0.0,
+          "all": 0.0,
+          "final": 0.0,
+          "final_control_roundoff": 5.960464477539063e-08
         },
         "tuberlin": {
-          "native": 2.9665159217984183e-13,
-          "uniform": 2.2026824808563106e-13
+          "native": 0.0,
+          "all": 0.0,
+          "final": 0.0,
+          "final_control_roundoff": 5.960464477539063e-08
         }
       },
-      "gate_passed": true,
+      "gate_passed": false,
       "diagnostic_only": true,
-      "deployable": false,
       "full_benchmark": false,
-      "limits": "Relative entropy is computed under a frozen-readout relaxation. Labels select true-versus-control comparisons. Root finding solves a scalar convex certificate without fitting neural parameters. No retrieval method or generalization claim follows from these comparisons."
-    },
-    "descriptive_uncertainty": {
-      "results": {
-        "sketchy_1": {
-          "native": {
-            "class_count": 18,
-            "class_mean": 0.528099064186189,
-            "class_se": 0.04334824883135307,
-            "descriptive_t_interval": [
-              0.43664225353001135,
-              0.6195558748423666
-            ],
-            "class_values": [
-              0.5416666666666666,
-              0.8125,
-              0.5454545454545454,
-              0.782608695652174,
-              0.25,
-              0.46153846153846156,
-              0.625,
-              0.631578947368421,
-              0.7272727272727273,
-              0.32142857142857145,
-              0.29411764705882354,
-              0.4166666666666667,
-              0.5294117647058824,
-              0.46153846153846156,
-              0.25,
-              0.48,
-              0.5416666666666666,
-              0.8333333333333334
-            ],
-            "class_ids": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              8,
-              9,
-              10,
-              12,
-              13,
-              15,
-              16,
-              18,
-              19,
-              20,
-              21,
-              22,
-              23
-            ]
-          },
-          "uniform": {
-            "class_count": 18,
-            "class_mean": 0.3050680987417931,
-            "class_se": 0.046368212934242155,
-            "descriptive_t_interval": [
-              0.207239720776843,
-              0.40289647670674317
-            ],
-            "class_values": [
-              0.16666666666666666,
-              0.1875,
-              0.2727272727272727,
-              0.45652173913043476,
-              0.125,
-              0.40384615384615385,
-              0.15625,
-              0.07894736842105263,
-              0.6818181818181818,
-              0.14285714285714285,
-              0.058823529411764705,
-              0.5,
-              0.47058823529411764,
-              0.15384615384615385,
-              0.25,
-              0.24,
-              0.4791666666666667,
-              0.6666666666666666
-            ],
-            "class_ids": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              8,
-              9,
-              10,
-              12,
-              13,
-              15,
-              16,
-              18,
-              19,
-              20,
-              21,
-              22,
-              23
-            ]
-          },
-          "native_minus_uniform": {
-            "class_count": 18,
-            "class_mean": 0.22303096544439593,
-            "class_se": 0.04588826712304265,
-            "descriptive_t_interval": [
-              0.12621518462843034,
-              0.3198467462603615
-            ],
-            "class_values": [
-              0.375,
-              0.625,
-              0.2727272727272727,
-              0.32608695652173914,
-              0.125,
-              0.057692307692307696,
-              0.46875,
-              0.5526315789473685,
-              0.045454545454545456,
-              0.17857142857142858,
-              0.23529411764705882,
-              -0.08333333333333333,
-              0.058823529411764705,
-              0.3076923076923077,
-              0.0,
-              0.24,
-              0.0625,
-              0.16666666666666666
-            ],
-            "class_ids": [
-              1,
-              2,
-              3,
-              4,
-              6,
-              8,
-              9,
-              10,
-              12,
-              13,
-              15,
-              16,
-              18,
-              19,
-              20,
-              21,
-              22,
-              23
-            ]
-          },
-          "evidence_sha256": "f92cf642abd5df585258ab1b54825fa81acf73ecde21ddfc410f047c160f975d"
-        },
-        "sketchy_2": {
-          "native": {
-            "class_count": 14,
-            "class_mean": 0.6061471591301688,
-            "class_se": 0.046595902986558455,
-            "descriptive_t_interval": [
-              0.5054828307985099,
-              0.7068114874618278
-            ],
-            "class_values": [
-              0.8275862068965517,
-              0.8709677419354839,
-              0.6222222222222222,
-              0.7272727272727273,
-              0.574468085106383,
-              0.625,
-              0.2653061224489796,
-              0.6470588235294118,
-              0.6666666666666666,
-              0.6896551724137931,
-              0.42424242424242425,
-              0.3,
-              0.5789473684210527,
-              0.6666666666666666
-            ],
-            "class_ids": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              12,
-              14,
-              16,
-              17,
-              18,
-              20
-            ]
-          },
-          "uniform": {
-            "class_count": 14,
-            "class_mean": 0.3821234782876242,
-            "class_se": 0.05332446733606634,
-            "descriptive_t_interval": [
-              0.2669229704323074,
-              0.49732398614294104
-            ],
-            "class_values": [
-              0.5517241379310345,
-              0.5483870967741935,
-              0.4444444444444444,
-              0.6590909090909091,
-              0.5212765957446809,
-              0.375,
-              0.030612244897959183,
-              0.29411764705882354,
-              0.1388888888888889,
-              0.6206896551724138,
-              0.16666666666666666,
-              0.13333333333333333,
-              0.42105263157894735,
-              0.4444444444444444
-            ],
-            "class_ids": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              12,
-              14,
-              16,
-              17,
-              18,
-              20
-            ]
-          },
-          "native_minus_uniform": {
-            "class_count": 14,
-            "class_mean": 0.2240236808425445,
-            "class_se": 0.034010299095188316,
-            "descriptive_t_interval": [
-              0.15054889668043533,
-              0.2974984650046537
-            ],
-            "class_values": [
-              0.27586206896551724,
-              0.3225806451612903,
-              0.17777777777777778,
-              0.06818181818181818,
-              0.05319148936170213,
-              0.25,
-              0.23469387755102042,
-              0.35294117647058826,
-              0.5277777777777778,
-              0.06896551724137931,
-              0.25757575757575757,
-              0.16666666666666666,
-              0.15789473684210525,
-              0.2222222222222222
-            ],
-            "class_ids": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              12,
-              14,
-              16,
-              17,
-              18,
-              20
-            ]
-          },
-          "evidence_sha256": "121dd0ff21e6e367d48f9240233d321461c09edb3f96896a259ebe0e6c6f33b5"
-        },
-        "tuberlin": {
-          "native": {
-            "class_count": 16,
-            "class_mean": 0.5070791918242575,
-            "class_se": 0.051392692832874086,
-            "descriptive_t_interval": [
-              0.3975382600405582,
-              0.6166201236079569
-            ],
-            "class_values": [
-              0.42857142857142855,
-              0.7142857142857143,
-              0.5909090909090909,
-              0.4375,
-              0.6666666666666666,
-              0.23809523809523808,
-              0.6153846153846154,
-              0.4,
-              0.7368421052631579,
-              0.38461538461538464,
-              0.0,
-              0.7142857142857143,
-              0.7,
-              0.375,
-              0.6666666666666666,
-              0.4444444444444444
-            ],
-            "class_ids": [
-              0,
-              4,
-              5,
-              6,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              19,
-              20,
-              21,
-              23,
-              28
-            ]
-          },
-          "uniform": {
-            "class_count": 16,
-            "class_mean": 0.42015048867433735,
-            "class_se": 0.0636176609365468,
-            "descriptive_t_interval": [
-              0.2845526541815876,
-              0.5557483231670871
-            ],
-            "class_values": [
-              0.42857142857142855,
-              0.7142857142857143,
-              0.45454545454545453,
-              0.65625,
-              0.0,
-              0.09523809523809523,
-              0.46153846153846156,
-              0.22857142857142856,
-              0.6052631578947368,
-              0.5384615384615384,
-              0.0,
-              0.42857142857142855,
-              0.5,
-              0.25,
-              0.9166666666666666,
-              0.4444444444444444
-            ],
-            "class_ids": [
-              0,
-              4,
-              5,
-              6,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              19,
-              20,
-              21,
-              23,
-              28
-            ]
-          },
-          "native_minus_uniform": {
-            "class_count": 16,
-            "class_mean": 0.08692870314992025,
-            "class_se": 0.0541675381836756,
-            "descriptive_t_interval": [
-              -0.028526671495742367,
-              0.20238407779558287
-            ],
-            "class_values": [
-              0.0,
-              0.0,
-              0.13636363636363635,
-              -0.21875,
-              0.6666666666666666,
-              0.14285714285714285,
-              0.15384615384615385,
-              0.17142857142857143,
-              0.13157894736842105,
-              -0.15384615384615385,
-              0.0,
-              0.2857142857142857,
-              0.2,
-              0.125,
-              -0.25,
-              0.0
-            ],
-            "class_ids": [
-              0,
-              4,
-              5,
-              6,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              19,
-              20,
-              21,
-              23,
-              28
-            ]
-          },
-          "evidence_sha256": "93af0d7fb9931c8b42aa76a31da537ff7f9191659af535c6eb74ded7611fba48"
-        }
-      },
-      "scope": "Descriptive across-class t intervals on repeatedly inspected fixed cohorts. Classes are not asserted independent draws; intervals are not confirmatory significance tests. No new parameter, threshold, method, or experimental group is introduced."
+      "inductive_pair_score": true,
+      "limits": "Labels selected diagnostic hard pairs. Every pair score uses one sketch and one photo with fixed public text; no population statistics. Pair accuracy is not retrieval mAP. Candidate-conditioned concept adoption must not be mistaken for improved sketch recognition."
     }
   },
   "reference_methods": {
