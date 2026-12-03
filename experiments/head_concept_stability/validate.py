@@ -18,7 +18,8 @@ def main():
   error=float(np.max(np.abs(reconstructed-e['stable'].numpy())));assert error==0
   truth=e['truth'].numpy();covered=truth>=0;target=truth[covered];labels=e['labels'].numpy()[covered]
   a=z[0,covered];b=reconstructed[covered];ix=np.arange(len(target));wrong=a.argmax(1)!=target
-  gain=(rankdata(b,axis=1)[ix,target]-rankdata(a,axis=1)[ix,target])/600
+  rank_delta=np.rint(2*(rankdata(b,axis=1)[ix,target]-rankdata(a,axis=1)[ix,target])).astype(np.int64)
+  gain=rank_delta/1200
   assert np.max(np.abs(gain-e['change'].numpy()))<1e-14
   matched=[]
   for i,t in enumerate(target):
@@ -26,8 +27,8 @@ def main():
    matched.append(min(candidates,key=lambda j:(abs(a[i,j]-a[i,t]),j)))
   assert matched==e['matched'].tolist()
   margin=b[ix,target]-b[ix,matched];win=(margin>0).astype(float)+.5*(margin==0)-.5
-  for metric,value in [('percentile_gain',gain),('matched_win',win)]:
-   means=np.array([value[wrong&(labels==c)].mean() for c in np.unique(labels[wrong])])
+  for metric,numerator,denominator in [('percentile_gain',rank_delta,1200),('matched_win',np.rint(2*win).astype(np.int64),2)]:
+   means=np.array([int(numerator[wrong&(labels==c)].sum())/(int(np.count_nonzero(wrong&(labels==c)))*denominator) for c in np.unique(labels[wrong])])
    row=next(r for r in reports if r['split']==split and r['metric']==metric)
    assert np.max(np.abs(means-row['class_effects']))<1e-14
    nonzero=means[means!=0];p=binomtest(int((nonzero>0).sum()),len(nonzero),.5).pvalue if len(nonzero) else 1.

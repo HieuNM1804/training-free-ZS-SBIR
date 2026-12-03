@@ -7,7 +7,7 @@ P=Path('/kaggle/working/clip-rank');O=P/'head-concept-stability-v1'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def percentile(scores,truth):
  value=scores.gather(1,truth[:,None])
- return ((scores<value).sum(1).double()+.5*(scores==value).sum(1)-.5)/600
+ return 2*(scores<value).sum(1)+(scores==value).sum(1)-1
 def main():
  torch.set_num_threads(2);deps=json.loads((Path(__file__).parent/'dependencies.json').read_text())
  bank=torch.load(P/'baseline-k8-sum-branch/package/raw-text-bank.pt',map_location='cpu',weights_only=True)['source'].double()
@@ -21,12 +21,13 @@ def main():
   competitor.scatter_(2,ids[:,:,:1],top[:,:,1:2]);stable=(logits-competitor).min(0).values
   covered=e['truth']>=0;truth=e['truth'][covered];labels=e['labels'][covered]
   original=logits[0,covered];robust=stable[covered];wrong=original.argmax(1)!=truth
-  change=percentile(robust,truth)-percentile(original,truth)
+  rank_delta=percentile(robust,truth)-percentile(original,truth)
+  change=rank_delta.double()/1200
   distance=(original-original.gather(1,truth[:,None])).abs();distance.scatter_(1,truth[:,None],float('inf'))
   distance.scatter_(1,original.argmax(1)[:,None],float('inf'));matched=distance.argmin(1)
   margin=robust.gather(1,truth[:,None]).squeeze(1)-robust.gather(1,matched[:,None]).squeeze(1)
-  for metric,value in [('percentile_gain',change),('matched_win', (margin>0).double()+.5*(margin==0).double()-.5)]:
-   means=torch.stack([value[wrong&(labels==c)].mean() for c in labels[wrong].unique()]);nonzero=means[means!=0]
+  for metric,numerator,denominator in [('percentile_gain',rank_delta,1200),('matched_win',2*(margin>0).long()+(margin==0).long()-1,2)]:
+   means=torch.stack([numerator[wrong&(labels==c)].sum().double()/(int((wrong&(labels==c)).sum())*denominator) for c in labels[wrong].unique()]);nonzero=means[means!=0]
    prob=binomtest(int((nonzero>0).sum()),len(nonzero),.5).pvalue if len(nonzero) else 1.
    reports.append(dict(split=split,metric=metric,class_macro=float(means.mean()),class_effects=means.tolist(),p_raw=prob))
   per_query[split]=dict(logits=logits,stable=stable,truth=e['truth'],labels=e['labels'],change=change,wrong=wrong,matched=matched,margin=margin)
