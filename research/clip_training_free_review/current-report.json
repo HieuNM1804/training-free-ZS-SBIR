@@ -443,13 +443,13 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "native-pursuit-factorial-v1",
+    "id": "public-cone-intercept-v1",
     "status": "complete",
-    "pipeline_pid": 2862,
+    "pipeline_pid": 2929,
     "process_state": "missing",
     "results": {
       "sketchy_1": {
-        "id": "native-pursuit-factorial-v1",
+        "id": "public-cone-intercept-v1",
         "split": "sketchy_1",
         "results": {
           "native": {
@@ -463,78 +463,92 @@
             "map_k": 0,
             "p_k": 100
           },
-          "native_nnls": {
-            "mAP": 0.6507070660591125,
-            "precision": 0.7012207508087158,
-            "delta": -0.006810309831053019,
-            "class_macro_delta": -0.005308859998243403,
-            "top1": 0.46059782608695654,
-            "top8": 0.7975543478260869,
-            "positive_coverage": 0.7364130434782609,
+          "projected_posterior": {
+            "mAP": 0.6249577403068542,
+            "precision": 0.6675487756729126,
+            "delta": -0.032559629529714584,
+            "class_macro_delta": -0.031382885870197094,
+            "top1": 0.5067934782608695,
+            "top8": 0.7880434782608695,
+            "positive_coverage": 0.7880434782608695,
             "map_k": 0,
             "p_k": 100
           },
-          "pursuit_posterior": {
-            "mAP": 0.6237510442733765,
-            "precision": 0.6691015958786011,
-            "delta": -0.033766284584999084,
-            "class_macro_delta": -0.03199882739989989,
-            "top1": 0.5434782608695652,
-            "top8": 0.6209239130434783,
-            "positive_coverage": 0.6209239130434783,
+          "projected_fixed_nnls": {
+            "mAP": 0.6501082181930542,
+            "precision": 0.7058887481689453,
+            "delta": -0.007409072481095791,
+            "class_macro_delta": -0.0060965351506403025,
+            "top1": 0.4076086956521739,
+            "top8": 0.7880434782608695,
+            "positive_coverage": 0.7554347826086957,
             "map_k": 0,
             "p_k": 100
           },
-          "pursuit_nnls": {
-            "mAP": 0.6215493083000183,
-            "precision": 0.6861621141433716,
-            "delta": -0.03596806526184082,
-            "class_macro_delta": -0.03161457452217194,
-            "top1": 0.44157608695652173,
-            "top8": 0.6209239130434783,
-            "positive_coverage": 0.6073369565217391,
+          "projected_pursuit_posterior": {
+            "mAP": 0.6049686074256897,
+            "precision": 0.6543847322463989,
+            "delta": -0.052548814564943314,
+            "class_macro_delta": -0.05042908041322626,
+            "top1": 0.5067934782608695,
+            "top8": 0.5828804347826086,
+            "positive_coverage": 0.5828804347826086,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "projected_pursuit_nnls": {
+            "mAP": 0.6265159249305725,
+            "precision": 0.7082324028015137,
+            "delta": -0.031001418828964233,
+            "class_macro_delta": -0.0313002425115283,
+            "top1": 0.5027173913043478,
+            "top8": 0.5828804347826086,
+            "positive_coverage": 0.5828804347826086,
             "map_k": 0,
             "p_k": 100
           }
         },
         "gate_passed": false,
         "checks": {
-          "kkt": 3.7470027081099033e-16,
-          "monotonic": 2.220446049250313e-16
+          "kkt": 2.0903417885520525e-16,
+          "monotonic": 0.0,
+          "intercept_identity": 3.469446951953614e-16,
+          "projector_idempotence": 1.2212453270876722e-15
         },
         "queries": 1024,
         "gallery": 17100,
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
         "raw_remote": {
-          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/sketchy_1-raw.pt",
-          "sha256": "86b84a1f431d8aa34bec02da370287e00d00feb652476687340abafd287c21f2",
-          "bytes": 30183139
+          "path": "/kaggle/working/clip-rank/public-cone-intercept-v1/sketchy_1-raw.pt",
+          "sha256": "c2d74f76ebbb3a4aeb841fe080cc1fb847cc5846b8c8e86512314ab8475e77d4",
+          "bytes": 37204264
         },
         "source_sha256": {
           "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
-          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
-          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
-          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
-          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "provenance.json": "f58854ad7850c74578cf6818bcdeaaf99a489cfa80db9c9d5974f139a71df938",
+          "experiment.json": "188eb4acd997345ee280963892b04e4567f5230a9da97e374354486f088b1c67",
+          "run.py": "0ac17925303405388ea1c10aba3937f20275992e3cd5e79f02c759bfc33ca4ba",
+          "pipeline.py": "6a30c770ed6a83421cc2af01bb578a5ca75a798bcd132bfbb56560dc0b0432aa",
           "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "projected.py": "574a77c2a8fd1cfa58d3745cfc59ece8a5728d6874f23ba38ded6135db3cfb9d",
           "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
           "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
           "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "validate_archive.py": "3335758d9583375a692e271f84664b405d4fd4d78271b3ad6bf919db314d4084",
           "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
           "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
-          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+          "solver_audit.py": "598659909142741cdee8dc22dc2f3e925d03592dbe342744710ca22e63b25649"
         },
         "full_benchmark": false,
         "diagnostic_only": true,
         "inductive": true,
         "training": false,
         "gradients": false,
-        "seconds": 20.93734622001648
+        "seconds": 26.238214015960693
       },
       "sketchy_2": {
-        "id": "native-pursuit-factorial-v1",
+        "id": "public-cone-intercept-v1",
         "split": "sketchy_2",
         "results": {
           "native": {
@@ -548,78 +562,92 @@
             "map_k": 200,
             "p_k": 200
           },
-          "native_nnls": {
-            "mAP": 0.6870120763778687,
-            "precision": 0.6649169921875,
-            "delta": 0.015361035242676735,
-            "class_macro_delta": 0.015374345315973823,
-            "top1": 0.35964912280701755,
-            "top8": 0.7543859649122807,
-            "positive_coverage": 0.6578947368421053,
+          "projected_posterior": {
+            "mAP": 0.6492140293121338,
+            "precision": 0.63108891248703,
+            "delta": -0.02243700809776783,
+            "class_macro_delta": -0.02144749244202466,
+            "top1": 0.4195906432748538,
+            "top8": 0.7339181286549707,
+            "positive_coverage": 0.7339181286549707,
             "map_k": 200,
             "p_k": 200
           },
-          "pursuit_posterior": {
-            "mAP": 0.6547300219535828,
-            "precision": 0.6367431282997131,
-            "delta": -0.01692104898393154,
-            "class_macro_delta": -0.015554898003997307,
-            "top1": 0.42251461988304095,
-            "top8": 0.5760233918128655,
-            "positive_coverage": 0.5760233918128655,
+          "projected_fixed_nnls": {
+            "mAP": 0.6685824394226074,
+            "precision": 0.6464990377426147,
+            "delta": -0.003068631747737527,
+            "class_macro_delta": 0.0003618978399689343,
+            "top1": 0.30701754385964913,
+            "top8": 0.7339181286549707,
+            "positive_coverage": 0.672514619883041,
             "map_k": 200,
             "p_k": 200
           },
-          "pursuit_nnls": {
-            "mAP": 0.6743677258491516,
-            "precision": 0.6511768102645874,
-            "delta": 0.002716654445976019,
-            "class_macro_delta": 0.004742414629209062,
-            "top1": 0.36988304093567254,
-            "top8": 0.5760233918128655,
-            "positive_coverage": 0.5687134502923976,
+          "projected_pursuit_posterior": {
+            "mAP": 0.630963921546936,
+            "precision": 0.6123291254043579,
+            "delta": -0.04068715125322342,
+            "class_macro_delta": -0.03986971873329794,
+            "top1": 0.4195906432748538,
+            "top8": 0.5263157894736842,
+            "positive_coverage": 0.5263157894736842,
+            "map_k": 200,
+            "p_k": 200
+          },
+          "projected_pursuit_nnls": {
+            "mAP": 0.6538292765617371,
+            "precision": 0.6257763504981995,
+            "delta": -0.017821773886680603,
+            "class_macro_delta": -0.016311459126279897,
+            "top1": 0.3815789473684211,
+            "top8": 0.5263157894736842,
+            "positive_coverage": 0.5263157894736842,
             "map_k": 200,
             "p_k": 200
           }
         },
         "gate_passed": false,
         "checks": {
-          "kkt": 3.8163916471489756e-16,
-          "monotonic": 2.220446049250313e-16
+          "kkt": 1.8388068845354155e-16,
+          "monotonic": 0.0,
+          "intercept_identity": 4.440892098500626e-16,
+          "projector_idempotence": 1.2212453270876722e-15
         },
         "queries": 1024,
         "gallery": 12552,
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
         "raw_remote": {
-          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/sketchy_2-raw.pt",
-          "sha256": "9906b038d4122668ab31233c1a91ab9648f475ad9ffe48ab11f323ec03ba096d",
-          "bytes": 30183139
+          "path": "/kaggle/working/clip-rank/public-cone-intercept-v1/sketchy_2-raw.pt",
+          "sha256": "14237c531e81a6ce0adc13676223df105eff757a3a7fd374488b191bb6d6243e",
+          "bytes": 37204264
         },
         "source_sha256": {
           "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
-          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
-          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
-          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
-          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "provenance.json": "f58854ad7850c74578cf6818bcdeaaf99a489cfa80db9c9d5974f139a71df938",
+          "experiment.json": "188eb4acd997345ee280963892b04e4567f5230a9da97e374354486f088b1c67",
+          "run.py": "0ac17925303405388ea1c10aba3937f20275992e3cd5e79f02c759bfc33ca4ba",
+          "pipeline.py": "6a30c770ed6a83421cc2af01bb578a5ca75a798bcd132bfbb56560dc0b0432aa",
           "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "projected.py": "574a77c2a8fd1cfa58d3745cfc59ece8a5728d6874f23ba38ded6135db3cfb9d",
           "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
           "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
           "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "validate_archive.py": "3335758d9583375a692e271f84664b405d4fd4d78271b3ad6bf919db314d4084",
           "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
           "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
-          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+          "solver_audit.py": "598659909142741cdee8dc22dc2f3e925d03592dbe342744710ca22e63b25649"
         },
         "full_benchmark": false,
         "diagnostic_only": true,
         "inductive": true,
         "training": false,
         "gradients": false,
-        "seconds": 12.28515625
+        "seconds": 15.880832195281982
       },
       "tuberlin": {
-        "id": "native-pursuit-factorial-v1",
+        "id": "public-cone-intercept-v1",
         "split": "tuberlin",
         "results": {
           "native": {
@@ -633,142 +661,165 @@
             "map_k": 0,
             "p_k": 100
           },
-          "native_nnls": {
-            "mAP": 0.6509844064712524,
-            "precision": 0.7080371379852295,
-            "delta": -0.017183229327201843,
-            "class_macro_delta": -0.018241619117443566,
-            "top1": 0.543010752688172,
-            "top8": 0.7956989247311828,
-            "positive_coverage": 0.7383512544802867,
+          "projected_posterior": {
+            "mAP": 0.6428799629211426,
+            "precision": 0.6946581602096558,
+            "delta": -0.025287719443440437,
+            "class_macro_delta": -0.024645313374176622,
+            "top1": 0.5985663082437276,
+            "top8": 0.7831541218637993,
+            "positive_coverage": 0.7831541218637993,
             "map_k": 0,
             "p_k": 100
           },
-          "pursuit_posterior": {
-            "mAP": 0.6404890418052673,
-            "precision": 0.689638614654541,
-            "delta": -0.027678662911057472,
-            "class_macro_delta": -0.027793403794043603,
-            "top1": 0.6093189964157706,
-            "top8": 0.6684587813620072,
-            "positive_coverage": 0.6684587813620072,
+          "projected_fixed_nnls": {
+            "mAP": 0.6537189483642578,
+            "precision": 0.7123242020606995,
+            "delta": -0.014448799192905426,
+            "class_macro_delta": -0.0145576995019975,
+            "top1": 0.5268817204301075,
+            "top8": 0.7831541218637993,
+            "positive_coverage": 0.7598566308243727,
             "map_k": 0,
             "p_k": 100
           },
-          "pursuit_nnls": {
-            "mAP": 0.6261084079742432,
-            "precision": 0.690966784954071,
-            "delta": -0.04205925762653351,
-            "class_macro_delta": -0.04213885716546676,
-            "top1": 0.543010752688172,
-            "top8": 0.6684587813620072,
-            "positive_coverage": 0.6577060931899642,
+          "projected_pursuit_posterior": {
+            "mAP": 0.6263735890388489,
+            "precision": 0.6805077791213989,
+            "delta": -0.04179411754012108,
+            "class_macro_delta": -0.04079377115754102,
+            "top1": 0.5985663082437276,
+            "top8": 0.6594982078853047,
+            "positive_coverage": 0.6594982078853047,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "projected_pursuit_nnls": {
+            "mAP": 0.6328858137130737,
+            "precision": 0.7076269388198853,
+            "delta": -0.03528187796473503,
+            "class_macro_delta": -0.03346669098704686,
+            "top1": 0.5734767025089605,
+            "top8": 0.6594982078853047,
+            "positive_coverage": 0.6594982078853047,
             "map_k": 0,
             "p_k": 100
           }
         },
         "gate_passed": false,
         "checks": {
-          "kkt": 3.8163916471489756e-16,
-          "monotonic": 0.0
+          "kkt": 2.1684043449710089e-16,
+          "monotonic": 0.0,
+          "intercept_identity": 3.885780586188048e-16,
+          "projector_idempotence": 1.2212453270876722e-15
         },
         "queries": 1024,
         "gallery": 27262,
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
         "raw_remote": {
-          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/tuberlin-raw.pt",
-          "sha256": "feed6dd54b8229972644726a07db8ddeadf27030ecba00326d240a337c83bf4f",
-          "bytes": 30183124
+          "path": "/kaggle/working/clip-rank/public-cone-intercept-v1/tuberlin-raw.pt",
+          "sha256": "b15e2ed06d4870af60c456d290e38e6a37b4f2e57106fdc4b9ea5e3756418095",
+          "bytes": 37204247
         },
         "source_sha256": {
           "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
-          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
-          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
-          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
-          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "provenance.json": "f58854ad7850c74578cf6818bcdeaaf99a489cfa80db9c9d5974f139a71df938",
+          "experiment.json": "188eb4acd997345ee280963892b04e4567f5230a9da97e374354486f088b1c67",
+          "run.py": "0ac17925303405388ea1c10aba3937f20275992e3cd5e79f02c759bfc33ca4ba",
+          "pipeline.py": "6a30c770ed6a83421cc2af01bb578a5ca75a798bcd132bfbb56560dc0b0432aa",
           "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "projected.py": "574a77c2a8fd1cfa58d3745cfc59ece8a5728d6874f23ba38ded6135db3cfb9d",
           "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
           "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
           "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "validate_archive.py": "3335758d9583375a692e271f84664b405d4fd4d78271b3ad6bf919db314d4084",
           "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
           "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
-          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+          "solver_audit.py": "598659909142741cdee8dc22dc2f3e925d03592dbe342744710ca22e63b25649"
         },
         "full_benchmark": false,
         "diagnostic_only": true,
         "inductive": true,
         "training": false,
         "gradients": false,
-        "seconds": 26.39069390296936
+        "seconds": 32.778565406799316
       }
     },
     "verified": {
       "sketchy_1": {
         "native_query": 0.0,
-        "native_nnls_query": 0.0,
-        "pursuit_posterior_query": 0.0,
-        "pursuit_nnls_query": 0.0,
+        "projected_posterior_query": 0.0,
+        "projected_fixed_nnls_query": 0.0,
+        "projected_pursuit_posterior_query": 0.0,
+        "projected_pursuit_nnls_query": 0.0,
         "native_AP": 0.0,
         "native_precision": 0.0,
-        "native_nnls_AP": 0.0,
-        "native_nnls_precision": 0.0,
-        "pursuit_posterior_AP": 0.0,
-        "pursuit_posterior_precision": 0.0,
-        "pursuit_nnls_AP": 0.0,
-        "pursuit_nnls_precision": 0.0
+        "projected_posterior_AP": 0.0,
+        "projected_posterior_precision": 0.0,
+        "projected_fixed_nnls_AP": 0.0,
+        "projected_fixed_nnls_precision": 0.0,
+        "projected_pursuit_posterior_AP": 0.0,
+        "projected_pursuit_posterior_precision": 0.0,
+        "projected_pursuit_nnls_AP": 0.0,
+        "projected_pursuit_nnls_precision": 0.0
       },
       "sketchy_2": {
         "native_query": 0.0,
-        "native_nnls_query": 0.0,
-        "pursuit_posterior_query": 0.0,
-        "pursuit_nnls_query": 0.0,
+        "projected_posterior_query": 0.0,
+        "projected_fixed_nnls_query": 0.0,
+        "projected_pursuit_posterior_query": 0.0,
+        "projected_pursuit_nnls_query": 0.0,
         "native_AP": 0.0,
         "native_precision": 0.0,
-        "native_nnls_AP": 0.0,
-        "native_nnls_precision": 0.0,
-        "pursuit_posterior_AP": 0.0,
-        "pursuit_posterior_precision": 0.0,
-        "pursuit_nnls_AP": 0.0,
-        "pursuit_nnls_precision": 0.0
+        "projected_posterior_AP": 0.0,
+        "projected_posterior_precision": 0.0,
+        "projected_fixed_nnls_AP": 0.0,
+        "projected_fixed_nnls_precision": 0.0,
+        "projected_pursuit_posterior_AP": 0.0,
+        "projected_pursuit_posterior_precision": 0.0,
+        "projected_pursuit_nnls_AP": 0.0,
+        "projected_pursuit_nnls_precision": 0.0
       },
       "tuberlin": {
         "native_query": 0.0,
-        "native_nnls_query": 0.0,
-        "pursuit_posterior_query": 0.0,
-        "pursuit_nnls_query": 0.0,
+        "projected_posterior_query": 0.0,
+        "projected_fixed_nnls_query": 0.0,
+        "projected_pursuit_posterior_query": 0.0,
+        "projected_pursuit_nnls_query": 0.0,
         "native_AP": 0.0,
         "native_precision": 0.0,
-        "native_nnls_AP": 0.0,
-        "native_nnls_precision": 0.0,
-        "pursuit_posterior_AP": 0.0,
-        "pursuit_posterior_precision": 0.0,
-        "pursuit_nnls_AP": 0.0,
-        "pursuit_nnls_precision": 0.0
+        "projected_posterior_AP": 0.0,
+        "projected_posterior_precision": 0.0,
+        "projected_fixed_nnls_AP": 0.0,
+        "projected_fixed_nnls_precision": 0.0,
+        "projected_pursuit_posterior_AP": 0.0,
+        "projected_pursuit_posterior_precision": 0.0,
+        "projected_pursuit_nnls_AP": 0.0,
+        "projected_pursuit_nnls_precision": 0.0
       }
     },
     "solver_verified": {
       "sketchy_1": {
-        "coefficients": 4.344614945583913e-15,
+        "coefficients": 5.603156827405087e-16,
         "selection": 0.0,
-        "kkt": 1.6653345369377348e-16
+        "kkt": 8.326672684688674e-17
       },
       "sketchy_2": {
-        "coefficients": 4.2266537492174905e-15,
+        "coefficients": 6.574601973952099e-16,
         "selection": 0.0,
-        "kkt": 1.6653345369377348e-16
+        "kkt": 8.326672684688674e-17
       },
       "tuberlin": {
-        "coefficients": 4.260480856999038e-15,
+        "coefficients": 9.159339953157541e-16,
         "selection": 0.0,
-        "kkt": 1.6653345369377348e-16
+        "kkt": 1.1102230246251565e-16
       }
     },
     "gate_passed": false,
     "diagnostic_only": true,
     "full_benchmark": false,
-    "limits": "Original CLIP source geometry isolates a confound in prior pursuit studies. Reconstruction coefficients are inference-time solutions, not trained parameters. The four conditions isolate support and weights. No novelty or full-benchmark improvement is presumed."
+    "limits": "A single fixed public text mean direction is a free reconstruction intercept. Original-space coefficients are restored before query synthesis. No visual population, learned parameters or novelty claim is involved."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -993,11 +1044,11 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "native-pursuit-factorial-v1",
+    "id": "public-cone-intercept-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Original CLIP source-space eight-step nonnegative pursuit crossed with native posterior versus NNLS coefficients; isolates prior calibrated-source confound.",
-    "finding": "All3 preregistered gates fail. Pursuit plus NNLS mAP62.1549/67.4368/62.6108percent versus native65.7517/67.1651/66.8168. Positive-coefficient true-name coverage falls79.7554/75.4386/79.5699 to60.7337/56.8713/65.7706percent. Fixed native support with NNLS improves Ext2 but loses on Ext1 and TU. Exact active-set certification agrees with SciPy coefficients within4.35e-15; all greedy choices and query/AP/precision replays are exact. No k, scale, regularization or geometry tuning and no full benchmark or novelty claim.",
-    "evidence_directory": "docs/results/native-pursuit-factorial-v1",
-    "evidence_sha256": "6549a4671f02a6f7c9a7628e4f36cad0084e8bb31f682df41637bc1eac25e33e"
+    "description": "One fixed public text mean as a free reconstruction intercept, with projected support and coefficient controls.",
+    "finding": "Every projected condition loses native mAP on all3 fixed1024-query screens. Projected pursuit NNLS mAP62.6516/65.3829/63.2886percent; positive-weight true-name coverage58.2880/52.6316/65.9498percent. The public mean is not supported as removable nuisance. Independent active-set coefficients agree within9.16e-16, greedy selections and all query/AP/precision replays are exact. No visual population statistics, projection-rank selection, parameter sweep, full benchmark or novelty claim.",
+    "evidence_directory": "docs/results/public-cone-intercept-v1",
+    "evidence_sha256": "2bd18ee2d75f67e8c6f39ff4e546a53f6fab871112c63db1350996477c341dbc"
   }
 }

@@ -1,0 +1,99 @@
+{
+  "id": "public-cone-intercept-v1",
+  "split": "sketchy_1",
+  "results": {
+    "native": {
+      "mAP": 0.6575173139572144,
+      "precision": 0.6942773461341858,
+      "delta": 0.0,
+      "class_macro_delta": 0.0,
+      "top1": 0.5434782608695652,
+      "top8": 0.7975543478260869,
+      "positive_coverage": 0.7975543478260869,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "projected_posterior": {
+      "mAP": 0.6249577403068542,
+      "precision": 0.6675487756729126,
+      "delta": -0.032559629529714584,
+      "class_macro_delta": -0.031382885870197094,
+      "top1": 0.5067934782608695,
+      "top8": 0.7880434782608695,
+      "positive_coverage": 0.7880434782608695,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "projected_fixed_nnls": {
+      "mAP": 0.6501082181930542,
+      "precision": 0.7058887481689453,
+      "delta": -0.007409072481095791,
+      "class_macro_delta": -0.0060965351506403025,
+      "top1": 0.4076086956521739,
+      "top8": 0.7880434782608695,
+      "positive_coverage": 0.7554347826086957,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "projected_pursuit_posterior": {
+      "mAP": 0.6049686074256897,
+      "precision": 0.6543847322463989,
+      "delta": -0.052548814564943314,
+      "class_macro_delta": -0.05042908041322626,
+      "top1": 0.5067934782608695,
+      "top8": 0.5828804347826086,
+      "positive_coverage": 0.5828804347826086,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "projected_pursuit_nnls": {
+      "mAP": 0.6265159249305725,
+      "precision": 0.7082324028015137,
+      "delta": -0.031001418828964233,
+      "class_macro_delta": -0.0313002425115283,
+      "top1": 0.5027173913043478,
+      "top8": 0.5828804347826086,
+      "positive_coverage": 0.5828804347826086,
+      "map_k": 0,
+      "p_k": 100
+    }
+  },
+  "gate_passed": false,
+  "checks": {
+    "kkt": 2.0903417885520525e-16,
+    "monotonic": 0.0,
+    "intercept_identity": 3.469446951953614e-16,
+    "projector_idempotence": 1.2212453270876722e-15
+  },
+  "queries": 1024,
+  "gallery": 17100,
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "parameters_unchanged": true,
+  "raw_remote": {
+    "path": "/kaggle/working/clip-rank/public-cone-intercept-v1/sketchy_1-raw.pt",
+    "sha256": "c2d74f76ebbb3a4aeb841fe080cc1fb847cc5846b8c8e86512314ab8475e77d4",
+    "bytes": 37204264
+  },
+  "source_sha256": {
+    "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
+    "provenance.json": "f58854ad7850c74578cf6818bcdeaaf99a489cfa80db9c9d5974f139a71df938",
+    "experiment.json": "188eb4acd997345ee280963892b04e4567f5230a9da97e374354486f088b1c67",
+    "run.py": "0ac17925303405388ea1c10aba3937f20275992e3cd5e79f02c759bfc33ca4ba",
+    "pipeline.py": "6a30c770ed6a83421cc2af01bb578a5ca75a798bcd132bfbb56560dc0b0432aa",
+    "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+    "projected.py": "574a77c2a8fd1cfa58d3745cfc59ece8a5728d6874f23ba38ded6135db3cfb9d",
+    "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
+    "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+    "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
+    "validate_archive.py": "3335758d9583375a692e271f84664b405d4fd4d78271b3ad6bf919db314d4084",
+    "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+    "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
+    "solver_audit.py": "598659909142741cdee8dc22dc2f3e925d03592dbe342744710ca22e63b25649"
+  },
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "seconds": 26.238214015960693
+}

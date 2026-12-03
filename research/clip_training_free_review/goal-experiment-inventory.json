@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 90,
+  "completed_groups": 91,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 87,
+  "diagnostic_groups": 88,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88541,6 +88541,14 @@
       "finding": "All3 preregistered gates fail. Pursuit plus NNLS mAP62.1549/67.4368/62.6108percent versus native65.7517/67.1651/66.8168. Positive-coefficient true-name coverage falls79.7554/75.4386/79.5699 to60.7337/56.8713/65.7706percent. Fixed native support with NNLS improves Ext2 but loses on Ext1 and TU. Exact active-set certification agrees with SciPy coefficients within4.35e-15; all greedy choices and query/AP/precision replays are exact. No k, scale, regularization or geometry tuning and no full benchmark or novelty claim.",
       "evidence_directory": "docs/results/native-pursuit-factorial-v1",
       "evidence_sha256": "6549a4671f02a6f7c9a7628e4f36cad0084e8bb31f682df41637bc1eac25e33e"
+    },
+    {
+      "id": "public-cone-intercept-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "One fixed public text mean as a free reconstruction intercept, with projected support and coefficient controls.",
+      "finding": "Every projected condition loses native mAP on all3 fixed1024-query screens. Projected pursuit NNLS mAP62.6516/65.3829/63.2886percent; positive-weight true-name coverage58.2880/52.6316/65.9498percent. The public mean is not supported as removable nuisance. Independent active-set coefficients agree within9.16e-16, greedy selections and all query/AP/precision replays are exact. No visual population statistics, projection-rank selection, parameter sweep, full benchmark or novelty claim.",
+      "evidence_directory": "docs/results/public-cone-intercept-v1",
+      "evidence_sha256": "2bd18ee2d75f67e8c6f39ff4e546a53f6fab871112c63db1350996477c341dbc"
     }
   ],
   "supplementary_analysis": [
