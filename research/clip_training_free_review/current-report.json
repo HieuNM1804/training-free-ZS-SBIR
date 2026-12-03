@@ -214,11 +214,12 @@
       "marginal-catalog-evidence-v1",
       "cross-prompt-group-assignment-v1",
       "shared-catalog-assignment-v1",
-      "scope-conditioned-photo-v1"
+      "scope-conditioned-photo-v1",
+      "fine-word-identity-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "cross-prompt-group-assignment-v1",
-    "next": "Check whether high specificity causes incorrect fine-word evidence in category retrieval by comparing fixed hard negatives with matched controls. Relate the remaining score margin to the generic and detailed terms under the current method.",
+    "latest_diagnostic": "fine-word-identity-v1/scale_feasibility",
+    "next": "Test redistribution of detailed sketch probability across groups without changing its total mass or its generic group probability. Compare generic-only and joint reallocations in the same full benchmark.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -233,7 +234,7 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "scope-conditioned-photo-v1/conditional",
+    "name": "fine-word-identity-v1/paired_words",
     "results": [
       {
         "split": "sketchy_1",
@@ -256,12 +257,11 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7765017151832581,
-        "precision": 0.8022540211677551,
+        "mAP": 0.7759547829627991,
+        "precision": 0.8011552095413208,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.10998117923736572,
-        "previous_best_mAP": 0.7713301777839661,
-        "delta_previous_best": 0.005171576049178839,
+        "delta_mAP": 0.10943424701690674,
+        "delta_current_best": -0.0005469958996400237,
         "inductive": true
       },
       {
@@ -285,12 +285,11 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.7463302612304688,
-        "precision": 0.7302379608154297,
+        "mAP": 0.7445919513702393,
+        "precision": 0.7290538549423218,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.06189596652984619,
-        "previous_best_mAP": 0.7455300092697144,
-        "delta_previous_best": 0.0008003328111954033,
+        "delta_mAP": 0.0601576566696167,
+        "delta_current_best": -0.0017382365185767412,
         "inductive": true
       },
       {
@@ -314,40 +313,45 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7491470575332642,
-        "precision": 0.7797276973724365,
+        "mAP": 0.7485750913619995,
+        "precision": 0.7791267037391663,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.06849014759063721,
-        "previous_best_mAP": 0.7416960597038269,
-        "delta_previous_best": 0.007450972683727741,
+        "delta_mAP": 0.06791818141937256,
+        "delta_current_best": -0.0005719269975088537,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/scope-conditioned-photo-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/scope-conditioned-photo-v1/sketchy_2.json",
-      "tuberlin": "docs/results/scope-conditioned-photo-v1/tuberlin.json"
+      "sketchy_1": "docs/results/fine-word-identity-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/fine-word-identity-v1/sketchy_2.json",
+      "tuberlin": "docs/results/fine-word-identity-v1/tuberlin.json"
     },
-    "scope_ablation_mAP": {
+    "identity_ablation_mAP": {
       "sketchy_1": {
         "fixed": 0.7487726211547852,
         "marginal_photo": 0.7713301777839661,
         "conditional": 0.7765017151832581,
-        "reversed": 0.7447640299797058
+        "neutral_identity": 0.7456690669059753,
+        "paired_words": 0.7759547829627991,
+        "shuffled_pairs": 0.775922954082489
       },
       "sketchy_2": {
         "fixed": 0.733978271484375,
         "marginal_photo": 0.7455300092697144,
         "conditional": 0.7463302612304688,
-        "reversed": 0.7351745367050171
+        "neutral_identity": 0.7300989627838135,
+        "paired_words": 0.7445919513702393,
+        "shuffled_pairs": 0.7459399700164795
       },
       "tuberlin": {
         "fixed": 0.7419184446334839,
         "marginal_photo": 0.7416960597038269,
         "conditional": 0.7491470575332642,
-        "reversed": 0.7378920316696167
+        "neutral_identity": 0.7325866222381592,
+        "paired_words": 0.7485750913619995,
+        "shuffled_pairs": 0.7466298937797546
       }
     }
   },

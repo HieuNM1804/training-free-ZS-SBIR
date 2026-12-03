@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 103,
-  "full_benchmark_groups": 11,
+  "completed_groups": 104,
+  "full_benchmark_groups": 12,
   "diagnostic_groups": 92,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88645,6 +88645,14 @@
       "finding": "The conditional score reaches 77.6502/74.6330/74.9147%, gaining 0.5172/0.0800/0.7451 points over the previous best common configuration and 10.9981/6.1896/6.8490 over exact beta30. Reversing the scope assignments loses 2.6566/1.0355/0.3804 points relative to the previous best. In TU-Berlin, conditioning recovers 1.2157 points on queries with exact anchor names and preserves a 3.0013-point gain over the anchor-only photo counterpart where the exact name requires the expanded catalog. Both previous per-query references, pair-score identities and cohorts replay exactly or within the numeric tolerance.",
       "evidence_directory": "docs/results/scope-conditioned-photo-v1",
       "evidence_sha256": "f0ff50e53ddee99f7af336a92f26ba9d5eec18871dc384b6df0d843b14ab35af"
+    },
+    {
+      "id": "fine-word-identity-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Make fine word identity uninformative or pool public reciprocal-neighbor pairs while keeping the scope and both coarse photo posteriors fixed. Includes exact same-query hard-pair comparisons and an independently matched coarse-score set.",
+      "finding": "Neutralizing fine identity yields 74.5669/73.0099/73.2587%, down 3.0833/1.6231/1.6560 points. Pooling 3,186 pairs gives 77.5955/74.4592/74.8575%, below the conditional reference on all three and below shuffled word pairs on Ext2. Among original hard-pair errors, 3207/3554,3638/4154,544/583 persist when fine identity is removed. More strictly, 1585/3554,1947/4154,324/583 cannot reverse the same fixed pair under any nonnegative scalar multiplier of the original fine identity excess. This is a fixed-pair feasibility result. The nearest available coarse-score negatives have different degrees of matching across queries. Split labeling, per-query reference scores, projection identities and pair aggregates are verified.",
+      "evidence_directory": "docs/results/fine-word-identity-v1",
+      "evidence_sha256": "15618d622c5b53645c8b38a3531907c976a18213ad3ce4ef2343094a38854fff"
     }
   ],
   "supplementary_analysis": [
@@ -88652,6 +88660,12 @@
       "id": "failure-cases-v1",
       "description": "18 fixed-rule visual examples; illustrative diagnostics, no method result",
       "evidence_directory": "docs/results/failure-cases-v1"
+    },
+    {
+      "id": "fine-word-identity-v1/scale_feasibility",
+      "description": "Exact fixed-pair feasibility by sign of coarse and excess fine identity margins, plus nearest coarse-score deciles.",
+      "evidence_directory": "docs/results/fine-word-identity-v1",
+      "sha256": "517b3022abb283aede896c65d3eecf342bc2bd387a4bc527dde903ccf8368c50"
     }
   ]
 }
