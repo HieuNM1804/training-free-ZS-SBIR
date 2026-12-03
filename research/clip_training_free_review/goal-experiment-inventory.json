@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 87,
+  "completed_groups": 88,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 84,
+  "diagnostic_groups": 85,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88517,6 +88517,14 @@
       "finding": "Transport class-macro hard-pair accuracy67.6961/58.0123/61.1970percent is below native69.1482/67.0489/71.3116 and independent coupling69.1998/61.4988/65.8773. Posthoc paired flips show57/75/91 independent-correct pairs become wrong versus39/43/40 repaired. Mean margin nevertheless increases on both Sketchy splits; optimum cost reduction is not a correctness certificate. Every primal/dual certificate verified, alternate HiGHS-IPM solutions agree within2.23e-16, and cost fixtures within2.67e-15. No gallery population statistics, tuning, blend or full-benchmark promotion.",
       "evidence_directory": "docs/results/local-semantic-transport-v1",
       "evidence_sha256": "27f1a47a67ab9abfe0ef7e68b80e8def076d8b4811674a8ded1196962404e786"
+    },
+    {
+      "id": "head-entropy-utility-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "All12 final CLS head deletions tested against key-key, CLS-conditional and complete QK attention entropy;9 corrected statistical comparisons.",
+      "finding": "High entropy is not supported as a common predictor of harmful native heads. Primary key-key class-macro Spearman correlations are0.04251/0.03294/0.03122 with Holm p=1 on every split. No secondary entropy signal passes correction. Independent projection-column deletion agrees within1.79e-7; all query/AP/precision replays are exact and independent Spearman calculations agree within2.23e-16. Ext2 has286 constant-rank query outcomes, reported and assigned zero correlation. No head selection, layer or head-count tuning, full benchmark or DIH-CLIP reproduction is claimed.",
+      "evidence_directory": "docs/results/head-entropy-utility-v1",
+      "evidence_sha256": "1acaadd7cb1e5b2ee43e0336567222b6e6a4105dcb0e597bf852b31b36fe5dd3"
     }
   ],
   "supplementary_analysis": [
