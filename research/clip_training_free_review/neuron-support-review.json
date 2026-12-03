@@ -1,0 +1,12 @@
+{
+  "source": "https://arxiv.org/html/2406.04341v3",
+  "title": "Interpreting the Second-Order Effects of Neurons in CLIP",
+  "read": ["Sections3.1-3.3 equations3-5 and mean-ablation/reconstruction controls", "Section4 sparse reconstruction", "Section5.2 segmentation", "Section6 limitations", "AppendicesA.5-A.6", "Author prs_second_order_neurons_hook.py blob9049b3730abe878edbb9ac7126ec0c17ac5712cb"],
+  "prior_findings": "Later MLP neurons influence output through subsequent attention values. Neurons can support multiple unrelated concepts. The paper estimates dominant neuron directions from ImageNet and uses sparse text decomposition. Its lens omits changes to attention queries/keys and interactions through later MLPs.",
+  "not_imported": "ImageNet-derived means, PCA directions, activation percentiles, generated language, segmentation ensembles and extra models.",
+  "own_hypothesis": "In SBIR, a harmful selected word may depend on a small number of strong neuron messages while a useful word has more distributed support. This differs from observing that a neuron is sparse across images; the two forms of sparsity must not be conflated.",
+  "diagnostic_design": "Use the penultimate MLP and its one remaining attention block. Separate affine biases and apply componentwise channel centering, retaining actual attention and variances. Measure per-concept positive support concentration and test association with archived leave-one-word-out retrieval utility, beyond posterior and rank.",
+  "attribution_caveat": "The author's implementation distributes affine and mean terms equally among paths. Our zero-bias, component-centered path is a different declared attribution convention and is not an exact reproduction. It must be invariant to uniform channel shifts and reconstruct its aggregate MLP-to-attention message. It is not the full finite causal effect of removing a neuron.",
+  "history_checked": "Previous work here altered entire MLPs, activation gates, patch messages, VO spectral factors and gallery-conditioned early neuron activations. None establishes whether penultimate neuron support concentration distinguishes useful public concepts under the current601-word baseline.",
+  "promotion_requirement": "A coherent, label-independent intervention is considered only if the diagnostic provides consistent evidence beyond native confidence. A sparse or interpretable explanation alone is insufficient."
+}

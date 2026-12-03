@@ -1,0 +1,22 @@
+{
+  "id": "neuron-support-v1",
+  "kind": "diagnostic_only",
+  "hypothesis": "Incorrect public concepts can be supported by a few polysemantic neuron contributions. Correct or retrieval-useful concepts may have more distributed support than equally ranked competitors.",
+  "site": "Penultimate visual MLP, index10, through the final attention value/output path, index11. This is the last structurally available second-order path; no layer sweep.",
+  "construction": "Each post-QuickGELU activation times its centered output column passes through the final pre-attention LayerNorm scale, actual CLS attention probabilities, value/output projections, centered final LayerNorm scale, original visual projection and native feature norm. Keep affine biases separate. No dataset-fitted directions, PCA, thresholds or learned decoder.",
+  "text": "The unchanged601 sketch-text embeddings are centered by their public mean only for attribution. Native score centering changes every concept by the same per-query constant and preserves all native rankings/posteriors.",
+  "observables": ["native cosine and posterior", "signed path sum", "total positive path contribution", "effective positive support (sum-positive squared divided by sum squared-positive)", "largest-positive fraction", "signed-to-absolute contribution ratio"],
+  "diagnostic_rankings": ["native", "path_sum", "effective_positive_support", "negative_largest_fraction", "native_minus_largest_positive"],
+  "last_ranking": "A fixed worst-single-neuron lower bound in the declared frozen-routing path: subtract only the largest positive contribution from each native centered concept score. This is a diagnostic ranking rule, not an asserted method or a coefficient search.",
+  "outcomes": "After all label-free observables are fixed, measure all601 exact-name top1/top8 and within-original-top8 name decisions. Correlate the original top8 signals with archived concept-removal AP utility globally, within-query and within-rank. Report every ranking, not just the best.",
+  "controls": ["Exact cached native forward replay", "Sum of per-neuron paths equals independently propagated full bias-free penultimate MLP message", "Channel-shift invariance of centered neuron directions", "Native text centering rank invariance", "Unchanged parameter hash and no gradients"],
+  "scope": "Same1024 diagnostic sketches per split. No new retrieval metric is claimed; retrieval utility is from concept-roles-v1. No labels enter path extraction or rankings.",
+  "limitations": "Attention routing, LayerNorm variances and final MLP outputs are frozen in the lens. Contribution concentration is not proof that a concept is present or that a neuron is polysemantic. Exact-name coverage omits aliases, and historical utility has small batch-roundoff differences.",
+  "decision": "Reject concentration as a selection mechanism if its information is no better than native confidence or if the fixed robustness ranking does not improve recognition consistently. Do not follow a negative diagnostic with arbitrary clipping, head/layer or coefficient tuning.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inductive_observables": true,
+  "full_benchmark": false
+}
