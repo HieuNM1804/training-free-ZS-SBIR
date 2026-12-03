@@ -1,0 +1,24 @@
+{
+  "id": "pair-patch-context-v1",
+  "kind": "fixed_pair_diagnostic",
+  "question": "Can original photo context improve sketch concept selection through patch interactions before final pooling without indiscriminately adopting wrong candidate semantics?",
+  "sample": "Reuse exact1024-query positive/negative hard pairs from neuron-correspondence-v1. They are selected with labels, highest NativePosterior score per class side, with source-photo exclusion for Sketchy. Pair scoring itself uses no labels.",
+  "construction": "At each of12 original blocks, sketch patch queries attend concatenated sketch and native individual-photo keys/values. Sketch CLS attends only its own50-token sequence. Photo hidden states follow their original frozen single-image forward. No layer sweep, fusion, threshold, crops or population statistics.",
+  "conditions": [
+    "native",
+    "all_layer_patch_context",
+    "final_layer_only_control"
+  ],
+  "controls": "Duplicating the evolving sketch memory instead of photo memory must reproduce native output within numerical precision. Final-layer-only patch interaction must leave CLS output unchanged. Check singleton, pair-order and unrelated-pair independence.",
+  "readout": "Changed sketch feature supplies601-word top8 scale100 probabilities to original text query builder; original sketch transport and candidate RGB embedding remain fixed. Score is text-query cosine against the individual candidate RGB embedding.",
+  "analysis": "Hard-pair correctness and class-balanced correctness on all/native-failed cohorts; correct source-name support and migration toward wrong-photo class names. No full retrieval or mAP claim.",
+  "gate": "Primary class-macro hard-pair accuracy must exceed native on every split and exceed50percent on native-failed pairs. Concept preservation must improve for true photos without higher incorrect-photo adoption. Otherwise reject without layer/strength tuning.",
+  "novelty_limit": "Cross-image attention is established. Earlier conditional memory directly substitutes final CLS values; this uses native individual photo context only for patch recipients across depth. Novelty remains unproven.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false,
+  "inductive_pair_scoring": true,
+  "diagnostic_pair_selection_uses_labels": true
+}
