@@ -1,0 +1,33 @@
+{
+  "id": "patch-semantic-dependence-v1",
+  "kind": "pair mechanism diagnostic",
+  "hypothesis": "Pooling a sketch into one semantic vector can discard dependencies between public-concept responses across patches. Frozen text-defined local dependencies may discriminate positive from hard negative photographs.",
+  "representation": "Decode49 original final patch values through native CLS self mass, residual, MLP and output norm. Project local sketch features onto the original sketch-selected8 public source text vectors and photo features onto corresponding target text vectors. No probability weighting or vocabulary change.",
+  "primary": "For each image compute8x8 Euclidean distances between concept-response columns over49 patches, double-center the distance matrix, and compare the resulting two matrices by normalized Frobenius inner product.",
+  "controls": [
+    "Mean public-concept response cosine",
+    "Normalized linear covariance inner product",
+    "Independent fixed seed137 permutations of each response column destroy dependencies while preserving univariate marginals",
+    "Any common row permutation leaves the primary score unchanged",
+    "Common concept-column permutation leaves pair score unchanged"
+  ],
+  "sample": "Exactly archived1024 native hard positive/negative pairs per split; labels used for selection/evaluation only, not score. Sketchy source photo excluded from original pairs.",
+  "gate": "Primary class-macro pair accuracy must exceed native, mean and shuffled controls on all3 splits, with native-failure class-macro accuracy above0.5. No score blending, weight tuning or full benchmark otherwise.",
+  "prior": {
+    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Xie_Joint_Distribution_Matters_Deep_Brownian_Distance_Covariance_for_Few-Shot_Classification_CVPR_2022_paper.pdf",
+    "read": "Sections3.1-3.4,4.1-4.2; ablation Table2, comparison Table3 and results Table4",
+    "scope": "DeepBDC trains a projection and backbone. Here public text defines fixed channels; normalized dependence is evaluated as an independent pair score. Not a reproduction or novelty claim.",
+    "accessible_full_text": "https://arxiv.org/pdf/2204.04567",
+    "caution": "Paper cosine normalization underperforms its inner-product variant in trained1-shot classification. Here normalization is fixed before results for cross-domain score comparability, not claimed optimal."
+  },
+  "limits": [
+    "No spatial order is retained; this is concept dependence, not shape matching.",
+    "Local CLS features include global context.",
+    "Query-derived top8 can omit the correct concept.",
+    "Within-image patch statistics are permitted; no gallery population statistics or RGB-image averaging."
+  ],
+  "training": false,
+  "gradients": false,
+  "inductive_pair_score": true,
+  "full_benchmark": false
+}
