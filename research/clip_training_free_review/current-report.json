@@ -225,11 +225,13 @@
       "output-kernel-relations-v1",
       "visual-factor-feasibility-v1",
       "semantic-contour-v1",
-      "contour-name-audit-v1"
+      "contour-name-audit-v1",
+      "contour-word-coherence-v1",
+      "duplicate-gallery-audit-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "contour-name-audit-v1",
-    "next": "Check whether the contour readout loses specificity by multiplying two independently mixed distributions of sketch words. Compare explicit same-word moments with equal endpoint mass, spatial permutation, and photo-only word-agreement controls.",
+    "latest_diagnostic": "duplicate-gallery-audit-v1",
+    "next": "Test whether the exact late patch-to-CLS word responses are enriched at observed strokes on misnamed sketches. Use a spatial roll and absolute-support control, and test exact-name ranks and fixed pair decisions with unchanged photo evidence.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -367,12 +369,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "contour-name-audit-v1",
+    "id": "duplicate-gallery-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Intervene on the exact word supplied to frozen patch grounding and compare actual source images with distinct same-category images.",
-    "finding": "Among 338/397/206 exact-covered queries where native top1 is wrong, an exact public name raises the fused hard-pair class-macro score by +3.2377/+7.2831/+1.7587 points over conditional text. Against an equally sharp native word the gains are +5.3827/+11.7680/+1.7508, with a 95% class-bootstrap interval that includes zero on TU-Berlin. Against the exact-word spatial roll the gains are +4.7453/+4.1995/+1.7770, with a zero-crossing interval on TU-Berlin. Relative to distance alone, edge orientation contributes +0.7917/+0.6519/-1.2500 points. Exact-name global photo scores alone place the correct category first on 91.2381/89.1640/88.1079 percent of hard pairs. Exact-name contour agreement selects the original Sketchy photo over another same-class photo on 59.8023/59.8122 percent of pairs under the stable-hash control. The oracle use of benchmark labels is diagnostic. Exact-word symmetry, official pair identities, class aggregates and source image matching are independently verified.",
-    "evidence_directory": "docs/results/contour-name-audit-v1",
-    "evidence_sha256": "3b2b817f2178db3b413f54e769659b15e33e1a6def68c113ea5e1227027c25bb"
+    "description": "Hash the exact RGB files in every official gallery and verify different labels on identical inputs, then trace overlaps into the hard-pair diagnostic.",
+    "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
+    "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
+    "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1482,12 +1484,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "contour-name-audit-v1",
+    "id": "duplicate-gallery-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Intervene on the exact word supplied to frozen patch grounding and compare actual source images with distinct same-category images.",
-    "finding": "Among 338/397/206 exact-covered queries where native top1 is wrong, an exact public name raises the fused hard-pair class-macro score by +3.2377/+7.2831/+1.7587 points over conditional text. Against an equally sharp native word the gains are +5.3827/+11.7680/+1.7508, with a 95% class-bootstrap interval that includes zero on TU-Berlin. Against the exact-word spatial roll the gains are +4.7453/+4.1995/+1.7770, with a zero-crossing interval on TU-Berlin. Relative to distance alone, edge orientation contributes +0.7917/+0.6519/-1.2500 points. Exact-name global photo scores alone place the correct category first on 91.2381/89.1640/88.1079 percent of hard pairs. Exact-name contour agreement selects the original Sketchy photo over another same-class photo on 59.8023/59.8122 percent of pairs under the stable-hash control. The oracle use of benchmark labels is diagnostic. Exact-word symmetry, official pair identities, class aggregates and source image matching are independently verified.",
-    "evidence_directory": "docs/results/contour-name-audit-v1",
-    "evidence_sha256": "3b2b817f2178db3b413f54e769659b15e33e1a6def68c113ea5e1227027c25bb"
+    "description": "Hash the exact RGB files in every official gallery and verify different labels on identical inputs, then trace overlaps into the hard-pair diagnostic.",
+    "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
+    "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
+    "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",

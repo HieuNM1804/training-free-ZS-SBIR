@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 113,
+  "completed_groups": 115,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 99,
+  "diagnostic_groups": 101,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88714,7 +88714,7 @@
       "id": "semantic-contour-v1",
       "evaluation_scope": "diagnostic",
       "description": "Compare unchanged sketch and RGB edges using a spatial weight from frozen patch-to-CLS text contributions and matched controls.",
-      "finding": "On 1,024 queries per split, the primary geometry factor changes hard-pair class-macro accuracy by +0.0131/+0.3387/+0.5021 points over conditional text. It loses 0.8807 points to the spatial roll on Ext2 and 0.2941 points to the distance-only control on TU-Berlin. Only 0/2/4 pairs are repaired where both original text terms favor the distractor. Patch attention decompositions replay within 4.77e-6 and the contour invariance error is below 5.69e-14. Independent replay verifies sample identities, fixed text scores and the aggregates.",
+      "finding": "On 1,024 queries per split, the primary geometry factor changes hard-pair class-macro accuracy by +0.0131/+0.3387/+0.5021 points over conditional text. It loses 0.8807 points to the spatial roll on Ext2 and 0.2941 points to the distance-only control on TU-Berlin. Only 0/2/4 pairs are repaired where both original text terms favor the distractor. Patch attention decompositions replay within 4.77e-6 and the contour invariance error is below 5.69e-14. Independent replay verifies sample identities, fixed text scores and the aggregates. The subsequent stable tie replay revises the TU-Berlin gain to +0.0980 points because 58 hard pairs are byte-identical with opposite relevance. The archived raw measurement and the all-split failure are retained.",
       "evidence_directory": "docs/results/semantic-contour-v1",
       "evidence_sha256": "4b128e92768bb25637a24dc1636d814c27742062226cc7f08de3b2230de27bff"
     },
@@ -88722,9 +88722,25 @@
       "id": "contour-name-audit-v1",
       "evaluation_scope": "diagnostic",
       "description": "Intervene on the exact word supplied to frozen patch grounding and compare actual source images with distinct same-category images.",
-      "finding": "Among 338/397/206 exact-covered queries where native top1 is wrong, an exact public name raises the fused hard-pair class-macro score by +3.2377/+7.2831/+1.7587 points over conditional text. Against an equally sharp native word the gains are +5.3827/+11.7680/+1.7508, with a 95% class-bootstrap interval that includes zero on TU-Berlin. Against the exact-word spatial roll the gains are +4.7453/+4.1995/+1.7770, with a zero-crossing interval on TU-Berlin. Relative to distance alone, edge orientation contributes +0.7917/+0.6519/-1.2500 points. Exact-name global photo scores alone place the correct category first on 91.2381/89.1640/88.1079 percent of hard pairs. Exact-name contour agreement selects the original Sketchy photo over another same-class photo on 59.8023/59.8122 percent of pairs under the stable-hash control. The oracle use of benchmark labels is diagnostic. Exact-word symmetry, official pair identities, class aggregates and source image matching are independently verified.",
+      "finding": "Among 338/397/206 exact-covered queries where native top1 is wrong, an exact public name raises the fused hard-pair class-macro score by +3.2377/+7.2831/+1.7587 points over conditional text. Against an equally sharp native word the gains are +5.3827/+11.7680/+1.7508, with a 95% class-bootstrap interval that includes zero on TU-Berlin. Against the exact-word spatial roll the gains are +4.7453/+4.1995/+1.7770, with a zero-crossing interval on TU-Berlin. After stable tie replay, edge orientation contributes +0.7917/+0.6519/+0.0000 points relative to distance alone. Exact-name global photo scores alone place the correct category first on 91.2381/89.1640/88.1079 percent of hard pairs. Exact-name contour agreement selects the original Sketchy photo over another same-class photo on 59.8023/59.8122 percent of pairs under the stable-hash control. The oracle use of benchmark labels is diagnostic. Exact-word symmetry, official pair identities, class aggregates and source image matching are independently verified.",
       "evidence_directory": "docs/results/contour-name-audit-v1",
       "evidence_sha256": "3b2b817f2178db3b413f54e769659b15e33e1a6def68c113ea5e1227027c25bb"
+    },
+    {
+      "id": "contour-word-coherence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Hold the latent word fixed across the two photo patches in original-pixel contour evidence and compare with soft averaging, endpoint, and spatial controls.",
+      "finding": "Unequal words carry on average 52.2255/51.8396/42.7152 percent of the original patch-pair mass. After stable tie replay, the same-word correction changes hard-pair class-macro accuracy by +0.2566/+0.1472/+0.0980 points over conditional text. Relative to pooling the changes are +0.2435/-0.1914/+0.0000 and to shared word agreement without sketch conditioning are -0.1301/-0.0503/-0.1010. The all-split control comparison fails. Original pair identities and text scores replay exactly. Pooled score replay differs by at most 5.83e-16. TU-Berlin raw angle-aware and distance-only decisions differ on 14 and 8 pairs, respectively. Every changed decision is a numeric tie and replays with the documented tolerance.",
+      "evidence_directory": "docs/results/contour-word-coherence-v1",
+      "evidence_sha256": "c49e115bffa0fafedb27fee191a75e35ed0bf35047a26323df1af72aef33f64f"
+    },
+    {
+      "id": "duplicate-gallery-audit-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Hash the exact RGB files in every official gallery and verify different labels on identical inputs, then trace overlaps into the hard-pair diagnostic.",
+      "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
+      "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
+      "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
     }
   ],
   "supplementary_analysis": [

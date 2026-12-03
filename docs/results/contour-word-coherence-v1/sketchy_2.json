@@ -1,0 +1,1458 @@
+{
+  "split": "sketchy_2",
+  "diagnostic_only": true,
+  "full_gallery_metrics": false,
+  "ground_truth_name_used": false,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "model_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "prior_evidence_sha256": "7fba91ea686da4d752196e6d37dc2d384cbdaf50ba0e33d2e8e17e6909b82ec2",
+  "evidence_sha256": "3aa0bad3014b734103dac9efe175b5a9a10feb2ccf9fbf5873fabeea56bad4de",
+  "sample_queries": 1024,
+  "unique_pair_photos": 782,
+  "replay_error": 5.828670879282072e-16,
+  "checks": {
+    "encoder": {
+      "native": 1.8719583749771118e-06,
+      "attention": 4.76837158203125e-06
+    },
+    "contour": {
+      "energy_scale": 5.684341886080802e-14,
+      "affine_descriptor": 8.326672684688674e-17,
+      "spatial_rotation": 1.1102230246251565e-16,
+      "distance_marginal": 1.1102230246251565e-16,
+      "neutral_factor": 0.0
+    },
+    "joint": {
+      "explicit": 4.85722573273506e-17,
+      "one_label": 0.0,
+      "mixture_cross_term": 0.0,
+      "endpoint_marginal": 7.324137639479458e-17
+    }
+  },
+  "results": {
+    "hard": {
+      "all": {
+        "count": 1024,
+        "classes": 21,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.67578125,
+            "class_macro_win": 0.6793533453435325,
+            "positive": 692,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": 0.04071381444318061
+          },
+          "pooled": {
+            "query_win": 0.5927734375,
+            "class_macro_win": 0.6005705467500166,
+            "positive": 607,
+            "ties": 0,
+            "repairs": 148,
+            "harms": 233,
+            "mean_margin": 0.02109279011472832
+          },
+          "text_with_pooled": {
+            "query_win": 0.6787109375,
+            "class_macro_win": 0.6827402484994427,
+            "positive": 695,
+            "ties": 0,
+            "repairs": 13,
+            "harms": 10,
+            "mean_margin": 0.04457095594873495
+          },
+          "pooled_distance": {
+            "query_win": 0.58984375,
+            "class_macro_win": 0.5975673240837321,
+            "positive": 604,
+            "ties": 0,
+            "repairs": 145,
+            "harms": 233,
+            "mean_margin": 0.019688303688292184
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.677734375,
+            "class_macro_win": 0.6816820474412416,
+            "positive": 694,
+            "ties": 0,
+            "repairs": 12,
+            "harms": 10,
+            "mean_margin": 0.04447469905847151
+          },
+          "same_under_pool": {
+            "query_win": 0.6044921875,
+            "class_macro_win": 0.611141255018376,
+            "positive": 619,
+            "ties": 0,
+            "repairs": 153,
+            "harms": 226,
+            "mean_margin": 0.03290123476321471
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.6787109375,
+            "class_macro_win": 0.6819242340375249,
+            "positive": 695,
+            "ties": 0,
+            "repairs": 19,
+            "harms": 16,
+            "mean_margin": 0.04473583131723137
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.6015625,
+            "class_macro_win": 0.6083929347386092,
+            "positive": 616,
+            "ties": 0,
+            "repairs": 152,
+            "harms": 228,
+            "mean_margin": 0.030587039303229077
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.6806640625,
+            "class_macro_win": 0.6839019898418113,
+            "positive": 697,
+            "ties": 0,
+            "repairs": 18,
+            "harms": 13,
+            "mean_margin": 0.044603320612382605
+          },
+          "shared": {
+            "query_win": 0.59765625,
+            "class_macro_win": 0.6046126592906509,
+            "positive": 612,
+            "ties": 0,
+            "repairs": 150,
+            "harms": 230,
+            "mean_margin": 0.026590409604523968
+          },
+          "text_with_shared": {
+            "query_win": 0.677734375,
+            "class_macro_win": 0.6808257669032247,
+            "positive": 694,
+            "ties": 0,
+            "repairs": 17,
+            "harms": 15,
+            "mean_margin": 0.04450637715445432
+          },
+          "shared_distance": {
+            "query_win": 0.595703125,
+            "class_macro_win": 0.6031495736390879,
+            "positive": 610,
+            "ties": 0,
+            "repairs": 149,
+            "harms": 231,
+            "mean_margin": 0.024939833469357596
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.6826171875,
+            "class_macro_win": 0.6859560582224102,
+            "positive": 699,
+            "ties": 0,
+            "repairs": 18,
+            "harms": 11,
+            "mean_margin": 0.04440967265714687
+          },
+          "endpoint_marginal": {
+            "query_win": 0.609375,
+            "class_macro_win": 0.6181924653537694,
+            "positive": 624,
+            "ties": 0,
+            "repairs": 167,
+            "harms": 235,
+            "mean_margin": 0.025996727210390917
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.6806640625,
+            "class_macro_win": 0.6844104949201819,
+            "positive": 697,
+            "ties": 0,
+            "repairs": 16,
+            "harms": 11,
+            "mean_margin": 0.04482642721144965
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.6064453125,
+            "class_macro_win": 0.6160852517470616,
+            "positive": 621,
+            "ties": 0,
+            "repairs": 168,
+            "harms": 239,
+            "mean_margin": 0.024773673390127742
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.6787109375,
+            "class_macro_win": 0.682466860323486,
+            "positive": 695,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 12,
+            "mean_margin": 0.04475044908931129
+          },
+          "shared_rolled": {
+            "query_win": 0.5595703125,
+            "class_macro_win": 0.563258980673524,
+            "positive": 573,
+            "ties": 0,
+            "repairs": 177,
+            "harms": 296,
+            "mean_margin": 0.019066447562123653
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.68359375,
+            "class_macro_win": 0.687955352442707,
+            "positive": 700,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 15,
+            "mean_margin": 0.04203940986939908
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.560546875,
+            "class_macro_win": 0.5630486673479389,
+            "positive": 574,
+            "ties": 0,
+            "repairs": 177,
+            "harms": 295,
+            "mean_margin": 0.020463980010605266
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.68359375,
+            "class_macro_win": 0.6880098379621412,
+            "positive": 700,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 15,
+            "mean_margin": 0.04251490198549107
+          },
+          "photo_only": {
+            "query_win": 0.591796875,
+            "class_macro_win": 0.5926393036149188,
+            "positive": 606,
+            "ties": 0,
+            "repairs": 161,
+            "harms": 247,
+            "mean_margin": 0.018754615949749226
+          },
+          "text_with_photo_only": {
+            "query_win": 0.6787109375,
+            "class_macro_win": 0.6813289531761948,
+            "positive": 695,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 12,
+            "mean_margin": 0.04396257731711002
+          },
+          "photo_only_distance": {
+            "query_win": 0.591796875,
+            "class_macro_win": 0.5934807018082073,
+            "positive": 606,
+            "ties": 0,
+            "repairs": 164,
+            "harms": 250,
+            "mean_margin": 0.018035642449308192
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.6796875,
+            "class_macro_win": 0.6824363728882655,
+            "positive": 696,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 11,
+            "mean_margin": 0.04389723167763247
+          }
+        }
+      },
+      "text_wrong": {
+        "count": 332,
+        "classes": 21,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.017735128494103955
+          },
+          "pooled": {
+            "query_win": 0.4457831325301205,
+            "class_macro_win": 0.48953654160262483,
+            "positive": 148,
+            "ties": 0,
+            "repairs": 148,
+            "harms": 0,
+            "mean_margin": -0.002601428916783911
+          },
+          "text_with_pooled": {
+            "query_win": 0.0391566265060241,
+            "class_macro_win": 0.03732965629517354,
+            "positive": 13,
+            "ties": 0,
+            "repairs": 13,
+            "harms": 0,
+            "mean_margin": -0.018285562964790416
+          },
+          "pooled_distance": {
+            "query_win": 0.4367469879518072,
+            "class_macro_win": 0.47315094666132296,
+            "positive": 145,
+            "ties": 0,
+            "repairs": 145,
+            "harms": 0,
+            "mean_margin": -0.003099310721649631
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.03614457831325301,
+            "class_macro_win": 0.03203865100416824,
+            "positive": 12,
+            "ties": 0,
+            "repairs": 12,
+            "harms": 0,
+            "mean_margin": -0.01829670073320242
+          },
+          "same_under_pool": {
+            "query_win": 0.4608433734939759,
+            "class_macro_win": 0.48425105539008695,
+            "positive": 153,
+            "ties": 0,
+            "repairs": 153,
+            "harms": 0,
+            "mean_margin": 0.00036814073845405467
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.0572289156626506,
+            "class_macro_win": 0.05934256402236698,
+            "positive": 19,
+            "ties": 0,
+            "repairs": 19,
+            "harms": 0,
+            "mean_margin": -0.018591492347188026
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.4578313253012048,
+            "class_macro_win": 0.4818701030091345,
+            "positive": 152,
+            "ties": 0,
+            "repairs": 152,
+            "harms": 0,
+            "mean_margin": -0.0009410115414664282
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.05421686746987952,
+            "class_macro_win": 0.057700527897572226,
+            "positive": 18,
+            "ties": 0,
+            "repairs": 18,
+            "harms": 0,
+            "mean_margin": -0.018645988366473618
+          },
+          "shared": {
+            "query_win": 0.45180722891566266,
+            "class_macro_win": 0.4716776886911045,
+            "positive": 150,
+            "ties": 0,
+            "repairs": 150,
+            "harms": 0,
+            "mean_margin": -8.421488143047558e-05
+          },
+          "text_with_shared": {
+            "query_win": 0.05120481927710843,
+            "class_macro_win": 0.055869026066070394,
+            "positive": 17,
+            "ties": 0,
+            "repairs": 17,
+            "harms": 0,
+            "mean_margin": -0.018650149029953086
+          },
+          "shared_distance": {
+            "query_win": 0.44879518072289154,
+            "class_macro_win": 0.46766364717706294,
+            "positive": 149,
+            "ties": 0,
+            "repairs": 149,
+            "harms": 0,
+            "mean_margin": -0.000761838935859846
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.05421686746987952,
+            "class_macro_win": 0.057700527897572226,
+            "positive": 18,
+            "ties": 0,
+            "repairs": 18,
+            "harms": 0,
+            "mean_margin": -0.0186739046667022
+          },
+          "endpoint_marginal": {
+            "query_win": 0.5030120481927711,
+            "class_macro_win": 0.5249849357961716,
+            "positive": 167,
+            "ties": 0,
+            "repairs": 167,
+            "harms": 0,
+            "mean_margin": 0.00535715009582959
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.04819277108433735,
+            "class_macro_win": 0.05263577874415313,
+            "positive": 16,
+            "ties": 0,
+            "repairs": 16,
+            "harms": 0,
+            "mean_margin": -0.017821434851861172
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.5060240963855421,
+            "class_macro_win": 0.5255891208831152,
+            "positive": 168,
+            "ties": 0,
+            "repairs": 168,
+            "harms": 0,
+            "mean_margin": 0.004890469085103247
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.045180722891566265,
+            "class_macro_win": 0.045833057655717754,
+            "positive": 15,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 0,
+            "mean_margin": -0.017826842426961528
+          },
+          "shared_rolled": {
+            "query_win": 0.5331325301204819,
+            "class_macro_win": 0.557797535927449,
+            "positive": 177,
+            "ties": 0,
+            "repairs": 177,
+            "harms": 0,
+            "mean_margin": 0.011142786746447447
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.06927710843373494,
+            "class_macro_win": 0.06023750241730537,
+            "positive": 23,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 0,
+            "mean_margin": -0.01603436266298969
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.5331325301204819,
+            "class_macro_win": 0.5603602158457519,
+            "positive": 177,
+            "ties": 0,
+            "repairs": 177,
+            "harms": 0,
+            "mean_margin": 0.011881425557457002
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.06927710843373494,
+            "class_macro_win": 0.0617700694671138,
+            "positive": 23,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 0,
+            "mean_margin": -0.01603070450110347
+          },
+          "photo_only": {
+            "query_win": 0.48493975903614456,
+            "class_macro_win": 0.4766476308728169,
+            "positive": 161,
+            "ties": 0,
+            "repairs": 161,
+            "harms": 0,
+            "mean_margin": -0.0020425839976202357
+          },
+          "text_with_photo_only": {
+            "query_win": 0.045180722891566265,
+            "class_macro_win": 0.04999394876242167,
+            "positive": 15,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 0,
+            "mean_margin": -0.018565593435843332
+          },
+          "photo_only_distance": {
+            "query_win": 0.4939759036144578,
+            "class_macro_win": 0.4842999962379482,
+            "positive": 164,
+            "ties": 0,
+            "repairs": 164,
+            "harms": 0,
+            "mean_margin": -0.0016719997029232968
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.045180722891566265,
+            "class_macro_win": 0.04999394876242167,
+            "positive": 15,
+            "ties": 0,
+            "repairs": 15,
+            "harms": 0,
+            "mean_margin": -0.01855644424716871
+          }
+        }
+      },
+      "both_terms_wrong": {
+        "count": 152,
+        "classes": 20,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.024735564072782393
+          },
+          "pooled": {
+            "query_win": 0.40131578947368424,
+            "class_macro_win": 0.4863868003341688,
+            "positive": 61,
+            "ties": 0,
+            "repairs": 61,
+            "harms": 0,
+            "mean_margin": -0.007580076001762348
+          },
+          "text_with_pooled": {
+            "query_win": 0.013157894736842105,
+            "class_macro_win": 0.00972222222222222,
+            "positive": 2,
+            "ties": 0,
+            "repairs": 2,
+            "harms": 0,
+            "mean_margin": -0.026076232333664944
+          },
+          "pooled_distance": {
+            "query_win": 0.40131578947368424,
+            "class_macro_win": 0.47520258980785296,
+            "positive": 61,
+            "ties": 0,
+            "repairs": 61,
+            "harms": 0,
+            "mean_margin": -0.0074742836333925675
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.013157894736842105,
+            "class_macro_win": 0.00972222222222222,
+            "positive": 2,
+            "ties": 0,
+            "repairs": 2,
+            "harms": 0,
+            "mean_margin": -0.026070387952036037
+          },
+          "same_under_pool": {
+            "query_win": 0.4407894736842105,
+            "class_macro_win": 0.5345885547201336,
+            "positive": 67,
+            "ties": 0,
+            "repairs": 67,
+            "harms": 0,
+            "mean_margin": -0.0015563008859600664
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.02631578947368421,
+            "class_macro_win": 0.01972222222222222,
+            "positive": 4,
+            "ties": 0,
+            "repairs": 4,
+            "harms": 0,
+            "mean_margin": -0.026203023194377395
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.4342105263157895,
+            "class_macro_win": 0.529032999164578,
+            "positive": 66,
+            "ties": 0,
+            "repairs": 66,
+            "harms": 0,
+            "mean_margin": -0.001610210552461689
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.02631578947368421,
+            "class_macro_win": 0.01972222222222222,
+            "positive": 4,
+            "ties": 0,
+            "repairs": 4,
+            "harms": 0,
+            "mean_margin": -0.026213900907558107
+          },
+          "shared": {
+            "query_win": 0.4605263157894737,
+            "class_macro_win": 0.5542376775271511,
+            "positive": 70,
+            "ties": 0,
+            "repairs": 70,
+            "harms": 0,
+            "mean_margin": -0.0010512392470405374
+          },
+          "text_with_shared": {
+            "query_win": 0.019736842105263157,
+            "class_macro_win": 0.015555555555555555,
+            "positive": 3,
+            "ties": 0,
+            "repairs": 3,
+            "harms": 0,
+            "mean_margin": -0.026204517208691963
+          },
+          "shared_distance": {
+            "query_win": 0.4407894736842105,
+            "class_macro_win": 0.5336821219715956,
+            "positive": 67,
+            "ties": 0,
+            "repairs": 67,
+            "harms": 0,
+            "mean_margin": -0.0009668565375645027
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.02631578947368421,
+            "class_macro_win": 0.01972222222222222,
+            "positive": 4,
+            "ties": 0,
+            "repairs": 4,
+            "harms": 0,
+            "mean_margin": -0.026201053519695826
+          },
+          "endpoint_marginal": {
+            "query_win": 0.48026315789473684,
+            "class_macro_win": 0.5683103592314118,
+            "positive": 73,
+            "ties": 0,
+            "repairs": 73,
+            "harms": 0,
+            "mean_margin": -0.0006447685176439948
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.019736842105263157,
+            "class_macro_win": 0.014722222222222223,
+            "positive": 3,
+            "ties": 0,
+            "repairs": 3,
+            "harms": 0,
+            "mean_margin": -0.025794131896514506
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.4868421052631579,
+            "class_macro_win": 0.5587865497076023,
+            "positive": 74,
+            "ties": 0,
+            "repairs": 74,
+            "harms": 0,
+            "mean_margin": -0.00042864316659262813
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.019736842105263157,
+            "class_macro_win": 0.014722222222222223,
+            "positive": 3,
+            "ties": 0,
+            "repairs": 3,
+            "harms": 0,
+            "mean_margin": -0.025780038729077314
+          },
+          "shared_rolled": {
+            "query_win": 0.4473684210526316,
+            "class_macro_win": 0.4857435254803676,
+            "positive": 68,
+            "ties": 0,
+            "repairs": 68,
+            "harms": 0,
+            "mean_margin": -0.009723199260086822
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.02631578947368421,
+            "class_macro_win": 0.02361111111111111,
+            "positive": 4,
+            "ties": 0,
+            "repairs": 4,
+            "harms": 0,
+            "mean_margin": -0.02425742483477278
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.46710526315789475,
+            "class_macro_win": 0.5192021720969089,
+            "positive": 71,
+            "ties": 0,
+            "repairs": 71,
+            "harms": 0,
+            "mean_margin": -0.009902306676020909
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.03289473684210526,
+            "class_macro_win": 0.03194444444444444,
+            "positive": 5,
+            "ties": 0,
+            "repairs": 5,
+            "harms": 0,
+            "mean_margin": -0.02432832832847347
+          },
+          "photo_only": {
+            "query_win": 0.4868421052631579,
+            "class_macro_win": 0.5011445279866332,
+            "positive": 74,
+            "ties": 0,
+            "repairs": 74,
+            "harms": 0,
+            "mean_margin": -0.0018139483414644257
+          },
+          "text_with_photo_only": {
+            "query_win": 0.006578947368421052,
+            "class_macro_win": 0.005,
+            "positive": 1,
+            "ties": 0,
+            "repairs": 1,
+            "harms": 0,
+            "mean_margin": -0.025996865330109246
+          },
+          "photo_only_distance": {
+            "query_win": 0.5,
+            "class_macro_win": 0.5074603174603174,
+            "positive": 76,
+            "ties": 0,
+            "repairs": 76,
+            "harms": 0,
+            "mean_margin": -0.0011878922837997255
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.006578947368421052,
+            "class_macro_win": 0.005,
+            "positive": 1,
+            "ties": 0,
+            "repairs": 1,
+            "harms": 0,
+            "mean_margin": -0.025973084959493565
+          }
+        }
+      }
+    },
+    "coarse_matched": {
+      "all": {
+        "count": 1024,
+        "classes": 21,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.818359375,
+            "class_macro_win": 0.8183176162929423,
+            "positive": 838,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": 0.03599522447121488
+          },
+          "pooled": {
+            "query_win": 0.6220703125,
+            "class_macro_win": 0.6260900616508512,
+            "positive": 637,
+            "ties": 0,
+            "repairs": 105,
+            "harms": 306,
+            "mean_margin": 0.018884838783662806
+          },
+          "text_with_pooled": {
+            "query_win": 0.8203125,
+            "class_macro_win": 0.819762325695875,
+            "positive": 840,
+            "ties": 0,
+            "repairs": 45,
+            "harms": 43,
+            "mean_margin": 0.038767386524237404
+          },
+          "pooled_distance": {
+            "query_win": 0.630859375,
+            "class_macro_win": 0.6344199472644664,
+            "positive": 646,
+            "ties": 0,
+            "repairs": 104,
+            "harms": 296,
+            "mean_margin": 0.017178858491546604
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.8203125,
+            "class_macro_win": 0.8199461041815402,
+            "positive": 840,
+            "ties": 0,
+            "repairs": 46,
+            "harms": 44,
+            "mean_margin": 0.03858901452974196
+          },
+          "same_under_pool": {
+            "query_win": 0.630859375,
+            "class_macro_win": 0.6332764353637592,
+            "positive": 646,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 293,
+            "mean_margin": 0.03498243261602394
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.8134765625,
+            "class_macro_win": 0.8124879728430986,
+            "positive": 833,
+            "ties": 0,
+            "repairs": 53,
+            "harms": 58,
+            "mean_margin": 0.039583383068088694
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.6279296875,
+            "class_macro_win": 0.6301560072086867,
+            "positive": 643,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 296,
+            "mean_margin": 0.032852316196067016
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.8134765625,
+            "class_macro_win": 0.8125562551863036,
+            "positive": 833,
+            "ties": 0,
+            "repairs": 52,
+            "harms": 57,
+            "mean_margin": 0.03939043205114452
+          },
+          "shared": {
+            "query_win": 0.619140625,
+            "class_macro_win": 0.6203432134744501,
+            "positive": 634,
+            "ties": 0,
+            "repairs": 102,
+            "harms": 306,
+            "mean_margin": 0.026359119612515004
+          },
+          "text_with_shared": {
+            "query_win": 0.806640625,
+            "class_macro_win": 0.805676583915646,
+            "positive": 826,
+            "ties": 0,
+            "repairs": 49,
+            "harms": 61,
+            "mean_margin": 0.03926378416695319
+          },
+          "shared_distance": {
+            "query_win": 0.6201171875,
+            "class_macro_win": 0.6213668590549576,
+            "positive": 635,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 304,
+            "mean_margin": 0.02438220971467086
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.8046875,
+            "class_macro_win": 0.8038556525970351,
+            "positive": 824,
+            "ties": 0,
+            "repairs": 48,
+            "harms": 62,
+            "mean_margin": 0.03908309210582561
+          },
+          "endpoint_marginal": {
+            "query_win": 0.6240234375,
+            "class_macro_win": 0.6284498921481405,
+            "positive": 639,
+            "ties": 0,
+            "repairs": 102,
+            "harms": 301,
+            "mean_margin": 0.021708501064444597
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.8203125,
+            "class_macro_win": 0.8200643438154417,
+            "positive": 840,
+            "ties": 0,
+            "repairs": 54,
+            "harms": 52,
+            "mean_margin": 0.038950075971211695
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.6220703125,
+            "class_macro_win": 0.6267771462269157,
+            "positive": 637,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 302,
+            "mean_margin": 0.02002426446251879
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.8154296875,
+            "class_macro_win": 0.8148897306941165,
+            "positive": 835,
+            "ties": 0,
+            "repairs": 51,
+            "harms": 54,
+            "mean_margin": 0.0387861130594419
+          },
+          "shared_rolled": {
+            "query_win": 0.5419921875,
+            "class_macro_win": 0.546116685540908,
+            "positive": 555,
+            "ties": 0,
+            "repairs": 99,
+            "harms": 382,
+            "mean_margin": 0.003371754663446919
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.7958984375,
+            "class_macro_win": 0.7963209212227162,
+            "positive": 815,
+            "ties": 0,
+            "repairs": 59,
+            "harms": 82,
+            "mean_margin": 0.03638169887326065
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.54296875,
+            "class_macro_win": 0.5474977457762638,
+            "positive": 556,
+            "ties": 0,
+            "repairs": 100,
+            "harms": 382,
+            "mean_margin": 0.004552596915927624
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.7939453125,
+            "class_macro_win": 0.7952799327867845,
+            "positive": 813,
+            "ties": 0,
+            "repairs": 56,
+            "harms": 81,
+            "mean_margin": 0.03672652363900206
+          },
+          "photo_only": {
+            "query_win": 0.5908203125,
+            "class_macro_win": 0.5888780832013651,
+            "positive": 605,
+            "ties": 0,
+            "repairs": 99,
+            "harms": 332,
+            "mean_margin": 0.013854144908126222
+          },
+          "text_with_photo_only": {
+            "query_win": 0.8193359375,
+            "class_macro_win": 0.8189386660277965,
+            "positive": 839,
+            "ties": 0,
+            "repairs": 55,
+            "harms": 54,
+            "mean_margin": 0.03840052623865006
+          },
+          "photo_only_distance": {
+            "query_win": 0.583984375,
+            "class_macro_win": 0.5822326789119409,
+            "positive": 598,
+            "ties": 0,
+            "repairs": 100,
+            "harms": 340,
+            "mean_margin": 0.011835183353984166
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.8193359375,
+            "class_macro_win": 0.8194547020582197,
+            "positive": 839,
+            "ties": 0,
+            "repairs": 52,
+            "harms": 51,
+            "mean_margin": 0.03819703745879145
+          }
+        }
+      },
+      "text_wrong": {
+        "count": 186,
+        "classes": 21,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.004583293599822964
+          },
+          "pooled": {
+            "query_win": 0.5645161290322581,
+            "class_macro_win": 0.5350891871900275,
+            "positive": 105,
+            "ties": 0,
+            "repairs": 105,
+            "harms": 0,
+            "mean_margin": 0.004658777333229104
+          },
+          "text_with_pooled": {
+            "query_win": 0.24193548387096775,
+            "class_macro_win": 0.24118041155856285,
+            "positive": 45,
+            "ties": 0,
+            "repairs": 45,
+            "harms": 0,
+            "mean_margin": -0.0037532547605588404
+          },
+          "pooled_distance": {
+            "query_win": 0.5591397849462365,
+            "class_macro_win": 0.5429047376526368,
+            "positive": 104,
+            "ties": 0,
+            "repairs": 104,
+            "harms": 0,
+            "mean_margin": 0.00401663589742901
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.24731182795698925,
+            "class_macro_win": 0.2471327925109438,
+            "positive": 46,
+            "ties": 0,
+            "repairs": 46,
+            "harms": 0,
+            "mean_margin": -0.003952967752230009
+          },
+          "same_under_pool": {
+            "query_win": 0.543010752688172,
+            "class_macro_win": 0.5085561497326203,
+            "positive": 101,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 0,
+            "mean_margin": 0.005158361601014366
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.2849462365591398,
+            "class_macro_win": 0.327049304570313,
+            "positive": 53,
+            "ties": 0,
+            "repairs": 53,
+            "harms": 0,
+            "mean_margin": -0.0035410332272934526
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.543010752688172,
+            "class_macro_win": 0.5085561497326203,
+            "positive": 101,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 0,
+            "mean_margin": 0.003910154808185713
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.27956989247311825,
+            "class_macro_win": 0.3202465834818776,
+            "positive": 52,
+            "ties": 0,
+            "repairs": 52,
+            "harms": 0,
+            "mean_margin": -0.0037530763133001564
+          },
+          "shared": {
+            "query_win": 0.5483870967741935,
+            "class_macro_win": 0.5177192088956795,
+            "positive": 102,
+            "ties": 0,
+            "repairs": 102,
+            "harms": 0,
+            "mean_margin": -0.001151606605566434
+          },
+          "text_with_shared": {
+            "query_win": 0.26344086021505375,
+            "class_macro_win": 0.2610089490341591,
+            "positive": 49,
+            "ties": 0,
+            "repairs": 49,
+            "harms": 0,
+            "mean_margin": -0.0039024415888594555
+          },
+          "shared_distance": {
+            "query_win": 0.543010752688172,
+            "class_macro_win": 0.5109164878072441,
+            "positive": 101,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 0,
+            "mean_margin": -0.0024789691988305043
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.25806451612903225,
+            "class_macro_win": 0.2572801848011932,
+            "positive": 48,
+            "ties": 0,
+            "repairs": 48,
+            "harms": 0,
+            "mean_margin": -0.004113954796921889
+          },
+          "endpoint_marginal": {
+            "query_win": 0.5483870967741935,
+            "class_macro_win": 0.5215173948367224,
+            "positive": 102,
+            "ties": 0,
+            "repairs": 102,
+            "harms": 0,
+            "mean_margin": 0.0036639235200522542
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.2903225806451613,
+            "class_macro_win": 0.3334991572386531,
+            "positive": 54,
+            "ties": 0,
+            "repairs": 54,
+            "harms": 0,
+            "mean_margin": -0.003793763378351778
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.543010752688172,
+            "class_macro_win": 0.5193528926722204,
+            "positive": 101,
+            "ties": 0,
+            "repairs": 101,
+            "harms": 0,
+            "mean_margin": 0.0026634238290710655
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.27419354838709675,
+            "class_macro_win": 0.31170983544933123,
+            "positive": 51,
+            "ties": 0,
+            "repairs": 51,
+            "harms": 0,
+            "mean_margin": -0.004002816908016319
+          },
+          "shared_rolled": {
+            "query_win": 0.532258064516129,
+            "class_macro_win": 0.4678483514617969,
+            "positive": 99,
+            "ties": 0,
+            "repairs": 99,
+            "harms": 0,
+            "mean_margin": -0.002887347025865222
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.3172043010752688,
+            "class_macro_win": 0.22661185686395768,
+            "positive": 59,
+            "ties": 0,
+            "repairs": 59,
+            "harms": 0,
+            "mean_margin": 5.256667834227084e-05
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.5376344086021505,
+            "class_macro_win": 0.4646143305807171,
+            "positive": 100,
+            "ties": 0,
+            "repairs": 100,
+            "harms": 0,
+            "mean_margin": 0.0020934532472323
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.3010752688172043,
+            "class_macro_win": 0.1996043872094292,
+            "positive": 56,
+            "ties": 0,
+            "repairs": 56,
+            "harms": 0,
+            "mean_margin": 0.0011594372122816386
+          },
+          "photo_only": {
+            "query_win": 0.532258064516129,
+            "class_macro_win": 0.4455512508033516,
+            "positive": 99,
+            "ties": 0,
+            "repairs": 99,
+            "harms": 0,
+            "mean_margin": -0.0037102157174085204
+          },
+          "text_with_photo_only": {
+            "query_win": 0.2956989247311828,
+            "class_macro_win": 0.2614188099482217,
+            "positive": 55,
+            "ties": 0,
+            "repairs": 55,
+            "harms": 0,
+            "mean_margin": -0.004229849359062189
+          },
+          "photo_only_distance": {
+            "query_win": 0.5376344086021505,
+            "class_macro_win": 0.45235397189178694,
+            "positive": 100,
+            "ties": 0,
+            "repairs": 100,
+            "harms": 0,
+            "mean_margin": -0.005098509737937624
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.27956989247311825,
+            "class_macro_win": 0.2490938799762329,
+            "positive": 52,
+            "ties": 0,
+            "repairs": 52,
+            "harms": 0,
+            "mean_margin": -0.004418785618728663
+          }
+        }
+      },
+      "both_terms_wrong": {
+        "count": 57,
+        "classes": 20,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 0,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.0023010978239834225
+          },
+          "pooled": {
+            "query_win": 0.47368421052631576,
+            "class_macro_win": 0.4797619047619047,
+            "positive": 27,
+            "ties": 0,
+            "repairs": 27,
+            "harms": 0,
+            "mean_margin": -0.0044201914277230345
+          },
+          "text_with_pooled": {
+            "query_win": 0.17543859649122806,
+            "class_macro_win": 0.19345238095238093,
+            "positive": 10,
+            "ties": 0,
+            "repairs": 10,
+            "harms": 0,
+            "mean_margin": -0.0022812953108434994
+          },
+          "pooled_distance": {
+            "query_win": 0.47368421052631576,
+            "class_macro_win": 0.4797619047619047,
+            "positive": 27,
+            "ties": 0,
+            "repairs": 27,
+            "harms": 0,
+            "mean_margin": -0.004322901818552904
+          },
+          "text_with_pooled_distance": {
+            "query_win": 0.17543859649122806,
+            "class_macro_win": 0.19345238095238093,
+            "positive": 10,
+            "ties": 0,
+            "repairs": 10,
+            "harms": 0,
+            "mean_margin": -0.002285774929410711
+          },
+          "same_under_pool": {
+            "query_win": 0.47368421052631576,
+            "class_macro_win": 0.44940476190476186,
+            "positive": 27,
+            "ties": 0,
+            "repairs": 27,
+            "harms": 0,
+            "mean_margin": -0.001503768049826798
+          },
+          "text_with_same_under_pool": {
+            "query_win": 0.24561403508771928,
+            "class_macro_win": 0.2601190476190476,
+            "positive": 14,
+            "ties": 0,
+            "repairs": 14,
+            "harms": 0,
+            "mean_margin": -0.0015115499930534499
+          },
+          "same_under_pool_distance": {
+            "query_win": 0.47368421052631576,
+            "class_macro_win": 0.44940476190476186,
+            "positive": 27,
+            "ties": 0,
+            "repairs": 27,
+            "harms": 0,
+            "mean_margin": -0.0022043558216635673
+          },
+          "text_with_same_under_pool_distance": {
+            "query_win": 0.22807017543859648,
+            "class_macro_win": 0.2351190476190476,
+            "positive": 13,
+            "ties": 0,
+            "repairs": 13,
+            "harms": 0,
+            "mean_margin": -0.0015212966774815525
+          },
+          "shared": {
+            "query_win": 0.43859649122807015,
+            "class_macro_win": 0.43690476190476185,
+            "positive": 25,
+            "ties": 0,
+            "repairs": 25,
+            "harms": 0,
+            "mean_margin": -0.010749383295860285
+          },
+          "text_with_shared": {
+            "query_win": 0.22807017543859648,
+            "class_macro_win": 0.22678571428571428,
+            "positive": 13,
+            "ties": 0,
+            "repairs": 13,
+            "harms": 0,
+            "mean_margin": -0.001918790057858918
+          },
+          "shared_distance": {
+            "query_win": 0.43859649122807015,
+            "class_macro_win": 0.43690476190476185,
+            "positive": 25,
+            "ties": 0,
+            "repairs": 25,
+            "harms": 0,
+            "mean_margin": -0.011244985857345994
+          },
+          "text_with_shared_distance": {
+            "query_win": 0.21052631578947367,
+            "class_macro_win": 0.21845238095238093,
+            "positive": 12,
+            "ties": 0,
+            "repairs": 12,
+            "harms": 0,
+            "mean_margin": -0.0019287190425590394
+          },
+          "endpoint_marginal": {
+            "query_win": 0.40350877192982454,
+            "class_macro_win": 0.3910714285714285,
+            "positive": 23,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 0,
+            "mean_margin": -0.007575545249596556
+          },
+          "text_with_endpoint_marginal": {
+            "query_win": 0.21052631578947367,
+            "class_macro_win": 0.23928571428571427,
+            "positive": 12,
+            "ties": 0,
+            "repairs": 12,
+            "harms": 0,
+            "mean_margin": -0.002168506022505952
+          },
+          "endpoint_marginal_distance": {
+            "query_win": 0.42105263157894735,
+            "class_macro_win": 0.3994047619047619,
+            "positive": 24,
+            "ties": 0,
+            "repairs": 24,
+            "harms": 0,
+            "mean_margin": -0.00750216993616351
+          },
+          "text_with_endpoint_marginal_distance": {
+            "query_win": 0.21052631578947367,
+            "class_macro_win": 0.23928571428571427,
+            "positive": 12,
+            "ties": 0,
+            "repairs": 12,
+            "harms": 0,
+            "mean_margin": -0.002175545693694015
+          },
+          "shared_rolled": {
+            "query_win": 0.3684210526315789,
+            "class_macro_win": 0.3613095238095238,
+            "positive": 21,
+            "ties": 0,
+            "repairs": 21,
+            "harms": 0,
+            "mean_margin": -0.04879823320999062
+          },
+          "text_with_shared_rolled": {
+            "query_win": 0.14035087719298245,
+            "class_macro_win": 0.13749999999999998,
+            "positive": 8,
+            "ties": 0,
+            "repairs": 8,
+            "harms": 0,
+            "mean_margin": -0.002566350921673367
+          },
+          "shared_rolled_distance": {
+            "query_win": 0.38596491228070173,
+            "class_macro_win": 0.3684523809523809,
+            "positive": 22,
+            "ties": 0,
+            "repairs": 22,
+            "harms": 0,
+            "mean_margin": -0.04714370299249004
+          },
+          "text_with_shared_rolled_distance": {
+            "query_win": 0.12280701754385964,
+            "class_macro_win": 0.125,
+            "positive": 7,
+            "ties": 0,
+            "repairs": 7,
+            "harms": 0,
+            "mean_margin": -0.002554101813292736
+          },
+          "photo_only": {
+            "query_win": 0.38596491228070173,
+            "class_macro_win": 0.34523809523809523,
+            "positive": 22,
+            "ties": 0,
+            "repairs": 22,
+            "harms": 0,
+            "mean_margin": -0.01661388101343997
+          },
+          "text_with_photo_only": {
+            "query_win": 0.19298245614035087,
+            "class_macro_win": 0.18928571428571425,
+            "positive": 11,
+            "ties": 0,
+            "repairs": 11,
+            "harms": 0,
+            "mean_margin": -0.0028982366003331454
+          },
+          "photo_only_distance": {
+            "query_win": 0.40350877192982454,
+            "class_macro_win": 0.3577380952380952,
+            "positive": 23,
+            "ties": 0,
+            "repairs": 23,
+            "harms": 0,
+            "mean_margin": -0.016613638292868063
+          },
+          "text_with_photo_only_distance": {
+            "query_win": 0.17543859649122806,
+            "class_macro_win": 0.16428571428571426,
+            "positive": 10,
+            "ties": 0,
+            "repairs": 10,
+            "harms": 0,
+            "mean_margin": -0.0028709654000428813
+          }
+        }
+      }
+    }
+  },
+  "cross_word_mass": {
+    "mean": 0.5183961498490988,
+    "quartiles": [
+      0.25002728921546363,
+      0.543645202625098,
+      0.7997815062573781
+    ]
+  },
+  "primary_differences": {
+    "conditional_text": 0.001472421559692183,
+    "text_with_pooled": -0.0019144815962179873,
+    "text_with_endpoint_marginal": -0.003584728016957195,
+    "text_with_shared_rolled": -0.007129585539482286,
+    "text_with_photo_only": -0.0005031862729700798
+  },
+  "gate_passed": false,
+  "seconds": 18.240636611997616
+}
