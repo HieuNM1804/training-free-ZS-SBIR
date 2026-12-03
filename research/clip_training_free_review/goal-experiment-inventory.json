@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 52,
+  "completed_groups": 53,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 49,
+  "diagnostic_groups": 50,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -61136,6 +61136,221 @@
           "run.py": "18e15ec2fbd80333d649b6d81dec7f49ed52409ef186766ca03cfd5f25d865eb"
         },
         "seconds": 0.4967041015625
+      }
+    },
+    {
+      "id": "text-norm-manifold-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Public-text-only exact affine LayerNorm/projection identity, distinguishing ideal norm recovery from finite-precision archived text directions.",
+      "finding": "For this frozen B/32 text tower, final affine LayerNorm plus full-rank square projection constrains every raw text embedding to one affine hyperplane. Solve P*a=1/gamma and c=sum(beta/gamma), then raw norm=c/(unit_direction*a). On601 public prompts per domain, independent float64 LayerNorm reconstruction gives max relative errors2.66e-12/2.17e-12. Archived float32 unit directions recover actual source/target norms within0.09697%/0.09006% maximum relative error; projection condition7211.7 limits numerical accuracy. Thus raw text norm adds no independent algebraic degree of freedom in the ideal model. This does not imply norm-based scoring cannot help, nor establish the same property for rectangular visual projection.",
+      "evidence_directory": "docs/results/text-norm-manifold-v1",
+      "evidence_sha256": "699a59ac4d875d10f9247cc7fb128c6ba7de4ed5659b2936054b388883220977",
+      "results": {
+        "id": "text-norm-manifold-v1",
+        "summary": {
+          "source": {
+            "norm": {
+              "mean": 8.808897517904906,
+              "max": 10.464668960180484,
+              "min": 7.325637021799216,
+              "median": 8.779498351788636
+            },
+            "actual_norm": {
+              "mean": 8.808897514925238,
+              "max": 10.464669143241132,
+              "min": 7.325636374081921,
+              "median": 8.779497721923239
+            },
+            "recovered": {
+              "mean": 8.80889751790251,
+              "max": 10.464668960184667,
+              "min": 7.325637021795255,
+              "median": 8.779498351780415
+            },
+            "actual_recovered": {
+              "mean": 8.80883364140216,
+              "max": 10.465111639015708,
+              "min": 7.3264951318306935,
+              "median": 8.777909324053857
+            },
+            "archived_recovered": {
+              "mean": 8.80878809747024,
+              "max": 10.4657596272568,
+              "min": 7.326504720365912,
+              "median": 8.77818817051074
+            },
+            "affine_residual": {
+              "mean": 3.436975607058014e-11,
+              "max": 1.277271621802356e-10,
+              "min": 8.526512829121202e-14,
+              "median": 2.9316993277461734e-11
+            },
+            "relative_error": {
+              "mean": 6.041939240797014e-13,
+              "max": 2.6584821476459415e-12,
+              "min": 8.1493313683776245e-16,
+              "median": 4.995683825779227e-13
+            },
+            "actual_relative_error": {
+              "mean": 0.00017386977419921548,
+              "max": 0.0009306103315762436,
+              "min": 8.001595587924657e-07,
+              "median": 0.00014123100212336343
+            },
+            "archived_relative_error": {
+              "mean": 0.00017935434075709578,
+              "max": 0.000969659401097981,
+              "min": 2.9528741502098745e-07,
+              "median": 0.00014708340298074
+            },
+            "denominator": {
+              "mean": 6.761150588758966,
+              "max": 8.099535620935162,
+              "min": 5.669960342732617,
+              "median": 6.758274291610238
+            },
+            "actual_denominator": {
+              "mean": 6.761205983591309,
+              "max": 8.098586969134587,
+              "min": 5.669720500913137,
+              "median": 6.759497713365533
+            },
+            "archived_denominator": {
+              "mean": 6.761240638197953,
+              "max": 8.098576370139659,
+              "min": 5.66936945977081,
+              "median": 6.759282992291997
+            },
+            "precise_vs_actual_direction": {
+              "mean": 5.095845742606097e-08,
+              "max": 2.0452012450267176e-07,
+              "min": 1.6231990973558652e-08,
+              "median": 4.493756300405494e-08
+            },
+            "native_bank_exact": true,
+            "all_recovered_positive": true
+          },
+          "target": {
+            "norm": {
+              "mean": 9.373484504930392,
+              "max": 11.522025415007365,
+              "min": 7.518137264229701,
+              "median": 9.31496430027169
+            },
+            "actual_norm": {
+              "mean": 9.373484495238007,
+              "max": 11.522024646318542,
+              "min": 7.518137664894585,
+              "median": 9.314964663767233
+            },
+            "recovered": {
+              "mean": 9.373484504928891,
+              "max": 11.522025415015296,
+              "min": 7.518137264229086,
+              "median": 9.31496430027154
+            },
+            "actual_recovered": {
+              "mean": 9.373605075935092,
+              "max": 11.523431711945047,
+              "min": 7.5158691654361895,
+              "median": 9.31737552990404
+            },
+            "archived_recovered": {
+              "mean": 9.373621298090562,
+              "max": 11.523046303364843,
+              "min": 7.5160526203048725,
+              "median": 9.31835731475491
+            },
+            "affine_residual": {
+              "mean": 3.460002630126898e-11,
+              "max": 1.390390025335364e-10,
+              "min": 4.263256414560601e-14,
+              "median": 2.956568323497777e-11
+            },
+            "relative_error": {
+              "mean": 5.938459249535422e-13,
+              "max": 2.1664832465022956e-12,
+              "min": 3.885051956887144e-16,
+              "median": 4.903680283271696e-13
+            },
+            "actual_relative_error": {
+              "mean": 0.00018107322126034028,
+              "max": 0.0008912353497076975,
+              "min": 6.750355606569966e-08,
+              "median": 0.0001439324552229922
+            },
+            "archived_relative_error": {
+              "mean": 0.00018884703180571197,
+              "max": 0.0009006124569045333,
+              "min": 4.015009879723705e-07,
+              "median": 0.00014936038492202188
+            },
+            "denominator": {
+              "mean": 6.364552260840658,
+              "max": 7.892148802121692,
+              "min": 5.14963783422563,
+              "median": 6.36977835785612
+            },
+            "actual_denominator": {
+              "mean": 6.3644942116319605,
+              "max": 7.894530452570555,
+              "min": 5.149009382558051,
+              "median": 6.368129932472854
+            },
+            "archived_denominator": {
+              "mean": 6.364478253338976,
+              "max": 7.894337759661038,
+              "min": 5.149181600246269,
+              "median": 6.36745898444147
+            },
+            "precise_vs_actual_direction": {
+              "mean": 4.949097732729946e-08,
+              "max": 1.5148404641784907e-07,
+              "min": 1.4422288037441167e-08,
+              "median": 4.073225035039485e-08
+            },
+            "native_bank_exact": true,
+            "all_recovered_positive": true
+          }
+        },
+        "projector": {
+          "rank": 512,
+          "shape": [
+            512,
+            512
+          ],
+          "condition": 7211.715469695181,
+          "singular_min": 0.00010918399004555793,
+          "singular_max": 0.7874038700545948,
+          "linear_solve_residual": 6.306177802173352e-12
+        },
+        "affine": {
+          "constant": 59.33425800407204,
+          "min_abs_gamma": 0.7289108037948608,
+          "normal_norm": 25564.302040050363,
+          "epsilon": 1e-05
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "training": false,
+        "gradients": false,
+        "images": false,
+        "inference_changed": false,
+        "dependencies": {
+          "caption-counterfactual-source/caption_encoder.py": "aa342a69986fda62eb3d553a4e17b1e21df86e8999bf8f6a8f8fef0d84a3f3df",
+          "caption-counterfactual-source/official_tokenizer.py": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad",
+          "caption-counterfactual-source/bpe_simple_vocab_16e6.txt.gz": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+          "caption-counterfactual-source/ftfy-6.3.1-py3-none-any.whl": "7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083",
+          "caption-counterfactual-source/wcwidth-0.2.13-py2.py3-none-any.whl": "3da69048e4540d84af32131829ff948f1e022c1c6bdb8d6102117aac784f6859"
+        },
+        "source_sha256": {
+          "experiment.json": "efccd259c98ec15b537d344592b3ab8f7152a2affc3c83d24ef89460412bef5f",
+          "pipeline.py": "12e837ff6c6617212935f2b4a8d4e5be5142280d058e1b951fd40340ddfbae09",
+          "provenance.json": "d334059e158b53fd8dab931d97e12653ab08305ba15c103ebf02df83e596f25a",
+          "manifold-dependencies.json": "d7c1a2f6412f062f9850caed2abfdb5fe83365bdf7ceebf77dde79553e341691",
+          "run.py": "e590876290e7973ccfa16d3ec60c14967e83947b56bbcda999ebfeade6d3d555"
+        },
+        "seconds": 9.817202806472778
       }
     }
   ],
