@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 116,
-  "full_benchmark_groups": 14,
+  "completed_groups": 117,
+  "full_benchmark_groups": 15,
   "diagnostic_groups": 102,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88749,6 +88749,14 @@
       "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
       "evidence_directory": "docs/results/sketch-ink-evidence-v1",
       "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
+    },
+    {
+      "id": "stroke-supported-scope-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Reweight the 601-way sketch group posterior using absolute patch-to-CLS word probability at original strokes, with fixed uniform and spatial-roll controls.",
+      "finding": "The primary score yields 74.4293/71.1850/74.0783 percent mAP, changes of -3.2209/-3.4480/-0.8364 points versus conditional text. Uniform patch support scores 74.8438/71.3256/74.4390 and the spatial roll scores 65.2408/60.2259/69.5356. Exact-name recovery and gains on the 601-way fixed pairs did not predict the full conditional score. All original query AP and precision scores used as references replay exactly; full official gallery and evaluator checks verify all three splits.",
+      "evidence_directory": "docs/results/stroke-supported-scope-v1",
+      "evidence_sha256": "0baa22b4bb982c8a01aeaa5229ba8314730e68f103a9cbc3d3938fddb3de2868"
     }
   ],
   "supplementary_analysis": [
