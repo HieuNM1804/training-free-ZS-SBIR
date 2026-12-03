@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 57,
+  "completed_groups": 58,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 54,
+  "diagnostic_groups": 55,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -63126,6 +63126,631 @@
           }
         },
         "limits": "Label-assisted paired diagnostics, not mAP and not eligible two-query inference. Exact-support cohorts are selected; support-level SE is descriptive because classes/photos are reused. Cup/mug image duplicates remain in the official gallery; no deduplication or label changes.",
+        "full_benchmark_retrieval": false,
+        "inference_changed": false,
+        "training": false,
+        "gradients": false
+      }
+    },
+    {
+      "id": "decision-preservation-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "All-query source/target text readout transitions, with exact Gram decomposition and fixed1024-query archived RGB utility controls.",
+      "finding": "Positive utility sign screen passes, but the affected group is already strong at RGB retrieval. Its maximum whole-pilot AP headroom is only0.1614/0.1027/0.4340 percentage points. A nearest-text decision flip is not a reliable indicator of a severe RGB retrieval failure; do not promote local inversion as the main ten-point direction.",
+      "evidence_directory": "docs/results/decision-preservation-v1",
+      "evidence_sha256": "5092f38e926b78eb599ee424443600a0303e167a2efb05f26c94b4597e6dba66",
+      "results": {
+        "id": "decision-preservation-v1",
+        "status": "complete_not_promoted",
+        "pid": 914,
+        "process_state": "Z",
+        "seconds": 6.472125291824341,
+        "primary": [
+          {
+            "split": "sketchy_1",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 4910,
+              "correct_lost": 542,
+              "wrong_recovered": 76,
+              "wrong_kept": 4686,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 43,
+              "native_AP": 0.9615618655847948,
+              "top1_AP": 0.981869988663252,
+              "paired_delta": 0.020308123078457144,
+              "class_count": 13,
+              "class_macro_delta": 0.02189808386003869,
+              "maximum_whole_sample_AP_gain": 0.0016141013475134969,
+              "whole_sample_gain_from_top1": 0.0008527825120836496
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3118,
+              "correct_lost": 394,
+              "wrong_recovered": 140,
+              "wrong_kept": 4808,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9610425763660007,
+              "top1_AP": 0.991232485682876,
+              "paired_delta": 0.030189909316875315,
+              "class_count": 8,
+              "class_macro_delta": 0.05816614627838135,
+              "maximum_whole_sample_AP_gain": 0.0010271976934745908,
+              "whole_sample_gain_from_top1": 0.0007960229995660484
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 637,
+              "correct_lost": 62,
+              "wrong_recovered": 7,
+              "wrong_kept": 434,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 31,
+              "native_AP": 0.8566367357007919,
+              "top1_AP": 0.8682154647765621,
+              "paired_delta": 0.011578729075770225,
+              "class_count": 9,
+              "class_macro_delta": 0.016367410820742653,
+              "maximum_whole_sample_AP_gain": 0.004340098821558058,
+              "whole_sample_gain_from_top1": 0.00035052793100476265
+            }
+          }
+        ],
+        "stage_rows": [
+          {
+            "split": "sketchy_1",
+            "stage": "source_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 5081,
+              "correct_lost": 371,
+              "wrong_recovered": 163,
+              "wrong_kept": 4599,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 28,
+              "native_AP": 0.9445368988173348,
+              "top1_AP": 0.9821573772600719,
+              "paired_delta": 0.03762047844273703,
+              "class_count": 12,
+              "class_macro_delta": 0.05989138831694921,
+              "maximum_whole_sample_AP_gain": 0.0015165691729635,
+              "whole_sample_gain_from_top1": 0.0010286849574185908
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "source_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 5100,
+              "correct_lost": 352,
+              "wrong_recovered": 174,
+              "wrong_kept": 4588,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9433824199217337,
+              "top1_AP": 0.9820739384050723,
+              "paired_delta": 0.03869151848333853,
+              "class_count": 12,
+              "class_macro_delta": 0.059851646423339844,
+              "maximum_whole_sample_AP_gain": 0.0014928463497199118,
+              "whole_sample_gain_from_top1": 0.0010201865225099027
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "raw_target_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 5105,
+              "correct_lost": 347,
+              "wrong_recovered": 225,
+              "wrong_kept": 4537,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 26,
+              "native_AP": 0.9451609116334182,
+              "top1_AP": 0.9816887172368857,
+              "paired_delta": 0.0365278056034675,
+              "class_count": 12,
+              "class_macro_delta": 0.05786395478579733,
+              "maximum_whole_sample_AP_gain": 0.0013923987280577421,
+              "whole_sample_gain_from_top1": 0.000927463814150542
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "raw_target_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 5123,
+              "correct_lost": 329,
+              "wrong_recovered": 234,
+              "wrong_kept": 4528,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 24,
+              "native_AP": 0.945109968384107,
+              "top1_AP": 0.9813892891009649,
+              "paired_delta": 0.03627932071685791,
+              "class_count": 12,
+              "class_macro_delta": 0.056634863217671715,
+              "maximum_whole_sample_AP_gain": 0.0012864851159974933,
+              "whole_sample_gain_from_top1": 0.0008502965793013573
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "geometry_text",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 4910,
+              "correct_lost": 542,
+              "wrong_recovered": 75,
+              "wrong_kept": 4687,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 43,
+              "native_AP": 0.9615618655847948,
+              "top1_AP": 0.981869988663252,
+              "paired_delta": 0.020308123078457144,
+              "class_count": 13,
+              "class_macro_delta": 0.02189808386003869,
+              "maximum_whole_sample_AP_gain": 0.0016141013475134969,
+              "whole_sample_gain_from_top1": 0.0008527825120836496
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "geometry_text",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 4911,
+              "correct_lost": 541,
+              "wrong_recovered": 76,
+              "wrong_kept": 4686,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 43,
+              "native_AP": 0.9615618655847948,
+              "top1_AP": 0.981869988663252,
+              "paired_delta": 0.020308123078457144,
+              "class_count": 13,
+              "class_macro_delta": 0.02189808386003869,
+              "maximum_whole_sample_AP_gain": 0.0016141013475134969,
+              "whole_sample_gain_from_top1": 0.0008527825120836496
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 4910,
+              "correct_lost": 542,
+              "wrong_recovered": 76,
+              "wrong_kept": 4686,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 43,
+              "native_AP": 0.9615618655847948,
+              "top1_AP": 0.981869988663252,
+              "paired_delta": 0.020308123078457144,
+              "class_count": 13,
+              "class_macro_delta": 0.02189808386003869,
+              "maximum_whole_sample_AP_gain": 0.0016141013475134969,
+              "whole_sample_gain_from_top1": 0.0008527825120836496
+            }
+          },
+          {
+            "split": "sketchy_1",
+            "stage": "posterior",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 4911,
+              "correct_lost": 541,
+              "wrong_recovered": 77,
+              "wrong_kept": 4685,
+              "uncovered": 3965
+            },
+            "pilot_correct_lost": {
+              "count": 43,
+              "native_AP": 0.9615618655847948,
+              "top1_AP": 0.981869988663252,
+              "paired_delta": 0.020308123078457144,
+              "class_count": 13,
+              "class_macro_delta": 0.02189808386003869,
+              "maximum_whole_sample_AP_gain": 0.0016141013475134969,
+              "whole_sample_gain_from_top1": 0.0008527825120836496
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "source_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3238,
+              "correct_lost": 274,
+              "wrong_recovered": 328,
+              "wrong_kept": 4620,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 21,
+              "native_AP": 0.8706588681255069,
+              "top1_AP": 0.9970649083455404,
+              "paired_delta": 0.12640603951045445,
+              "class_count": 10,
+              "class_macro_delta": 0.13014566550652187,
+              "maximum_whole_sample_AP_gain": 0.0026525036664679646,
+              "whole_sample_gain_from_top1": 0.0025923113571479917
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "source_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3254,
+              "correct_lost": 258,
+              "wrong_recovered": 345,
+              "wrong_kept": 4603,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 21,
+              "native_AP": 0.8706588681255069,
+              "top1_AP": 0.9970649083455404,
+              "paired_delta": 0.12640603951045445,
+              "class_count": 10,
+              "class_macro_delta": 0.13014566550652187,
+              "maximum_whole_sample_AP_gain": 0.0026525036664679646,
+              "whole_sample_gain_from_top1": 0.0025923113571479917
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "raw_target_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3241,
+              "correct_lost": 271,
+              "wrong_recovered": 372,
+              "wrong_kept": 4576,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 23,
+              "native_AP": 0.8806153684854507,
+              "top1_AP": 0.9975679205811542,
+              "paired_delta": 0.11695255144782689,
+              "class_count": 9,
+              "class_macro_delta": 0.1406330411080961,
+              "maximum_whole_sample_AP_gain": 0.002681490732356906,
+              "whole_sample_gain_from_top1": 0.002626863948535174
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "raw_target_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3265,
+              "correct_lost": 247,
+              "wrong_recovered": 387,
+              "wrong_kept": 4561,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 21,
+              "native_AP": 0.8706723699967066,
+              "top1_AP": 0.9973362939698356,
+              "paired_delta": 0.1266639232635498,
+              "class_count": 9,
+              "class_macro_delta": 0.14250734558811895,
+              "maximum_whole_sample_AP_gain": 0.0026522267726249993,
+              "whole_sample_gain_from_top1": 0.0025975999888032675
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "geometry_text",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3117,
+              "correct_lost": 395,
+              "wrong_recovered": 140,
+              "wrong_kept": 4808,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9610425763660007,
+              "top1_AP": 0.991232485682876,
+              "paired_delta": 0.030189909316875315,
+              "class_count": 8,
+              "class_macro_delta": 0.05816614627838135,
+              "maximum_whole_sample_AP_gain": 0.0010271976934745908,
+              "whole_sample_gain_from_top1": 0.0007960229995660484
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "geometry_text",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3117,
+              "correct_lost": 395,
+              "wrong_recovered": 140,
+              "wrong_kept": 4808,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9610425763660007,
+              "top1_AP": 0.991232485682876,
+              "paired_delta": 0.030189909316875315,
+              "class_count": 8,
+              "class_macro_delta": 0.05816614627838135,
+              "maximum_whole_sample_AP_gain": 0.0010271976934745908,
+              "whole_sample_gain_from_top1": 0.0007960229995660484
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3118,
+              "correct_lost": 394,
+              "wrong_recovered": 140,
+              "wrong_kept": 4808,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9610425763660007,
+              "top1_AP": 0.991232485682876,
+              "paired_delta": 0.030189909316875315,
+              "class_count": 8,
+              "class_macro_delta": 0.05816614627838135,
+              "maximum_whole_sample_AP_gain": 0.0010271976934745908,
+              "whole_sample_gain_from_top1": 0.0007960229995660484
+            }
+          },
+          {
+            "split": "sketchy_2",
+            "stage": "posterior",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 3118,
+              "correct_lost": 394,
+              "wrong_recovered": 140,
+              "wrong_kept": 4808,
+              "uncovered": 4234
+            },
+            "pilot_correct_lost": {
+              "count": 27,
+              "native_AP": 0.9610425763660007,
+              "top1_AP": 0.991232485682876,
+              "paired_delta": 0.030189909316875315,
+              "class_count": 8,
+              "class_macro_delta": 0.05816614627838135,
+              "maximum_whole_sample_AP_gain": 0.0010271976934745908,
+              "whole_sample_gain_from_top1": 0.0007960229995660484
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "source_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 659,
+              "correct_lost": 40,
+              "wrong_recovered": 13,
+              "wrong_kept": 428,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 18,
+              "native_AP": 0.8490064856078889,
+              "top1_AP": 0.9225336247020297,
+              "paired_delta": 0.07352714074982537,
+              "class_count": 10,
+              "class_macro_delta": 0.0797403578956922,
+              "maximum_whole_sample_AP_gain": 0.0026541828410699964,
+              "whole_sample_gain_from_top1": 0.0012924692709930241
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "source_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 660,
+              "correct_lost": 39,
+              "wrong_recovered": 13,
+              "wrong_kept": 428,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 17,
+              "native_AP": 0.8429771503981422,
+              "top1_AP": 0.9190807377590853,
+              "paired_delta": 0.07610358911402085,
+              "class_count": 10,
+              "class_macro_delta": 0.08371726622184118,
+              "maximum_whole_sample_AP_gain": 0.002606824622489512,
+              "whole_sample_gain_from_top1": 0.0012634384911507368
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "raw_target_mix",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 661,
+              "correct_lost": 38,
+              "wrong_recovered": 22,
+              "wrong_kept": 419,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 20,
+              "native_AP": 0.8799507603049278,
+              "top1_AP": 0.9391832113265991,
+              "paired_delta": 0.059232452511787416,
+              "class_count": 9,
+              "class_macro_delta": 0.054495384626918365,
+              "maximum_whole_sample_AP_gain": 0.002344711683690548,
+              "whole_sample_gain_from_top1": 0.001156883838120848
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "raw_target_mix",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 663,
+              "correct_lost": 36,
+              "wrong_recovered": 22,
+              "wrong_kept": 419,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 18,
+              "native_AP": 0.8713427037000656,
+              "top1_AP": 0.9345060851838853,
+              "paired_delta": 0.06316338313950433,
+              "class_count": 9,
+              "class_macro_delta": 0.05764560401439667,
+              "maximum_whole_sample_AP_gain": 0.0022615540074184537,
+              "whole_sample_gain_from_top1": 0.0011102938442490995
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "geometry_text",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 638,
+              "correct_lost": 61,
+              "wrong_recovered": 7,
+              "wrong_kept": 434,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 31,
+              "native_AP": 0.8566367357007919,
+              "top1_AP": 0.8682154647765621,
+              "paired_delta": 0.011578729075770225,
+              "class_count": 9,
+              "class_macro_delta": 0.016367410820742653,
+              "maximum_whole_sample_AP_gain": 0.004340098821558058,
+              "whole_sample_gain_from_top1": 0.00035052793100476265
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "geometry_text",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 638,
+              "correct_lost": 61,
+              "wrong_recovered": 7,
+              "wrong_kept": 434,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 31,
+              "native_AP": 0.8566367357007919,
+              "top1_AP": 0.8682154647765621,
+              "paired_delta": 0.011578729075770225,
+              "class_count": 9,
+              "class_macro_delta": 0.016367410820742653,
+              "maximum_whole_sample_AP_gain": 0.004340098821558058,
+              "whole_sample_gain_from_top1": 0.00035052793100476265
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "posterior",
+            "readout": "all_winner",
+            "all_query_cohorts": {
+              "correct_kept": 637,
+              "correct_lost": 62,
+              "wrong_recovered": 7,
+              "wrong_kept": 434,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 31,
+              "native_AP": 0.8566367357007919,
+              "top1_AP": 0.8682154647765621,
+              "paired_delta": 0.011578729075770225,
+              "class_count": 9,
+              "class_macro_delta": 0.016367410820742653,
+              "maximum_whole_sample_AP_gain": 0.004340098821558058,
+              "whole_sample_gain_from_top1": 0.00035052793100476265
+            }
+          },
+          {
+            "split": "tuberlin",
+            "stage": "posterior",
+            "readout": "local_winner",
+            "all_query_cohorts": {
+              "correct_kept": 637,
+              "correct_lost": 62,
+              "wrong_recovered": 7,
+              "wrong_kept": 434,
+              "uncovered": 990
+            },
+            "pilot_correct_lost": {
+              "count": 31,
+              "native_AP": 0.8566367357007919,
+              "top1_AP": 0.8682154647765621,
+              "paired_delta": 0.011578729075770225,
+              "class_count": 9,
+              "class_macro_delta": 0.016367410820742653,
+              "maximum_whole_sample_AP_gain": 0.004340098821558058,
+              "whole_sample_gain_from_top1": 0.00035052793100476265
+            }
+          }
+        ],
+        "independent_replay": {
+          "sketchy_1": true,
+          "sketchy_2": true,
+          "tuberlin": true
+        },
+        "source_exact": true,
+        "decision": "Positive utility sign screen passes, but the affected group is already strong at RGB retrieval. Its maximum whole-pilot AP headroom is only0.1614/0.1027/0.4340 percentage points. A nearest-text decision flip is not a reliable indicator of a severe RGB retrieval failure; do not promote local inversion as the main ten-point direction.",
+        "limits": "All-query geometry and fixed1024-query archived AP are separate scopes. The headroom is an oracle upper bound for fixing only the identified group, not a universal limit for all text-bridge repairs. No new full retrieval result or method is claimed.",
         "full_benchmark_retrieval": false,
         "inference_changed": false,
         "training": false,

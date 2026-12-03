@@ -258,11 +258,12 @@
       "patch-information-v1",
       "continuity-diagnostic-v1",
       "text-compression-audit-v1",
-      "support-contrast-v1"
+      "support-contrast-v1",
+      "decision-preservation-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "support-contrast-v1",
-    "next": "Separate source-side semantic misranking from target-side text synthesis distortions before choosing another repair. Audit prior implementations to avoid relabeling old local transport or canonical dual. Continue mechanism research with strict one-query/one-photo inference; no residual blend, joint matching, sketch vote, gallery averaging or transduction."
+    "latest_diagnostic": "decision-preservation-v1",
+    "next": "Do not promote decision preservation or local inversion as the main direction: decision flips mostly affect already high-AP queries. Return to source-side semantic errors and assess a distinct, architecture-grounded mechanism against the extensive previous failures before preregistering another intervention."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -948,11 +949,11 @@
     }
   },
   "latest_completed_diagnostic": {
-    "name": "support-contrast-v1",
+    "name": "decision-preservation-v1",
     "full_benchmark": false,
     "inference_changed": false,
-    "decision": "Not promoted: only 1 of 12 preregistered conditions passes both overall and NativePosterior-failure-cohort screens.",
-    "evidence_directory": "docs/results/support-contrast-v1",
-    "evidence_sha256": "f9d4fd716d6a1a18c1c820baa08dbfedb1cd334130ce0390f20fefabba6f880c"
+    "decision": "Positive utility sign screen passes, but the affected group is already strong at RGB retrieval. Its maximum whole-pilot AP headroom is only0.1614/0.1027/0.4340 percentage points. A nearest-text decision flip is not a reliable indicator of a severe RGB retrieval failure; do not promote local inversion as the main ten-point direction.",
+    "evidence_directory": "docs/results/decision-preservation-v1",
+    "evidence_sha256": "5092f38e926b78eb599ee424443600a0303e167a2efb05f26c94b4597e6dba66"
   }
 }
