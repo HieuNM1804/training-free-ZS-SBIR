@@ -1,0 +1,41 @@
+{
+  "id": "local-semantic-transport-v1",
+  "kind": "native pair diagnostic",
+  "hypothesis": "Local concept-response distributions can retain selective sketch-photo correspondence lost by pooling. Matching patches may expose that correspondence.",
+  "representation": "Decode49 native final patch values through original CLS self mass, residual, MLP and output normalization. Compute all601 fixed public source/target concept posteriors at unchanged native scale100.",
+  "primary": "Exact balanced49x49 transport with squared Hellinger cost1-sum(sqrt(p)*sqrt(q)). Each image marginal is its native head-mean CLS-to-patch attention normalized over49 patches. Score is negative optimum cost.",
+  "controls": [
+    "Independent coupling with exactly the same marginals and local cost",
+    "Fixed seed137 permutation of601 photo concept channels, breaking shared semantic identities",
+    "Native posterior global text-to-RGB score",
+    "Primal and dual certificates for every solve",
+    "Native batch and singleton feature checks"
+  ],
+  "solver": "SciPy HiGHS linear programming, no entropy strength, trained parameters, pseudo tokens, gradients or tuning. Optimization computes a pair distance only.",
+  "sample": "The archived1024 hard positive/negative pairs per split, source-photo-excluded where relevant. Labels enter only pair selection and evaluation.",
+  "gate": "Primary class-macro pair accuracy must exceed native, independent-coupling and permuted-channel controls on all3 splits; native-failure class-macro accuracy must exceed0.5. No blend or coefficient search.",
+  "prior": [
+    {
+      "url": "https://openreview.net/pdf?id=b9APFSTylGT",
+      "note": "PLOT trains multiple prompts using supervised outer-loop gradients. Only the transport formulation is relevant; no reproduction claimed."
+    },
+    {
+      "url": "https://arxiv.org/html/2510.24038v1",
+      "note": "COLA uses target class descriptions, augmentation and subspace projection. These are excluded."
+    },
+    {
+      "url": "https://arxiv.org/html/2609.10224v1",
+      "note": "UOT-Gap distinguishes reduced transport cost from correct pairing. Dataset-population transport and barycentric correction are excluded."
+    }
+  ],
+  "limits": [
+    "Local posteriors may inherit wrong global CLS context",
+    "Balanced transport assumes all native mass should be matched",
+    "Within-pair matching has no spatial layout constraint",
+    "No method novelty before evidence and full evaluation"
+  ],
+  "training": false,
+  "gradients": false,
+  "gallery_statistics": false,
+  "full_benchmark": false
+}
