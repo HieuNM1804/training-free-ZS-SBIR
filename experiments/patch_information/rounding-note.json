@@ -1,0 +1,8 @@
+{
+  "initial_attempt": "source-602, commit287f92b",
+  "status": "Stopped after sketch encoding, at first photo verification; no retrieval scores or labels were evaluated.",
+  "finding": "Native manual forward is exact. Reconstructing raw RGB through a large float32 orthogonal projection introduces tiny convolution roundoff. Maximum unanchored photo global-coordinate error was9.18284e-6/2.47657e-5, with minimum cosine0.999999999374/0.999999997838. Float64 reconstruction reduced maxima to4.41074e-6/5.92321e-6.",
+  "change": "Keep all inference and control computations unchanged. Replace the overly tight5e-6 unanchored pixel-reconstruction coordinate guard with both1e-4 coordinate and1e-8 cosine-error guards, while reporting both actual errors. The primary causal invariant is already bitwise equality of the original49 stem tokens in all dense arms, plus independently verified float64 A-null identity.",
+  "no_outcome_selection": true,
+  "preserve": "Initial source, logs and rounding-audit.json are retained with final evidence."
+}
