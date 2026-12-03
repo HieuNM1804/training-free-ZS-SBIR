@@ -1,0 +1,14 @@
+{
+  "id": "public-hierarchy-v1",
+  "decision": "rejected",
+  "finding": "Reject the premise that choosing one broad Open Images root provides a reliable restriction for sketch concept selection. Native exact-name top1 54.35/42.25/60.93 percent falls to36.96/27.92/30.11;5/7/0 errors are corrected while133/105/172 correct predictions break. Actual root compatibility is52.85/46.64/38.71 percent. About57/50/44 percent of native errors already share a true root. Privileged true-root top1 reaches59.92/57.02/70.43, but on strict descendants it is59.92/50.17/68.57. A fixed permutation preserves the global subtree-size multiset only: query-selected group sizes are not matched, so this is not a controlled causal estimate of hierarchy semantics. Neither oracle result is an eligible method. No new retrieval mAP was run.",
+  "evidence_sha256": "85b6526abeb85ea9943b55d32c0cda144ba8055c541892933be00e00ae76d76f",
+  "controls": {
+    "native_top8_exact": true,
+    "max_singleton_error": 1.1657341758564144e-15,
+    "query_order_error": 0,
+    "structure_sha256": "2d424bdc569b6b217dc1d684ed115f654457271cc13113613b77633ca6ab0a4a"
+  },
+  "limitations": "Root groups have unequal granularity and size. Labels enter only diagnostic outcome analysis and the explicitly privileged oracle. No claim of novel hierarchical inference or unseen-test independence.",
+  "goal_achieved": false
+}
