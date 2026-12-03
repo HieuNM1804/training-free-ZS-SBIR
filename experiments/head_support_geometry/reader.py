@@ -1,6 +1,6 @@
 import torch
 from value_reader import Reader as ValueReader
-from geometry import scores,verify
+from support_geometry import scores,verify
 
 class Reader(ValueReader):
     @torch.inference_mode()
