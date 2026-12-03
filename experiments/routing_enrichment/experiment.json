@@ -1,0 +1,34 @@
+{
+  "id": "routing-enrichment-v1",
+  "kind": "fixed_mechanism_diagnostic",
+  "question": "Does native patch-value addressing support the true public concept more specifically than its native cosine after controlling the same-image chance assignment of values?",
+  "representation": "Use each original final attention head patch probabilities and its value contributions to the frozen affine final readout. Public text directions are601 source embeddings minus their fixed public mean. No image population statistics.",
+  "null": "Apply a single common permutation of49 patch positions to values in all12 heads while preserving original attention. This preserves cross-head spatial correspondence. Compute expectation and variance analytically over the complete permutation distribution, not sampled augmentation.",
+  "score": "Z_j=(native contribution_j-null expectation_j)/sqrt(null variance_j). Sum original architectural head contributions before standardization; no head voting, head selection or score fusion. Zero variance gives score zero and is reported.",
+  "formula": "Let A be the per-head patch probabilities centered over49 positions and R_j the corresponding centered per-patch value responses. Var=sum_hk[(A A^T)_hk (R_j R_j^T)_hk]/48. Mean=sum_h mean_n response_hn,j.",
+  "sample": "Same fixed1024 sketches per split. All601 scores are computed before diagnostic labels are read.",
+  "controls": [
+    "Native logits",
+    "Unstandardized routing enrichment",
+    "Shared-permutation standardized enrichment",
+    "Independent-head permutation variance, explicitly a weaker structural null"
+  ],
+  "analysis": "True-name percentile and nearest-native-logit matched-word win rate on covered native errors, class-balanced. Query ranking utility not claimed unless specificity is supported.",
+  "gate": "Primary class-macro true-name percentile must exceed native logits on every split and class-macro matched-control win rate must exceed0.5 on every split. Otherwise reject without scaling, blending, layer or threshold search.",
+  "checks": [
+    "Exact batch32 native replay",
+    "Affine contribution decomposition",
+    "Direct centered-matrix variance equality",
+    "Exact enumeration on a fixed six-position restriction",
+    "Concept positive-scale and additive-offset invariance",
+    "Finite outputs and explicit zero variance counts",
+    "No changed parameters or gradients"
+  ],
+  "prior_difference": "Historical circuit-null calibrated random neuron deletion effects; minimum-KL routing measured decision reversal cost. This measures native association relative to position-permuted values and preserves joint head correspondence. Generic permutation standardization is not claimed novel.",
+  "limits": "Exchangeability is a mathematical reference distribution, not a claim that real patch locations are random. Frozen affine readout omits nonlinear response to changed attention. A diagnostic improvement alone is not an eligible method or full benchmark.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
