@@ -211,11 +211,12 @@
       "native-text-calibration-v1",
       "partitioned-text-catalog-v1",
       "conditional-catalog-scope-v1",
-      "marginal-catalog-evidence-v1"
+      "marginal-catalog-evidence-v1",
+      "cross-prompt-group-assignment-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "spatial-text-cooccurrence-v1",
-    "next": "Quantify whether the nearest public anchor is stable under the fixed sketch and photo templates, and compare retrospective errors for exact names where the templates agree or disagree about the group.",
+    "latest_diagnostic": "cross-prompt-group-assignment-v1",
+    "next": "Compare sketch-only, photo-only and shared assignment on the full benchmarks with the photo-marginalized retrieval rule held fixed.",
     "latest_verified_mechanism": {
       "id": "marginal-catalog-evidence-v1",
       "evaluation_scope": "full_benchmark",
@@ -356,12 +357,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "spatial-text-cooccurrence-v1",
+    "id": "cross-prompt-group-assignment-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Joint public-concept responses on neighboring original CLIP patches.",
-    "finding": "Class-balanced hard-pair accuracy is 46.5665/49.3385/50.0654% against text-only beta30 71.1122/69.4123/72.5732%. Spatial pairs beat the independent control slightly, but within-patch responses are stronger on two splits. No promotion.",
-    "evidence_directory": "docs/results/spatial-text-cooccurrence-v1",
-    "evidence_sha256": "70b1e7157fdcc706d9b8ac17ace0a04fea5c031901b6017e565b07ab43ed378f"
+    "description": "Compare nearest anchor assignments in the public sketch and photo text geometries, audit their association with rank and AP, and fix a shared text-only assignment for a separate controlled retrieval test.",
+    "finding": "5,600 of 19,399 alternatives use different sketch and photo anchors. The shared rule changes 3,154 photo assignments and cuts the mean maximum prompt cosine shortfall from 0.010664 to 0.005234 on disagreements. The two affected exact-name classes in each Sketchy split have fixed-coarse AP 31.0180/37.1188%, compared with 76.5759/80.5241% for the classes that agree. Photo group marginalization increases AP by 18.2150/11.2090 points for the affected classes. All seven expanded exact-name classes on TU-Berlin agree. The sample is observational and class composition differs. Exact original assignment, explicit minimax and cohort summaries pass verification.",
+    "evidence_directory": "docs/results/cross-prompt-group-assignment-v1",
+    "evidence_sha256": "b6a428edc785f58db6bd552691583dd79dc1a7f52c04b49c1516238bcecb74a6"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1247,12 +1248,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "spatial-text-cooccurrence-v1",
+    "id": "cross-prompt-group-assignment-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Joint public-concept responses on neighboring original CLIP patches.",
-    "finding": "Class-balanced hard-pair accuracy is 46.5665/49.3385/50.0654% against text-only beta30 71.1122/69.4123/72.5732%. Spatial pairs beat the independent control slightly, but within-patch responses are stronger on two splits. No promotion.",
-    "evidence_directory": "docs/results/spatial-text-cooccurrence-v1",
-    "evidence_sha256": "70b1e7157fdcc706d9b8ac17ace0a04fea5c031901b6017e565b07ab43ed378f"
+    "description": "Compare nearest anchor assignments in the public sketch and photo text geometries, audit their association with rank and AP, and fix a shared text-only assignment for a separate controlled retrieval test.",
+    "finding": "5,600 of 19,399 alternatives use different sketch and photo anchors. The shared rule changes 3,154 photo assignments and cuts the mean maximum prompt cosine shortfall from 0.010664 to 0.005234 on disagreements. The two affected exact-name classes in each Sketchy split have fixed-coarse AP 31.0180/37.1188%, compared with 76.5759/80.5241% for the classes that agree. Photo group marginalization increases AP by 18.2150/11.2090 points for the affected classes. All seven expanded exact-name classes on TU-Berlin agree. The sample is observational and class composition differs. Exact original assignment, explicit minimax and cohort summaries pass verification.",
+    "evidence_directory": "docs/results/cross-prompt-group-assignment-v1",
+    "evidence_sha256": "b6a428edc785f58db6bd552691583dd79dc1a7f52c04b49c1516238bcecb74a6"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
