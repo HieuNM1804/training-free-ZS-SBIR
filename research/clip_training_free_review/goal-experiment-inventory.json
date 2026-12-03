@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 78,
+  "completed_groups": 79,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 75,
+  "diagnostic_groups": 76,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88445,6 +88445,14 @@
       "finding": "Normalized CLS-edge masking collapses fixed1024-query mAP to6.4466/9.2731/6.8858percent. Zero-broadcast retains53.3780/54.2693/54.8852percent, still below native. Incoming final patch pair cosine rises from0.5716/0.5813/0.5199 to0.7828/0.7887/0.7588. This contradicts transferring global-to-local masking as a remedy for original B32 SBIR; it does not establish that native errors are caused by excessive mixing. Independent PyTorch features agree within3.88e-7 and all query/AP/precision replays are exact. No novelty or full-benchmark gain claimed.",
       "evidence_directory": "docs/results/cls-edge-mask-v1",
       "evidence_sha256": "5ed8329ec0ad05885d45458d4a1a09b98afef49f9cf7396b80c27c93afe65478"
+    },
+    {
+      "id": "native-patch-mixing-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Class-controlled wrong-versus-correct native patch similarity and CLS attention mass at12layers, plus fixed source-photo sibling contrasts, with120-test Holm correction.",
+      "finding": "The preregistered global mixing hypothesis fails. Eight contrasts survive Holm correction: SketchyExt1 pair cosine at incoming boundaries7-11, Ext1 CLS mass at6-7, and Ext2 pair cosine at6. Wrong sketches have higher, not lower, CLS mass in the significant comparisons, contrary to the specified mass prediction. No corrected TU or sibling effects and no common qualifying layer. Absence of significance does not prove absence of mixing differences. Independent NumPy class effects, SciPy exact sign tests and statsmodels Holm reproduce exactly. Initial archived sibling-column order assertion stopped before results and was corrected; failed source and logs retained. No method or full-benchmark gain.",
+      "evidence_directory": "docs/results/native-patch-mixing-v1",
+      "evidence_sha256": "8878fc6c74c174151f4f095e89e16ae316b468ee390c95db4e1d9c8089fb6f62"
     }
   ],
   "supplementary_analysis": [
