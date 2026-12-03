@@ -37,7 +37,6 @@ def edge_summary(norm,length,edges):
 @torch.inference_mode()
 def main():
  torch.set_num_threads(2);start=time.time();O.mkdir(exist_ok=True)
- with (O/'run.lock').open('x') as f:f.write(str(__import__('os').getpid()))
  dependency=json.loads((Path(__file__).parent/'text-utility-dependencies.json').read_text())
  for name,h in dependency.items():assert sha(P/name)==h,name
  text=torch.load(P/'semantic-norm-v1/text-evidence.pt',weights_only=True,map_location='cpu')
