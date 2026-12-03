@@ -1,10 +1,19 @@
 {
   "previous_goal_turn": "Progress: completed, rejected and hash-verified canvas-multiplicity-v1; no running worker remained.",
   "current_goal_status": "active",
-  "runtime": "A fresh idle Kaggle runtime was detected by inspecting the filesystem and live processes. Original-image caches were rebuilt with the original frozen B/32 checkpoint and hash-verified. The100k public caption bank was reconstructed to the exact prior SHA256.",
+  "runtime": "Fresh Kaggle runtime confirmed by empty working directory and no baseline modules. Attached original images/checkpoint exist. Asset transfer verified ec6808857020d4b8a14a454689697c56c93c479572541fb4b4b8bfa2e9d7a53a. Native cache recovery has been launched; no completed experiments replayed.",
   "recovery_evidence": "docs/results/runtime-recovery-dec3/evidence.zip",
   "recovery_sha256": "d70fa18d96b219d0b201acb3408211e3772db16b33aa98c3705e262c0878c040",
-  "experiments_in_progress": [],
+  "experiments_in_progress": [
+    {
+      "id": "semantic-norm-v1",
+      "state": "Awaiting native-cache recovery; initial attempt failed before inference because the runtime had changed",
+      "pipeline_pid": 122,
+      "pipeline_state": "Z terminal",
+      "recovery_pid": 138,
+      "recovery_state": "S live at last observation"
+    }
+  ],
   "novelty_review": "research/clip_training_free_review/affine-query-origin-review.json",
   "goal_achieved": false,
   "completion_reason": "No method has demonstrated approximately ten points improvement with the required mechanism, novelty evidence and full benchmark verification.",
@@ -25,8 +34,8 @@
     "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046",
     "decision": "Rejected;best full method remains text-route-full-v1"
   },
-  "current_turn_classification": "Progress: researched primary query-bias and LayerNorm findings, preregistered then completed affine-query-origin-v1 on Kaggle, rejected it on all three samples, verified22 archive members and exact executed source.",
-  "next_research": "Revisit the semantic evidence bottleneck using the archived actual failure cases and broader primary work on evidence accessibility. Final affine routing is not supported as a removable common error source. New work must distinguish semantic ambiguity in the image from text vocabulary/scoring limitations; do not turn the mixed bias control into a parameter sweep.",
+  "current_turn_classification": "Progress: archived negative affine-origin test; preregistered semantic-norm-v1, detected a fresh Kaggle runtime, preserved import-only failure, restored pinned source/assets and launched native-cache recovery pid138.",
+  "next_research": "Finish hash-exact recovery of native hidden states, then execute the unchanged semantic-norm diagnostic. No retrieval score or exponent tuning is authorized by the norm observations alone.",
   "last_verified_job": {
     "id": "affine-query-origin-v1",
     "pid": 1270,
@@ -41,5 +50,5 @@
     "preserved": "Code, all Git branches/history, baseline, result archives/reports, original image directories and Kaggle bridge recovery",
     "policy": "Compute experiments on Kaggle. Keep compact evidence and code locally; do not download regenerable full feature banks or raw tensors without a concrete need."
   },
-  "branch": "research/affine-query-origin"
+  "branch": "research/semantic-norm-diagnostic"
 }

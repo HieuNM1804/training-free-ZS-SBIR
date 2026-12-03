@@ -1,0 +1,11 @@
+{
+  "source": "https://arxiv.org/html/2611.34344v1",
+  "title": "SPARC: Semantic Calibration with Latent Multimodal Knowledge for Robust Image-Text Retrieval",
+  "read": ["3.1-3.2 problem, diagnostic motivation and tangent calibration", "4.2 component and matched-distillation ablations", "10.7 readout-location limitation", "10.10 cue-kept versus cue-erased comparison", "10.11 matched pre-calibration interventions"],
+  "mechanism": "Trains two-layer query calibration networks on frozen representations, with complete references, semantic guidance and ranking constraints.",
+  "diagnostic_lesson": "Readable local features need not be accessible in the actual global retrieval embedding. Its cue-erasure and matched-direction controls test whether calibration depends on retained evidence; they do not establish recovery of missing information.",
+  "limits": "Probes, SAEs and calibration networks are trained. These are not eligible inference modules or training-free diagnostics under this goal. No pretrained-B/32 improvement is inferred from its trained calibration result.",
+  "own_followup_boundary": "Our earlier local-readout, neuron-support and final-projection tests already address related availability questions. Do not rename them as latent recovery. Any further causal test must isolate a new surviving distinction in the original input and show utility in native retrieval, rather than relying on a probe-only accuracy gain.",
+  "method_imported": false,
+  "goal_achieved": false
+}
