@@ -61,9 +61,14 @@ def main(split):
         patched = supported_query(original, patch['stroke'][offset:stop], partition.assignments)
         baseline = condition_on_sketch(query, gallery, scores)['conditional']
         rank_only, mass_only = separate(native, patched[0])
+        rank_controls = {
+            'uniform_rank': assign_weights_by_rank(native, native * patch['uniform'][offset:stop]),
+            'rolled_rank': assign_weights_by_rank(native, native * patch['rolled'][offset:stop]),
+        }
         native_sorted = native.sort(-1).values
         patch_sorted = patched[0].sort(-1).values
-        assert rank_only.sort(-1).values.equal(native_sorted) and mass_only.sort(-1).values.equal(patch_sorted)
+        assert all(posterior.sort(-1).values.equal(native_sorted) for posterior in (rank_only, *rank_controls.values()))
+        assert mass_only.sort(-1).values.equal(patch_sorted)
         for reference_pdf, outcome in ((patched[0], rank_only), (native, mass_only)):
             order = reference_pdf.argsort(dim=-1, descending=True, stable=True)
             sorted_outcome = outcome.gather(1, order)
@@ -78,9 +83,10 @@ def main(split):
         offset = stop
         if offset % 2048 == 0 or offset == len(sketches):
             print('SCORED', split, offset, len(sketches), flush=True)
+        controlled = {'rank_only': rank_only, 'spectrum_only': mass_only, **rank_controls}
         return dict(conditional=baseline, stroke_support=conditional_score(patched, gallery),
-                    rank_only=conditional_score((rank_only, *scope.represent(rank_only.float(), words, True)), gallery),
-                    spectrum_only=conditional_score((mass_only, *scope.represent(mass_only.float(), words, True)), gallery))
+                    **{name: conditional_score((p, *scope.represent(p.float(), words, True)), gallery)
+                       for name, p in controlled.items()})
 
     arms = {k: ARMS[k] for k in ('fixed', 'marginal_photo')}
     metrics, cfg, (map_k, p_k), _ = evaluate_catalog(
