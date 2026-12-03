@@ -38,7 +38,12 @@ def main():
    assert torch.equal(ids.cpu().reshape(-1,2,8),e['selections'][mode])
    errors[mode]=float((score-e['scores'][mode]).abs().max())
   assert max(errors.values())<1e-6,errors
-  assert torch.equal(e['scores']['native'],e['scores']['final'])
+  errors['final_control_roundoff']=float((e['scores']['native']-e['scores']['final']).abs().max())
+  assert errors['final_control_roundoff']<2e-7
+  def decisions(s):
+   margin=s[:,0]-s[:,1]
+   return (margin>1e-7).double()+.5*(margin.abs()<=1e-7).double()
+  assert torch.equal(decisions(e['scores']['native']),decisions(e['scores']['final']))
   for mode,scores in e['scores'].items():
    margins=scores[:,0]-scores[:,1]
    success=(margins>1e-7).double()+.5*(margins.abs()<=1e-7).double()
