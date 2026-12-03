@@ -228,11 +228,12 @@
       "contour-word-coherence-v1",
       "duplicate-gallery-audit-v1",
       "sketch-ink-evidence-v1",
-      "stroke-supported-scope-v1"
+      "stroke-supported-scope-v1",
+      "patch-support-factorial-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "sketch-ink-evidence-v1",
-    "next": "Separate word-order changes from changes in the sketch probability spectrum on the official full splits, with uniform and rolled order controls at the original spectrum.",
+    "next": "Compare the direction of lexical rank changes from native and spatial sketch evidence on hard pairs with distinct candidate inputs. Use the fixed text scores to locate failures of fine-word discrimination separately from changes in query concentration.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -241,14 +242,22 @@
       "evidence_directory": "docs/results/scope-conditioned-photo-v1",
       "evidence_sha256": "f0ff50e53ddee99f7af336a92f26ba9d5eec18871dc384b6df0d843b14ab35af"
     },
-    "working_reference": "scope-conditioned-photo-v1/conditional"
+    "working_reference": "scope-conditioned-photo-v1/conditional",
+    "latest_full_ablation": {
+      "id": "patch-support-factorial-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Separate word ordering and the distribution of sketch word confidence with an exact rank-permutation factorial and matched-confidence spatial controls.",
+      "finding": "With the original weight spectrum, stroke-driven reordering yields 76.7060/74.4962/74.6574 percent mAP, or -0.9442/-0.1368/-0.2573 points versus conditional text. Holding the original word order and using the supported spectrum changes full mAP by -4.9116/-5.0937/-1.6633 points. The full product had a positive non-additive interaction of +2.6349/+1.7824/+1.0842 points. At identical confidence, using the stroke footprint beats uniform patch weighting by +0.8148/+0.3321/+1.1272 points, and spatial roll by +9.5443/+10.0333/+6.1832 points. The product decreases entropy on every official query. The means change from 5.1610/5.2553/4.9869 to 1.3141/1.3773/1.3185 nats. Reference AP and precision replay exactly for every query. The conditional score remains the working reference.",
+      "evidence_directory": "docs/results/patch-support-factorial-v1",
+      "evidence_sha256": "d01d43ea75af438bf320eab46b7306a9d2a0027751df7b7b75df28ee120dc379"
+    }
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "stroke-supported-scope-v1/stroke_support",
+    "name": "patch-support-factorial-v1/rank_only",
     "results": [
       {
         "split": "sketchy_1",
@@ -271,12 +280,12 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7442926168441772,
-        "precision": 0.7572113871574402,
+        "mAP": 0.7670601010322571,
+        "precision": 0.8125093579292297,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.07777208089828491,
+        "delta_mAP": 0.10053956508636475,
         "previous_best_mAP": 0.7765017151832581,
-        "delta_previous_best": -0.03220909833908081,
+        "delta_previous_best": -0.009441614151000977,
         "inductive": true
       },
       {
@@ -300,12 +309,12 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.7118498086929321,
-        "precision": 0.6959512829780579,
+        "mAP": 0.7449623942375183,
+        "precision": 0.7209630608558655,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.02741551399230957,
+        "delta_mAP": 0.06052809953689575,
         "previous_best_mAP": 0.7463302612304688,
-        "delta_previous_best": -0.03448045253753662,
+        "delta_previous_best": -0.0013678669929504395,
         "inductive": true
       },
       {
@@ -329,37 +338,43 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7407829165458679,
-        "precision": 0.7571126818656921,
+        "mAP": 0.7465741038322449,
+        "precision": 0.7901737689971924,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.06012600660324097,
+        "delta_mAP": 0.06591719388961792,
         "previous_best_mAP": 0.7491470575332642,
-        "delta_previous_best": -0.00836414098739624,
+        "delta_previous_best": -0.002572953701019287,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": "KD-SBIR original split and evaluator",
     "artifacts": {
-      "sketchy_1": "docs/results/stroke-supported-scope-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/stroke-supported-scope-v1/sketchy_2.json",
-      "tuberlin": "docs/results/stroke-supported-scope-v1/tuberlin.json"
+      "sketchy_1": "docs/results/patch-support-factorial-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/patch-support-factorial-v1/sketchy_2.json",
+      "tuberlin": "docs/results/patch-support-factorial-v1/tuberlin.json"
     },
     "contrast_ablation_mAP": {
       "sketchy_1": {
         "conditional": 0.7765017151832581,
-        "uniform_support": 0.74843829870224,
-        "rolled_support": 0.6524079442024231
+        "stroke_support": 0.7442926168441772,
+        "spectrum_only": 0.7273856997489929,
+        "uniform_rank": 0.7589126229286194,
+        "rolled_rank": 0.6716168522834778
       },
       "sketchy_2": {
         "conditional": 0.7463302612304688,
-        "uniform_support": 0.7132561802864075,
-        "rolled_support": 0.6022590398788452
+        "stroke_support": 0.7118498086929321,
+        "spectrum_only": 0.6953937411308289,
+        "uniform_rank": 0.7416418194770813,
+        "rolled_rank": 0.6446292400360107
       },
       "tuberlin": {
         "conditional": 0.7491470575332642,
-        "uniform_support": 0.744389533996582,
-        "rolled_support": 0.6953563094139099
+        "stroke_support": 0.7407829165458679,
+        "spectrum_only": 0.7325142025947571,
+        "uniform_rank": 0.7353023886680603,
+        "rolled_rank": 0.6847418546676636
       }
     }
   },

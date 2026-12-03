@@ -1,0 +1,220 @@
+{
+  "split": "sketchy_2",
+  "full_benchmark": true,
+  "diagnostic_factorial": true,
+  "inductive_inference": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ground_truth_used_for_scoring": false,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "queries": 12694,
+  "gallery": 12552,
+  "map_k": 200,
+  "p_k": 200,
+  "model_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "evidence_sha256": "8e0558c1a6c6eeff651c379e212b25e26d8d8d72242a3404a10aa6be541f8c6c",
+  "prior_evidence_sha256": "dae9a9684fb3bb6d2b8d7f5fd708a3e0dd8d886f74a28373b99ed3d23e3cc0e9",
+  "references_exact": true,
+  "checks": {
+    "encoder": {
+      "native": 1.519918441772461e-06,
+      "attention": 2.86102294921875e-06
+    },
+    "posterior": {
+      "photo": {
+        "flat_replay_error": 1.1102230246251565e-15,
+        "matching_likelihood_error": 4.440892098500626e-16,
+        "singleton_error": 0.0
+      },
+      "sketch": {
+        "flat_replay_error": 1.3183898417423734e-16,
+        "matching_likelihood_error": 3.469446951953614e-17,
+        "singleton_error": 2.8189256484623115e-18
+      }
+    },
+    "conditional_reconstruction_error": 0.0,
+    "exact_probability_spectra": true,
+    "preserved_orders_verified": true
+  },
+  "results": {
+    "fixed": {
+      "mAP": 0.733978271484375,
+      "precision": 0.7146182656288147,
+      "delta": -0.012351981364190578,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.0003730432072188705
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.07435502111911774
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.0019718208350241184
+        }
+      }
+    },
+    "marginal_photo": {
+      "mAP": 0.7455300092697144,
+      "precision": 0.7297542095184326,
+      "delta": -0.0008003328111954033,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.00043782612192444503
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.0030918836127966642
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": -0.0034725626464933157
+        }
+      }
+    },
+    "conditional": {
+      "mAP": 0.7463302612304688,
+      "precision": 0.7302379608154297,
+      "delta": 0.0,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.0
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": 0.0
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.0
+        }
+      }
+    },
+    "stroke_support": {
+      "mAP": 0.7118498086929321,
+      "precision": 0.6959512829780579,
+      "delta": -0.03448040038347244,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.024830253794789314
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.09445377439260483
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": -0.009541495703160763
+        }
+      }
+    },
+    "rank_only": {
+      "mAP": 0.7449623942375183,
+      "precision": 0.7209630608558655,
+      "delta": -0.0013678327668458223,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.007728452328592539
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.05032692477107048
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.013910740613937378
+        }
+      }
+    },
+    "spectrum_only": {
+      "mAP": 0.6953937411308289,
+      "precision": 0.6846640110015869,
+      "delta": -0.05093655362725258,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.04568113386631012
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.09590061008930206
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": -0.023984916508197784
+        }
+      }
+    },
+    "uniform_rank": {
+      "mAP": 0.7416418194770813,
+      "precision": 0.7168540358543396,
+      "delta": -0.004688439425081015,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": 0.008029068820178509
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.05987083166837692
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": 0.002254414139315486
+        }
+      }
+    },
+    "rolled_rank": {
+      "mAP": 0.6446292400360107,
+      "precision": 0.6250527501106262,
+      "delta": -0.10170099139213562,
+      "cohorts": {
+        "original_name": {
+          "count": 8460,
+          "delta": -0.09484434127807617
+        },
+        "expanded_name_only": {
+          "count": 2205,
+          "delta": -0.13994844257831573
+        },
+        "not_exactly_named": {
+          "count": 2029,
+          "delta": -0.0887250229716301
+        }
+      }
+    }
+  },
+  "confidence": {
+    "native_entropy_mean": 5.2552726443110815,
+    "supported_entropy_mean": 1.3772525545246725,
+    "mean_entropy_delta": -3.878020089786409,
+    "sharpened_count": 12694,
+    "entropy_delta_quartiles": [
+      -4.371299926923022,
+      -3.8210100675145853,
+      -3.3668224261037722
+    ]
+  },
+  "seconds": 230.61945538500004
+}

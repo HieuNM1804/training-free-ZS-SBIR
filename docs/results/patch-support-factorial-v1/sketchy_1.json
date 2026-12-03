@@ -1,0 +1,220 @@
+{
+  "split": "sketchy_1",
+  "full_benchmark": true,
+  "diagnostic_factorial": true,
+  "inductive_inference": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ground_truth_used_for_scoring": false,
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "queries": 14179,
+  "gallery": 17100,
+  "map_k": 0,
+  "p_k": 100,
+  "model_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "evidence_sha256": "f632d2b83f41c78c7884e28b0efcddfff70f3f80ac7de9c496055db6e1a19d02",
+  "prior_evidence_sha256": "7cd14b19b4c57fd5e1c75ea349422c54cfc7eabda1afe8be83f3eada2f993dd4",
+  "references_exact": true,
+  "checks": {
+    "encoder": {
+      "native": 1.519918441772461e-06,
+      "attention": 2.86102294921875e-06
+    },
+    "posterior": {
+      "photo": {
+        "flat_replay_error": 7.771561172376096e-16,
+        "matching_likelihood_error": 1.1102230246251565e-16,
+        "singleton_error": 0.0
+      },
+      "sketch": {
+        "flat_replay_error": 1.3877787807814457e-16,
+        "matching_likelihood_error": 4.683753385137379e-17,
+        "singleton_error": 0.0
+      }
+    },
+    "conditional_reconstruction_error": 0.0,
+    "exact_probability_spectra": true,
+    "preserved_orders_verified": true
+  },
+  "results": {
+    "fixed": {
+      "mAP": 0.7487726211547852,
+      "precision": 0.7703596353530884,
+      "delta": -0.02772907353937626,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": 0.0003830832429230213
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.10464981943368912
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": -0.06650201231241226
+        }
+      }
+    },
+    "marginal_photo": {
+      "mAP": 0.7713301777839661,
+      "precision": 0.7980308532714844,
+      "delta": -0.005171576049178839,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.0027914796955883503
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.007263396866619587
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": -0.04148612916469574
+        }
+      }
+    },
+    "conditional": {
+      "mAP": 0.7765017151832581,
+      "precision": 0.8022540211677551,
+      "delta": 0.0,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": 0.0
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": 0.0
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.0
+        }
+      }
+    },
+    "stroke_support": {
+      "mAP": 0.7442926168441772,
+      "precision": 0.7572113871574402,
+      "delta": -0.03220909461379051,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.011240355670452118
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.0986132025718689
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.006338814739137888
+        }
+      }
+    },
+    "rank_only": {
+      "mAP": 0.7670601010322571,
+      "precision": 0.8125093579292297,
+      "delta": -0.009441631846129894,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.008460302837193012
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.03422337770462036
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.154315784573555
+        }
+      }
+    },
+    "spectrum_only": {
+      "mAP": 0.7273856997489929,
+      "precision": 0.7352408766746521,
+      "delta": -0.04911606013774872,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.02823856845498085
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.11031889915466309
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": -0.04744181036949158
+        }
+      }
+    },
+    "uniform_rank": {
+      "mAP": 0.7589126229286194,
+      "precision": 0.8064320087432861,
+      "delta": -0.017589146271348,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.009508567862212658
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.052968937903642654
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.07041969150304794
+        }
+      }
+    },
+    "rolled_rank": {
+      "mAP": 0.6716168522834778,
+      "precision": 0.7071543335914612,
+      "delta": -0.10488491505384445,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.0999414324760437
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": -0.1375083327293396
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.030993912369012833
+        }
+      }
+    }
+  },
+  "confidence": {
+    "native_entropy_mean": 5.161006193772739,
+    "supported_entropy_mean": 1.314108529838748,
+    "mean_entropy_delta": -3.8468976639339902,
+    "sharpened_count": 14179,
+    "entropy_delta_quartiles": [
+      -4.288575845147177,
+      -3.825428571121147,
+      -3.3833931438553138
+    ]
+  },
+  "seconds": 374.62204045199906
+}
