@@ -1,0 +1,19 @@
+{
+  "id": "cls-redistribution-v1",
+  "hypothesis": "The previously tested self-message removal did not renormalize patch attention. A published final-layer CLS redistribution may therefore have a distinct effect in sketch recognition, caused by self removal, patch gain or their interaction.",
+  "prior_art": "https://arxiv.org/html/2604.05971v1 sections5.2-5.3",
+  "conditions": ["native", "remove_self", "gain_only", "redistribute"],
+  "factorial": "Decompose final CLS attention into bias-free self and patch messages per head, plus the exact common affine value/output bias. Let a0 be self probability. remove_self deletes only the self message. gain_only divides both bias-free messages by1-a0. redistribute deletes self then divides patches by1-a0. The affine term is unchanged in every cell.",
+  "downstream": "Original CLS residual, recomputed original final MLP, final LayerNorm and visual projection; existing601/native100/top8 text bridge. Original gallery features. No coefficient, layer or mask tuning.",
+  "spatial_observation": "Measure ink centroid, ink extent, native self mass and patch attention radius. Associate intervention deltas with these properties only after inference. No central-bias causal claim follows from a correlation or a gain alone.",
+  "checks": ["Exact native cached feature replay", "Bias-free attention decomposition", "Independent masked-attention implementation for published redistribution", "No gradients and unchanged model hash", "Native official-metric replay", "All queries are the existing diagnostic1024"],
+  "scope": "Existing1024 sketches per split with complete KD-SBIR galleries. A transfer diagnostic, not an asserted novel SBIR method.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "If published redistribution fails consistently, reject it. If it helps, use the factorial to identify the responsible operation and require full verification. Prior-art redistribution itself is not a novelty claim."
+}

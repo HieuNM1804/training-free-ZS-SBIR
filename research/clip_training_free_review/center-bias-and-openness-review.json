@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "title": "Is CLIP Cross-Eyed? Revealing and Mitigating Center Bias in the CLIP Family",
+      "url": "https://arxiv.org/html/2604.05971v1",
+      "read": ["Sections3.1-3.2 and Table1", "Sections4.1-4.2", "Sections5.1-5.3 and Tables2-3"],
+      "method": "Final-block CLS self probability is set to zero and patch probabilities renormalized. Visual prompting instead uses GroundingDINO and is ineligible here.",
+      "critical_analysis": "The attention intervention preserves relative patch probabilities, so it does not directly redistribute attention between central and peripheral patches. It changes self-versus-patch mixture and patch-message gain. The two factors need separate controls before attributing an improvement to center bias.",
+      "evidence_limits": "The WhatsUp B/32 redistribution gain is large, while its synthetic GRID gain is negligible. Attention visualizations and sparse decomposition do not alone establish that off-center concepts are absent from all useful features.",
+      "relation_to_local_work": "last-block-causal-v1 removed the bias-free self message without patch renormalization. qk-geometry-v1 changed QK geometry or used uniform attention. Neither is the published redistribution operation. Test a fixed two-factor decomposition rather than select new gains."
+    },
+    {
+      "title": "Delving into the Openness of CLIP",
+      "url": "https://arxiv.org/html/2206.01986v2",
+      "read": ["Sections3.1-3.3 equations8-10", "Table2", "AppendicesD,E,F,G,H"],
+      "analysis": "Vocabulary expansion introduces competing text vectors with small classification margins. The adversarial-vocabulary study and text-uniformity analysis anticipate our observed public-vocabulary distraction; that broad finding is not new.",
+      "method": "REPE retrieves external images and their captions, filters captions by class-name occurrence, averages100 caption embeddings, and interpolates with the template using a validation-selected weight. This does not meet the current restrictions on ensemble or added images.",
+      "relation_to_local_work": "Our fixed-context noun-deletion diagnostic uses a single selected caption per concept and no image corpus. Its outcome must distinguish context semantics from deletion magnitude. Merely showing competition or adding public captions is insufficient novelty.",
+      "limitation": "The paper itself shows lexical sense errors in retrieved captions; richer context need not improve visual grounding."
+    }
+  ],
+  "research_decision": "Finish the fixed-context deletion magnitude audit. Then test the published final CLS redistribution alongside separate self-removal and gain-only controls. No augmentation, new backbone, learned masks, oracle boxes or arbitrary parameter sweep."
+}
