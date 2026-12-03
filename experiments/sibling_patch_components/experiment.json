@@ -1,0 +1,18 @@
+{
+  "id": "sibling-patch-components-v1",
+  "kind": "privileged_diagnostic_only",
+  "question": "Does successful sibling patch transfer come mainly from the spatially shared patch component or spatial deviations?",
+  "site": "Boundary11, immediately before the last visual block: the final location where patch memory can affect CLS. This structural boundary is fixed, not selected from prior AP.",
+  "sample": "Exactly the36/43 source-photo sibling pairs from sibling-state-interchange-v1. Reuse saved original states; no new examples or parameter search.",
+  "factorial": "For bad and good sketch patches compute per-image token mean mu and deviations P-mu. Keep the bad sketch CLS and form bad mean plus bad deviations, good mean plus bad deviations, bad mean plus good deviations, and good mean plus good deviations. Recompute the full final block and readout.",
+  "controls": "Add bad-mean-only and good-mean-only states with spatial deviations zero. Verify reconstruction, zero-sum deviations, and exact reuse of canonical endpoint features after numerical checks.",
+  "query": "Native601 source text, top8 scale100, original bad-sketch transport. No target labels or source photos enter queries beyond explicitly privileged donor selection.",
+  "metric": "Official KD evaluator applied to the same diagnostic gallery excluding the single source photo. Never called a full benchmark. Report AP and fixed-rival semantic margin, class/source summaries, symmetric mean/deviation effects and interaction.",
+  "overlap": "Prior spatial-spectrum measured descriptive DC/AC energy; historical hidden-moment transfer fitted population mean and standard deviation. Here each component comes from one naturally observed sibling and the comparison is causal and instance-matched.",
+  "limitations": "A spatial mean can contain semantics. Spatial deviations contain amplitude and content, not only layout. Hybrid states are potentially off distribution. No inference method or novelty is claimed by this algebraic decomposition.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "full_benchmark": false,
+  "deployable": false
+}
