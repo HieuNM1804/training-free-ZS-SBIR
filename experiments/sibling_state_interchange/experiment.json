@@ -1,0 +1,19 @@
+{
+  "id": "sibling-state-interchange-v1",
+  "kind": "privileged_causal_diagnostic",
+  "question": "At which residual boundaries do CLS state and patch memory carry the differences between correctly and incorrectly named sketches of the same source photograph?",
+  "selection": "Within each existing1024-query Sketchy sample, use every source photo with a covered public name and at least one native-correct and one native-wrong sketch. Choose one of each by a stable path hash, before reading AP. Do not require a correct photo prediction. Report source overlap between splits. No TU pairing claim.",
+  "interventions": "All13 fixed boundaries: after ln_pre and after each of12 visual blocks. Exchange only CLS, only the entire49-token patch memory, both, or neither, then run the original remaining suffix. No interpolation, layer selection, noise, image augmentation or head selection.",
+  "query": "Native source-text601 logits, scale100 and top8 from each completed feature. All four factorial conditions use the original wrong sketch transport and original target geometry. This isolates semantic information; the native correct sketch is also described separately.",
+  "metrics": "True public-word minus fixed original-wrong top1 cosine margin; top1 and top8; and original KD AP/precision on the official gallery after removing the common source photo for every condition. This changed gallery is a diagnostic, never an official full benchmark.",
+  "analysis": "Report the complete layer curves and symmetric CLS/patch Shapley effects plus interaction. Record class-balanced and source-balanced summaries, and the cohort whose donor semantic query actually improves AP. No best layer is promoted into an inference setting.",
+  "identities": "Input CLS is identical for every image, so changing it at boundary0 has no effect. Final patch state cannot affect a readout that uses only CLS, so changing patches at boundary12 has no effect. Verify both identities numerically, then use canonical endpoint features to avoid counting floating-point ties as effects.",
+  "checks": ["Original checkpoint and assets", "Exact full1024 batch32 cache replay", "Unchanged native suffix replay at all13 boundaries", "Algebraic boundary identities", "Whole-state swap matches donor feature", "No changed parameters or gradients", "Exact factorial efficiency"],
+  "limits": "Pair selection uses labels and native predictions; neither is allowed at inference. Same source photo does not guarantee geometrically aligned strokes. Hybrid states can leave the natural state distribution. Layer localization alone does not prove information loss, identify a unique circuit, or provide a deployable repair. No novelty claimed for activation patching.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false,
+  "deployable": false
+}
