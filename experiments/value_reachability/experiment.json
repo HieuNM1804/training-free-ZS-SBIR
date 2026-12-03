@@ -1,0 +1,26 @@
+{
+  "id": "value-reachability-v1",
+  "kind": "privileged_mechanism_diagnostic",
+  "question": "Can any final-head patch distribution overcome the native true-versus-fixed-rival margin when value content and the native MLP message and final normalization scale are held fixed?",
+  "site": "Last visual attention, original12 heads and49 patch values; native CLS self mass/value, CLS residual, output bias, MLP message and final LN scale fixed for the certificate.",
+  "certificate": "The margin is affine in each head patch distribution. Its exact maximum is the constant term plus the sum of12 independently maximized token responses weighted by the original nonself masses. A shared-token maximum provides a spatially coherent restricted control. No iterative optimizer, fitted parameter or gradient.",
+  "finite_checks": "Decode each maximizing distribution through the actual unchanged final MLP and LayerNorm as a separate counterfactual. Also decode through the frozen native MLP and LN scale to reproduce the affine bound. The bound is not claimed to hold after recomputing nonlinear terms.",
+  "comparison": "Public true word against the highest native public-word rival; labels choose this diagnostic comparison only. Native correct and wrong cohorts reported separately; uncovered words have no oracle and stay native.",
+  "sample": "Fixed1024 native sketches per split, all3 splits; original complete KD galleries. Oracle AP is diagnostic only, never a new inductive method result.",
+  "queries": "Original601 source text, top8 scale100; only concept distribution comes from decoded feature. Original sketch transport and output geometry held fixed.",
+  "controls": [
+    "Exact affine margin reconstruction",
+    "Native attention replay",
+    "Maximum dominates native weighted distribution",
+    "Shared-token maximum cannot exceed headwise maximum",
+    "Frozen counterfactual attains its predicted bound",
+    "Exact native per-query AP replay",
+    "No changed parameters or gradients"
+  ],
+  "limits": "Attention distributions are allowed to be arbitrary simplex points, possibly unreachable by real QK. The maximum is conditional on fixed downstream nonlinear quantities. Positive margin does not prove top1 recognition or retrieval utility. This is capacity analysis, not a method or a unique circuit diagnosis.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "full_benchmark": false,
+  "deployable": false
+}

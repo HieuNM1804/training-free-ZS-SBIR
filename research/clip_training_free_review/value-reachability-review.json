@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "title": "Interpreting the Second-Order Effects of Neurons in CLIP",
+      "url": "https://arxiv.org/html/2406.04341v3",
+      "read": "Previously reviewed native value-path decomposition and frozen-routing limitations."
+    },
+    {
+      "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/06a52a54c8ee03cd86771136bc91eb1f-Paper-Conference.pdf",
+      "read": "Sections2-4 previously reviewed; preserve distinction between raw margin, probability and task utility."
+    }
+  ],
+  "derivation": "For fixed downstream MLP and final-LN scale, a true-versus-rival raw margin is affine in independent attention simplices. Each head maximum is attained at one patch, so the sum of head maxima is the exact relaxed upper bound. A common-patch maximum is a restricted control. Recomputed nonlinear outputs have no such certificate.",
+  "prior_overlap": "Local CLS experiments decode one shared patch for all heads; neuron-support measures native coefficients; paired-query transplants a concrete Q. None measures the independently optimized per-head frozen-readout bound.",
+  "novelty_limit": "Linear optimization on a simplex is elementary. The diagnostic has no novelty claim or deployable oracle. It tests whether the frozen value path has capacity, not whether a legal input-dependent selector exists."
+}
