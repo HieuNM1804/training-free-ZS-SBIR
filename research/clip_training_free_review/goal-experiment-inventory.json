@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 111,
+  "completed_groups": 113,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 97,
+  "diagnostic_groups": 99,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88709,6 +88709,22 @@
       "finding": "On all 3554/4154/583 original hard pairs that text misranks, raw and transported visual similarity both favor the same wrong result or tie on 57.68/53.64/56.60 percent. Even the best diagnostic global exponent for transported cosine yields at most +0.1003/0/+1.4643 class-macro pair points. On the 1024 screens, more than 30 percent of text-failed pairs also resist any monotone combination of the five measured visual scores. The complement Gram has at most +0.6777/0/+1.6964 class-macro pair points under a single exponent. These are fixed-pair statements, without a claim about full ranking AP or unmeasured visual evidence.",
       "evidence_directory": "docs/results/visual-factor-feasibility-v1",
       "evidence_sha256": "7c901f75d8fb4f76a4aaddfec1ccead55bfc7c042150f771b51465d5256b5339"
+    },
+    {
+      "id": "semantic-contour-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Compare unchanged sketch and RGB edges using a spatial weight from frozen patch-to-CLS text contributions and matched controls.",
+      "finding": "On 1,024 queries per split, the primary geometry factor changes hard-pair class-macro accuracy by +0.0131/+0.3387/+0.5021 points over conditional text. It loses 0.8807 points to the spatial roll on Ext2 and 0.2941 points to the distance-only control on TU-Berlin. Only 0/2/4 pairs are repaired where both original text terms favor the distractor. Patch attention decompositions replay within 4.77e-6 and the contour invariance error is below 5.69e-14. Independent replay verifies sample identities, fixed text scores and the aggregates.",
+      "evidence_directory": "docs/results/semantic-contour-v1",
+      "evidence_sha256": "4b128e92768bb25637a24dc1636d814c27742062226cc7f08de3b2230de27bff"
+    },
+    {
+      "id": "contour-name-audit-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Intervene on the exact word supplied to frozen patch grounding and compare actual source images with distinct same-category images.",
+      "finding": "Among 338/397/206 exact-covered queries where native top1 is wrong, an exact public name raises the fused hard-pair class-macro score by +3.2377/+7.2831/+1.7587 points over conditional text. Against an equally sharp native word the gains are +5.3827/+11.7680/+1.7508, with a 95% class-bootstrap interval that includes zero on TU-Berlin. Against the exact-word spatial roll the gains are +4.7453/+4.1995/+1.7770, with a zero-crossing interval on TU-Berlin. Relative to distance alone, edge orientation contributes +0.7917/+0.6519/-1.2500 points. Exact-name global photo scores alone place the correct category first on 91.2381/89.1640/88.1079 percent of hard pairs. Exact-name contour agreement selects the original Sketchy photo over another same-class photo on 59.8023/59.8122 percent of pairs under the stable-hash control. The oracle use of benchmark labels is diagnostic. Exact-word symmetry, official pair identities, class aggregates and source image matching are independently verified.",
+      "evidence_directory": "docs/results/contour-name-audit-v1",
+      "evidence_sha256": "3b2b817f2178db3b413f54e769659b15e33e1a6def68c113ea5e1227027c25bb"
     }
   ],
   "supplementary_analysis": [
