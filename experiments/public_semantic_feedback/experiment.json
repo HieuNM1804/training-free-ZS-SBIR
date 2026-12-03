@@ -1,0 +1,23 @@
+{
+  "id": "public-semantic-feedback-v1",
+  "kind": "fixed_inductive_diagnostic",
+  "hypothesis": "Local public-concept distributions may identify inconsistent patch interactions before the last CLS readout. Repairing final patch rows alone cannot change global CLS; penultimate patch feedback can be read by the final block.",
+  "site": "Block10 patch-to-patch attention only, followed by original block11. This is the last patch-update site observable by final CLS, not a layer selected from benchmark scores.",
+  "local_evidence": "Original final-layer values decoded separately through native CLS residual, preserved original self mass/value, original final MLP, LN and projection. No averaging of local features or predictions. Each of49 local readouts supplies a601-way distribution using the original sketch text bank at checkpoint scale100.",
+  "kernel": "Directed KL between local distributions produces K_ij=1/(1+KL(p_i||p_j)). Multiply native block10 conditional patch probabilities by K and renormalize. Preserve native patch-to-CLS mass and native CLS row. Recompute block10 MLP and original block11. Exactly one feedback pass.",
+  "conditions": [
+    "native",
+    "semantic_feedback",
+    "permuted_semantic_feedback"
+  ],
+  "controls": "One seed137 permutation of patch distributions preserves the kernel spectrum but changes spatial assignment. All-ones kernel must replay native output. Applying the same update only to block11 patch rows must leave CLS unchanged. No ensemble, pruning, auxiliary encoder, target labels or selected heads.",
+  "query": "Modified features provide original601 top8 scale100 probabilities; original sketch transport and frozen target geometry remain unchanged. Gallery stays original.",
+  "sampling": "Existing fixed1024 sketches on all3 splits against complete official galleries. This is not a full-query benchmark.",
+  "gate": "Primary AP and class-macro AP gain must be positive on all3 splits and exceed the permuted control on all3. Exact-name top8 must improve on all3. Otherwise reject without layer, strength or temperature search.",
+  "limits": "This is an adaptation motivated by FSA and native local readouts, not full FSA reproduction or an automatic novelty claim. Local readouts retain earlier global context. Feedback can reinforce errors; that alternative is measured.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}

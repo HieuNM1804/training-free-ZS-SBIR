@@ -1,0 +1,13 @@
+{
+  "source": "https://arxiv.org/html/2508.20265v1",
+  "title": "Plug-in Feedback Self-adaptive Attention in CLIP for Training-free Open-Vocabulary Segmentation",
+  "read": "Sections4.1-4.3, implementation, ablation Tables4-8, appendicesD-F and official implementation.",
+  "code": "https://github.com/chi-chi-zx/FSA/blob/c274a6bac4608a4851e86141092ed2fee0faa698/open_clip/transformer.py",
+  "source_commit": "c274a6bac4608a4851e86141092ed2fee0faa698",
+  "implementation": "The inspected Proxy implementation computes affinities from external features. It subtracts uniform-attention logits scaled35 from base logits scaled20, softmaxes the difference over provided class texts, forms inverse directed KL similarities, prunes at cumulative mass0.45, and averages the two multiplication orders plus the new attention itself.",
+  "paper_scope": "The paper also reports integrations without a proxy backbone; the inspected released code is the Proxy implementation. Do not claim every FSA configuration needs an auxiliary encoder.",
+  "eligibility": "The inspected implementation uses an auxiliary feature source, task class texts and an explicit three-branch attention ensemble. These are not directly compatible with the current protocol. Public601 replacements or a single branch would constitute adaptations requiring independent motivation and controls.",
+  "architectural_limit": "Updating only final-layer patch recipients while preserving native CLS attention leaves global CLS output unchanged. A segmentation improvement is not a global SBIR improvement. A direct global readout adaptation would need an explicit CLS-facing intervention.",
+  "local_overlap": "Local CLS, penultimate suffix decoding, output patch retrieval, common-patch suppression, attention redistribution and native routing enrichment were already tested. The review does not justify running another arbitrary combination of those components.",
+  "decision": "No FSA benchmark or new method is claimed. Keep the primary methodology and code differences recorded; require a distinct supported hypothesis before implementation."
+}
