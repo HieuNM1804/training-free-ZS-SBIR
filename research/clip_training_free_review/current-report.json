@@ -217,11 +217,12 @@
       "shared-catalog-assignment-v1",
       "scope-conditioned-photo-v1",
       "fine-word-identity-v1",
-      "query-scope-mass-v1"
+      "query-scope-mass-v1",
+      "cue-role-audit-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "fine-word-identity-v1/scale_feasibility",
-    "next": "Measure sketch and photo category evidence from frozen shape-role and texture-role readouts on the same remaining hard pairs.",
+    "latest_diagnostic": "cue-role-audit-v1",
+    "next": "Test only generic sketch group logit correction from the raw shape-texture text contrast, with sign-reversed and permuted controls.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -365,12 +366,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "cross-prompt-group-assignment-v1",
+    "id": "cue-role-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Compare nearest anchor assignments in the public sketch and photo text geometries, audit their association with rank and AP, and fix a shared text-only assignment for a separate controlled retrieval test.",
-    "finding": "5,600 of 19,399 alternatives use different sketch and photo anchors. The shared rule changes 3,154 photo assignments and cuts the mean maximum prompt cosine shortfall from 0.010664 to 0.005234 on disagreements. The two affected exact-name classes in each Sketchy split have fixed-coarse AP 31.0180/37.1188%, compared with 76.5759/80.5241% for the classes that agree. Photo group marginalization increases AP by 18.2150/11.2090 points for the affected classes. All seven expanded exact-name classes on TU-Berlin agree. The sample is observational and class composition differs. Exact original assignment, explicit minimax and cohort summaries pass verification.",
-    "evidence_directory": "docs/results/cross-prompt-group-assignment-v1",
-    "evidence_sha256": "b6a428edc785f58db6bd552691583dd79dc1a7f52c04b49c1516238bcecb74a6"
+    "description": "Contrast fixed shape and texture descriptions of the same public names on remaining hard sketch-to-photo pairs. Inspect both the original cue readouts and their difference after removal of the shared role shift and the neutral concept direction.",
+    "finding": "On hard pairs where both current terms favor the irrelevant photo, native photo cosine scores against the oracle query name achieve class-macro pair accuracy 95.413/95.965/92.144%, conditional on exact-name coverage. The sketch name margin wins 43.304/44.045/34.524% with the native description, 56.730/62.850/60.646% with the shape-versus-texture residual and 58.948/50.949/41.769% with permuted residuals, on 853/826/54 covered sketch queries. The contrast has selective evidence on Ext2 and TU, and an uninformative result against the permutation on Ext1. This is a class-stratified audit of selected pairs, not a general classifier accuracy or a causal shape stimulus. Pair identities and the diagnostic aggregates were independently replayed.",
+    "evidence_directory": "docs/results/cue-role-audit-v1",
+    "evidence_sha256": "5d9e00db7101dbf7ddd50bd0b4dafa489b1f536ad650835e61bcc4f5fe2ab709"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1480,12 +1481,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "cross-prompt-group-assignment-v1",
+    "id": "cue-role-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Compare nearest anchor assignments in the public sketch and photo text geometries, audit their association with rank and AP, and fix a shared text-only assignment for a separate controlled retrieval test.",
-    "finding": "5,600 of 19,399 alternatives use different sketch and photo anchors. The shared rule changes 3,154 photo assignments and cuts the mean maximum prompt cosine shortfall from 0.010664 to 0.005234 on disagreements. The two affected exact-name classes in each Sketchy split have fixed-coarse AP 31.0180/37.1188%, compared with 76.5759/80.5241% for the classes that agree. Photo group marginalization increases AP by 18.2150/11.2090 points for the affected classes. All seven expanded exact-name classes on TU-Berlin agree. The sample is observational and class composition differs. Exact original assignment, explicit minimax and cohort summaries pass verification.",
-    "evidence_directory": "docs/results/cross-prompt-group-assignment-v1",
-    "evidence_sha256": "b6a428edc785f58db6bd552691583dd79dc1a7f52c04b49c1516238bcecb74a6"
+    "description": "Contrast fixed shape and texture descriptions of the same public names on remaining hard sketch-to-photo pairs. Inspect both the original cue readouts and their difference after removal of the shared role shift and the neutral concept direction.",
+    "finding": "On hard pairs where both current terms favor the irrelevant photo, native photo cosine scores against the oracle query name achieve class-macro pair accuracy 95.413/95.965/92.144%, conditional on exact-name coverage. The sketch name margin wins 43.304/44.045/34.524% with the native description, 56.730/62.850/60.646% with the shape-versus-texture residual and 58.948/50.949/41.769% with permuted residuals, on 853/826/54 covered sketch queries. The contrast has selective evidence on Ext2 and TU, and an uninformative result against the permutation on Ext1. This is a class-stratified audit of selected pairs, not a general classifier accuracy or a causal shape stimulus. Pair identities and the diagnostic aggregates were independently replayed.",
+    "evidence_directory": "docs/results/cue-role-audit-v1",
+    "evidence_sha256": "5d9e00db7101dbf7ddd50bd0b4dafa489b1f536ad650835e61bcc4f5fe2ab709"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
