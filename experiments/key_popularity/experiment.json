@@ -1,0 +1,48 @@
+{
+  "id": "key-popularity-v1",
+  "kind": "mechanism diagnostic",
+  "hypothesis": "A common within-image patch-key preference can suppress CLS-specific semantic evidence in sketches; it is not presumed harmful before measurement.",
+  "primary": "At the final block, divide native conditional CLS-to-patch probabilities by the arithmetic mean of conditional patch-query-to-patch probabilities; normalize once; preserve original CLS self mass and value, incoming CLS residual, final MLP and output layer normalization.",
+  "controls": [
+    "native frozen model",
+    "fixed permutation seed137 of the marginal denominator",
+    "uniform denominator reconstructs original attention",
+    "input order and singleton independence"
+  ],
+  "fixed": [
+    "original CLIP ViT-B/32",
+    "1024 previously fixed queries per split and full original galleries",
+    "all12 heads",
+    "49 original patches",
+    "native posterior top8 scale100 and original text transport",
+    "no layer, strength, temperature or iteration sweep"
+  ],
+  "gate": "All three splits must improve both micro and class-macro AP, covered-name top8 and outperform the permuted denominator before any full benchmark promotion.",
+  "limitations": [
+    "Final-read intervention only; cannot diagnose every earlier layer.",
+    "Arithmetic marginal correction is not invariant to an arbitrary shared key-logit offset.",
+    "No claim that highly attended patches are nuisance.",
+    "Exploratory repeatedly inspected benchmarks; no untouched test claim."
+  ],
+  "prior_art": [
+    {
+      "url": "https://proceedings.mlr.press/v151/sander22a/sander22a.pdf",
+      "read": "Sections3 and6; Appendix implementation context",
+      "note": "Sinkformers alternates row and column normalization and trains altered architectures. It does not establish that one frozen CLS-row correction improves CLIP. Our diagnostic retains all native patch rows and self mass."
+    },
+    {
+      "url": "https://arxiv.org/html/2511.16170v1",
+      "read": "Distraction analysis and method",
+      "note": "RF-CLIP connects broadly attended tokens to distraction and redistributes attention for dense prediction. That finding does not establish harm to sketch category retrieval."
+    },
+    {
+      "url": "https://arxiv.org/html/2502.06818v2",
+      "read": "Sections3.1-3.3",
+      "note": "GCLIP finds that global patch tokens can provide useful context. Its attention fusion and channel suppression differ from this single final-read diagnostic."
+    }
+  ],
+  "training": false,
+  "gradients": false,
+  "labels_at_inference": false,
+  "gallery_statistics": false
+}
