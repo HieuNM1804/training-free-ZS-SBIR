@@ -30,22 +30,23 @@
     "visual-response-calibration-v1",
     "neuron-correspondence-v1",
     "mlp-route-factorial-v1",
-    "paired-reference-semantics-v1"
+    "paired-reference-semantics-v1",
+    "paired-support-weight-v1"
   ],
   "completed_full_benchmark": {
     "id": "cls-redistribution-full-v1",
     "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046",
     "decision": "Rejected;best full method remains text-route-full-v1"
   },
-  "current_turn_classification": "Progress: completed paired-reference diagnostic on two Sketchy splits; independently verified all queries and donor-excluded metrics and downloaded hash-verified compact archive. No new deployable method or full benchmark.",
-  "next_research": "Diagnose which sketch-side information fails using the paired evidence before proposing a repair. Distinguish concept support, relative weighting and appearance loss; do not deploy reference identity, label-selected donors, sketch voting or semantic-posterior DOTS.",
+  "current_turn_classification": "Progress: completed fixed paired support/weight factorial with exact endpoint and mixed-query replay. Support change explains most oracle improvement. No new full benchmark or eligible method.",
+  "next_research": "Investigate why useful public concepts lose selection under sketch appearance. Paired diagnostics favor support errors over weight-only repair, but they do not identify a deployable recovery signal. Review untested mechanisms before intervening; no oracle source photo, target labels, gallery statistics, votes or DOTS in inference.",
   "last_verified_job": {
-    "id": "paired-reference-semantics-v1",
-    "pipeline_pid": 579,
-    "validator_pid": 612,
+    "id": "paired-support-weight-v1",
+    "pipeline_pid": 630,
+    "validator_pid": 663,
     "pipeline_state": "Z terminal",
     "validator_state": "Z terminal",
-    "evidence_sha256": "653d304df6fc35c0f4e1a1b64f1e2cca4867276b0e89471e6d0ca008717b0535"
+    "evidence_sha256": "32af5cde07a31a68fd051a83ca79d9f1f5b95269bc9357937fd71e6a3da2463a"
   },
   "local_storage": {
     "cleanup_report": "D:/training free/.review/disk-cleanup-20261203.json",
@@ -55,7 +56,7 @@
     "policy": "Compute experiments on Kaggle. Keep compact evidence and code locally; do not download regenerable full feature banks or raw tensors without a concrete need.",
     "latest_audit": "D:/training free/.review/disk-audit-current.json"
   },
-  "branch": "research/paired-reference-semantics",
+  "branch": "research/paired-support-weight",
   "ongoing_review": "research/clip_training_free_review/mlp-route-factorial-review.json",
   "latest_user_addition": "Baseline sketch-to-text conversion may discard substantial information; seek a mechanism-driven novel repair. Explicitly no simple sketch voting, transductive method or RGB averaging."
 }
