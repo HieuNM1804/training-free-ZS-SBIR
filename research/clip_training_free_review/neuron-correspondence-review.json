@@ -1,0 +1,15 @@
+{
+  "primary_source": {
+    "title": "Interpreting the Second-Order Effects of Neurons in CLIP",
+    "url": "https://arxiv.org/html/2406.04341v3",
+    "venue": "ICLR2025",
+    "read": "Prior detailed review covers sections3.1-3.3,4,5.2,6 and AppendixA.5-A.6; reread3.2-3.3 and limitations for this hypothesis.",
+    "lesson": "A neuron can influence the output through later attention values and represent several unrelated concepts. Summed semantic directions and per-image causal effects are not interchangeable.",
+    "not_imported": "Dataset-fitted neuron means/PCA, extra models, generated language, gradient attribution or segmentation ensembles. Native activation and routing factors are computed directly from one original image."
+  },
+  "own_question": "Different visual causes can produce similar pooled semantic scores. Test whether identifying the contributing neurons, conditioned on the same public text query, preserves useful cross-domain distinctions.",
+  "prior_local_overlap": "second-order-cross-domain summed the neuron pathways before retrieval. neuron-support-v1 tested support concentration and source concept utility. semantic-heads-v1 selected/reweighted heads. None of those results establishes successful cross-domain correspondence of unsummed neuron profiles. This diagnostic uses all3072 neuron identities without selecting or editing heads.",
+  "controls": "Coefficient-only correspondence tests whether semantic conditioning adds value. A collapsed512-dimensional path tests the effect of retaining identities. A fixed permutation tests whether identity matching rather than profile statistics matters. An exact-name oracle distinguishes bad query wording from bad correspondence.",
+  "novelty_limit": "Generic activation matching and neuron attribution are established. No novelty or retrieval gain is claimed until this mechanism passes controlled diagnostics and full official evaluation.",
+  "limits": "A positive diagnostic does not show every neuron is a visual concept. The attribution freezes routing and final normalization and omits later nonlinear effects. Pair selection uses labels and cannot become an inference rule."
+}
