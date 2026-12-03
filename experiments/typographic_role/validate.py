@@ -44,7 +44,7 @@ def main():
  for row in json.loads((O/'stimuli.json').read_text())['images']:
   assert sha(O/'stimuli'/(str(row['index'])+'.png'))==row['sha256']
  source=Path(state['source'])
- files=list(O.glob('*.json'))+list(O.glob('*.log'))+[O/'compact.pt']+[p for p in source.rglob('*') if p.is_file() and '__pycache__' not in str(p)]
+ files=list(O.glob('*.json'))+list(O.glob('*.log'))+[O/'compact.pt']+[p for folder in O.glob('source-*') for p in folder.rglob('*') if p.is_file() and '__pycache__' not in str(p)]
  archive=O/'evidence.zip'
  with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
   for p in files:z.write(p,str(p.relative_to(O)))

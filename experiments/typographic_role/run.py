@@ -4,6 +4,7 @@ import torch
 P=Path('/kaggle/working/clip-rank');B=P/'baseline-k8-sum-branch/package';O=P/'typographic-role-v1'
 sys.path.insert(0,str(B));os.environ['SBIR_DATA_ROOT']=str(P)
 from native_clip import build_model
+from original_data import load_split
 from caption_encoder import CaptionEncoder,digest
 from rendered_words import render_and_encode
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -28,7 +29,8 @@ def main():
   rp=P/'concept-roles-v1'/(split+'-evidence.pt');assert sha(rp)==deps['concept_roles'][split]
   role=torch.load(rp,weights_only=True);cache=torch.load(P/'layer-evidence-v1'/(split+'-sketch.pt'),weights_only=True)
   assert role['paths']==cache['paths']
-  raw['splits'][split]=dict(features=cache['native'],truth=role['truth'],labels=role['labels'])
+  _,_,all_labels,_,_=load_split(split)
+  raw['splits'][split]=dict(features=cache['native'],truth=role['truth'],labels=all_labels[role['indices']])
  torch.save(raw,O/'raw.pt')
  from role_statistics import analyze
  summary,results=analyze(raw);summary.update(id='typographic-role-v1',source_replay_error=replay_error,raw_sha256=sha(O/'raw.pt'))
