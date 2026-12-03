@@ -1,0 +1,24 @@
+{
+  "id": "reachability-specificity-v1",
+  "kind": "diagnostic_only",
+  "question": "Is headwise value reachability selective for the true concept or also large for arbitrary non-target public words?",
+  "construction": "For every original sketch, compute all601 frozen-readout maximum margins against its native winning word, using the same independent head simplex and shared-token bounds as value-reachability-v1. The scoring function has no labels.",
+  "analysis": "After scoring, measure native-rank and bound-rank of the exact covered name; rank-matched non-target control closest in native logit; fraction of non-target non-winner words with positive bounds; true-versus-all-nontarget pairwise rank. Report native correct/wrong separately and descriptive class-balanced statistics. Non-target words may include legitimate synonyms, so no blanket semantic falsity claim.",
+  "sample": "Same fixed1024 sketches on each of3 splits. No new retrieval score or full benchmark.",
+  "checks": [
+    "Bitwise native cache replay",
+    "Affine margin reconstruction for all601 contrasts",
+    "Winner contrast identically zero",
+    "Head maximum dominates shared and native margins",
+    "Prior true-word wrong-cohort certificate replay",
+    "All candidate scores finite",
+    "No parameter changes or gradients"
+  ],
+  "gate": "A useful specificity signal requires class-balanced true-concept bound percentile above native-logit percentile on all3 native-wrong cohorts, and true bounds exceed native-score-matched controls on more than half of classes on each split. Otherwise reject using bound magnitude alone for semantic selection.",
+  "limits": "Reachability permits arbitrary head patch distributions and holds downstream nonlinear terms fixed. It is not a causal proof of available semantics and does not supply an inference-time selector. No threshold/layer/head sweep after a negative result.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
