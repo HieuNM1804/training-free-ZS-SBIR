@@ -1,0 +1,35 @@
+{
+  "id": "density-repair-v1",
+  "kind": "fixed_mechanism_diagnostic",
+  "question": "Do low-density final-input patch tokens represent harmful attention sinks or useful sparse sketch content?",
+  "prior": "SC-CLIP pinned commit f2ea2e2c28d2a9cdacd17327d6ab0ebdd2c8945e, clip/model.py. Its lof_pytorch uses30 neighbors, squared Euclidean distances and strict95th percentile. Reach distance uses the query own kth distance, unlike canonical neighbor kth-distance LOF.",
+  "conditions": [
+    "native",
+    "published_density_repair",
+    "canonical_lof_repair",
+    "permuted_mask_repair"
+  ],
+  "site": "Only original49 patch states entering the last visual block. Keep CLS and every pretrained parameter. Replace selected tokens by the mean of valid immediate eight neighbors, excluding all selected tokens. No valid neighbors means unchanged.",
+  "controls": "Use exact author detector and canonical LOF with the same30 neighbors and5percent fraction. Permute the author mask with one fixed seed137 permutation, preserving its per-image cardinality. No layer, fraction, neighborhood or parameter sweep.",
+  "sampling": "Existing fixed1024 sketches and fixed hash-ordered1024 photos per split. Photos diagnose modality dependence only; official gallery stays original.",
+  "readout": "Changed sketch features supply601 source-word top8 scale100 weights. Original sketch transport and target geometry remain fixed. NativePosterior is the same-cache reference.",
+  "analysis": "Full-gallery KD per-query AP for fixed1024 queries, class-balanced AP changes, exact-name recognition, native CLS attention mass on selected patches, norm ratios and per-patch continuous darkness plus ink occupancy. Ink is diagnostic only and never chooses a repair mask.",
+  "gate": "Primary published repair must improve mAP and class-macro AP on every split and outperform the fixed permuted-mask control. Otherwise reject this construction without tuning. Canonical LOF is a code-definition control, not a winner chosen by score.",
+  "checks": [
+    "Original checkpoint and public asset hashes",
+    "Exact sketch native cache replay",
+    "Photo cache tolerance1e-5",
+    "Native final-block reconstruction",
+    "Published detector exact reference replay",
+    "Canonical detector independent implementation",
+    "Empty mask identity",
+    "Singleton and order invariance",
+    "No changed parameters or gradients"
+  ],
+  "limits": "This isolates the anomaly repair component, not full SC-CLIP, which adds attention and multilevel aggregation changes. Sparse foreground may be a density outlier. A successful transfer would still need novelty assessment and full-query evaluation.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
