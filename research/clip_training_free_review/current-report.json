@@ -443,189 +443,332 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "head-concept-stability-v1",
-    "results": [
-      {
-        "split": "sketchy_1",
-        "metric": "percentile_gain",
-        "class_macro": -0.0022736981670022794,
-        "class_effects": [
-          -0.0029861111111111113,
-          -0.004583333333333333,
-          0.00045454545454545455,
-          -0.010289855072463768,
-          -0.010138888888888888,
-          6.41025641025641e-05,
-          -0.004895833333333334,
-          -0.0029824561403508773,
-          0.0009090909090909091,
-          0.0008333333333333334,
-          -0.0035294117647058825,
-          0.005555555555555556,
-          -0.00411764705882353,
-          -0.004230769230769231,
-          0.0016666666666666668,
-          -0.0029333333333333334,
-          -0.0019444444444444444,
-          0.0022222222222222222
-        ],
-        "p_raw": 0.480682373046875,
-        "p_holm": 1.0
-      },
-      {
-        "split": "sketchy_1",
-        "metric": "matched_win",
-        "class_macro": 0.01963784219101219,
-        "class_effects": [
-          -0.08333333333333333,
-          0.3125,
-          0.16666666666666666,
-          -0.15217391304347827,
-          -0.16666666666666666,
-          0.038461538461538464,
-          -0.1875,
-          0.07894736842105263,
-          -0.045454545454545456,
-          0.03571428571428571,
-          -0.029411764705882353,
-          0.16666666666666666,
-          0.2647058823529412,
-          -0.19230769230769232,
-          0.125,
-          -0.02,
-          -0.125,
-          0.16666666666666666
-        ],
-        "p_raw": 1.0,
-        "p_holm": 1.0
-      },
-      {
-        "split": "sketchy_2",
-        "metric": "percentile_gain",
-        "class_macro": -0.001748026485849989,
-        "class_effects": [
-          -0.001379310344827586,
-          -0.00903225806451613,
-          -0.00044444444444444447,
-          -0.006287878787878788,
-          0.0017730496453900709,
-          0.002916666666666667,
-          -0.0064285714285714285,
-          0.000392156862745098,
-          -0.0042592592592592595,
-          5.747126436781609e-05,
-          0.0014646464646464648,
-          0.001,
-          -0.0035964912280701754,
-          -0.0006481481481481481
-        ],
-        "p_raw": 0.79052734375,
-        "p_holm": 1.0
-      },
-      {
-        "split": "sketchy_2",
-        "metric": "matched_win",
-        "class_macro": 0.055839599282490195,
-        "class_effects": [
-          0.25862068965517243,
-          -0.11290322580645161,
-          -0.03333333333333333,
-          0.09090909090909091,
-          0.26595744680851063,
-          -0.125,
-          -0.1326530612244898,
-          0.029411764705882353,
-          -0.16666666666666666,
-          0.1896551724137931,
-          0.10606060606060606,
-          0.06666666666666667,
-          0.2894736842105263,
-          0.05555555555555555
-        ],
-        "p_raw": 0.4239501953125,
-        "p_holm": 1.0
-      },
-      {
-        "split": "tuberlin",
-        "metric": "percentile_gain",
-        "class_macro": 3.635630177570975e-05,
-        "class_effects": [
-          0.0035714285714285713,
-          -0.0030952380952380953,
-          0.0014393939393939393,
-          0.0021875,
-          0.002777777777777778,
-          -0.005714285714285714,
-          0.001153846153846154,
-          0.0016666666666666668,
-          -0.002631578947368421,
-          0.0,
-          -0.0033333333333333335,
-          -0.0011904761904761906,
-          0.0,
-          0.005416666666666667,
-          0.0005555555555555556,
-          -0.0022222222222222222
-        ],
-        "p_raw": 0.79052734375,
-        "p_holm": 1.0
-      },
-      {
-        "split": "tuberlin",
-        "metric": "matched_win",
-        "class_macro": -0.0072678554997633975,
-        "class_effects": [
-          0.07142857142857142,
-          -0.21428571428571427,
-          0.22727272727272727,
-          0.1875,
-          -0.16666666666666666,
-          -0.19047619047619047,
-          0.038461538461538464,
-          0.12857142857142856,
-          0.13157894736842105,
-          -0.11538461538461539,
-          -0.5,
-          -0.21428571428571427,
-          0.0,
-          0.5,
-          0.16666666666666666,
-          -0.16666666666666666
-        ],
-        "p_raw": 1.0,
-        "p_holm": 1.0
-      }
-    ],
-    "outcomes": {
+    "id": "native-pursuit-factorial-v1",
+    "status": "complete",
+    "pipeline_pid": 2862,
+    "process_state": "missing",
+    "results": {
       "sketchy_1": {
-        "covered": 736,
-        "native_wrong": 336,
-        "native_correct_harmed": 16,
-        "native_wrong_repaired": 7
+        "id": "native-pursuit-factorial-v1",
+        "split": "sketchy_1",
+        "results": {
+          "native": {
+            "mAP": 0.6575173139572144,
+            "precision": 0.6942773461341858,
+            "delta": 0.0,
+            "class_macro_delta": 0.0,
+            "top1": 0.5434782608695652,
+            "top8": 0.7975543478260869,
+            "positive_coverage": 0.7975543478260869,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "native_nnls": {
+            "mAP": 0.6507070660591125,
+            "precision": 0.7012207508087158,
+            "delta": -0.006810309831053019,
+            "class_macro_delta": -0.005308859998243403,
+            "top1": 0.46059782608695654,
+            "top8": 0.7975543478260869,
+            "positive_coverage": 0.7364130434782609,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "pursuit_posterior": {
+            "mAP": 0.6237510442733765,
+            "precision": 0.6691015958786011,
+            "delta": -0.033766284584999084,
+            "class_macro_delta": -0.03199882739989989,
+            "top1": 0.5434782608695652,
+            "top8": 0.6209239130434783,
+            "positive_coverage": 0.6209239130434783,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "pursuit_nnls": {
+            "mAP": 0.6215493083000183,
+            "precision": 0.6861621141433716,
+            "delta": -0.03596806526184082,
+            "class_macro_delta": -0.03161457452217194,
+            "top1": 0.44157608695652173,
+            "top8": 0.6209239130434783,
+            "positive_coverage": 0.6073369565217391,
+            "map_k": 0,
+            "p_k": 100
+          }
+        },
+        "gate_passed": false,
+        "checks": {
+          "kkt": 3.7470027081099033e-16,
+          "monotonic": 2.220446049250313e-16
+        },
+        "queries": 1024,
+        "gallery": 17100,
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "raw_remote": {
+          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/sketchy_1-raw.pt",
+          "sha256": "86b84a1f431d8aa34bec02da370287e00d00feb652476687340abafd287c21f2",
+          "bytes": 30183139
+        },
+        "source_sha256": {
+          "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
+          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
+          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
+          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
+          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
+          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
+          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
+          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+        },
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "inductive": true,
+        "training": false,
+        "gradients": false,
+        "seconds": 20.93734622001648
       },
       "sketchy_2": {
-        "covered": 684,
-        "native_wrong": 395,
-        "native_correct_harmed": 22,
-        "native_wrong_repaired": 7
+        "id": "native-pursuit-factorial-v1",
+        "split": "sketchy_2",
+        "results": {
+          "native": {
+            "mAP": 0.6716510653495789,
+            "precision": 0.6567138433456421,
+            "delta": 0.0,
+            "class_macro_delta": 0.0,
+            "top1": 0.42251461988304095,
+            "top8": 0.7543859649122807,
+            "positive_coverage": 0.7543859649122807,
+            "map_k": 200,
+            "p_k": 200
+          },
+          "native_nnls": {
+            "mAP": 0.6870120763778687,
+            "precision": 0.6649169921875,
+            "delta": 0.015361035242676735,
+            "class_macro_delta": 0.015374345315973823,
+            "top1": 0.35964912280701755,
+            "top8": 0.7543859649122807,
+            "positive_coverage": 0.6578947368421053,
+            "map_k": 200,
+            "p_k": 200
+          },
+          "pursuit_posterior": {
+            "mAP": 0.6547300219535828,
+            "precision": 0.6367431282997131,
+            "delta": -0.01692104898393154,
+            "class_macro_delta": -0.015554898003997307,
+            "top1": 0.42251461988304095,
+            "top8": 0.5760233918128655,
+            "positive_coverage": 0.5760233918128655,
+            "map_k": 200,
+            "p_k": 200
+          },
+          "pursuit_nnls": {
+            "mAP": 0.6743677258491516,
+            "precision": 0.6511768102645874,
+            "delta": 0.002716654445976019,
+            "class_macro_delta": 0.004742414629209062,
+            "top1": 0.36988304093567254,
+            "top8": 0.5760233918128655,
+            "positive_coverage": 0.5687134502923976,
+            "map_k": 200,
+            "p_k": 200
+          }
+        },
+        "gate_passed": false,
+        "checks": {
+          "kkt": 3.8163916471489756e-16,
+          "monotonic": 2.220446049250313e-16
+        },
+        "queries": 1024,
+        "gallery": 12552,
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "raw_remote": {
+          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/sketchy_2-raw.pt",
+          "sha256": "9906b038d4122668ab31233c1a91ab9648f475ad9ffe48ab11f323ec03ba096d",
+          "bytes": 30183139
+        },
+        "source_sha256": {
+          "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
+          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
+          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
+          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
+          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
+          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
+          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
+          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+        },
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "inductive": true,
+        "training": false,
+        "gradients": false,
+        "seconds": 12.28515625
       },
       "tuberlin": {
-        "covered": 558,
-        "native_wrong": 218,
-        "native_correct_harmed": 12,
-        "native_wrong_repaired": 5
+        "id": "native-pursuit-factorial-v1",
+        "split": "tuberlin",
+        "results": {
+          "native": {
+            "mAP": 0.6681676506996155,
+            "precision": 0.7146191596984863,
+            "delta": 0.0,
+            "class_macro_delta": 0.0,
+            "top1": 0.6093189964157706,
+            "top8": 0.7956989247311828,
+            "positive_coverage": 0.7956989247311828,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "native_nnls": {
+            "mAP": 0.6509844064712524,
+            "precision": 0.7080371379852295,
+            "delta": -0.017183229327201843,
+            "class_macro_delta": -0.018241619117443566,
+            "top1": 0.543010752688172,
+            "top8": 0.7956989247311828,
+            "positive_coverage": 0.7383512544802867,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "pursuit_posterior": {
+            "mAP": 0.6404890418052673,
+            "precision": 0.689638614654541,
+            "delta": -0.027678662911057472,
+            "class_macro_delta": -0.027793403794043603,
+            "top1": 0.6093189964157706,
+            "top8": 0.6684587813620072,
+            "positive_coverage": 0.6684587813620072,
+            "map_k": 0,
+            "p_k": 100
+          },
+          "pursuit_nnls": {
+            "mAP": 0.6261084079742432,
+            "precision": 0.690966784954071,
+            "delta": -0.04205925762653351,
+            "class_macro_delta": -0.04213885716546676,
+            "top1": 0.543010752688172,
+            "top8": 0.6684587813620072,
+            "positive_coverage": 0.6577060931899642,
+            "map_k": 0,
+            "p_k": 100
+          }
+        },
+        "gate_passed": false,
+        "checks": {
+          "kkt": 3.8163916471489756e-16,
+          "monotonic": 0.0
+        },
+        "queries": 1024,
+        "gallery": 27262,
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "raw_remote": {
+          "path": "/kaggle/working/clip-rank/native-pursuit-factorial-v1/tuberlin-raw.pt",
+          "sha256": "feed6dd54b8229972644726a07db8ddeadf27030ecba00326d240a337c83bf4f",
+          "bytes": 30183124
+        },
+        "source_sha256": {
+          "pursuit.py": "c1fd085ea09dd27a68f4c3e49ab2ad7dcf8ffc57a8bfc18d878809565f456575",
+          "provenance.json": "6034e16e8bb680eb921887d8ff5f44e03720ef9b2e95a513f15e1a33bb4ce7c0",
+          "experiment.json": "b581c1f1660dad85a6f0967d49384302b631996329ca25c4ab48e6fdc5f3212f",
+          "run.py": "002a61b3f4a9060509aaaed212508573bcd3110891283eeeb2f7d96d1e2850a5",
+          "pipeline.py": "d60dbcdadb0184c96c6a87390822269e8161ce9626f264cc3275b4bd6ee6f1fe",
+          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+          "nnls_certificate.py": "a06c9e00593e479b876c56e89e4bc3c13366d2a15f867c6c3fadb33149f93d6c",
+          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
+          "validate_archive.py": "d7abca1f0257258ed51281e153679edb958a4116deb039259359ba1e34a82ac1",
+          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c",
+          "solver_audit.py": "209c6496d566934abb193d490b1a8fc322dcf784b85fced5aaac606a8964a326"
+        },
+        "full_benchmark": false,
+        "diagnostic_only": true,
+        "inductive": true,
+        "training": false,
+        "gradients": false,
+        "seconds": 26.39069390296936
       }
     },
     "verified": {
-      "sketchy_1": 0.0,
-      "sketchy_2": 0.0,
-      "tuberlin": 0.0
+      "sketchy_1": {
+        "native_query": 0.0,
+        "native_nnls_query": 0.0,
+        "pursuit_posterior_query": 0.0,
+        "pursuit_nnls_query": 0.0,
+        "native_AP": 0.0,
+        "native_precision": 0.0,
+        "native_nnls_AP": 0.0,
+        "native_nnls_precision": 0.0,
+        "pursuit_posterior_AP": 0.0,
+        "pursuit_posterior_precision": 0.0,
+        "pursuit_nnls_AP": 0.0,
+        "pursuit_nnls_precision": 0.0
+      },
+      "sketchy_2": {
+        "native_query": 0.0,
+        "native_nnls_query": 0.0,
+        "pursuit_posterior_query": 0.0,
+        "pursuit_nnls_query": 0.0,
+        "native_AP": 0.0,
+        "native_precision": 0.0,
+        "native_nnls_AP": 0.0,
+        "native_nnls_precision": 0.0,
+        "pursuit_posterior_AP": 0.0,
+        "pursuit_posterior_precision": 0.0,
+        "pursuit_nnls_AP": 0.0,
+        "pursuit_nnls_precision": 0.0
+      },
+      "tuberlin": {
+        "native_query": 0.0,
+        "native_nnls_query": 0.0,
+        "pursuit_posterior_query": 0.0,
+        "pursuit_nnls_query": 0.0,
+        "native_AP": 0.0,
+        "native_precision": 0.0,
+        "native_nnls_AP": 0.0,
+        "native_nnls_precision": 0.0,
+        "pursuit_posterior_AP": 0.0,
+        "pursuit_posterior_precision": 0.0,
+        "pursuit_nnls_AP": 0.0,
+        "pursuit_nnls_precision": 0.0
+      }
     },
-    "hypothesis_supported": false,
-    "raw_sha256": "17b24228475e6728efdde4903549e1c9158ee3aec3daea3b3c1282e32f1151c6",
+    "solver_verified": {
+      "sketchy_1": {
+        "coefficients": 4.344614945583913e-15,
+        "selection": 0.0,
+        "kkt": 1.6653345369377348e-16
+      },
+      "sketchy_2": {
+        "coefficients": 4.2266537492174905e-15,
+        "selection": 0.0,
+        "kkt": 1.6653345369377348e-16
+      },
+      "tuberlin": {
+        "coefficients": 4.260480856999038e-15,
+        "selection": 0.0,
+        "kkt": 1.6653345369377348e-16
+      }
+    },
+    "gate_passed": false,
     "diagnostic_only": true,
-    "deployable": false,
-    "full_benchmark": false
+    "full_benchmark": false,
+    "limits": "Original CLIP source geometry isolates a confound in prior pursuit studies. Reconstruction coefficients are inference-time solutions, not trained parameters. The four conditions isolate support and weights. No novelty or full-benchmark improvement is presumed."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -850,11 +993,11 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "head-concept-stability-v1",
+    "id": "native-pursuit-factorial-v1",
     "evaluation_scope": "diagnostic",
-    "description": "All601 public concepts tested for worst-case margin stability under native plus all12 individual final-head deletions; cached diagnostic only.",
-    "finding": "The stability hypothesis fails all corrected tests. Native-wrong class-macro percentile changes are minus0.2274/minus0.1748/plus0.0036percentage points. Native-correct harmed versus native-wrong repaired counts are16/7,22/7,12/5. All6 Holm-adjusted p values equal1. Exact integer doubled-rank differences correct a floating zero sign issue caught by independent verification; failed logs and source provenance retained. Independent explicit competitor exclusion and rank reconstruction are exact. No inference ensemble, head selection, method or full benchmark promoted.",
-    "evidence_directory": "docs/results/head-concept-stability-v1",
-    "evidence_sha256": "5fe7b5927f33a52bd0168ff90c29c02dccfbe1e8472ad2d8d6c7b79f1bf5c168"
+    "description": "Original CLIP source-space eight-step nonnegative pursuit crossed with native posterior versus NNLS coefficients; isolates prior calibrated-source confound.",
+    "finding": "All3 preregistered gates fail. Pursuit plus NNLS mAP62.1549/67.4368/62.6108percent versus native65.7517/67.1651/66.8168. Positive-coefficient true-name coverage falls79.7554/75.4386/79.5699 to60.7337/56.8713/65.7706percent. Fixed native support with NNLS improves Ext2 but loses on Ext1 and TU. Exact active-set certification agrees with SciPy coefficients within4.35e-15; all greedy choices and query/AP/precision replays are exact. No k, scale, regularization or geometry tuning and no full benchmark or novelty claim.",
+    "evidence_directory": "docs/results/native-pursuit-factorial-v1",
+    "evidence_sha256": "6549a4671f02a6f7c9a7628e4f36cad0084e8bb31f682df41637bc1eac25e33e"
   }
 }
