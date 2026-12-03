@@ -1,0 +1,40 @@
+{
+  "id": "public-cone-intercept-v1",
+  "kind": "fixed public-text geometry diagnostic",
+  "hypothesis": "A shared public text direction can consume sparse reconstruction capacity without identifying the depicted concept.",
+  "construction": "Let mu be the normalized mean of the601 original source texts. Project native sketch and dictionary orthogonally to mu. Normalize projected atoms only for pursuit selection and NNLS numerical coordinates. Convert NNLS coefficients back by dividing by each projected atom norm before text synthesis. This exactly allows a free nuisance coefficient along mu in the original reconstruction.",
+  "conditions": [
+    "native",
+    "projected_posterior",
+    "projected_fixed_nnls",
+    "projected_pursuit_posterior",
+    "projected_pursuit_nnls"
+  ],
+  "controls": [
+    "Full-space nuisance-intercept versus projected residual identity",
+    "Projector symmetry and idempotence",
+    "Independent exhaustive active-set NNLS certification",
+    "Exact native and all official query/AP/precision replay"
+  ],
+  "fixed": [
+    "one public text mean direction",
+    "original601 words,k8,scale100",
+    "original target geometry and text-derived transport",
+    "no visual means,rank choice or parameter sweep"
+  ],
+  "gate": "Primary projected pursuit NNLS must improve micro AP,class-macro AP and positive-weight true-name coverage on all3splits, and exceed projected fixed-support and posterior controls. Reconstruction improvement is insufficient.",
+  "prior": {
+    "url": "https://arxiv.org/html/2402.10376v2",
+    "scope": "SpLiCE motivates separating alignment from sparse decomposition but uses visual mean estimation and a different vocabulary. This diagnostic uses no image population statistics. It is not a reproduction or a new-algorithm claim."
+  },
+  "limits": [
+    "The public mean can contain useful semantics; it is not assumed nuisance.",
+    "A single common direction cannot generally close the sketch-text gap.",
+    "Projection is fixed independently of target names and unseen outcomes.",
+    "No novelty claim without a supported mechanism and eligible improvement."
+  ],
+  "training": false,
+  "gradients": false,
+  "gallery_statistics": false,
+  "full_benchmark": false
+}
