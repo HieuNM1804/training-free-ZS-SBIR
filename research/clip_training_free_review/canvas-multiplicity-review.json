@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "title": "Token Merging: Your ViT But Faster",
+      "url": "https://arxiv.org/html/2210.09461v1",
+      "read": "Section3 token similarity, bipartite matching and Eq1 tracking token size; Section4.1 proportional-attention and matching/aggregation ablations.",
+      "finding": "Adding log token multiplicity preserves attention influence after merging identical keys. The ablation finds this correction important for supervised ViTs but not for off-the-shelf MAE, so count treatment is pretraining dependent.",
+      "implication": "Softmax's counting measure is real and already known. Its correction in compression does not imply that reversing the count on unmerged sketch canvas patches improves semantics. That transfer requires its own test."
+    },
+    {
+      "title": "Accelerating Transformers with Spectrum-Preserving Token Merging",
+      "url": "https://arxiv.org/html/2405.16148v2",
+      "read": "Sections3.1-3.3 energy and spectral premises;4.1 frozen versus retrained retrieval and4.5 protected-token, partition, importance-indicator and reduction-schedule ablations.",
+      "finding": "The method protects isolated tokens and merges dense clusters. Its off-the-shelf and retrained results are distinct, and merging in deeper layers can remove useful information. Hyperparameters and reduction schedules matter in ablation.",
+      "implication": "Do not equate repetition, background appearance or high mutual similarity with useless tokens. No energy kernel, reduction ratio, token merging, extra encoder or retraining is imported."
+    }
+  ],
+  "historical_overlap": "research/public_text_query/blank_patch_encoder.py already deletes raw-white tokens with a same-count random pruning control; stem-canvas-v1 subtracts a white reference. Both are distinct from retaining every contextual token while changing only the counting measure, and are not re-reported as new experiments.",
+  "hypothesis_boundary": "Exact raw-white patches have equal conv contents but different positions and later contextual states. Per-layer key/value agreement is measured to expose this limitation. The fixed rule is not an exact ToMe replacement on these states.",
+  "novelty": "Unproven; log-multiplicity is established. A task-specific causal role would require consistent performance and matched-control evidence.",
+  "goal_achieved": false
+}

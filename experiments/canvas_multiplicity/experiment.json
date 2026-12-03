@@ -1,0 +1,21 @@
+{
+  "id": "canvas-multiplicity-v1",
+  "kind": "mechanism_diagnostic_and_fixed_pilot",
+  "hypothesis": "A sketch contains repeated all-white raw patches; the count of these sources may bias attention through the softmax counting measure. Test whether correcting this count helps, while recognizing that positional and contextual states need not remain duplicates.",
+  "fixed_rule": "Identify exactly all255 RGB patches on the unchanged224x224 input at the native32x32 grid. If n such patches exist, add-log(max(n,1)) to their attention-key logits in all12 visual blocks. All50 tokens, positional embeddings, queries, values, residuals and MLP computations remain. CLS receives no correction. This gives the raw-white group a total base measure of one; no clustering, threshold fit, tuning or deletion.",
+  "conditions": ["native", "white_group_count_correction", "same_count_shifted_group_correction"],
+  "matched_control": "Cyclically shift the white mask by17 patch positions, preserve its cardinality and the exact log-count magnitude, and apply the identical attention operation. This tests source specificity but is not a shape- or content-matched null distribution.",
+  "observables": ["raw-white count", "per-layer/head native and corrected CLS-to-white attention mass", "mean pairwise key cosine among originally white patches", "mean pairwise value cosine among originally white patches", "native and intervention final embeddings"],
+  "checks": ["native manual forward equals native model and archived batch32 sketches", "quantized white detector identifies all-white input and one changed pixel", "zero bias identity", "duplicate-key/value fixture: inverse-count logits equal one representative without deleting values", "zero/one-white cases are identity", "query order and singleton independence", "parameter hashes unchanged", "all observations precede labels"],
+  "scope": "Existing1024 original sketches per split and full official galleries. Query features enter the unchanged NativePosterior601/top8 text bridge. No photos re-encoded, no image augmentation, no view averaging, no population adaptation.",
+  "outcomes": "Official per-query AP/P; exact-name top1/top8; correction effect by blank-count quartiles and native correctness, reported descriptively after inference. Group similarity is not used to select a layer or alter the rule.",
+  "decision": "Only advance if white-count correction gains more than one mAP point on all three samples and consistently beats the same-count shifted control. Otherwise reject this fixed counting-measure repair without changing strength, layer range, mask or text scorer. A large white count alone is not a positive result.",
+  "prior_overlap": "ToMe proportional attention already establishes the log-multiplicity identity and preserves duplicate influence during compression. This diagnostic deliberately changes the group base measure without merging. Historical blank-token deletion and stem-white subtraction failed; neither is recast as a new method.",
+  "limitations": "Raw-identical patches acquire different position codes and contextual content. The one-representative identity is exact only for identical keys and values. Applying it to actual contextual states is a falsifiable transfer assumption, not an algebraic equivalence. White tokens may carry global object information. No novelty claim from the log-count formula.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inductive": true,
+  "full_benchmark": false
+}
