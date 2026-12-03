@@ -1,0 +1,8 @@
+{
+  "question": "Could aspect-ratio distortion or bilinear versus bicubic resizing explain the current baseline failures?",
+  "scope": "1024 fixed SHA256-selected file paths for each split and role, six metadata samples in total. Images are inspected on Kaggle; no modified preprocessing or model inference was performed.",
+  "finding": "Every inspected attached dataset image is already224x224, for both sketches and photos in all three splits. The current resize to224 therefore changes no dimensions in these samples. A resize-kernel or aspect-ratio intervention is not motivated by these data.",
+  "limitation": "This is a file-header audit of the attached prepared dataset, not proof about original unprocessed photographs or drawings. It does not establish that upstream resizing preserved all details. Do not claim full-dataset dimension coverage from the sample.",
+  "bridge_job": "kaggle_input-dimensions_405cc878458c",
+  "decision": "Do not launch a preprocessing parameter sweep. Preserve the official attached data and retrieval protocol."
+}
