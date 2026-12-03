@@ -1,0 +1,27 @@
+{
+  "id": "head-entropy-utility-v1",
+  "kind": "native head-utility diagnostic",
+  "question": "Does high attention entropy predict harmful final-head contribution in original CLIP B32 SBIR?",
+  "intervention": "Remove one complete64-dimensional final CLS head message at a time before the output projection; retain all other heads, output bias, residual, MLP and LN. All12 deletions plus native; no head-count choice.",
+  "primary_signal": "DIH-style patch key-key attention entropy: softmax of49 native patch keys dot products per head, mean of minus W log2 W over49x49.",
+  "secondary_signals": [
+    "Native CLS-to-patch conditional entropy",
+    "Native complete QK attention matrix entropy"
+  ],
+  "analysis": "Per-query Spearman correlation over12 heads between entropy and deletion-minus-native AP. Class-macro aggregation; exact sign test of class means and Holm correction over3signals times3splits. Report covered-name true-minus-native-rival margin as secondary. Never use these outcomes to select heads.",
+  "gate": "The primary key-key entropy correlation must be positive with Holm p<0.05 on all3 splits to support the common high-entropy-harm hypothesis. No full benchmark or method promotion from this diagnostic alone.",
+  "controls": [
+    "Same-cache native features and all official per-query metrics",
+    "Independent projection-column deletion through PyTorch MultiheadAttention",
+    "All12heads and original frozen parameter hash",
+    "No threshold, layer, scale or top-k sweep"
+  ],
+  "prior": {
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Duan_DIH-CLIP_Unleashing_the_Diversity_of_Multi-Head_Self-Attention_for_Training-Free_Open-Vocabulary_ICCV_2025_paper.pdf",
+    "read": "Method pages3-5 and Eq4-10 via indexed full text; full ablation retrieval remains unavailable.",
+    "scope": "DIH uses B16 dense prediction, selected KK heads, shared global values and middle-layer fusion. None implies entropy predicts the utility of native B32 global CLS heads."
+  },
+  "training": false,
+  "gradients": false,
+  "full_benchmark": false
+}
