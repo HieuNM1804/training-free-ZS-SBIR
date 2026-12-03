@@ -1,0 +1,73 @@
+{
+  "id": "public-semantic-feedback-v1",
+  "split": "sketchy_1",
+  "results": {
+    "native": {
+      "mAP": 0.6575173139572144,
+      "precision": 0.6942773461341858,
+      "delta": 0.0,
+      "class_macro_delta": 0.0,
+      "top1": 0.5434782608695652,
+      "top8": 0.7975543478260869,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "semantic_feedback": {
+      "mAP": 0.6512246131896973,
+      "precision": 0.6871386766433716,
+      "delta": -0.0062927370890975,
+      "class_macro_delta": -0.006908532698283314,
+      "top1": 0.5203804347826086,
+      "top8": 0.7934782608695652,
+      "map_k": 0,
+      "p_k": 100
+    },
+    "permuted_semantic_feedback": {
+      "mAP": 0.6558810472488403,
+      "precision": 0.6919823288917542,
+      "delta": -0.001636286498978734,
+      "class_macro_delta": -0.0016977668024001108,
+      "top1": 0.5339673913043478,
+      "top8": 0.7975543478260869,
+      "map_k": 0,
+      "p_k": 100
+    }
+  },
+  "gate_passed": false,
+  "checks": {
+    "kernel_diagonal": 1.5987211554602254e-14,
+    "uniform_replay": 1.5273690223693848e-07,
+    "final_row_control": 1.1920928955078125e-07,
+    "order": 0.0,
+    "singleton": 5.550682544708252e-07
+  },
+  "queries": 1024,
+  "gallery": 17100,
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "parameters_unchanged": true,
+  "raw_remote": {
+    "path": "/kaggle/working/clip-rank/public-semantic-feedback-v1/sketchy_1-raw.pt",
+    "sha256": "d408c6a6a92d11fe534bc9187be740f5973462789930d9b6274f7cfb131ed318",
+    "bytes": 12585949
+  },
+  "source_sha256": {
+    "provenance.json": "27c3a78c36ac20d79d00d601ba85f0280c5011fcbf3f516c04e3e0cf8d706466",
+    "experiment.json": "46a9624b9ace67470937b4ee4e04978f0d2bdf20446034d4aa049079a7f8c845",
+    "run.py": "8c80839c7073d66e0ea13023e1a354fd2dd69ae0bb2dc48506aa054c084a1315",
+    "pipeline.py": "5400cdb03956d7c83d23241a0cc1c76cbd96812b3f3e8a3ca0ea1acf161a10b1",
+    "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
+    "local_evidence.py": "60a1bbae40a2fadb9e192564067c9e40f90d0a282059ea5471aee310524035ce",
+    "prior-review.json": "fedb184cfe43307a67eabec49af4e703a26dcf3b4bbd3cc28bc9ea8a9578d1da",
+    "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
+    "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
+    "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
+    "reader.py": "06878aaa36c4ed6c7671e1c7f1c927a29ec27e55e832273b324b8fe1f57b47ad",
+    "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c"
+  },
+  "full_benchmark": false,
+  "diagnostic_only": true,
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "seconds": 26.946369886398315
+}
