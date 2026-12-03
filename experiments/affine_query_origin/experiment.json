@@ -1,0 +1,21 @@
+{
+  "id": "affine-query-origin-v1",
+  "kind": "mechanism_diagnostic_and_fixed_pilot",
+  "hypothesis": "A fixed affine term in CLS queries may route sparse sketches using a learned source-independent key preference. Test whether removing this preference improves the text-query retrieval route; its existence or large norm alone is not evidence of harm.",
+  "decomposition": "For pre-attention LayerNorm y=gamma*xhat+beta, q=Wq*y+bq=Wq*(gamma*xhat)+q0, where q0=Wq*beta+bq. Logits split into content and q0-key terms. The latter is independent of the query source, but depends on the image keys. This is not an image-independent attention map.",
+  "primary": "In the final visual block only, replace the CLS attention logits with the content term, centered across all50 keys and rescaled to the original centered-logit RMS separately for each image/head. This removes direction of the effective affine preference while preserving the original logit dispersion. If content dispersion is exactly zero, retain native logits for that image/head and count the fallback. All patch states, native keys/values, residuals, final MLP and gallery encodings remain unchanged.",
+  "conditions": ["native", "remove_bare_bias", "remove_effective_origin", "remove_effective_origin_rms", "origin_only"],
+  "controls": "Bare bq removal is the direct prior-art analogue. Effective-origin removal without RMS matching separates the raw intervention from its attention-scale effect. Origin-only queries measure sufficiency, not a proposed method. No blending, chosen heads, layer search or strength sweep.",
+  "scope": "Existing1024 original sketches per split, full official galleries, and the previous deterministic1024 original photo sample for domain diagnostics only. All12 native layers are observed; only the predetermined final readout is intervened on. Query embeddings enter the unchanged601-concept NativePosterior top8 bridge.",
+  "observations": ["query origin and content norms", "centered native, effective-origin and bare-bias logit RMS", "content/origin logit cosine", "native-to-content and native-to-RMS-matched attention total variation", "self and exact raw-white attention mass", "entropy", "exact-name correction/break counts", "AP change by native origin-logit-ratio quartile"],
+  "checks": ["manual final attention equals native image output", "native sketch output equals archived batch32 features", "independent direct affine decomposition", "effective-origin invariance when folding LayerNorm beta into QKV biases", "key-origin removal leaves attention unchanged", "centered logit RMS identity", "query order/singleton invariance", "model parameter hashes unchanged", "outputs fixed before labels enter evaluation"],
+  "decision": "Advance the primary only if it improves more than one mAP point on each of the three fixed samples, beats origin-only, and has positive covered-name correction-minus-break counts on each split. Unscaled and bare-bias arms diagnose causality and cannot be substituted for the primary after results. Failure rejects this fixed repair, without a new layer/head/strength search.",
+  "prior_overlap": "The GPT-2 attention-sink paper already identifies query-bias times key as a source-independent logit shift. This is a CLIP transfer diagnostic, not a new decomposition claim. Last-block causal experiments removed V/out-projection biases, not Q bias. Content-free readout used the incoming CLS query from a blank image, not the affine origin. PEARL changed QK geometry, not this affine decomposition.",
+  "limitations": "The GPT-2 paper does not establish downstream harm. CLIP has bidirectional image attention and no causal BOS argument. Effective q0 is invariant to moving the LayerNorm affine shift into projection bias, not claimed invariant to every reparameterization. Matched RMS controls logit dispersion, not entropy. Repeated unseen exploration is disclosed; this is not an untouched-test result.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inductive": true,
+  "full_benchmark": false
+}

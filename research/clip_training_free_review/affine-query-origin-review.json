@@ -1,0 +1,40 @@
+{
+  "id": "affine-query-origin-v1",
+  "status": "preregistered; no results seen",
+  "sources": [
+    {
+      "title": "A Mechanistic Account of Attention Sinks in GPT-2: One Circuit, Broader Implications for Mitigation",
+      "url": "https://arxiv.org/html/2604.14722v1",
+      "read": [
+        "sections2-3.2.6",
+        "Table1",
+        "conclusions",
+        "limitations5.1-5.4"
+      ],
+      "method": "Splits logits into query-dependent and learned-query-bias terms. Intervenes on bias, position, MLP and key coordinates in GPT-2.",
+      "evidence": "Nullifying query bias weakens BOS attention; position and key-coordinate controls support the specific circuit.",
+      "limit": "No downstream utility claim. Causal masking/BOS differs from bidirectional CLIP. A sink can serve a function; deleting it is not justified by attention mass alone."
+    },
+    {
+      "title": "On the Expressivity Role of LayerNorm in Transformers' Attention",
+      "url": "https://aclanthology.org/2023.findings-acl.895.pdf",
+      "read": [
+        "section2",
+        "section3.1-3.2",
+        "section4.1-4.2 and Tables1/Figures2-4"
+      ],
+      "method": "Separates LayerNorm centering and scaling, tests trained majority and small language models.",
+      "evidence": "Centering supports uniform queries; scaling avoids interior unselectable keys in the studied geometry.",
+      "limit": "Theory explicitly omits learned bias and gain. It cannot justify dropping CLIP affine terms or predict an SBIR repair."
+    }
+  ],
+  "overlap_audit": [
+    "last_block_causal: V/output bias removal only",
+    "content_free_readout: actual white-image CLS query",
+    "qk_geometry/PEARL: query-key metric and rotation"
+  ],
+  "contribution_if_supported": "A bounded CLIP-specific diagnosis of the effective affine query origin, with its LayerNorm shift included and attention dispersion controlled. Neither the algebra nor bias removal is claimed novel by itself.",
+  "selection": "Final block fixed by readout role; no layer/head/strength selection from unseen results.",
+  "protocol": "Original CLIP ViT-B/32; no gradients, optimization, views, ensemble, target names in inference or gallery adaptation.",
+  "goal_achieved": false
+}
