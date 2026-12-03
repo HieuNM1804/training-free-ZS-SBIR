@@ -110,6 +110,9 @@ def main():
         # All labels and previous AP are used below for descriptive diagnostics only.
         old_ap=torch.load(old/(split+'-evidence.pt'),weights_only=True,map_location='cpu')
         assert old_ap['paths']==cached['paths']
+        old_norm=old_ap['statistics']['original_projected_norm']
+        norm_error=float((results['sketch']['signals']['norm']-old_norm).abs().max())
+        assert norm_error<1e-12,norm_error
         for role,result in results.items():
             names=[Path(p).parent.name for p in result['paths']]
             classes={c:i for i,c in enumerate(sorted(set(names)))};labels=torch.tensor([classes[c] for c in names])
@@ -133,7 +136,8 @@ def main():
                 signals={k:dict(mean=mean(v),std=float(v.std()),min=float(v.min()),max=float(v.max())) for k,v in obs.items()},
                 top1=mean(correct[covered]),top8=mean(top8[covered]),associations=relationships,norm_quartiles=bins)
             result.update(labels=labels,truth=truth,correct=correct,top8=top8)
-        summaries[split]=dict(domains=sample_report,input_hidden_sha256=sha(raw_path),full_benchmark=False)
+        summaries[split]=dict(domains=sample_report,input_hidden_sha256=sha(raw_path),
+                             archived_query_norm_max_error=norm_error,full_benchmark=False)
         artifact=O/(split+'-evidence.pt');torch.save(results,artifact);artifacts[artifact.name]=sha(artifact)
         print('RESULT',split,json.dumps({role:sample_report[role]['associations']['norm'] for role in ['sketch','photo']}),flush=True)
     structure=json.loads((Path(__file__).parent/'structure.json').read_text())

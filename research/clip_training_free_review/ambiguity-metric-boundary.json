@@ -1,0 +1,11 @@
+{
+  "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Modeling_the_Visual_Ambiguity_of_Human_Sketches_CVPR_2026_paper.pdf",
+  "title": "Modeling the Visual Ambiguity of Human Sketches",
+  "access": "Full PDF open failed; primary indexed text for pages2,3,6,7,8 was inspected, including equations and ablation tables. Do not claim a complete implementation audit.",
+  "method": "AmbiScore uses the known image class probability among dataset prompts. E-Match changes supervised triplet margins; P-Match trains with masks, shape jigsaw and texture swaps.",
+  "ablation": "Removing the elastic margin strongly degrades the trained model; other component removals also hurt. This is evidence about supervised learning with ambiguous pairs, not a frozen-CLIP inference correction.",
+  "boundary": "Known labels, class inventory, auxiliary masks and training are ineligible. Native601 entropy and raw embedding norm do not reproduce AmbiScore. Confidence in the true class, distributional entropy and human uncertainty are different quantities.",
+  "own_inference": "The archived SBIR failure images suggest both ambiguous sketches and photos with incidental objects. A label-conditioned ambiguity metric cannot become an inference gate. Our norm diagnostic therefore measures within-class associations without feeding the labels back into scoring.",
+  "proposed_method": false,
+  "goal_achieved": false
+}
