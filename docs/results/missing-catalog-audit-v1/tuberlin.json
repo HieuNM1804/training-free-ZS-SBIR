@@ -1,0 +1,456 @@
+{
+  "split": "tuberlin",
+  "diagnostic_only": true,
+  "eligible_for_zero_shot": false,
+  "used_unseen_class_names": true,
+  "training": false,
+  "gradients": false,
+  "checkpoint_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "source_catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "class_names_sha256": "3e5e47b726180328215b518dfef6ff7e3473a0a06ac42eb92f368b327b819b12",
+  "query_count": 2130,
+  "gallery_count": 27262,
+  "map_k": 0,
+  "p_k": 100,
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "original_per_query_exact": true,
+  "prior_evidence_sha256": "1320083c1fb34ba475079836dce97a835f70572add92a721fbebbbaa75bb7dd4",
+  "pair_evidence_sha256": "486afc889f08d02ec03c1b5c1a0091b18aeb90017d85cf4a70d4b3c3d566d6bb",
+  "photo_checks": {
+    "original": {
+      "flat_replay_error": 9.992007221626409e-16,
+      "matching_likelihood_error": 5.551115123125783e-17,
+      "singleton_error": 0.0
+    },
+    "proxy": {
+      "flat_replay_error": 9.43689570931383e-16,
+      "matching_likelihood_error": 5.551115123125783e-17,
+      "singleton_error": 0.0
+    },
+    "exact": {
+      "flat_replay_error": 9.43689570931383e-16,
+      "matching_likelihood_error": 5.551115123125783e-17,
+      "singleton_error": 0.0
+    }
+  },
+  "missing_query_fraction": 0.2300469483568075,
+  "missing_only_mAP_headroom": 0.04536299079551663,
+  "cohorts": {
+    "all": {
+      "queries": 2130,
+      "results": {
+        "original": {
+          "mAP": 0.7491470575332642,
+          "precision": 0.7797276973724365
+        },
+        "proxy_both": {
+          "mAP": 0.7491253614425659,
+          "precision": 0.7796760201454163
+        },
+        "exact_sketch": {
+          "mAP": 0.7492926716804504,
+          "precision": 0.7798638939857483
+        },
+        "exact_photo": {
+          "mAP": 0.7492116093635559,
+          "precision": 0.7797136306762695
+        },
+        "exact_both": {
+          "mAP": 0.7495061159133911,
+          "precision": 0.780103325843811
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -2.171599247138685e-05,
+        "sketch_vs_proxy": 0.00016734267239559424,
+        "photo_vs_proxy": 8.62506125340929e-05,
+        "both_vs_proxy": 0.0003807341538920579,
+        "both_vs_original": 0.00035901816142067106,
+        "interaction": 0.00012714086896237073
+      }
+    },
+    "name_absent": {
+      "queries": 490,
+      "results": {
+        "original": {
+          "mAP": 0.8028097748756409,
+          "precision": 0.8125306367874146
+        },
+        "proxy_both": {
+          "mAP": 0.8036790490150452,
+          "precision": 0.8127959370613098
+        },
+        "exact_sketch": {
+          "mAP": 0.8040438890457153,
+          "precision": 0.8128775358200073
+        },
+        "exact_photo": {
+          "mAP": 0.804003894329071,
+          "precision": 0.8130407929420471
+        },
+        "exact_both": {
+          "mAP": 0.804801344871521,
+          "precision": 0.814081609249115
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0008691277507008339,
+        "sketch_vs_proxy": 0.00036486128003013375,
+        "photo_vs_proxy": 0.0003249233778642148,
+        "both_vs_proxy": 0.0011223435934100833,
+        "both_vs_original": 0.001991471344110917,
+        "interaction": 0.00043255893551573464
+      }
+    },
+    "name_present": {
+      "queries": 1640,
+      "results": {
+        "original": {
+          "mAP": 0.733113706111908,
+          "precision": 0.7699268460273743
+        },
+        "proxy_both": {
+          "mAP": 0.732825756072998,
+          "precision": 0.7697805762290955
+        },
+        "exact_sketch": {
+          "mAP": 0.7329341173171997,
+          "precision": 0.7700000405311584
+        },
+        "exact_photo": {
+          "mAP": 0.7328407764434814,
+          "precision": 0.769756019115448
+        },
+        "exact_both": {
+          "mAP": 0.7329849600791931,
+          "precision": 0.7699512243270874
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -0.00028788272061430645,
+        "sketch_vs_proxy": 0.00010832796645600622,
+        "photo_vs_proxy": 1.4939847283019889e-05,
+        "both_vs_proxy": 0.00015915572379216007,
+        "both_vs_original": -0.00012872699682214638,
+        "interaction": 3.588791005313396e-05
+      }
+    }
+  },
+  "missing_classes": {
+    "1": {
+      "name": "wrist-watch",
+      "anchor": 577,
+      "proxy": 3026,
+      "anchor_word": "watch",
+      "proxy_word": "analog watch",
+      "sketch_text_cosine": 0.9484773599985674,
+      "photo_text_cosine": 0.9467919596271415,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.7100328803062439,
+          "precision": 0.5954285860061646
+        },
+        "proxy_both": {
+          "mAP": 0.7105972766876221,
+          "precision": 0.5948571562767029
+        },
+        "exact_sketch": {
+          "mAP": 0.711205005645752,
+          "precision": 0.5967142581939697
+        },
+        "exact_photo": {
+          "mAP": 0.7098959684371948,
+          "precision": 0.5952857136726379
+        },
+        "exact_both": {
+          "mAP": 0.711760938167572,
+          "precision": 0.6001428365707397
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0005644150610480989,
+        "sketch_vs_proxy": 0.0006076851061412266,
+        "photo_vs_proxy": -0.0007012899432863508,
+        "both_vs_proxy": 0.0011636939431939805,
+        "both_vs_original": 0.0017281090042420796,
+        "interaction": 0.0012572987803391048
+      }
+    },
+    "15": {
+      "name": "motorbike",
+      "anchor": 342,
+      "proxy": 9052,
+      "anchor_word": "motorcycle",
+      "proxy_word": "motorcycling",
+      "sketch_text_cosine": 0.9607410916584979,
+      "photo_text_cosine": 0.9687221772148705,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.8208920359611511,
+          "precision": 0.8151428699493408
+        },
+        "proxy_both": {
+          "mAP": 0.8210340142250061,
+          "precision": 0.8148571252822876
+        },
+        "exact_sketch": {
+          "mAP": 0.8214540481567383,
+          "precision": 0.8149999976158142
+        },
+        "exact_photo": {
+          "mAP": 0.820840060710907,
+          "precision": 0.8151428699493408
+        },
+        "exact_both": {
+          "mAP": 0.8210657835006714,
+          "precision": 0.8152857422828674
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0001419243003640856,
+        "sketch_vs_proxy": 0.0004201277026108333,
+        "photo_vs_proxy": -0.00019386251057897295,
+        "both_vs_proxy": 3.1690938132149834e-05,
+        "both_vs_original": 0.00017361523849623544,
+        "interaction": -0.0001945742538997105
+      }
+    },
+    "16": {
+      "name": "eyeglasses",
+      "anchor": 218,
+      "proxy": 7813,
+      "anchor_word": "glasses",
+      "proxy_word": "eyewear",
+      "sketch_text_cosine": 0.9566086973985491,
+      "photo_text_cosine": 0.9562598771762499,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.9141576290130615,
+          "precision": 0.9755714535713196
+        },
+        "proxy_both": {
+          "mAP": 0.9150013327598572,
+          "precision": 0.9778571128845215
+        },
+        "exact_sketch": {
+          "mAP": 0.9149702787399292,
+          "precision": 0.9755714535713196
+        },
+        "exact_photo": {
+          "mAP": 0.9153928756713867,
+          "precision": 0.9789999723434448
+        },
+        "exact_both": {
+          "mAP": 0.9151736497879028,
+          "precision": 0.9772857427597046
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0008437980498586383,
+        "sketch_vs_proxy": -3.110894135066441e-05,
+        "photo_vs_proxy": 0.00039146265813282555,
+        "both_vs_proxy": 0.00017225125006267004,
+        "both_vs_original": 0.0010160492999213083,
+        "interaction": -0.00018810246671949115
+      }
+    },
+    "22": {
+      "name": "cell phone",
+      "anchor": 339,
+      "proxy": 12725,
+      "anchor_word": "mobile phone",
+      "proxy_word": "smartphone",
+      "sketch_text_cosine": 0.9532420502177454,
+      "photo_text_cosine": 0.9525515862165914,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.7797123789787292,
+          "precision": 0.790142834186554
+        },
+        "proxy_both": {
+          "mAP": 0.7807011008262634,
+          "precision": 0.790142834186554
+        },
+        "exact_sketch": {
+          "mAP": 0.7795882225036621,
+          "precision": 0.790142834186554
+        },
+        "exact_photo": {
+          "mAP": 0.7794832587242126,
+          "precision": 0.790142834186554
+        },
+        "exact_both": {
+          "mAP": 0.7804967164993286,
+          "precision": 0.790142834186554
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.00098876239998,
+        "sketch_vs_proxy": -0.0011129014194011689,
+        "photo_vs_proxy": -0.0012178280523845128,
+        "both_vs_proxy": -0.0002044576619352613,
+        "both_vs_original": 0.0007843047380447388,
+        "interaction": 0.00212627180985042
+      }
+    },
+    "25": {
+      "name": "suv",
+      "anchor": 567,
+      "proxy": 3724,
+      "anchor_word": "vehicle",
+      "proxy_word": "crossover suv",
+      "sketch_text_cosine": 0.9502079341725348,
+      "photo_text_cosine": 0.9437642877114533,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.6908490061759949,
+          "precision": 0.667142927646637
+        },
+        "proxy_both": {
+          "mAP": 0.6909208297729492,
+          "precision": 0.667142927646637
+        },
+        "exact_sketch": {
+          "mAP": 0.6911332011222839,
+          "precision": 0.6674285531044006
+        },
+        "exact_photo": {
+          "mAP": 0.6908822059631348,
+          "precision": 0.6675715446472168
+        },
+        "exact_both": {
+          "mAP": 0.6910187005996704,
+          "precision": 0.6678571701049805
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 7.173482860837664e-05,
+        "sketch_vs_proxy": 0.00021240051303591048,
+        "photo_vs_proxy": -3.862679004669189e-05,
+        "both_vs_proxy": 9.788806949343001e-05,
+        "both_vs_original": 0.00016962289810180665,
+        "interaction": -7.588565349578858e-05
+      }
+    },
+    "27": {
+      "name": "floor lamp",
+      "anchor": 301,
+      "proxy": 17718,
+      "anchor_word": "lamp",
+      "proxy_word": "table lamp",
+      "sketch_text_cosine": 0.9222844343114346,
+      "photo_text_cosine": 0.9113514922018443,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.7735408544540405,
+          "precision": 0.8769999146461487
+        },
+        "proxy_both": {
+          "mAP": 0.7770976424217224,
+          "precision": 0.8774285316467285
+        },
+        "exact_sketch": {
+          "mAP": 0.7788457274436951,
+          "precision": 0.8781428933143616
+        },
+        "exact_photo": {
+          "mAP": 0.7810648083686829,
+          "precision": 0.8768571019172668
+        },
+        "exact_both": {
+          "mAP": 0.7834485173225403,
+          "precision": 0.8805714249610901
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0035568606640611375,
+        "sketch_vs_proxy": 0.0017479789576360157,
+        "photo_vs_proxy": 0.003967156261205673,
+        "both_vs_proxy": 0.006350767559238843,
+        "both_vs_original": 0.00990762822329998,
+        "interaction": 0.0006356323403971536
+      }
+    },
+    "29": {
+      "name": "tv",
+      "anchor": 527,
+      "proxy": 18318,
+      "anchor_word": "television",
+      "proxy_word": "analog television",
+      "sketch_text_cosine": 0.9509403338109045,
+      "photo_text_cosine": 0.9460181377233774,
+      "queries": 70,
+      "results": {
+        "original": {
+          "mAP": 0.9304841160774231,
+          "precision": 0.967285692691803
+        },
+        "proxy_both": {
+          "mAP": 0.9304006099700928,
+          "precision": 0.967285692691803
+        },
+        "exact_sketch": {
+          "mAP": 0.9311103820800781,
+          "precision": 0.9671428203582764
+        },
+        "exact_photo": {
+          "mAP": 0.930467963218689,
+          "precision": 0.967285692691803
+        },
+        "exact_both": {
+          "mAP": 0.9306451082229614,
+          "precision": 0.967285692691803
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -8.360104901450021e-05,
+        "sketch_vs_proxy": 0.0007098470415387835,
+        "photo_vs_proxy": 6.745202200753348e-05,
+        "both_vs_proxy": 0.0002445710556847709,
+        "both_vs_original": 0.00016097000667027064,
+        "interaction": -0.0005327280078615462
+      }
+    }
+  },
+  "native_support": {
+    "all": {
+      "queries": 490,
+      "win": {
+        "sketch_exact_proxy": 0.7775510204081633,
+        "sketch_exact_group": 0.12244897959183673,
+        "photo_exact": 0.7306122448979592,
+        "photo_proxy": 0.6163265306122448
+      }
+    },
+    "original_misranked_pair": {
+      "queries": 102,
+      "win": {
+        "sketch_exact_proxy": 0.7843137254901961,
+        "sketch_exact_group": 0.049019607843137254,
+        "photo_exact": 0.9215686274509803,
+        "photo_proxy": 0.9313725490196079
+      }
+    }
+  },
+  "evidence_sha256": "ca1430041029d4fea449e28d449ae7cde0a732fb46eb80b179c4198a34e35e92",
+  "seconds": 77.86622992100456
+}

@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 107,
+  "completed_groups": 108,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 93,
+  "diagnostic_groups": 94,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88677,6 +88677,14 @@
       "finding": "The shape contrast scores 76.7688/74.9879/74.0705%, changes of -0.8814/+0.3549/-0.8442 points versus the conditional reference. On the fixed pairs where both terms favor the distractor, AP changes by +1.3281/+3.1971/+0.1607 points for those queries. Gains for these cases do not offset losses elsewhere on Ext1 and TU. A ground-truth AP oracle choosing per sketch between the conditional reference and shape correction reaches 78.8523/76.9233/76.1993%, which is below beta30 plus 10 points on Ext2 and TU. The oracle cap applies to this binary selector only. Text residual hashes match across GPUs, scope mass is conserved, and all per-query controls and aggregates replay.",
       "evidence_directory": "docs/results/role-corrected-scope-v1",
       "evidence_sha256": "556143d0185c520b4abe1b16fbe75951a77cf55f40533b34900b3435ec6abd95"
+    },
+    {
+      "id": "missing-catalog-audit-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Cross sketch and photo exposure to exact missing benchmark names or public within-group proxy copies. Preserve all public logits and replay the original conditional model on every query.",
+      "finding": "The 20,000-word catalog lacks 1/3/7 exact names on Ext1/Ext2/TU, covering 468/2029/490 queries. Adding them to both branches changes full mAP by -0.0002/-0.0221/+0.0359 percentage points relative to the original catalog, or -0.0002/-0.0009/+0.0381 points relative to equally sized proxy arms. In the absent-name cohort changes versus the original are +0.0187/-0.0110/+0.1991 points. In originally misranked absent-name pairs, the exact sketch name outranks the public words of its assigned group in 0/1.82/4.90 percent, while exact photo cosine ranks the relevant image higher in 88.45/93.39/92.16 percent. The intervention is diagnostic because it uses benchmark names. The per-query reference, official coverage and aggregation were reproduced.",
+      "evidence_directory": "docs/results/missing-catalog-audit-v1",
+      "evidence_sha256": "292cebfbac81f6868fdda5591b8de88c5fafbd5d421fd50c92243ec2e4849519"
     }
   ],
   "supplementary_analysis": [

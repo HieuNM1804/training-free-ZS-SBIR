@@ -1,0 +1,296 @@
+{
+  "split": "sketchy_2",
+  "diagnostic_only": true,
+  "eligible_for_zero_shot": false,
+  "used_unseen_class_names": true,
+  "training": false,
+  "gradients": false,
+  "checkpoint_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "source_catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "class_names_sha256": "3e5e47b726180328215b518dfef6ff7e3473a0a06ac42eb92f368b327b819b12",
+  "query_count": 12694,
+  "gallery_count": 12552,
+  "map_k": 200,
+  "p_k": 200,
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "original_per_query_exact": true,
+  "prior_evidence_sha256": "501fdceb5461b12453c13e4fb33a8f1f87bba31edf4abcb94ac5d6ce2bfd1fce",
+  "pair_evidence_sha256": "27301ea97fc69c616a3444647ad268e4073cd43cf211fdafd987da3014aa2f96",
+  "photo_checks": {
+    "original": {
+      "flat_replay_error": 1.1102230246251565e-15,
+      "matching_likelihood_error": 4.440892098500626e-16,
+      "singleton_error": 0.0
+    },
+    "proxy": {
+      "flat_replay_error": 6.661338147750939e-16,
+      "matching_likelihood_error": 3.3306690738754696e-16,
+      "singleton_error": 0.0
+    },
+    "exact": {
+      "flat_replay_error": 6.661338147750939e-16,
+      "matching_likelihood_error": 3.3306690738754696e-16,
+      "singleton_error": 0.0
+    }
+  },
+  "missing_query_fraction": 0.15983929415471876,
+  "missing_only_mAP_headroom": 0.04214660386385125,
+  "cohorts": {
+    "all": {
+      "queries": 12694,
+      "results": {
+        "original": {
+          "mAP": 0.7463302612304688,
+          "precision": 0.7302379608154297
+        },
+        "proxy_both": {
+          "mAP": 0.7461188435554504,
+          "precision": 0.7300677299499512
+        },
+        "exact_sketch": {
+          "mAP": 0.7459389567375183,
+          "precision": 0.7300310730934143
+        },
+        "exact_photo": {
+          "mAP": 0.7461680769920349,
+          "precision": 0.7299814820289612
+        },
+        "exact_both": {
+          "mAP": 0.7461095452308655,
+          "precision": 0.730141818523407
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -0.00021147030310763118,
+        "sketch_vs_proxy": -0.00017983455902629617,
+        "photo_vs_proxy": 4.9215627039487914e-05,
+        "both_vs_proxy": -9.260431626978607e-06,
+        "both_vs_original": -0.00022073073473460978,
+        "interaction": 0.00012135850035982966
+      }
+    },
+    "name_absent": {
+      "queries": 2029,
+      "results": {
+        "original": {
+          "mAP": 0.7363189458847046,
+          "precision": 0.7011236548423767
+        },
+        "proxy_both": {
+          "mAP": 0.7368007302284241,
+          "precision": 0.7020920515060425
+        },
+        "exact_sketch": {
+          "mAP": 0.7368965148925781,
+          "precision": 0.7022473216056824
+        },
+        "exact_photo": {
+          "mAP": 0.736612856388092,
+          "precision": 0.7016288042068481
+        },
+        "exact_both": {
+          "mAP": 0.7362090349197388,
+          "precision": 0.7017125487327576
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.0004818463723733838,
+        "sketch_vs_proxy": 9.585126404576609e-05,
+        "photo_vs_proxy": -0.00018784319848820985,
+        "both_vs_proxy": -0.0005916676728698407,
+        "both_vs_original": -0.00010982130049645695,
+        "interaction": -0.0004996757384273969
+      }
+    },
+    "name_present": {
+      "queries": 10665,
+      "results": {
+        "original": {
+          "mAP": 0.7482349276542664,
+          "precision": 0.7357768416404724
+        },
+        "proxy_both": {
+          "mAP": 0.7478915452957153,
+          "precision": 0.7353900671005249
+        },
+        "exact_sketch": {
+          "mAP": 0.7476592063903809,
+          "precision": 0.7353169322013855
+        },
+        "exact_photo": {
+          "mAP": 0.7479858994483948,
+          "precision": 0.7353754639625549
+        },
+        "exact_both": {
+          "mAP": 0.7479931116104126,
+          "precision": 0.7355503439903259
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -0.00034337274422821057,
+        "sketch_vs_proxy": -0.00023228336681000122,
+        "photo_vs_proxy": 9.431570739539028e-05,
+        "both_vs_proxy": 0.00010154165861978812,
+        "both_vs_original": -0.00024183108560842245,
+        "interaction": 0.00023950931803439908
+      }
+    }
+  },
+  "missing_classes": {
+    "0": {
+      "name": "bat",
+      "anchor": 27,
+      "proxy": 5298,
+      "anchor_word": "bat (animal)",
+      "proxy_word": "bat (food)",
+      "sketch_text_cosine": 0.9417332190795364,
+      "photo_text_cosine": 0.9452840862215222,
+      "queries": 635,
+      "results": {
+        "original": {
+          "mAP": 0.45541247725486755,
+          "precision": 0.42412593960762024
+        },
+        "proxy_both": {
+          "mAP": 0.4539700150489807,
+          "precision": 0.423236221075058
+        },
+        "exact_sketch": {
+          "mAP": 0.45399802923202515,
+          "precision": 0.42376378178596497
+        },
+        "exact_photo": {
+          "mAP": 0.4547577202320099,
+          "precision": 0.42387402057647705
+        },
+        "exact_both": {
+          "mAP": 0.45343416929244995,
+          "precision": 0.42379525303840637
+        }
+      },
+      "effects": {
+        "proxy_vs_original": -0.0014423904089829115,
+        "sketch_vs_proxy": 2.795714870329917e-05,
+        "photo_vs_proxy": 0.0007876484442179597,
+        "both_vs_proxy": -0.000535913502548154,
+        "both_vs_original": -0.0019783039115310653,
+        "interaction": -0.0013515190954694128
+      }
+    },
+    "2": {
+      "name": "cow",
+      "anchor": 99,
+      "proxy": 19632,
+      "anchor_word": "cattle",
+      "proxy_word": "bovine",
+      "sketch_text_cosine": 0.9646889085671604,
+      "photo_text_cosine": 0.9653669582907123,
+      "queries": 728,
+      "results": {
+        "original": {
+          "mAP": 0.9258642792701721,
+          "precision": 0.9121909737586975
+        },
+        "proxy_both": {
+          "mAP": 0.926507294178009,
+          "precision": 0.9129326939582825
+        },
+        "exact_sketch": {
+          "mAP": 0.9260156750679016,
+          "precision": 0.9122871160507202
+        },
+        "exact_photo": {
+          "mAP": 0.9263697266578674,
+          "precision": 0.9125205278396606
+        },
+        "exact_both": {
+          "mAP": 0.9260796904563904,
+          "precision": 0.9122320413589478
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.000643019497926746,
+        "sketch_vs_proxy": -0.0004916677992166644,
+        "photo_vs_proxy": -0.00013754892439305129,
+        "both_vs_proxy": -0.00042758923110930804,
+        "both_vs_original": 0.0002154302668174381,
+        "interaction": 0.00020162749250040768
+      }
+    },
+    "13": {
+      "name": "seagull",
+      "anchor": 49,
+      "proxy": 8880,
+      "anchor_word": "bird",
+      "proxy_word": "gull",
+      "sketch_text_cosine": 0.9479449387517427,
+      "photo_text_cosine": 0.9570487480230422,
+      "queries": 666,
+      "results": {
+        "original": {
+          "mAP": 0.7969593405723572,
+          "precision": 0.7345120310783386
+        },
+        "proxy_both": {
+          "mAP": 0.7990997433662415,
+          "precision": 0.737500011920929
+        },
+        "exact_sketch": {
+          "mAP": 0.7999024987220764,
+          "precision": 0.7381756901741028
+        },
+        "exact_photo": {
+          "mAP": 0.7979267835617065,
+          "precision": 0.7359309196472168
+        },
+        "exact_both": {
+          "mAP": 0.7982755303382874,
+          "precision": 0.7365765571594238
+        }
+      },
+      "effects": {
+        "proxy_vs_original": 0.002140339346485095,
+        "sketch_vs_proxy": 0.0008027981729008951,
+        "photo_vs_proxy": -0.0011729053976769384,
+        "both_vs_proxy": -0.0008241796905214007,
+        "both_vs_original": 0.0013161596559636943,
+        "interaction": -0.0004540724657453574
+      }
+    }
+  },
+  "native_support": {
+    "all": {
+      "queries": 2029,
+      "win": {
+        "sketch_exact_proxy": 0.3351404632824051,
+        "sketch_exact_group": 0.032528339083292265,
+        "photo_exact": 0.7737801872843766,
+        "photo_proxy": 0.7668802365697388
+      }
+    },
+    "original_misranked_pair": {
+      "queries": 605,
+      "win": {
+        "sketch_exact_proxy": 0.3074380165289256,
+        "sketch_exact_group": 0.01818181818181818,
+        "photo_exact": 0.9338842975206612,
+        "photo_proxy": 0.9107438016528926
+      }
+    }
+  },
+  "evidence_sha256": "711ff85e7a83c1b309cce7f77af01a58afee0abb35f5dcb6106a42722ad6b96c",
+  "seconds": 141.5008846500059
+}
