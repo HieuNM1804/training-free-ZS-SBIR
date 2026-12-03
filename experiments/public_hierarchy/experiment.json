@@ -1,0 +1,23 @@
+{
+  "id": "public-hierarchy-v1",
+  "kind": "diagnostic_only",
+  "hypothesis": "Some incorrect public-word decisions may occur after the image already supplies reliable broad-category evidence. Test this premise before using a hierarchy to alter retrieval.",
+  "public_asset": "Official Open Images boxable-class hierarchy with Subcategory edges only. Match stable class IDs through the existing v7 descriptions to all601 baseline words. No WordNet, generated subclasses, added prompts or benchmark class inventory. Exclude Part edges and preserve multiple root memberships.",
+  "conditions": ["native601", "best public root then native ranking among its descendants and itself", "same root predictor with one fixed permutation of subtree assignments", "label-derived true-root restriction as an explicitly privileged diagnostic"],
+  "root_rule": "Direct children of the public hierarchy's abstract root; root selection is argmax original CLIP cosine among their unchanged source embeddings. No root count, depth or temperature sweep.",
+  "control": "One deterministic permutation seed137 of whole descendant groups. The same groups and size multiset remain; associations to root names are shuffled. No permutation ensemble.",
+  "oracle": "After label-free predictions are fixed, union all public root subtrees containing the exact-name truth. This retains all DAG memberships. Only applies to covered names and is ineligible for inference.",
+  "observables": ["all601 native source cosine", "predicted root", "permitted concept set", "native and gated top8", "root compatibility for original top8 words"],
+  "outcomes": ["exact-name top1/top8, corrected and broken predictions", "true-root selection rate, especially among initially wrong queries", "fraction of native errors inside versus outside true root families", "within-query and within-rank utility association of root compatibility", "headroom of privileged root restriction versus actual gating"],
+  "checks": ["bijection of601 existing words to601 public hierarchy IDs", "DAG acyclicity and every word covered by a public root", "native top8 matches prior archive", "source bank and fixed checkpoint provenance hashes", "query order and singleton independence", "all output selections fixed before labels"],
+  "scope": "Same1024 cached original sketches per split. No encoder modification, no new retrieval mAP and no dataset statistics in the rule.",
+  "prior_overlap": "Hierarchical classification and superclass reweighting are known; CHiLS is not new. Historical repository WordNet tree decoding already exists. This diagnostic isolates whether the existing public601 hierarchy has independent reliable coarse evidence; replacing ontology alone is not claimed as novelty.",
+  "decision": "Reject coarse gating if broad predictions are unreliable or if recognition is not consistently improved beyond native and the shuffled-structure control. Do not tune depth, expand vocabulary, or fuse hierarchy scores after a failed premise.",
+  "training": false,
+  "gradients": false,
+  "image_augmentation": false,
+  "prompt_averaging": false,
+  "ensemble": false,
+  "inductive_observables": true,
+  "full_benchmark": false
+}

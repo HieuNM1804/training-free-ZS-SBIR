@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "title": "CHiLS: Zero-Shot Image Classification with Hierarchical Label Sets",
+      "url": "https://arxiv.org/html/2302.02551v2",
+      "read": "Sections3.1-3.2 and Algorithm1; section4 depth analysis; section5.3 Tables3-5 aggregation/reweighting controls; limitations and AppendixH domain shifts.",
+      "finding": "CHiLS predicts over subclass sets and maps predictions back to coarse classes; superclass confidence can reweight subclass evidence. Available versus generated hierarchies behave differently in its ablation. The authors explicitly limit its benefit for already fine-grained labels. Experiments include prompt sets and generated hierarchies, so the whole pipeline is not imported here.",
+      "implication": "A hierarchy alone does not guarantee useful independent evidence. Measure actual broad-category accuracy and the gap to a privileged hierarchy restriction before building an SBIR method."
+    },
+    {
+      "title": "Making Better Mistakes in CLIP-Based Zero-Shot Classification with Hierarchy-Aware Language Prompts",
+      "url": "https://arxiv.org/html/2503.02248v1",
+      "read": "Sections2-3.1 hierarchy assumptions and prompt aggregation.",
+      "finding": "Uses an LLM to generate hierarchy-aware descriptions and averages normalized prompt embeddings. Its objective includes hierarchical mistake severity, not merely ordinary accuracy.",
+      "implication": "No LLM, generated descriptions, prompt ensemble or alternative evaluation metric is imported. Less severe naming errors are not automatically better official SBIR AP."
+    },
+    {
+      "title": "Open Images official hierarchy documentation",
+      "url": "https://storage.googleapis.com/openimages/web/download_v7.html",
+      "read": "Hierarchy for600 boxable classes and class-ID/name metadata.",
+      "assets": "Downloaded the official2018_04 hierarchy and matched its IDs through the existing v7 description CSV. Apart from the abstract root, all601 nodes map bijectively to the unchanged601-word bank. Part relations are separate from Subcategory and are excluded. Multiple parents are retained."
+    }
+  ],
+  "novelty": "Unproven. Hierarchical label use is established, including older WordNet code in this repository. The proposed diagnostic tests the reliability premise under the current frozen601 SBIR baseline and cannot be reported as a novel method merely because it uses Open Images.",
+  "goal_achieved": false
+}
