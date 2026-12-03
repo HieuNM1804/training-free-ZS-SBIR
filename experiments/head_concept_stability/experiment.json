@@ -1,0 +1,28 @@
+{
+  "id": "head-concept-stability-v1",
+  "kind": "cached diagnostic only",
+  "hypothesis": "Correct concepts in native failures retain stronger relative evidence than matched false concepts when any one final attention head is removed.",
+  "construction": "For every public601 concept compute the minimum of its margin against its strongest other concept over native plus all12 single-head-deletion states. This is a robustness diagnostic, not an inference ensemble or vote.",
+  "evaluation": "Native-wrong covered queries: true-concept percentile versus native and true versus nearest native-logit non-target non-winner control. Class-macro sign tests, Holm over2metrics times3splits. Also report native-correct cases harmed.",
+  "gate": "Both primary class-macro effects must be positive with corrected p<0.05 on all3splits before any further mechanism development. No head count, threshold, weight, layer or temperature selection.",
+  "controls": [
+    "Independent explicit competitor masking and scenario minimum",
+    "Source evidence and raw hashes",
+    "Native rank and decision replay",
+    "All concepts evaluated before labels are used"
+  ],
+  "prior": {
+    "url": "https://arxiv.org/pdf/1905.10650",
+    "read": "Sections2.3,3.2-3.4 and4; single-head masking, oracle and separate validation results, importance gradients",
+    "scope": "The paper studies NLP heads and trained models; no general CLIP robustness claim follows. No gradient-based pruning or oracle head selection imported."
+  },
+  "limits": [
+    "Worst-case head deletion can penalize legitimate specialization.",
+    "Head deletion robustness is not evidence of correctness by itself.",
+    "Diagnostic only under the no-ensemble inference constraint."
+  ],
+  "training": false,
+  "gradients": false,
+  "deployable": false,
+  "full_benchmark": false
+}
