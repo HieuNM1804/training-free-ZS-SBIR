@@ -1,0 +1,18 @@
+{
+  "id": "neuron-support-v1",
+  "decision": "rejected",
+  "finding": "Reject distributed positive penultimate-neuron support as a concept-selection mechanism. Support-count and low-peak rankings have zero exact-name top1/top8 on all three diagnostic splits. Their correlations with retrieval utility are weak or negative and not stronger than native posterior. Subtracting the largest positive path contribution reduces exact-name top1 from 54.35/42.25/60.93 to 45.65/40.94/58.06 percent. Post-result inspection shows the maximally distributed concepts have negative mean signed path evidence: positive contributions are cancelled by negative ones. Counting positive support alone does not establish semantic evidence. This is a limited frozen-routing attribution result, not proof that polysemantic neurons never cause errors. No new retrieval mAP was run.",
+  "primary_archive_sha256": "59bb82a8aab1bcca94c7f621ee829b7da351e9476c1b8f41f0b76f2d4f3482ab",
+  "followup_sha256": "2707c6686d61dc45487217e962e8ecd67011088585b5aae2c135baa02cd27689",
+  "controls": {
+    "native_replay": "Exact on all 3072 sketches",
+    "path_sum_max_error": 4.0978193283081055e-08,
+    "attention_max_error": 1.9073486328125e-06,
+    "channel_shift_max_error": 1.1641532182693481e-08,
+    "query_order_error": 0,
+    "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0"
+  },
+  "limitations": "Partial value path; Q/K, later MLP effects and variance changes are frozen. Attribution concentration also depends on the declared text-reference convention. Labels used only for diagnostic outcomes; repeated unseen examination disclosed.",
+  "storage": "Raw measurement tensors remain on Kaggle, hashes in per-split reports. Compact local evidence is 1.78 MB.",
+  "goal_achieved": false
+}
