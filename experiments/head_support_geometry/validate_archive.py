@@ -34,7 +34,7 @@ def main():
     observed['percentile'].append(((z[target]>z[allowed]).double()+.5*(z[target]==z[allowed]).double()).mean())
     observed['matched_gap'].append(gap);observed['matched_win'].append((gap>0).double()+.5*(gap==0).double())
    for key,items in observed.items():
-    x=torch.stack(items);errors['ranks']=max(errors['ranks'],float((x-e['observations'][name][key]).abs().max()))
+    x=torch.stack(items).double();errors['ranks']=max(errors['ranks'],float((x-e['observations'][name][key]).abs().max()))
     for group,mask in e['groups'].items():
      selected=x[mask];lab=labels[mask]
      macro=float(torch.stack([selected[lab==c].mean() for c in lab.unique()]).mean())
@@ -49,7 +49,8 @@ def main():
  summary=dict(id='head-support-geometry-v1',status='complete',pipeline_pid=status['pid'],process_state=state(status['pid']),
   results=reports,verified=checks,gate_passed=all(r['result']['gate_passed'] for r in reports.values()),
   diagnostic_only=True,full_benchmark=False,
-  limits='Minimum spanning tree compactness is a diagnostic, not semantic evidence by definition. Native-score matching and class-balanced comparisons do not establish causal information loss or an eligible retrieval method.')
+  native_correct_geometry_is_degenerate=True,
+  limits='Minimum spanning tree compactness is a diagnostic, not semantic evidence by definition. Winner-versus-itself contrasts are zero, so native-correct geometry has trivial maxima and no evidential value. Only native-wrong cohorts enter the screen. Native-score matching and class-balanced comparisons do not establish causal information loss or an eligible retrieval method.')
  (O/'compact-summary.json').write_text(json.dumps(summary,indent=2))
  files={str(p.relative_to(P)):p.read_bytes() for p in O.rglob('*') if p.is_file() and '__pycache__' not in p.parts and
   (p.suffix in ['.json','.py','.log'] or p.name.endswith('-compact-evidence.pt'))}
