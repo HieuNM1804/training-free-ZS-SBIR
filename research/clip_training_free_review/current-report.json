@@ -198,11 +198,12 @@
       "photo-text-competition-v1",
       "spatial-text-cooccurrence-v1",
       "text-mismatch-likelihood-v1",
-      "native-text-calibration-v1"
+      "native-text-calibration-v1",
+      "partitioned-text-catalog-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "spatial-text-cooccurrence-v1",
-    "next": "Stress-test extension of the public vocabulary with exact original concept-mass preservation against flat expansion; reproduce the 601 current reference per query.",
+    "next": "Test whether agreement on alternative words should require evidence for detailed scope in both views. Compare a balanced branch prior, the individual-word prior, the verified 601 reference and the original partition.",
     "latest_verified_mechanism": {
       "id": "native-text-calibration-v1",
       "evaluation_scope": "full_benchmark",
@@ -217,16 +218,12 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "native-text-calibration-v1/native_entropy_matched",
+    "name": "partitioned-text-catalog-v1/partition_preserving_mass",
     "results": [
       {
         "split": "sketchy_1",
         "queries": 14179,
         "gallery": 17100,
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-        },
         "coverage": {
           "sketch": {
             "count": 14179,
@@ -240,20 +237,21 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7390612363815308,
-        "precision": 0.7518393993377686,
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "mAP": 0.7342455387115479,
+        "precision": 0.7697242498397827,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.07254070043563843,
+        "delta_mAP": 0.06772500276565552,
+        "delta_current_best": -0.004815783351659775,
         "inductive": true
       },
       {
         "split": "sketchy_2",
         "queries": 12694,
         "gallery": 12552,
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-        },
         "coverage": {
           "sketch": {
             "count": 12694,
@@ -267,20 +265,21 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.7226598858833313,
-        "precision": 0.7012899518013,
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "mAP": 0.7188170552253723,
+        "precision": 0.7060189843177795,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.03822559118270874,
+        "delta_mAP": 0.034382760524749756,
+        "delta_current_best": -0.003842798760160804,
         "inductive": true
       },
       {
         "split": "tuberlin",
         "queries": 2130,
         "gallery": 27262,
-        "protocol": {
-          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
-          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
-        },
         "coverage": {
           "sketch": {
             "count": 2130,
@@ -294,19 +293,24 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7312530279159546,
-        "precision": 0.7516525983810425,
+        "protocol": {
+          "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+          "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+        },
+        "mAP": 0.733849048614502,
+        "precision": 0.7750093340873718,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.05059611797332764,
+        "delta_mAP": 0.053192138671875,
+        "delta_current_best": 0.0025959541089832783,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/native-text-calibration-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/native-text-calibration-v1/sketchy_2.json",
-      "tuberlin": "docs/results/native-text-calibration-v1/tuberlin.json"
+      "sketchy_1": "docs/results/partitioned-text-catalog-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/partitioned-text-catalog-v1/sketchy_2.json",
+      "tuberlin": "docs/results/partitioned-text-catalog-v1/tuberlin.json"
     }
   },
   "latest_diagnostic_result": {

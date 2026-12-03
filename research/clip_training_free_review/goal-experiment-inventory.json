@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 97,
-  "full_benchmark_groups": 6,
+  "completed_groups": 98,
+  "full_benchmark_groups": 7,
   "diagnostic_groups": 91,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88597,6 +88597,14 @@
       "finding": "The primary configuration scores 73.9061/72.2660/73.1253%, improving 1.1558/1.2326/0.3481 points over complete overlap. Assigning the same original weight multiset in native cosine order improves all three. Covered true-name top8 from native ranks is 81.0946/74.2199/80.3509% vs transformed 78.0987/71.2766/79.3860%. The loss is particularly concentrated on covered queries outside the transformed top8. Bisection was independently replayed with max scale error below 2e-12 and all original per-query reference metrics match.",
       "evidence_directory": "docs/results/native-text-calibration-v1",
       "evidence_sha256": "28e10ad119fd93e618fd252c83636e957d83b695f3c634a9b5d66c7da0936836"
+    },
+    {
+      "id": "partitioned-text-catalog-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Expand the fixed public text bank from 601 to 20,000 terms while preserving the coarse probability mass for each original anchor.",
+      "finding": "The partition scores 73.4246/71.8817/73.3849%, a change of -0.4816/-0.3843/+0.2596 points against the native 601 reference. Queries with exact names found only in the expanded bank gain 6.4987/0.7676/6.9202 points. Queries with exact names already present lose 3.0183/2.3846/2.7737 points. The reference reproduces every AP and precision value.",
+      "evidence_directory": "docs/results/partitioned-text-catalog-v1",
+      "evidence_sha256": "77bcdcace41652b86935278f3c097b9a73b70c2db7761b1929bb098771aba9f1"
     }
   ],
   "supplementary_analysis": [

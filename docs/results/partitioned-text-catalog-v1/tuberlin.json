@@ -1,0 +1,98 @@
+{
+  "split": "tuberlin",
+  "results": {
+    "native601": {
+      "mAP": 0.7312530279159546,
+      "precision": 0.7516525983810425,
+      "delta": 0.0,
+      "cohorts": {
+        "original_name": {
+          "count": 1140,
+          "delta": 0.0
+        },
+        "expanded_name_only": {
+          "count": 500,
+          "delta": 0.0
+        },
+        "not_exactly_named": {
+          "count": 490,
+          "delta": 0.0
+        }
+      }
+    },
+    "partition_preserving_mass": {
+      "mAP": 0.733849048614502,
+      "precision": 0.7750093340873718,
+      "delta": 0.0025959541089832783,
+      "cohorts": {
+        "original_name": {
+          "count": 1140,
+          "delta": -0.027737200260162354
+        },
+        "expanded_name_only": {
+          "count": 500,
+          "delta": 0.06920184195041656
+        },
+        "not_exactly_named": {
+          "count": 490,
+          "delta": 0.005201771855354309
+        }
+      }
+    },
+    "flat_expansion": {
+      "mAP": 0.596900999546051,
+      "precision": 0.7441784739494324,
+      "delta": -0.13435207307338715,
+      "cohorts": {
+        "original_name": {
+          "count": 1140,
+          "delta": -0.19076767563819885
+        },
+        "expanded_name_only": {
+          "count": 500,
+          "delta": -0.012233053334057331
+        },
+        "not_exactly_named": {
+          "count": 490,
+          "delta": -0.12771065533161163
+        }
+      }
+    }
+  },
+  "checks": {
+    "conditional_score_error": 8.865390192791534e-10,
+    "neutral_condition_error": 1.3378239731298702e-09,
+    "singleton_error": 0.0,
+    "anchor_marginal_error": 1.7881393432617188e-07
+  },
+  "gate_passed": true,
+  "words": 20000,
+  "anchor_size": 601,
+  "text_source_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "inductive": true,
+  "full_benchmark": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "baseline_replay_exact": true,
+  "evidence_sha256": "6c6f9e7067482ae6b6675438ce73bc120db20ed8c218f283c70eb779c24ec7c6",
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "official": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "queries": 2130,
+  "gallery": 27262,
+  "map_k": 0,
+  "p_k": 100,
+  "seconds": 26.256399532001524
+}

@@ -1,0 +1,98 @@
+{
+  "split": "sketchy_1",
+  "results": {
+    "native601": {
+      "mAP": 0.7390612363815308,
+      "precision": 0.7518393993377686,
+      "delta": 0.0,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": 0.0
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": 0.0
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.0
+        }
+      }
+    },
+    "partition_preserving_mass": {
+      "mAP": 0.7342455387115479,
+      "precision": 0.7697242498397827,
+      "delta": -0.004815783351659775,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.03018256090581417
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": 0.06498708575963974
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.027226202189922333
+        }
+      }
+    },
+    "flat_expansion": {
+      "mAP": 0.5964242219924927,
+      "precision": 0.7546575665473938,
+      "delta": -0.14263701438903809,
+      "cohorts": {
+        "original_name": {
+          "count": 10214,
+          "delta": -0.22041483223438263
+        },
+        "expanded_name_only": {
+          "count": 3497,
+          "delta": 0.05778659135103226
+        },
+        "not_exactly_named": {
+          "count": 468,
+          "delta": 0.057237543165683746
+        }
+      }
+    }
+  },
+  "checks": {
+    "conditional_score_error": 3.874228160505311e-10,
+    "neutral_condition_error": 5.851807524659414e-09,
+    "singleton_error": 0.0,
+    "anchor_marginal_error": 1.1920928955078125e-07
+  },
+  "gate_passed": false,
+  "words": 20000,
+  "anchor_size": 601,
+  "text_source_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "inductive": true,
+  "full_benchmark": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "baseline_replay_exact": true,
+  "evidence_sha256": "25c3bda198a18e48e2cce8c648e622e381750035ea3cbcdb097905fac243e336",
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "official": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "queries": 14179,
+  "gallery": 17100,
+  "map_k": 0,
+  "p_k": 100,
+  "seconds": 100.32316005100074
+}
