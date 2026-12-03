@@ -50,7 +50,7 @@ def main(split):
  for asset in ['constants.pt','raw-text-bank.pt','words.json']:assert sha(B/asset)==cfg['assets'][asset]
  bank=torch.load(B/'raw-text-bank.pt',map_location='cuda',weights_only=True)
  base=NativePosterior(torch.load(B/'constants.pt',map_location='cuda',weights_only=True),bank['source'],100.)
- _,gallery,all_labels,gl=load_split(split,'cuda');bad=donors[:,0]
+ _,gallery,all_labels,gl=load_split(split);bad=donors[:,0]
  labels=paired['labels'][bad];truth=paired['truth'][bad]
  assert torch.equal(labels,all_labels[paired['indices'][bad]])
  rivals=paired['selection']['native_dense_replay']['ids'][bad,0]

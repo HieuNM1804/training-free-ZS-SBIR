@@ -26,7 +26,7 @@ def main():
   paired=torch.load(P/'paired-reference-semantics-v1'/(split+'-evidence.pt'),weights_only=True)
   sibling=torch.load(P/'sibling-state-interchange-v1'/(split+'-evidence.pt'),weights_only=True)
   verify_donors(paired,sibling,e['donors']);positions=e['positions'];states=e['states'];errors={}
-  _,gallery,_,gl=load_split(split,'cuda')
+  _,gallery,_,gl=load_split(split)
   for column,name in enumerate(['native','same_source','same_class','cross_class']):
    pieces=[]
    for lo in range(0,len(positions),16):
