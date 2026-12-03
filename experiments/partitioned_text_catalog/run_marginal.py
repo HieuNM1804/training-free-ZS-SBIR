@@ -49,17 +49,20 @@ def check_marginal(scope, partition, anchor_logits, word_logits):
     return checks
 
 
-def represent(scope, partition, fixed, anchor_logits, word_logits, trace):
-    marginal = group_posterior(scope, anchor_logits, word_logits)
-    winners = torch.empty_like(fixed, dtype=torch.long)
-    for anchors, members, _ in partition.groups:
-        rows = members.expand(len(fixed), -1, -1)
-        best = word_logits[:, members].argmax(-1, keepdim=True)
-        winners[:, anchors] = rows.gather(-1, best).squeeze(-1)
-    trace.append(tuple(t.to(device='cpu', dtype=torch.int16) for t in
-                       (fixed.topk(8).indices, marginal.topk(8).indices, winners)))
-    return {name: (posterior, *scope.represent(posterior.float(), word_logits, True))
-            for name, posterior in (('fixed', fixed), ('marginal', marginal))}
+def represent(scope, partition, fixed, anchor_logits, word_logits, policies, trace):
+    posteriors = {'fixed': fixed}
+    if 'marginal' in policies or trace is not None:
+        posteriors['marginal'] = group_posterior(scope, anchor_logits, word_logits)
+    if trace is not None:
+        winners = torch.empty_like(fixed, dtype=torch.long)
+        for anchors, members, _ in partition.groups:
+            rows = members.expand(len(fixed), -1, -1)
+            best = word_logits[:, members].argmax(-1, keepdim=True)
+            winners[:, anchors] = rows.gather(-1, best).squeeze(-1)
+        trace.append(tuple(t.to(device='cpu', dtype=torch.int16) for t in
+                           (fixed.topk(8).indices, posteriors['marginal'].topk(8).indices, winners)))
+    return {name: (posteriors[name], *scope.represent(posteriors[name].float(), word_logits, True))
+            for name in policies}
 
 
 def trace_outcomes(split, words, assignments, labels, trace):
@@ -101,52 +104,52 @@ def trace_summary(rows, ap_change=None):
     return result
 
 
-@torch.inference_mode()
-def main(split):
-    start = time.monotonic()
+def load_assets():
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32 = False
-    official = reference.protocol()
     catalog = json.loads((CATALOG / 'construction.json').read_text())
     bank_file = CATALOG / 'text_bank.pt'
     assert sha(bank_file) == catalog['text_bank_sha256']
     bank = torch.load(bank_file, weights_only=True, map_location='cuda')
-    source_text, photo_text = bank['source'], bank['target']
-    source32, photo32 = source_text.float(), photo_text.float()
-    photo_scale = bank['photo_scale']
-    partition = Partition(bank['assignments'], 601)
-    scope = Scope(partition)
     config = json.loads((reference.B / 'config.json').read_text())
     constants_file = reference.B / 'constants.pt'
     assert sha(constants_file) == config['assets']['constants.pt']
     constants = torch.load(constants_file, map_location='cuda', weights_only=True)
     model = SimpleNamespace(**{name: v.double() for name, v in constants.items() if not name.startswith('rotation_')})
-    del constants
+    return catalog, bank, model
 
-    sketches, photos, labels, photo_labels, coverage = reference.load_split(split)
+
+def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False):
+    scope = Scope(partition)
+    source_text, photo_text = bank['source'], bank['target']
+    source32, photo32 = source_text.float(), photo_text.float()
+    photo_scale = bank['photo_scale']
+    sketches, photos, labels, photo_labels, _ = data
+    sketch_policies = tuple(dict.fromkeys(left for left, _ in arms.values()))
+    photo_policies = tuple(dict.fromkeys(right for _, right in arms.values()))
     p = PhotoEvidence.encode(photos, photo_text[:601], photo_scale)
     photo_base = (p.logits - p.log_partition[:, None]).exp()
     unit_photos = normalize(photos.double(), dim=-1).float()
     shapes = ((len(photos), 601), (len(photos), 601), (len(photos), len(photo_text)))
     gallery = {name: tuple(torch.empty(shape, dtype=dtype, device='cuda') for shape, dtype in
                            zip(shapes, (torch.double, torch.float, torch.float)))
-               for name in ('fixed', 'marginal')}
-    photo_trace = []
+               for name in photo_policies}
+    photo_trace = [] if with_trace else None
     for lo in range(0, len(photos), 192):
         hi = lo + 192
         words = photo_scale * (unit_photos[lo:hi] @ photo32.T)
         words[:, :601] = p.logits[lo:hi].float()
         if lo == 0:
             checks = {'photo': check_marginal(scope, partition, p.logits[:13], words[:13])}
-        features = represent(scope, partition, photo_base[lo:hi], p.logits[lo:hi], words, photo_trace)
+        features = represent(scope, partition, photo_base[lo:hi], p.logits[lo:hi], words, photo_policies, photo_trace)
         for name, buffers in gallery.items():
             for dst, feature in zip(buffers, features[name]):
                 dst[lo:hi] = feature
     del unit_photos, p, photo_base
 
     evaluate = score_metrics()
-    result_batches = {name: [] for name in ARMS}
-    sketch_trace = []
+    result_batches = {name: [] for name in arms}
+    sketch_trace = [] if with_trace else None
     safe_scale = 4 * int(partition.sizes.max()) + 32
     for lo in range(0, len(sketches), 32):
         hi = lo + 32
@@ -159,8 +162,8 @@ def main(split):
         words[:, :601] = anchor_logits.float()
         if lo == 0:
             checks['sketch'] = check_marginal(scope, partition, anchor_logits[:7], words[:7])
-        query = represent(scope, partition, coarse, anchor_logits, words, sketch_trace)
-        for name, (left, right) in ARMS.items():
+        query = represent(scope, partition, coarse, anchor_logits, words, sketch_policies, sketch_trace)
+        for name, (left, right) in arms.items():
             q, ds, vs = query[left]
             g, dp, vp = gallery[right]
             score = match(q @ g.T, ds, dp, vs, vp) / safe_scale
@@ -172,14 +175,10 @@ def main(split):
 
     metrics = {name: tuple(torch.cat(components) for components in zip(*batches))
                for name, batches in result_batches.items()}
-    previous = json.loads((PRIOR / f'{split}.json').read_text())
-    prior_file = PRIOR / f'{split}-evidence.pt'
-    assert sha(prior_file) == previous['evidence_sha256']
-    prior = torch.load(prior_file, map_location='cpu', weights_only=True)
-    assert prior['labels'].equal(labels) and previous['coverage'] == coverage
-    base, precision = prior['metrics']['balanced_branch_prior']
-    assert metrics['fixed'][0].equal(base) and metrics['fixed'][1].equal(precision)
-    groups = prior['groups']
+    return metrics, checks, (map_k, p_k), (sketch_trace, photo_trace)
+
+
+def summarize_metrics(metrics, base, groups):
     outcomes = {}
     for name, (ap, pr) in metrics.items():
         delta = ap - base
@@ -188,6 +187,28 @@ def main(split):
             mask = groups == i
             cohorts[label] = dict(count=int(mask.sum()), delta=float(delta[mask].mean()) if mask.any() else None)
         outcomes[name] = dict(mAP=float(ap.mean()), precision=float(pr.mean()), delta=float(delta.mean()), cohorts=cohorts)
+    return outcomes
+
+
+@torch.inference_mode()
+def main(split):
+    start = time.monotonic()
+    official = reference.protocol()
+    catalog, bank, model = load_assets()
+    partition = Partition(bank['assignments'], 601)
+    data = reference.load_split(split)
+    sketches, photos, labels, photo_labels, coverage = data
+    metrics, checks, (map_k, p_k), (sketch_trace, photo_trace) = evaluate_catalog(
+        split, data, bank, model, partition, ARMS, with_trace=True)
+    previous = json.loads((PRIOR / f'{split}.json').read_text())
+    prior_file = PRIOR / f'{split}-evidence.pt'
+    assert sha(prior_file) == previous['evidence_sha256']
+    prior = torch.load(prior_file, map_location='cpu', weights_only=True)
+    assert prior['labels'].equal(labels) and previous['coverage'] == coverage
+    base, precision = prior['metrics']['balanced_branch_prior']
+    assert metrics['fixed'][0].equal(base) and metrics['fixed'][1].equal(precision)
+    groups = prior['groups']
+    outcomes = summarize_metrics(metrics, base, groups)
 
     path = CATALOG / 'words20k.json'
     assert sha(path) == catalog['vocabulary_sha256']
