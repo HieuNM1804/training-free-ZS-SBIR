@@ -1,0 +1,17 @@
+{
+  "id": "text-norm-utility-v1",
+  "kind": "read_only_followup_diagnostic",
+  "motivation": "Native text norms track public hierarchy edges, while image norm is not a universal uncertainty cue. Before any scoring method, test whether text norm carries retrieval utility beyond word length and the existing posterior.",
+  "fixed_observables": "Use the unchanged601 public source/target raw text norms from semantic-norm-v1. Primary specificity signal is reciprocal source norm, fixed before inspecting utility. No re-encoding, new words or changed prompts.",
+  "public_controls": "Report parent-minus-child norm separately for equal BPE length, longer parents and shorter parents. Also average each parent's edge effects first, so large parent fan-out cannot dominate. Compare to one seed137 permutation of word identities within exact BPE-length groups; this is a diagnostic null, not a parameter search.",
+  "utility_controls": "Join by exact public word IDs and original query paths to the archived concept-roles-v1 deletion AP effects. Report correlations overall, after exact BPE-length demeaning, after query demeaning, by native rank, and partialling the unchanged posterior confidence after length demeaning. Compare the actual signal to the same length-preserving permutation.",
+  "truth_diagnostic": "For covered queries whose true name occurs in top8, compare its raw norm with the highest-ranked wrong word. Separate true-rank1 and true-ranks2-8 cohorts; also report equal-token-length rivals. This privileged comparison is not an inference rule.",
+  "decision": "Do not promote text norm unless reciprocal source norm has positive utility association beyond posterior and length on all splits and exceeds the matched permutation. A public parent-child relation alone is insufficient. Even a positive diagnostic requires a separate fixed causal intervention; no exponent, score multiplier or result-based selection is performed here.",
+  "limitations": "Deletion impact measures change in AP after renormalizing remaining original weights, not absolute semantic correctness. These historical utilities use the exact archived concept-role scorer and its normalization; no new full benchmark is claimed. BPE length and hierarchy parent controls do not establish complete confound removal. Sketchy splits overlap.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inference_changed": false,
+  "full_benchmark": false
+}
