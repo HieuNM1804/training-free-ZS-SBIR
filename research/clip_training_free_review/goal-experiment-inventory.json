@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 53,
+  "completed_groups": 54,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 50,
+  "diagnostic_groups": 51,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -61351,6 +61351,278 @@
           "run.py": "e590876290e7973ccfa16d3ec60c14967e83947b56bbcda999ebfeade6d3d555"
         },
         "seconds": 9.817202806472778
+      }
+    },
+    {
+      "id": "patch-information-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Frozen original-kernel overlap, same-grid token-interpolation control, and row-space-only pixel control preserving all native49 stem tokens;1024 queries and1024 diagnostic photos per split.",
+      "finding": "Unchanged32x32-kernel stride16 overlap is rejected: pilot mAP60.727924/63.066781/59.128904 versus native65.751731/67.165107/66.816765 (-5.023807/-4.098329/-7.687867 points). Same-grid token interpolation is much worse. Restoring native-patch null components changes overlap retrieval by+1.338099/+0.133512/-1.137721 points, not a consistent common benefit. New-token signal from discarded sketch components is only0.3064%/0.2989%/0.4609% of measured contrast energy; raw patch null-energy fraction is4.7277%/4.5991%/8.0370%. Thus measurable lost pixel information is not evidence of useful missing semantic information. All native49 stem tokens are bitwise anchored across dense arms. Unanchored pixel-reconstruction float32 roundoff was audited before scoring; initial failed attempt retained.",
+      "evidence_directory": "docs/results/patch-information-v1",
+      "evidence_sha256": "0544fa138f2364b2a11b1206666f5c1940801c55a76557d74f80572ef0bb3cf8",
+      "results": {
+        "id": "patch-information-v1",
+        "status": "completed_rejected",
+        "pid": 682,
+        "process_state": "Z",
+        "full_benchmark": false,
+        "scope": "1024 original queries per split, all official galleries",
+        "rows": {
+          "sketchy_1": [
+            {
+              "condition": "native",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "overlap",
+              "mAP": 0.6072792410850525,
+              "precision": 0.6495117545127869,
+              "delta_native": -0.05023806914687157,
+              "paired_se": 0.00827633123844862,
+              "corrected": 47,
+              "broken": 105
+            },
+            {
+              "condition": "interpolated_tokens",
+              "mAP": 0.49411526322364807,
+              "precision": 0.5215039253234863,
+              "delta_native": -0.16340206563472748,
+              "paired_se": 0.010761682875454426,
+              "corrected": 15,
+              "broken": 188
+            },
+            {
+              "condition": "overlap_row_only",
+              "mAP": 0.5938982963562012,
+              "precision": 0.6301562786102295,
+              "delta_native": -0.06361906230449677,
+              "paired_se": 0.008446739055216312,
+              "corrected": 41,
+              "broken": 99
+            }
+          ],
+          "sketchy_2": [
+            {
+              "condition": "native",
+              "mAP": 0.6716510653495789,
+              "precision": 0.6567138433456421,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "overlap",
+              "mAP": 0.6306678056716919,
+              "precision": 0.6124023795127869,
+              "delta_native": -0.04098328948020935,
+              "paired_se": 0.010137353092432022,
+              "corrected": 48,
+              "broken": 90
+            },
+            {
+              "condition": "interpolated_tokens",
+              "mAP": 0.5153550505638123,
+              "precision": 0.4970654249191284,
+              "delta_native": -0.1562959998846054,
+              "paired_se": 0.012842206284403801,
+              "corrected": 23,
+              "broken": 156
+            },
+            {
+              "condition": "overlap_row_only",
+              "mAP": 0.6293326616287231,
+              "precision": 0.6117529273033142,
+              "delta_native": -0.04231840372085571,
+              "paired_se": 0.010489385575056076,
+              "corrected": 52,
+              "broken": 89
+            }
+          ],
+          "tuberlin": [
+            {
+              "condition": "native",
+              "mAP": 0.6681676506996155,
+              "precision": 0.7146191596984863,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "overlap",
+              "mAP": 0.5912890434265137,
+              "precision": 0.6371777057647705,
+              "delta_native": -0.07687867432832718,
+              "paired_se": 0.008072667755186558,
+              "corrected": 17,
+              "broken": 92
+            },
+            {
+              "condition": "interpolated_tokens",
+              "mAP": 0.5295383930206299,
+              "precision": 0.5663085579872131,
+              "delta_native": -0.13862934708595276,
+              "paired_se": 0.009571719914674759,
+              "corrected": 11,
+              "broken": 132
+            },
+            {
+              "condition": "overlap_row_only",
+              "mAP": 0.6026661992073059,
+              "precision": 0.6474804282188416,
+              "delta_native": -0.06550145149230957,
+              "paired_se": 0.008049429394304752,
+              "corrected": 10,
+              "broken": 92
+            }
+          ]
+        },
+        "observations": {
+          "sketchy_1": {
+            "sketch": {
+              "null_pixel_energy_fraction": 0.04727723238954386,
+              "new_token_null_energy_fraction": 0.003064267656177897,
+              "new_token_interpolation_error_fraction": 1.371804079099225,
+              "row_pixels_outside_unit_interval": 0.16216360468442748,
+              "overlap_native_cosine": 0.9316260236664675,
+              "overlap_row_cosine": 0.9806468783062883
+            },
+            "photo": {
+              "null_pixel_energy_fraction": 0.05231559946155815,
+              "new_token_null_energy_fraction": 0.038827561659001114,
+              "new_token_interpolation_error_fraction": 0.8242421519610139,
+              "row_pixels_outside_unit_interval": 0.14687290321401997,
+              "overlap_native_cosine": 0.913773171545472,
+              "overlap_row_cosine": 0.9046072359196842
+            }
+          },
+          "sketchy_2": {
+            "sketch": {
+              "null_pixel_energy_fraction": 0.04599135008853152,
+              "new_token_null_energy_fraction": 0.002989286703270611,
+              "new_token_interpolation_error_fraction": 1.3544754699028547,
+              "row_pixels_outside_unit_interval": 0.16062649577653326,
+              "overlap_native_cosine": 0.9305667513399385,
+              "overlap_row_cosine": 0.9810463460162282
+            },
+            "photo": {
+              "null_pixel_energy_fraction": 0.05138562127628324,
+              "new_token_null_energy_fraction": 0.03719222623404105,
+              "new_token_interpolation_error_fraction": 0.8278803699002962,
+              "row_pixels_outside_unit_interval": 0.14747683207194007,
+              "overlap_native_cosine": 0.9147745539667085,
+              "overlap_row_cosine": 0.9036098213982768
+            }
+          },
+          "tuberlin": {
+            "sketch": {
+              "null_pixel_energy_fraction": 0.0803704989333452,
+              "new_token_null_energy_fraction": 0.004609262807516918,
+              "new_token_interpolation_error_fraction": 1.3120631552426778,
+              "row_pixels_outside_unit_interval": 0.22831046175794537,
+              "overlap_native_cosine": 0.9345550136058591,
+              "overlap_row_cosine": 0.9660123488283716
+            },
+            "photo": {
+              "null_pixel_energy_fraction": 0.05059070849334802,
+              "new_token_null_energy_fraction": 0.034980450000874144,
+              "new_token_interpolation_error_fraction": 0.8769103076705839,
+              "row_pixels_outside_unit_interval": 0.08891234754705105,
+              "overlap_native_cosine": 0.9118418781436048,
+              "overlap_row_cosine": 0.9007923900499009
+            }
+          }
+        },
+        "primary_comparisons": {
+          "sketchy_1": {
+            "native": {
+              "mean": -0.05023806942153897,
+              "paired_se": 0.00827633123844862,
+              "better": 443,
+              "worse": 581
+            },
+            "interpolated_tokens": {
+              "mean": 0.11316400257055648,
+              "paired_se": 0.009795577265322208,
+              "better": 623,
+              "worse": 400
+            },
+            "overlap_row_only": {
+              "mean": 0.013380991465965053,
+              "paired_se": 0.004359389189630747,
+              "better": 534,
+              "worse": 489
+            }
+          },
+          "sketchy_2": {
+            "native": {
+              "mean": -0.04098328831332765,
+              "paired_se": 0.010137353092432022,
+              "better": 339,
+              "worse": 411
+            },
+            "interpolated_tokens": {
+              "mean": 0.11531271684179956,
+              "paired_se": 0.011841858737170696,
+              "better": 529,
+              "worse": 296
+            },
+            "overlap_row_only": {
+              "mean": 0.0013351156235330564,
+              "paired_se": 0.005661573261022568,
+              "better": 333,
+              "worse": 360
+            }
+          },
+          "tuberlin": {
+            "native": {
+              "mean": -0.07687866948958799,
+              "paired_se": 0.008072667755186558,
+              "better": 427,
+              "worse": 594
+            },
+            "interpolated_tokens": {
+              "mean": 0.06175068042261955,
+              "paired_se": 0.008744039572775364,
+              "better": 633,
+              "worse": 389
+            },
+            "overlap_row_only": {
+              "mean": -0.011377212153320215,
+              "paired_se": 0.004928861279040575,
+              "better": 491,
+              "worse": 530
+            }
+          }
+        },
+        "checks": {
+          "sketchy_1": {
+            "per_query_summary_exact": true,
+            "source_hashes_exact": true,
+            "max_row_coordinate_error": 9.182840585708618e-06,
+            "max_row_cosine_error": 6.262294016678993e-10
+          },
+          "sketchy_2": {
+            "per_query_summary_exact": true,
+            "source_hashes_exact": true,
+            "max_row_coordinate_error": 2.4765729904174805e-05,
+            "max_row_cosine_error": 2.162076961909065e-09
+          },
+          "tuberlin": {
+            "per_query_summary_exact": true,
+            "source_hashes_exact": true,
+            "max_row_coordinate_error": 1.1928379535675049e-05,
+            "max_row_cosine_error": 6.326184021077097e-10
+          }
+        },
+        "decision": "Reject unchanged-kernel overlap; it degrades all3 fixed samples. No stride/position/grid sweep. Additional measurable input information does not establish a useful common repair.",
+        "limitation": "Row-space-only pixels are artificial and sometimes out of range. Their comparison is not a natural-image causal guarantee. Exact public-name matches are incomplete semantic diagnostics (e.g. palm tree versus tree)."
       }
     }
   ],

@@ -23,5 +23,8 @@
     "achromatic-geometry-v1: tokenizer grayscale rank analysis, not conditional information recovery by overlapping windows."
   ],
   "novelty_boundary": "Overlap and rank-nullity are known. Potential contribution is a validated SBIR-specific causal result separating new pixel information from token-grid effects, followed by a useful coherent repair if supported. No novelty or performance claim yet.",
-  "next_action": "Run one preregistered stride16 audit and two same-grid controls on Kaggle; do not tune stride or combine it with other interventions."
+  "next_action": "Run one preregistered stride16 audit and two same-grid controls on Kaggle; do not tune stride or combine it with other interventions.",
+  "status": "Completed; all3 preregistered gates fail",
+  "finding": "Unchanged32x32-kernel stride16 overlap is rejected: pilot mAP60.727924/63.066781/59.128904 versus native65.751731/67.165107/66.816765 (-5.023807/-4.098329/-7.687867 points). Same-grid token interpolation is much worse. Restoring native-patch null components changes overlap retrieval by+1.338099/+0.133512/-1.137721 points, not a consistent common benefit. New-token signal from discarded sketch components is only0.3064%/0.2989%/0.4609% of measured contrast energy; raw patch null-energy fraction is4.7277%/4.5991%/8.0370%. Thus measurable lost pixel information is not evidence of useful missing semantic information. All native49 stem tokens are bitwise anchored across dense arms. Unanchored pixel-reconstruction float32 roundoff was audited before scoring; initial failed attempt retained.",
+  "next": "Do not sweep overlap settings. Inspect concrete native errors and primary work on continuity/object binding; distinguish low-level shape binding from broad exact-name mismatch. Check whether any proposed diagnostic measures a natural-image mechanism rather than reusing trained probes or adding unvalidated heads."
 }

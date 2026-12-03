@@ -254,11 +254,12 @@
       "affine-query-origin-v1",
       "semantic-norm-v1",
       "text-norm-utility-v1",
-      "text-norm-manifold-v1"
+      "text-norm-manifold-v1",
+      "patch-information-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "text-norm-manifold-v1",
-    "next": "Use the public norm result as a boundary, not another scoring ingredient. Review semantic evidence accessibility in the concrete sketch confusions, and distinguish competing shape interpretations from public-word geometry. A new causal hypothesis and prior-overlap audit must precede another intervention; no norm/head/layer/strength sweep."
+    "latest_diagnostic": "patch-information-v1",
+    "next": "Do not sweep overlap settings. Inspect concrete native errors and primary work on continuity/object binding; distinguish low-level shape binding from broad exact-name mismatch. Check whether any proposed diagnostic measures a natural-image mechanism rather than reusing trained probes or adding unvalidated heads."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
@@ -421,218 +422,275 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "text-norm-manifold-v1",
+    "id": "patch-information-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Public-text-only exact affine LayerNorm/projection identity, distinguishing ideal norm recovery from finite-precision archived text directions.",
-    "finding": "For this frozen B/32 text tower, final affine LayerNorm plus full-rank square projection constrains every raw text embedding to one affine hyperplane. Solve P*a=1/gamma and c=sum(beta/gamma), then raw norm=c/(unit_direction*a). On601 public prompts per domain, independent float64 LayerNorm reconstruction gives max relative errors2.66e-12/2.17e-12. Archived float32 unit directions recover actual source/target norms within0.09697%/0.09006% maximum relative error; projection condition7211.7 limits numerical accuracy. Thus raw text norm adds no independent algebraic degree of freedom in the ideal model. This does not imply norm-based scoring cannot help, nor establish the same property for rectangular visual projection.",
-    "evidence_directory": "docs/results/text-norm-manifold-v1",
-    "evidence_sha256": "699a59ac4d875d10f9247cc7fb128c6ba7de4ed5659b2936054b388883220977",
+    "description": "Frozen original-kernel overlap, same-grid token-interpolation control, and row-space-only pixel control preserving all native49 stem tokens;1024 queries and1024 diagnostic photos per split.",
+    "finding": "Unchanged32x32-kernel stride16 overlap is rejected: pilot mAP60.727924/63.066781/59.128904 versus native65.751731/67.165107/66.816765 (-5.023807/-4.098329/-7.687867 points). Same-grid token interpolation is much worse. Restoring native-patch null components changes overlap retrieval by+1.338099/+0.133512/-1.137721 points, not a consistent common benefit. New-token signal from discarded sketch components is only0.3064%/0.2989%/0.4609% of measured contrast energy; raw patch null-energy fraction is4.7277%/4.5991%/8.0370%. Thus measurable lost pixel information is not evidence of useful missing semantic information. All native49 stem tokens are bitwise anchored across dense arms. Unanchored pixel-reconstruction float32 roundoff was audited before scoring; initial failed attempt retained.",
+    "evidence_directory": "docs/results/patch-information-v1",
+    "evidence_sha256": "0544fa138f2364b2a11b1206666f5c1940801c55a76557d74f80572ef0bb3cf8",
     "results": {
-      "id": "text-norm-manifold-v1",
-      "summary": {
-        "source": {
-          "norm": {
-            "mean": 8.808897517904906,
-            "max": 10.464668960180484,
-            "min": 7.325637021799216,
-            "median": 8.779498351788636
+      "id": "patch-information-v1",
+      "status": "completed_rejected",
+      "pid": 682,
+      "process_state": "Z",
+      "full_benchmark": false,
+      "scope": "1024 original queries per split, all official galleries",
+      "rows": {
+        "sketchy_1": [
+          {
+            "condition": "native",
+            "mAP": 0.6575173139572144,
+            "precision": 0.6942773461341858,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "corrected": 0,
+            "broken": 0
           },
-          "actual_norm": {
-            "mean": 8.808897514925238,
-            "max": 10.464669143241132,
-            "min": 7.325636374081921,
-            "median": 8.779497721923239
+          {
+            "condition": "overlap",
+            "mAP": 0.6072792410850525,
+            "precision": 0.6495117545127869,
+            "delta_native": -0.05023806914687157,
+            "paired_se": 0.00827633123844862,
+            "corrected": 47,
+            "broken": 105
           },
-          "recovered": {
-            "mean": 8.80889751790251,
-            "max": 10.464668960184667,
-            "min": 7.325637021795255,
-            "median": 8.779498351780415
+          {
+            "condition": "interpolated_tokens",
+            "mAP": 0.49411526322364807,
+            "precision": 0.5215039253234863,
+            "delta_native": -0.16340206563472748,
+            "paired_se": 0.010761682875454426,
+            "corrected": 15,
+            "broken": 188
           },
-          "actual_recovered": {
-            "mean": 8.80883364140216,
-            "max": 10.465111639015708,
-            "min": 7.3264951318306935,
-            "median": 8.777909324053857
+          {
+            "condition": "overlap_row_only",
+            "mAP": 0.5938982963562012,
+            "precision": 0.6301562786102295,
+            "delta_native": -0.06361906230449677,
+            "paired_se": 0.008446739055216312,
+            "corrected": 41,
+            "broken": 99
+          }
+        ],
+        "sketchy_2": [
+          {
+            "condition": "native",
+            "mAP": 0.6716510653495789,
+            "precision": 0.6567138433456421,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "corrected": 0,
+            "broken": 0
           },
-          "archived_recovered": {
-            "mean": 8.80878809747024,
-            "max": 10.4657596272568,
-            "min": 7.326504720365912,
-            "median": 8.77818817051074
+          {
+            "condition": "overlap",
+            "mAP": 0.6306678056716919,
+            "precision": 0.6124023795127869,
+            "delta_native": -0.04098328948020935,
+            "paired_se": 0.010137353092432022,
+            "corrected": 48,
+            "broken": 90
           },
-          "affine_residual": {
-            "mean": 3.436975607058014e-11,
-            "max": 1.277271621802356e-10,
-            "min": 8.526512829121202e-14,
-            "median": 2.9316993277461734e-11
+          {
+            "condition": "interpolated_tokens",
+            "mAP": 0.5153550505638123,
+            "precision": 0.4970654249191284,
+            "delta_native": -0.1562959998846054,
+            "paired_se": 0.012842206284403801,
+            "corrected": 23,
+            "broken": 156
           },
-          "relative_error": {
-            "mean": 6.041939240797014e-13,
-            "max": 2.6584821476459415e-12,
-            "min": 8.1493313683776245e-16,
-            "median": 4.995683825779227e-13
+          {
+            "condition": "overlap_row_only",
+            "mAP": 0.6293326616287231,
+            "precision": 0.6117529273033142,
+            "delta_native": -0.04231840372085571,
+            "paired_se": 0.010489385575056076,
+            "corrected": 52,
+            "broken": 89
+          }
+        ],
+        "tuberlin": [
+          {
+            "condition": "native",
+            "mAP": 0.6681676506996155,
+            "precision": 0.7146191596984863,
+            "delta_native": 0.0,
+            "paired_se": 0.0,
+            "corrected": 0,
+            "broken": 0
           },
-          "actual_relative_error": {
-            "mean": 0.00017386977419921548,
-            "max": 0.0009306103315762436,
-            "min": 8.001595587924657e-07,
-            "median": 0.00014123100212336343
+          {
+            "condition": "overlap",
+            "mAP": 0.5912890434265137,
+            "precision": 0.6371777057647705,
+            "delta_native": -0.07687867432832718,
+            "paired_se": 0.008072667755186558,
+            "corrected": 17,
+            "broken": 92
           },
-          "archived_relative_error": {
-            "mean": 0.00017935434075709578,
-            "max": 0.000969659401097981,
-            "min": 2.9528741502098745e-07,
-            "median": 0.00014708340298074
+          {
+            "condition": "interpolated_tokens",
+            "mAP": 0.5295383930206299,
+            "precision": 0.5663085579872131,
+            "delta_native": -0.13862934708595276,
+            "paired_se": 0.009571719914674759,
+            "corrected": 11,
+            "broken": 132
           },
-          "denominator": {
-            "mean": 6.761150588758966,
-            "max": 8.099535620935162,
-            "min": 5.669960342732617,
-            "median": 6.758274291610238
+          {
+            "condition": "overlap_row_only",
+            "mAP": 0.6026661992073059,
+            "precision": 0.6474804282188416,
+            "delta_native": -0.06550145149230957,
+            "paired_se": 0.008049429394304752,
+            "corrected": 10,
+            "broken": 92
+          }
+        ]
+      },
+      "observations": {
+        "sketchy_1": {
+          "sketch": {
+            "null_pixel_energy_fraction": 0.04727723238954386,
+            "new_token_null_energy_fraction": 0.003064267656177897,
+            "new_token_interpolation_error_fraction": 1.371804079099225,
+            "row_pixels_outside_unit_interval": 0.16216360468442748,
+            "overlap_native_cosine": 0.9316260236664675,
+            "overlap_row_cosine": 0.9806468783062883
           },
-          "actual_denominator": {
-            "mean": 6.761205983591309,
-            "max": 8.098586969134587,
-            "min": 5.669720500913137,
-            "median": 6.759497713365533
-          },
-          "archived_denominator": {
-            "mean": 6.761240638197953,
-            "max": 8.098576370139659,
-            "min": 5.66936945977081,
-            "median": 6.759282992291997
-          },
-          "precise_vs_actual_direction": {
-            "mean": 5.095845742606097e-08,
-            "max": 2.0452012450267176e-07,
-            "min": 1.6231990973558652e-08,
-            "median": 4.493756300405494e-08
-          },
-          "native_bank_exact": true,
-          "all_recovered_positive": true
+          "photo": {
+            "null_pixel_energy_fraction": 0.05231559946155815,
+            "new_token_null_energy_fraction": 0.038827561659001114,
+            "new_token_interpolation_error_fraction": 0.8242421519610139,
+            "row_pixels_outside_unit_interval": 0.14687290321401997,
+            "overlap_native_cosine": 0.913773171545472,
+            "overlap_row_cosine": 0.9046072359196842
+          }
         },
-        "target": {
-          "norm": {
-            "mean": 9.373484504930392,
-            "max": 11.522025415007365,
-            "min": 7.518137264229701,
-            "median": 9.31496430027169
+        "sketchy_2": {
+          "sketch": {
+            "null_pixel_energy_fraction": 0.04599135008853152,
+            "new_token_null_energy_fraction": 0.002989286703270611,
+            "new_token_interpolation_error_fraction": 1.3544754699028547,
+            "row_pixels_outside_unit_interval": 0.16062649577653326,
+            "overlap_native_cosine": 0.9305667513399385,
+            "overlap_row_cosine": 0.9810463460162282
           },
-          "actual_norm": {
-            "mean": 9.373484495238007,
-            "max": 11.522024646318542,
-            "min": 7.518137664894585,
-            "median": 9.314964663767233
+          "photo": {
+            "null_pixel_energy_fraction": 0.05138562127628324,
+            "new_token_null_energy_fraction": 0.03719222623404105,
+            "new_token_interpolation_error_fraction": 0.8278803699002962,
+            "row_pixels_outside_unit_interval": 0.14747683207194007,
+            "overlap_native_cosine": 0.9147745539667085,
+            "overlap_row_cosine": 0.9036098213982768
+          }
+        },
+        "tuberlin": {
+          "sketch": {
+            "null_pixel_energy_fraction": 0.0803704989333452,
+            "new_token_null_energy_fraction": 0.004609262807516918,
+            "new_token_interpolation_error_fraction": 1.3120631552426778,
+            "row_pixels_outside_unit_interval": 0.22831046175794537,
+            "overlap_native_cosine": 0.9345550136058591,
+            "overlap_row_cosine": 0.9660123488283716
           },
-          "recovered": {
-            "mean": 9.373484504928891,
-            "max": 11.522025415015296,
-            "min": 7.518137264229086,
-            "median": 9.31496430027154
-          },
-          "actual_recovered": {
-            "mean": 9.373605075935092,
-            "max": 11.523431711945047,
-            "min": 7.5158691654361895,
-            "median": 9.31737552990404
-          },
-          "archived_recovered": {
-            "mean": 9.373621298090562,
-            "max": 11.523046303364843,
-            "min": 7.5160526203048725,
-            "median": 9.31835731475491
-          },
-          "affine_residual": {
-            "mean": 3.460002630126898e-11,
-            "max": 1.390390025335364e-10,
-            "min": 4.263256414560601e-14,
-            "median": 2.956568323497777e-11
-          },
-          "relative_error": {
-            "mean": 5.938459249535422e-13,
-            "max": 2.1664832465022956e-12,
-            "min": 3.885051956887144e-16,
-            "median": 4.903680283271696e-13
-          },
-          "actual_relative_error": {
-            "mean": 0.00018107322126034028,
-            "max": 0.0008912353497076975,
-            "min": 6.750355606569966e-08,
-            "median": 0.0001439324552229922
-          },
-          "archived_relative_error": {
-            "mean": 0.00018884703180571197,
-            "max": 0.0009006124569045333,
-            "min": 4.015009879723705e-07,
-            "median": 0.00014936038492202188
-          },
-          "denominator": {
-            "mean": 6.364552260840658,
-            "max": 7.892148802121692,
-            "min": 5.14963783422563,
-            "median": 6.36977835785612
-          },
-          "actual_denominator": {
-            "mean": 6.3644942116319605,
-            "max": 7.894530452570555,
-            "min": 5.149009382558051,
-            "median": 6.368129932472854
-          },
-          "archived_denominator": {
-            "mean": 6.364478253338976,
-            "max": 7.894337759661038,
-            "min": 5.149181600246269,
-            "median": 6.36745898444147
-          },
-          "precise_vs_actual_direction": {
-            "mean": 4.949097732729946e-08,
-            "max": 1.5148404641784907e-07,
-            "min": 1.4422288037441167e-08,
-            "median": 4.073225035039485e-08
-          },
-          "native_bank_exact": true,
-          "all_recovered_positive": true
+          "photo": {
+            "null_pixel_energy_fraction": 0.05059070849334802,
+            "new_token_null_energy_fraction": 0.034980450000874144,
+            "new_token_interpolation_error_fraction": 0.8769103076705839,
+            "row_pixels_outside_unit_interval": 0.08891234754705105,
+            "overlap_native_cosine": 0.9118418781436048,
+            "overlap_row_cosine": 0.9007923900499009
+          }
         }
       },
-      "projector": {
-        "rank": 512,
-        "shape": [
-          512,
-          512
-        ],
-        "condition": 7211.715469695181,
-        "singular_min": 0.00010918399004555793,
-        "singular_max": 0.7874038700545948,
-        "linear_solve_residual": 6.306177802173352e-12
+      "primary_comparisons": {
+        "sketchy_1": {
+          "native": {
+            "mean": -0.05023806942153897,
+            "paired_se": 0.00827633123844862,
+            "better": 443,
+            "worse": 581
+          },
+          "interpolated_tokens": {
+            "mean": 0.11316400257055648,
+            "paired_se": 0.009795577265322208,
+            "better": 623,
+            "worse": 400
+          },
+          "overlap_row_only": {
+            "mean": 0.013380991465965053,
+            "paired_se": 0.004359389189630747,
+            "better": 534,
+            "worse": 489
+          }
+        },
+        "sketchy_2": {
+          "native": {
+            "mean": -0.04098328831332765,
+            "paired_se": 0.010137353092432022,
+            "better": 339,
+            "worse": 411
+          },
+          "interpolated_tokens": {
+            "mean": 0.11531271684179956,
+            "paired_se": 0.011841858737170696,
+            "better": 529,
+            "worse": 296
+          },
+          "overlap_row_only": {
+            "mean": 0.0013351156235330564,
+            "paired_se": 0.005661573261022568,
+            "better": 333,
+            "worse": 360
+          }
+        },
+        "tuberlin": {
+          "native": {
+            "mean": -0.07687866948958799,
+            "paired_se": 0.008072667755186558,
+            "better": 427,
+            "worse": 594
+          },
+          "interpolated_tokens": {
+            "mean": 0.06175068042261955,
+            "paired_se": 0.008744039572775364,
+            "better": 633,
+            "worse": 389
+          },
+          "overlap_row_only": {
+            "mean": -0.011377212153320215,
+            "paired_se": 0.004928861279040575,
+            "better": 491,
+            "worse": 530
+          }
+        }
       },
-      "affine": {
-        "constant": 59.33425800407204,
-        "min_abs_gamma": 0.7289108037948608,
-        "normal_norm": 25564.302040050363,
-        "epsilon": 1e-05
+      "checks": {
+        "sketchy_1": {
+          "per_query_summary_exact": true,
+          "source_hashes_exact": true,
+          "max_row_coordinate_error": 9.182840585708618e-06,
+          "max_row_cosine_error": 6.262294016678993e-10
+        },
+        "sketchy_2": {
+          "per_query_summary_exact": true,
+          "source_hashes_exact": true,
+          "max_row_coordinate_error": 2.4765729904174805e-05,
+          "max_row_cosine_error": 2.162076961909065e-09
+        },
+        "tuberlin": {
+          "per_query_summary_exact": true,
+          "source_hashes_exact": true,
+          "max_row_coordinate_error": 1.1928379535675049e-05,
+          "max_row_cosine_error": 6.326184021077097e-10
+        }
       },
-      "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-      "parameters_unchanged": true,
-      "training": false,
-      "gradients": false,
-      "images": false,
-      "inference_changed": false,
-      "dependencies": {
-        "caption-counterfactual-source/caption_encoder.py": "aa342a69986fda62eb3d553a4e17b1e21df86e8999bf8f6a8f8fef0d84a3f3df",
-        "caption-counterfactual-source/official_tokenizer.py": "d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad",
-        "caption-counterfactual-source/bpe_simple_vocab_16e6.txt.gz": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
-        "caption-counterfactual-source/ftfy-6.3.1-py3-none-any.whl": "7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083",
-        "caption-counterfactual-source/wcwidth-0.2.13-py2.py3-none-any.whl": "3da69048e4540d84af32131829ff948f1e022c1c6bdb8d6102117aac784f6859"
-      },
-      "source_sha256": {
-        "experiment.json": "efccd259c98ec15b537d344592b3ab8f7152a2affc3c83d24ef89460412bef5f",
-        "pipeline.py": "12e837ff6c6617212935f2b4a8d4e5be5142280d058e1b951fd40340ddfbae09",
-        "provenance.json": "d334059e158b53fd8dab931d97e12653ab08305ba15c103ebf02df83e596f25a",
-        "manifold-dependencies.json": "d7c1a2f6412f062f9850caed2abfdb5fe83365bdf7ceebf77dde79553e341691",
-        "run.py": "e590876290e7973ccfa16d3ec60c14967e83947b56bbcda999ebfeade6d3d555"
-      },
-      "seconds": 9.817202806472778
+      "decision": "Reject unchanged-kernel overlap; it degrades all3 fixed samples. No stride/position/grid sweep. Additional measurable input information does not establish a useful common repair.",
+      "limitation": "Row-space-only pixels are artificial and sometimes out of range. Their comparison is not a natural-image causal guarantee. Exact public-name matches are incomplete semantic diagnostics (e.g. palm tree versus tree)."
     }
   },
   "reference_methods": {

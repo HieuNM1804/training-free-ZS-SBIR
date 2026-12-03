@@ -1,0 +1,29 @@
+{
+  "selection": "Four highest native top1-weight exact-public-name errors per split, one per covered true class, from existing1024 queries. Same tree image appears in both Sketchy splits. Not random or representative; not a new experiment.",
+  "evidence": "docs/results/patch-information-v1/native-failure-contact.png",
+  "sha256": "c935914738975be65b2ef5768e339ffda3543b13a9c615a77954a355c4d4b82c",
+  "visual_observations": [
+    {
+      "case": "sketchy_1 #556 / sketchy_2 #495",
+      "observation": "The drawing visibly depicts a palm-like tree. Palm tree versus benchmark tree is a granularity mismatch, not clear failure to perceive the drawing."
+    },
+    {
+      "case": "sketchy_2 #874",
+      "observation": "The line drawing shows a dolphin-like head with an open beak and eye, while native top1 is rabbit. This is a plausible shape-binding/interpretation failure, but the single example does not identify the responsible mechanism."
+    },
+    {
+      "case": "tuberlin #902",
+      "observation": "The drawing resembles a generic stuffed bear without clear panda markings. Teddy bear prediction is visually plausible despite panda folder label."
+    },
+    {
+      "case": "tuberlin #25",
+      "observation": "The helicopter-labeled drawing also visibly contains bird-like feet and body. Duck is not an arbitrary hallucination in this ambiguous drawing."
+    },
+    {
+      "case": "tuberlin #9",
+      "observation": "The couch-labeled drawing is highly simplified and resembles two posts joined by horizontal bars. The label alone cannot establish a missing CLIP representation."
+    }
+  ],
+  "conclusion": "Exact public-name correction counts are auxiliary diagnostics, not a complete measure of semantic accuracy. Preserve official KD-SBIR class-based retrieval metrics unchanged. Do not remove ambiguous queries, relabel images or tune new prompts from these examples.",
+  "research_next": "Assess whether continuity/binding machinery offers a distinct causal diagnostic; prior layout permutation shows spatial dependence but not specific curve continuation."
+}
