@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "sources": [
+    {
+      "title": "Where Compositionality Hides: Shared-Content Interference in Vision-Language Retrieval",
+      "url": "https://arxiv.org/html/2611.30538v1",
+      "read": "Section 3.2 proposition and Group-Text identity; sections 4.6 fixed controls, 4.9 retrieved directions and 5 limitations.",
+      "finding": "For two normalized candidate captions, their mean is orthogonal to their difference. Removing the mean from an image preserves the within-image caption preference. The paired Group improvement therefore addresses cross-image offsets, not incorrect caption decisions. Its retrieved-direction experiment loses the guarantee and worsens as more captions are included.",
+      "own_inference": "This cannot be assumed to repair the current sketch-to-public-word errors. For two words, the difference sign is exactly invariant; for the601-word open bank, replacing the candidate pair with retrieved words changes the problem. Query-conditioned erasure of the very text barycenter used as a retrieval query may remove useful semantic content. A large paired-benchmark gain is insufficient reason to run a top-k sweep here.",
+      "historical_overlap": "Generic public-bank centering, rival margins, photo log-posteriors, SVD scaling and population/domain geometry have already been examined. No renaming of those corrections as a novel baseline-derived method."
+    },
+    {
+      "title": "Similarity Is Not Logic: Factored Inference for Dual-Encoder Vision-Language Models",
+      "url": "https://arxiv.org/html/2607.23052v1",
+      "read": "Section 3 span-residual motivation; sections 4.1-4.3 equations4-6, parsing, score calibration and constraint aggregation.",
+      "finding": "Separates atomic evidence from explicit Boolean operator execution. Presence scores use a sigmoid with calibration constants estimated on held-out data; the full interface uses an LLM parser and score blending.",
+      "own_inference": "The sketch input supplies neither an explicit Boolean expression nor verified atomic presence scores. Treating the predicted top8 as a conjunction would invent evidence. No parser, fitted calibration or power-mean parameter is imported; no LCSE reproduction or SBIR gain is claimed."
+    }
+  ],
+  "decision": "These sources refine the distinction between evidence quality and scoring-interface failures. They do not establish an eligible new correction under the current constraints.",
+  "goal_achieved": false
+}
