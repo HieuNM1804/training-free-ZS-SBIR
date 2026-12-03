@@ -186,7 +186,7 @@ def main(split):
     cohorts = {'covered': torch.ones_like(correct), 'native_wrong': ~correct, 'native_correct': correct}
     results = {
         name: evaluate_pairs(gold_labels[mask], {key: val[mask] for key, val in scores.items()},
-                             original[mask], coarse[mask])
+                             original[mask], coarse[mask], allow_empty=True)
         for name, mask in cohorts.items()
     }
     wrong = cohorts['native_wrong']

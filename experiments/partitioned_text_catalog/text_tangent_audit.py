@@ -66,7 +66,7 @@ def domain_shift(split, sketches, photos, labels, photo_labels, bank, words):
     return detail, evidence
 
 
-def evaluate_pairs(labels, pair_scores, original, neutral):
+def evaluate_pairs(labels, pair_scores, original, neutral, *, allow_empty=False):
     output = {}
     for i, name in enumerate(('hard', 'coarse_matched')):
         text = original[:, i]
@@ -79,7 +79,10 @@ def evaluate_pairs(labels, pair_scores, original, neutral):
         report = {}
         for cohort, mask in parts.items():
             query_classes = labels[mask].unique()
-            assert len(query_classes)
+            if not len(query_classes):
+                assert allow_empty, (name, cohort)
+                report[cohort] = dict(count=0, classes=0, scores={})
+                continue
             class_masks = [mask & (labels == cls) for cls in query_classes]
             rows = dict(count=int(mask.sum()), classes=len(query_classes), scores={})
             variants = {'conditional_text': text}
