@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "title": "IsoCLIP: Decomposing CLIP Projectors for Efficient Intra-modal Alignment",
+      "url": "https://arxiv.org/html/2603.19862v1",
+      "read": "Sections3-4 projector operators,5.3 ablations, AppendixF.5 TableS9 preprojection/whitening controls, AppendixG selection andH cross-modal degradation.",
+      "finding": "The paper distinguishes the cross-modal projector product from intra-modal geometry. Preprojection retrieval and projector whitening already provide smaller gains than its selected middle spectral band. Its band uses external validation, and applying the transform to cross-modal tasks can degrade performance.",
+      "implication": "A benefit from changing the metric is not evidence that discarded visual directions carry useful detail. Compare retaining the exact visual-projector kernel against an otherwise identical text lift without that kernel, and against a norm-matched rotated kernel. Do not claim pseudoinversion or preprojection retrieval is novel."
+    },
+    {
+      "title": "Lost in Embeddings: Information Loss in Vision-Language Models",
+      "url": "https://arxiv.org/html/2509.11986v1",
+      "read": "Sections2-3 connector definitions and neighborhood/reconstruction methodology.",
+      "finding": "Studies connectors to autoregressive language models and distinguishes neighborhood geometry changes from recoverability. Its reconstruction models require training.",
+      "implication": "No trained reconstruction or additional model is imported. A dimension reduction alone cannot establish task-relevant information loss. Here the exact fixed linear projector permits an algebraic kernel decomposition, whose retrieval value still requires evidence."
+    }
+  ],
+  "repository_overlap": [
+    "The full isoclip-concept-bridge-v1 already failed and is not rebranded.",
+    "Historical layer-separability read raw CLS features but did not isolate exact projector-kernel information under a fixed text query.",
+    "Historical exact-concept-probing inserted pseudo-CLS states into the final transformer block and failed. The present construction is a terminal retrieval representation, with no state inserted into the transformer.",
+    "The prior sparse null-code means a white-canvas activation direction, not the algebraic kernel of the visual projector.",
+    "Historical lexical-circuit suppression, CALIP and recurrence were screened and rejected for repeated implementation this turn."
+  ],
+  "novelty": "Unproven. Only a distinct, falsifiable diagnostic of retained versus discarded projector coordinates is proposed; no claim based solely on a new closed-form combination.",
+  "goal_achieved": false
+}
