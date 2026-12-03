@@ -1,0 +1,38 @@
+{
+  "id": "cls-edge-mask-v1",
+  "hypothesis": "CLS broadcasts into patch recipients may influence semantic feature formation. Prior global-to-local leakage findings must be checked on original B32 sketches.",
+  "primary": "At every visual block, set patch-query attention to the CLS key to zero and renormalize over49 patch keys. Preserve the native CLS query row. All remaining MLP, residual and LayerNorm operations are unchanged.",
+  "control": "Zero the CLS value contribution into patch recipients while preserving native QK weights and remaining attention mass; this is the previously tested broadcast ablation under the current single-view scorer.",
+  "invariants": [
+    "Native original model and exact cached features",
+    "Final-block-only patch-row masking leaves final CLS unchanged",
+    "Independent native MultiheadAttention with additive negative-infinity mask reproduces primary features",
+    "Reversed batch and singleton consistency",
+    "Frozen parameter hash and no gradients"
+  ],
+  "fixed": [
+    "all12blocks and12heads",
+    "original224 pixels and49patches",
+    "fixed1024queries per split and full original galleries",
+    "native posterior scale100 top8",
+    "no layer or strength tuning"
+  ],
+  "gate": "Require improvement in micro AP, class-macro AP, covered-name top8 and over zero-broadcast control on all3 splits before full benchmark. Track incoming patch-to-CLS cosine, mean pairwise patch cosine and max/median norm at each layer.",
+  "prior_art": {
+    "url": "https://arxiv.org/html/2611.40443v1",
+    "read": "Sections3-6, masking formulation, calibration surgery, finetuning, Tables3-5 and limitations",
+    "scope": "Only parameter-free masking is adapted. Published calibration and finetuning are excluded; OpenCLIP L14 segmentation gains are not evidence for B32 SBIR.",
+    "novelty": "Direct prior-art diagnostic, no novelty claimed."
+  },
+  "historical_overlap": "research/mechanism_audit/cls-feedback-intervention: zero or blank CLS values, original QK probabilities, older scorer and flip averaging. Renormalized edge masking differs only in redistribution of removed mass.",
+  "limits": [
+    "Masking may damage useful context rather than remove errors.",
+    "Changed patch geometry alone is not evidence of better semantics.",
+    "No claim of rogue tokens without checkpoint-specific evidence.",
+    "Repeatedly inspected exploratory benchmark; not untouched."
+  ],
+  "training": false,
+  "gradients": false,
+  "labels_at_inference": false,
+  "gallery_statistics": false
+}
