@@ -1,0 +1,21 @@
+{
+  "id": "caption-counterfactual-magnitude-v1",
+  "parent_group": "caption-counterfactual-v1",
+  "hypothesis": "Normalizing a noun-deletion difference discards the strength of that deletion. Weak contextual changes can therefore receive the same vector length as large changes and displace useful concepts. Direct cosine differences isolate the effect of retaining the deleted-word contribution magnitude.",
+  "context_policy": "Use the exact same public contexts selected by the parent experiment. Recompute their original-caption argmax independently and require exact agreement before evaluating new conditions.",
+  "conditions": ["native_exact", "native_normalized", "canonical_raw_delta", "selected_normalized_delta", "selected_raw_delta"],
+  "raw_delta": "The unit-normalized original text embedding minus the unit-normalized noun-erased embedding, with no subsequent normalization. Score by the unit query dot this difference.",
+  "canonical_control": "Erasing each canonical sketch prompt leaves the same empty template. Its contribution is a query-wise constant, so canonical raw differences must produce the same top8 probabilities as native normalized source embeddings. This is an algebraic control, not a candidate method.",
+  "downstream": "Fixed top8, checkpoint temperature100, original text output geometry and text-derived transport. No coefficient search or score standardization.",
+  "recovery": "The previous Kaggle runtime was replaced. Rebuild original image caches, public caption features and erased-caption features with the frozen checkpoint. Restore saved diagnostic queries, original selected contexts and per-query metrics from hash-verified archives. Check original decisions and native metrics before interpreting any difference.",
+  "checks": ["Original parameter hash", "Fixed corpus SHA256", "Exact canonical text bank replay", "Exact selected context indices", "Native per-query metric replay", "Parent normalized-delta query replay within numerical tolerance", "Canonical softmax shift invariance", "Raw dot-difference identity", "Batch and permutation independence"],
+  "scope": "Existing1024 diagnostic queries per split and full official galleries. No unseen labels enter context selection, bank construction or query calculation.",
+  "inductive": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "parameter_search": false,
+  "full_benchmark": false,
+  "decision": "A consistent improvement of raw over normalized deletion evidence supports the magnitude hypothesis. Failure rules out normalization alone as an adequate explanation. Do not promote a method unless it improves the executed baseline-derived reference consistently."
+}
