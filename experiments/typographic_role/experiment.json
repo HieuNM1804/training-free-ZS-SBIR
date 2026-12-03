@@ -1,0 +1,38 @@
+{
+  "id": "typographic-role-v1",
+  "kind": "native semantic diagnostic",
+  "question": "Does literal-word recognition explain some native object-concept errors on sketches?",
+  "probes": {
+    "object": "Original a sketch of a {word}. bank",
+    "literal": "a photo of the word {word} written in black letters on white paper."
+  },
+  "synthetic_control": "Render each of the601 public vocabulary entries once in black DejaVuSans on white224x224; font size capped24 and deterministically reduced to fit200pixels. No inference image augmentation, no added model or learned probe.",
+  "measurements": [
+    "Verify exact original source prompt replay and frozen parameters.",
+    "Synthetic paired literal-minus-object own-word cosine preference and word identity top1.",
+    "Within true class compare native winner literal-minus-object preference on wrong versus correct covered sketches.",
+    "Native-wrong true-concept percentile after raw object-minus-literal contrast, versus native."
+  ],
+  "gate": "Synthetic own-word literal preference must exceed chance by exact sign test p<0.05. Both SBIR effects must have predicted positive class means and Holm-adjusted p<0.05 across all3splits. No method follows automatically.",
+  "controls": [
+    "All601 candidate scores computed before labels enter analysis",
+    "Independent matrix products and scipy rank/sign replay",
+    "Fixed original1024 queries and original text601",
+    "Exact source bank hash and original model parameter hash"
+  ],
+  "limits": [
+    "Probe wording can itself alter text geometry.",
+    "Synthetic printed words differ from freehand sketches.",
+    "A failed probe is inconclusive about OCR circuits.",
+    "No head selection, trained probes, loss tuning or inference prompt ensemble."
+  ],
+  "prior": {
+    "repository": "https://github.com/lowlorenz/dyslexify",
+    "commit": "7e73a030b41a2b28aa0a85f2a557110921d51383",
+    "scope": "Dyslexify uses trained probes and LAION B16. No head indices or learned probes imported. Only typographic-interference hypothesis is tested on original OpenAI B32."
+  },
+  "training": false,
+  "gradients": false,
+  "full_benchmark": false,
+  "deployable": false
+}

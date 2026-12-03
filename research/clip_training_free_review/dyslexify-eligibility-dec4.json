@@ -1,0 +1,18 @@
+{
+  "title": "Dyslexify: A Mechanistic Defense Against Typographic Attacks in CLIP",
+  "commit": "7e73a030b41a2b28aa0a85f2a557110921d51383",
+  "sources": [
+    "https://github.com/lowlorenz/dyslexify",
+    "https://github.com/lowlorenz/dyslexify/blob/7e73a030b41a2b28aa0a85f2a557110921d51383/dyslexify/config.py",
+    "https://github.com/lowlorenz/dyslexify/blob/7e73a030b41a2b28aa0a85f2a557110921d51383/experiments/vit-b-head-ablation/README.md"
+  ],
+  "verified": [
+    "Repository default vit-b is ViT-B-16 with laion2b_s34b_b88k weights, not original OpenAI B32.",
+    "Full pipeline trains linear probes, computes typographic scores, and uses greedy circuit selection.",
+    "The checked repository tree has code but no saved original B32 head selection.",
+    "Head ablation README numbers are illustrative schema examples, not experimental results."
+  ],
+  "decision": "Do not import trained probes, rerun greedy head selection, or transfer head indices across checkpoints. Typographic interference remains only an untested B32 SBIR hypothesis.",
+  "full_paper_status": "Project and paper links were discovered; full paper not successfully retrieved in this review.",
+  "goal_achieved": false
+}
