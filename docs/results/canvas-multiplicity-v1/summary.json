@@ -1,0 +1,17 @@
+{
+  "id": "canvas-multiplicity-v1",
+  "decision": "rejected",
+  "finding": "Reject fixed inverse-white-count attention correction. Primary pilot mAP64.1828/64.2535/65.6667 versus native65.7517/67.1651/66.8168 gives-1.5689/-2.9116/-1.1501 points. It is much less damaging than shifting the same-count mask, but this does not constitute improvement over native. Raw-white patches average32.09/32.20/26.26 of49. Their native value pair cosine falls from about0.833 at block1 to0.486/0.489/0.470 at block8, showing they are not identical contextual sources. Lowering their base measure reduces final CLS white attention from0.235/0.237/0.205 to0.069/0.071/0.060 without improving retrieval. Every count quartile has a negative mean AP change; no count-based gating is supported. The exact duplicate-key/value fixture verifies the algebra, not its semantic premise on contextualized tokens. No layer, strength, mask or prompt sweep follows.",
+  "evidence_sha256": "8fb095580ab61da2cbde235ecf23e88ddcc412d174a1fbdb5b28cca08446ce49",
+  "controls": {
+    "native_replay_exact": true,
+    "zero_bias_exact": true,
+    "order_exact": true,
+    "max_singleton_error": 9.164214134216309e-07,
+    "duplicate_key_value_identity": 1.1102230246251565e-16,
+    "frozen_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0"
+  },
+  "limitations": "All reported mAP values cover1024 fixed diagnostic queries per split and complete galleries, not full query sets. Same-count mask does not preserve content. Pairwise state cosine alone does not establish semantics. The inference rule contains no labels or gallery statistics; repeated unseen use is exploratory.",
+  "storage": "14.61MB compressed per-query evidence with all layer/head observations; raw feature tensors remain on Kaggle.",
+  "goal_achieved": false
+}
