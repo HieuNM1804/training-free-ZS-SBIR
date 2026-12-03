@@ -1,0 +1,18 @@
+{
+  "id": "projection-completion-v1",
+  "decision": "rejected",
+  "finding": "Reject fixed closest-preprojection text completion. On1024 sketches per split and complete galleries, primary mAP63.4023/67.1501/64.9712 is below unchanged NativePosterior65.7517/67.1651/66.8168. Preserving the exact256-dimensional projector kernel changes mAP versus row-only by-0.6005/+0.1845/-0.3791 points and versus a norm-matched cyclic kernel rotation by-0.4455/+0.2845/+0.2974. Thus no consistent benefit is attributable to retaining these coordinates. Kernel energy is17.47/17.49/18.37 percent, but energy is not retrieval utility. Native preprojection image-image retrieval remains far below the text query. Exact text-constraint and minimum-change identities hold, yet algebraic fidelity does not establish a useful representation. No null scaling, spectral cutoff sweep or full-query run follows; this does not rule out every nonlinear use of preprojection information.",
+  "evidence_sha256": "51542032a909c2ecd8735272563a6664aa993e1193dfa1641d23f8f02b72ed1d",
+  "controls": {
+    "native_sketch_replay_exact": true,
+    "native_photo_replay_max": 1.0132789611816406e-06,
+    "projection_error_max": 6.539213615042172e-14,
+    "direct_formula_error_max": 1.0333955913210957e-12,
+    "independent_metric_ap_error_max": 1.3337175752692332e-07,
+    "independent_metric_scope": "34 fixed queries per arm/split; every stored AP/P mean verified",
+    "all_parameters_unchanged": true
+  },
+  "storage": "303580-byte archive; approximately203MiB of regenerable raw hidden features remain on Kaggle with hashes.",
+  "limitations": "Fixed construction fails. A single cyclic null rotation is a norm-preserving specificity control, not a matched nuisance distribution. Repeated unseen pilot use is diagnostic and is not an untouched test.",
+  "goal_achieved": false
+}
