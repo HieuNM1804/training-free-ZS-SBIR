@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "title": "Bigger Text Encoders Can Hurt CLIP Zero-Shot Performance",
+      "url": "https://arxiv.org/html/2609.05730v1",
+      "read": ["Section3 controlled architecture grid", "Sections6-7", "AppendixC.6-C.8", "Section9 limitations"],
+      "finding": "In models trained from scratch on CC3M/CC12M, increasing text capacity can improve uniformity while degrading cross-modal alignment and zero-shot transfer. Text-side weight-decay ablations distinguish this from visual-side regularization.",
+      "relevance": "Separability, effective rank or text-space spread alone cannot justify an SBIR correction. A candidate must preserve image-text discrimination and be verified with the official retrieval metric.",
+      "limits": "Its remedy retrains encoders. The study does not establish that shrinking layers or modifying weights of the existing OpenAI B/32 checkpoint will reverse the effect. Cross-model regression is descriptive and is not a within-checkpoint causal result. No architecture or backbone change is imported."
+    },
+    {
+      "title": "Domain Recentering and Confidence-Weighted Prior Calibration for Vision-Language Models",
+      "url": "https://arxiv.org/html/2609.29358v1",
+      "read": ["Sections3.1-3.3 equations2-12", "Section4.1 implementation", "Section4.3 and Table3"],
+      "method": "Fit a low-dimensional GMM to unlabeled target features, subtract posterior-weighted cluster means, then adjust logits using confidence-weighted target prediction frequencies. It averages original/flipped images and prompt templates and selects recentering settings on validation accuracy.",
+      "ablation": "The prior-only condition provides most of the reported aggregate gain; soft rather than hard centering contributes much less. A large headline improvement is therefore not evidence that domain displacement was its dominant cause.",
+      "decision": "Not an eligible final inductive method here: target-population adaptation, augmentation averaging and tuned recentering are outside the inference constraints. Existing composition and domain-erasure diagnostics already warn that semantic structure and nuisance displacement cannot be equated. No additional population-fitting experiment is warranted merely to reproduce its aggregate score."
+    }
+  ],
+  "consequence": "Retain separate causal controls for geometric operations. Do not use apparent isotropy, lower modality distance, or a training-free label in a paper as sufficient evidence of eligibility or of the mechanism responsible for performance."
+}

@@ -6,20 +6,18 @@
   "recovery_sha256": "d70fa18d96b219d0b201acb3408211e3772db16b33aa98c3705e262c0878c040",
   "experiments_in_progress": [
     {
-      "id": "caption-counterfactual-magnitude-v1",
-      "parent_group": "caption-counterfactual-v1",
-      "pipeline_pid": 389,
-      "state_path": "/kaggle/working/clip-rank/caption-counterfactual-magnitude-v1/pipeline.json",
-      "scope": "Same fixed diagnostic queries; context-selection and original metric replay required before comparison"
-    },
-    {
-      "id": "cls-redistribution-v1",
-      "pipeline_pid": 398,
-      "state_path": "/kaggle/working/clip-rank/cls-redistribution-v1/pipeline.json",
-      "scope": "Four fixed conditions separating self-message removal and per-head patch gain; queued after the preceding diagnostic"
+      "id": "cls-redistribution-full-v1",
+      "parent_group": "cls-redistribution-v1",
+      "pipeline_pid": 533,
+      "state_path": "/kaggle/working/clip-rank/cls-redistribution-full-v1/pipeline.json",
+      "scope": "Full three official benchmarks; no modified text route or additional trick"
     }
   ],
   "novelty_review": "research/clip_training_free_review/center-bias-and-openness-review.json",
   "goal_achieved": false,
-  "completion_reason": "No method has demonstrated approximately ten points improvement with the required mechanism, novelty evidence and full benchmark verification."
+  "completion_reason": "No method has demonstrated approximately ten points improvement with the required mechanism, novelty evidence and full benchmark verification.",
+  "completed_diagnostics": [
+    "caption-counterfactual-magnitude-v1",
+    "cls-redistribution-v1"
+  ]
 }

@@ -1,0 +1,151 @@
+{
+  "split": "sketchy_2",
+  "queries": 1024,
+  "gallery": 12552,
+  "full_benchmark": false,
+  "inductive": true,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "condition": "native",
+      "mAP": 0.6716510653495789,
+      "precision": 0.6567138433456421,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.0,
+      "paired_se": 0.0,
+      "top1_covered": 0.4225146174430847,
+      "top8_covered": 0.7543859481811523
+    },
+    {
+      "condition": "remove_self",
+      "mAP": 0.6711908578872681,
+      "precision": 0.6556249856948853,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.00046019023284316063,
+      "paired_se": 0.003909244202077389,
+      "top1_covered": 0.3961988389492035,
+      "top8_covered": 0.7573099136352539
+    },
+    {
+      "condition": "gain_only",
+      "mAP": 0.6481667757034302,
+      "precision": 0.6306493282318115,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": -0.023484304547309875,
+      "paired_se": 0.006335767917335033,
+      "top1_covered": 0.4239766001701355,
+      "top8_covered": 0.7061403393745422
+    },
+    {
+      "condition": "redistribute",
+      "mAP": 0.6732494235038757,
+      "precision": 0.6580419540405273,
+      "map_k": 200,
+      "p_k": 200,
+      "delta_native": 0.0015983496559783816,
+      "paired_se": 0.004964222200214863,
+      "top1_covered": 0.4312865436077118,
+      "top8_covered": 0.7573099136352539
+    }
+  ],
+  "factorial": {
+    "self_removal_without_gain": {
+      "mean": -0.00046019023284316063,
+      "paired_se": 0.003909244202077389
+    },
+    "gain_without_removal": {
+      "mean": -0.023484304547309875,
+      "paired_se": 0.006335767917335033
+    },
+    "gain_after_removal": {
+      "mean": 0.0020585402380675077,
+      "paired_se": 0.003935310523957014
+    },
+    "self_removal_after_gain": {
+      "mean": 0.025082653388381004,
+      "paired_se": 0.007313666399568319
+    }
+  },
+  "spatial_associations": {
+    "ink_centroid": {
+      "correlation": 0.0603323073791069,
+      "within_class_correlation": 0.0420006698312875
+    },
+    "ink_extent": {
+      "correlation": -0.06810281341777633,
+      "within_class_correlation": -0.02166756976559117
+    }
+  },
+  "mean_statistics": {
+    "self_mass": [
+      0.37845125794410706,
+      0.3437548279762268,
+      0.44470563530921936,
+      0.4791036546230316,
+      0.4448115825653076,
+      0.4605830907821655,
+      0.43951162695884705,
+      0.35771632194519043,
+      0.758193850517273,
+      0.49840956926345825,
+      0.584433913230896,
+      0.6355615258216858
+    ],
+    "gain": [
+      1.616257667541504,
+      1.5340896844863892,
+      1.822347640991211,
+      1.94124436378479,
+      1.8103107213974,
+      1.8905023336410522,
+      1.8245792388916016,
+      1.575372576713562,
+      4.2193098068237305,
+      2.007658004760742,
+      2.5215511322021484,
+      2.7757644653320312
+    ],
+    "patch_radius": [
+      0.8770774006843567,
+      0.7775975465774536,
+      0.8162442445755005,
+      0.9031194448471069,
+      1.0539227724075317,
+      0.7144085168838501,
+      0.8482334613800049,
+      0.6775549650192261,
+      0.9014120697975159,
+      0.981460690498352,
+      0.6969641447067261,
+      0.8863284587860107
+    ],
+    "ink_centroid": 0.25554001331329346,
+    "ink_extent": 0.3425740897655487
+  },
+  "errors": {
+    "attention": 1.9073486328125e-06,
+    "native_suffix": 2.384185791015625e-07,
+    "masked_redistribution": 1.7881393432617188e-07
+  },
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "native_cache_exact": true,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "seconds": 21.745609521865845,
+  "interpretation": "Final patch-relative attention weights are identical under redistribution. Spatial associations alone do not establish center bias."
+}
