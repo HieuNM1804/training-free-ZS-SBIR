@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 115,
+  "completed_groups": 116,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 101,
+  "diagnostic_groups": 102,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88741,6 +88741,14 @@
       "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
       "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
       "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
+    },
+    {
+      "id": "sketch-ink-evidence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Condition the native sketch group posterior on absolute or relative word responses on drawn regions from unchanged patch-to-CLS contributions.",
+      "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
+      "evidence_directory": "docs/results/sketch-ink-evidence-v1",
+      "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
     }
   ],
   "supplementary_analysis": [

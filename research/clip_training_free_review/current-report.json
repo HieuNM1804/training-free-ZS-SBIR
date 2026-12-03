@@ -1,6 +1,6 @@
 {
-  "best_baseline_derived_method": "query-scope-mass-v1/reassign_detail",
-  "criterion": "Descriptive mean of three full metrics under one fixed configuration; no inference-time or per-split selection",
+  "best_baseline_derived_method": "scope-conditioned-photo-v1/conditional",
+  "criterion": "Current verified reference after excluding detailed-mass reassignment at the user’s direction.",
   "results": [
     {
       "split": "sketchy_1",
@@ -23,12 +23,12 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7816327214241028,
-      "precision": 0.8068199753761292,
+      "mAP": 0.7765017151832581,
+      "precision": 0.8022540211677551,
       "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": 0.11511218547821045,
-      "previous_best_mAP": 0.7765017151832581,
-      "delta_previous_best": 0.005131058860570192,
+      "delta_mAP": 0.10998117923736572,
+      "previous_best_mAP": 0.7713301777839661,
+      "delta_previous_best": 0.005171576049178839,
       "inductive": true
     },
     {
@@ -52,12 +52,12 @@
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.744930624961853,
-      "precision": 0.7298574447631836,
+      "mAP": 0.7463302612304688,
+      "precision": 0.7302379608154297,
       "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": 0.06049633026123047,
-      "previous_best_mAP": 0.7463302612304688,
-      "delta_previous_best": -0.0013996041379868984,
+      "delta_mAP": 0.06189596652984619,
+      "previous_best_mAP": 0.7455300092697144,
+      "delta_previous_best": 0.0008003328111954033,
       "inductive": true
     },
     {
@@ -81,17 +81,17 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7483184337615967,
-      "precision": 0.7777981758117676,
+      "mAP": 0.7491470575332642,
+      "precision": 0.7797276973724365,
       "baseline_mAP": 0.680656909942627,
-      "delta_mAP": 0.06766152381896973,
-      "previous_best_mAP": 0.7491470575332642,
-      "delta_previous_best": -0.0008287060190923512,
+      "delta_mAP": 0.06849014759063721,
+      "previous_best_mAP": 0.7416960597038269,
+      "delta_previous_best": 0.007450972683727741,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "Detailed sketch group evidence reallocated at fixed global scope mass",
+    "name": "Photo group evidence selected by sketch scope under one conditional agreement score",
     "words": 20000,
     "anchors": 601,
     "scope_prior": "equal branch priors and independent scope estimates per image and group",
@@ -108,8 +108,7 @@
     "gallery_population_statistics": false,
     "test_selection_policy": "Highest descriptive three-split mean among configurations fixed before scoring. These unseen splits informed the research diagnostics.",
     "sketch_group_posterior": "native cosine over the 601 anchors at matched entropy",
-    "photo_group_posterior": "anchor-only on generic sketch mass, generic/fine likelihood marginal on detailed sketch mass",
-    "sketch_scope_mass": "Both total scope masses and all generic group probabilities stay fixed. The detailed mass follows the group likelihood conditional on detailed scope."
+    "photo_group_posterior": "anchor-only on generic sketch mass, generic/fine likelihood marginal on detailed sketch mass"
   },
   "active_research": {
     "completed_since_goal": [
@@ -227,11 +226,12 @@
       "semantic-contour-v1",
       "contour-name-audit-v1",
       "contour-word-coherence-v1",
-      "duplicate-gallery-audit-v1"
+      "duplicate-gallery-audit-v1",
+      "sketch-ink-evidence-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "duplicate-gallery-audit-v1",
-    "next": "Test whether the exact late patch-to-CLS word responses are enriched at observed strokes on misnamed sketches. Use a spatial roll and absolute-support control, and test exact-name ranks and fixed pair decisions with unchanged photo evidence.",
+    "latest_diagnostic": "sketch-ink-evidence-v1",
+    "next": "Complete the fixed stroke-supported sketch posterior benchmark against the existing conditional score, uniform patch evidence and spatially rolled patch evidence.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -369,12 +369,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "duplicate-gallery-audit-v1",
+    "id": "sketch-ink-evidence-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Hash the exact RGB files in every official gallery and verify different labels on identical inputs, then trace overlaps into the hard-pair diagnostic.",
-    "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
-    "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
-    "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
+    "description": "Condition the native sketch group posterior on absolute or relative word responses on drawn regions from unchanged patch-to-CLS contributions.",
+    "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
+    "evidence_directory": "docs/results/sketch-ink-evidence-v1",
+    "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1484,14 +1484,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "duplicate-gallery-audit-v1",
+    "id": "sketch-ink-evidence-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Hash the exact RGB files in every official gallery and verify different labels on identical inputs, then trace overlaps into the hard-pair diagnostic.",
-    "finding": "TU-Berlin contains 370 distinct file hashes shared by cup and mug. This is 740 entries in 27,262 photos. There are 372 cup and 407 mug gallery entries, and 70 queries of each class. Neither Sketchy split has a cross-label byte identity. In TU-Berlin 117 of 2,130 original hard pairs share image bytes across the two labels, including all 114 exact text-score ties and all 58 sampled exact ties. Every conflicting gallery file and both official hard-pair cohorts were independently checked. Reported retrieval mAP follows the original official split and evaluator.",
-    "evidence_directory": "docs/results/duplicate-gallery-audit-v1",
-    "evidence_sha256": "a67f8516858b1a3918b56159a4fa274f94c5c0d73ee257dca946519fd762fb51"
+    "description": "Condition the native sketch group posterior on absolute or relative word responses on drawn regions from unchanged patch-to-CLS contributions.",
+    "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
+    "evidence_directory": "docs/results/sketch-ink-evidence-v1",
+    "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/query-scope-mass-v1"
+  "evidence": "docs/results/scope-conditioned-photo-v1"
 }
