@@ -1,0 +1,16 @@
+{
+  "id": "achromatic-geometry-v1",
+  "decision": "reject catastrophic rank collapse as a sufficient mechanism; no eligible correction established",
+  "finding": "The fixed achromatic patch map remains full row rank768, with condition5287 versus530 for RGB; full rank does not imply preserved signal strength. The weight-only isotropic achromatic variance fraction is0.792, not an estimate of natural image statistics. On the same photos, equal-shared-class exact-name accuracy with the unchanged target bank changes80.26->71.48 /75.54->76.03 /69.16->66.09 percent. Original sketches under that same readout score50.24/42.73/59.50. Their top1/top8 predictions remain unchanged under the diagnostic projection. Thus missing chromatic input is not a sufficient common explanation for sketch failures; the effect is dataset/class dependent, and grayscale photos retain non-color information absent from sketches. Color perturbations propagate through all layers and become visible in late CLS, but this is not causal evidence that a particular late layer is defective. Reject categorical rank-collapse and automatic covariance repair; do not rule out all color-related effects. No new retrieval mAP or new inference method.",
+  "evidence_sha256": "54db6094a69d01d817e9d9a9eb8fcce100d17a254203fac4c3ade787a899f0e7",
+  "controls": {
+    "native_sketch_replay": "Exact on3072 original sketches",
+    "native_photo_replay_max": 2.3068860173225403e-06,
+    "float64_linearity_max": 1.7763568394002505e-14,
+    "order_errors_zero": true,
+    "frozen_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0"
+  },
+  "limitations": "Descriptive domain gap is not a causal mediation estimate. Class names are used only after predictions for outcomes and macro averaging. Grayscale projection is a diagnostic image intervention, never an inference ensemble. No novelty or full-benchmark claim.",
+  "storage": "1255271-byte compact evidence archive; original/gray feature tensors remain on Kaggle and are hash-referenced.",
+  "goal_achieved": false
+}
