@@ -1,4 +1,4 @@
-"""Exact weight-only visual row/kernel decomposition and text constraint."""
+"""Exact visual row/kernel decomposition, separate from the baseline geometry module."""
 import torch
 from torch.nn.functional import normalize
 

@@ -4,11 +4,34 @@
   "hypothesis": "The final768-to512 visual projector may discard sketch information that is useful for retrieval once the existing public-text query supplies the semantic coordinates. Test the actual discarded subspace separately from changing the projected-space metric.",
   "construction": "Use post-ln_post visual CLS h and original frozen projector P. Let z be the unchanged NativePosterior601/top8 query and s=norm(hP). The unique closest preprojection vector satisfying vP=s*z is v=h+(s*z-hP)P_pinv. Equivalently v=(s*z)P_pinv+hN N^T, where N spans the exact kernel of P^T. No singular truncation, fitted transform or mixing coefficient. Compare v with each candidate photo's original post-ln_post CLS by cosine.",
   "text_reference": "Unchanged NativePosterior:601 public words, native scale100/top8 probabilities, the already fixed text-derived geometry and transport. The selected user baseline remains immutable. No new word, prompt or posterior selection is introduced.",
-  "conditions": ["native_posterior512", "native_visual512", "native_hidden768", "text_row_only_with_original_gallery_norm", "text_preserve_null_primary", "text_rotated_null_control", "null_only_diagnostic"],
+  "conditions": [
+    "native_posterior512",
+    "native_visual512",
+    "native_hidden768",
+    "text_row_only_with_original_gallery_norm",
+    "text_preserve_null_primary",
+    "text_rotated_null_control",
+    "null_only_diagnostic"
+  ],
   "null_control": "Rotate only query null coordinates by one fixed cyclic coordinate permutation in the recorded SVD basis. It preserves null norm, keeps the same text constraint, and leaves gallery vectors unchanged. This is a fixed falsification control, not an ensemble or a distribution-matched random null model.",
   "scope": "Same1024 original diagnostic sketches per split; complete official galleries. Extract original hidden gallery features on Kaggle. This is not a full-query benchmark. All inference functions are per-image and contain no label, target-class inventory or population statistic.",
-  "outcomes": ["official per-query AP and precision for every condition", "primary delta against native posterior and row-only/rotated-null controls", "null energy fractions and norm changes", "class-macro deltas after inference only"],
-  "controls": ["native sketch feature replay exact against batch32 archive", "native full-gallery replay within3e-6 against hash-verified original caches", "full split path and class coverage against official protocol", "P P_pinv and row/null reconstruction identities", "primary and rotated queries satisfy identical text projection", "null rotation preserves query norm", "closed-form completion equals direct minimum-change expression", "singleton and order independence", "model hash unchanged"],
+  "outcomes": [
+    "official per-query AP and precision for every condition",
+    "primary delta against native posterior and row-only/rotated-null controls",
+    "null energy fractions and norm changes",
+    "class-macro deltas after inference only"
+  ],
+  "controls": [
+    "native sketch feature replay exact against batch32 archive",
+    "native full-gallery replay within3e-6 against hash-verified original caches",
+    "full split path and class coverage against official protocol",
+    "P P_pinv and row/null reconstruction identities",
+    "primary and rotated queries satisfy identical text projection",
+    "null rotation preserves query norm",
+    "closed-form completion equals direct minimum-change expression",
+    "singleton and order independence",
+    "model hash unchanged"
+  ],
   "gate": "Only consider a full-query run if the primary improves NativePosterior by more than one mAP point on all three fixed samples and exceeds both row-only and rotated-null controls on all three. This is a screening gate, not achievement of the approximately ten-point objective. Otherwise reject this fixed construction without null scaling, spectral cutoff or dataset-specific sweeps.",
   "prior_overlap": "Preprojection retrieval, projector whitening and pseudoinverse geometry are established. IsoCLIP and historical early-layer/pseudo-CLS experiments are not new. This pilot tests the missing distinction between retaining the exact projector kernel and changing row-space geometry under an unchanged text query; novelty remains unproven.",
   "limits": "Projector kernel does not mean nonsemantic, nuisance-free or useful. The preprojection text constraint is an algebraic construction, not a natural hidden state or a generated sentence. Larger dimension and norm preservation do not establish semantic preservation. Repeated unseen exploration is disclosed; labels enter evaluation and diagnostic aggregation only.",
@@ -17,5 +40,6 @@
   "image_augmentation": false,
   "ensemble": false,
   "gallery_population_adaptation": false,
-  "full_benchmark": false
+  "full_benchmark": false,
+  "bootstrap_correction": "Pipeline1009 failed at import before model/data work because baseline/package/geometry.py shadows the candidate module. Rename only the candidate module to projection_geometry.py. Preserve original source and logs; formulas, conditions and gate remain unchanged."
 }
