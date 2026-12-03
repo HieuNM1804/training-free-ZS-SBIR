@@ -1,5 +1,5 @@
 {
-  "status": "hypothesis refinement; no method established",
+  "status": "Donor replacement verified; native repair mechanism remains unproven",
   "evidence": [
     "sibling-read-factorial-v1",
     "sibling-key-value-v1",
@@ -32,5 +32,13 @@
       "finding": "DeepBDC motivates a fixed public-text dependence diagnostic. Published episodic or ordinary training, learned channel reductions, support prototypes and learned classifiers are outside the frozen setting."
     }
   ],
-  "goal_achieved": false
+  "goal_achieved": false,
+  "specificity_control": {
+    "id": "value-transfer-specificity-v1",
+    "evaluation_scope": "diagnostic",
+    "description": "Natural patch value donors from the same source, a different source in the same class, and a different class; all donor-source photos excluded from every condition.",
+    "finding": "All36/43 recipients retained. Original-class mAP: native48.6057/50.0076percent, same-source92.0168/93.5707, same-class different-source83.4275/86.9911, cross-class7.2738/11.8022. Cross-class donor top1 adoption58.3333/39.5349percent, original top1zero, and class-macro donor-versus-original margins become positive on both splits. Donor transfer demonstrates semantic replacement and cannot establish recovery of information already in the recipient. Same-source advantage remains descriptive. Independent donor hashing, features within2.39e-7, exact queries and official per-query metrics verified. Initial loader error logs retained; binary tensor transfer verified with unchanged SHA256 after changing transport encoding.",
+    "evidence_directory": "docs/results/value-transfer-specificity-v1",
+    "evidence_sha256": "2a3ff03dd1cce6c6530739e6bf9f888bef7de73f978227c2701ab9f2397a87ec"
+  }
 }

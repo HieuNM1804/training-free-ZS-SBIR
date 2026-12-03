@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 85,
+  "completed_groups": 86,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 82,
+  "diagnostic_groups": 83,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88501,6 +88501,14 @@
       "finding": "Primary hard-pair class-macro accuracy55.4801/57.5204/56.6306percent is below native69.1482/67.0489/71.3116percent. Native-failure class-macro accuracy48.3858/51.0356/61.3726percent does not pass the all-split gate. Dependence exceeds shuffled controls in aggregate but is not sufficient retrieval evidence. Independent SciPy/NumPy scores agree within6.67e-16 and independent local features within1.79e-7; profile batch-roundoff below6.86e-7. No score blending, top-k sweep, full benchmark or novelty claim.",
       "evidence_directory": "docs/results/patch-semantic-dependence-v1",
       "evidence_sha256": "d26f1531748497dd09e893f62567336a55042fe71bb6ca1854e7f3f7382316fb"
+    },
+    {
+      "id": "value-transfer-specificity-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Natural patch value donors from the same source, a different source in the same class, and a different class; all donor-source photos excluded from every condition.",
+      "finding": "All36/43 recipients retained. Original-class mAP: native48.6057/50.0076percent, same-source92.0168/93.5707, same-class different-source83.4275/86.9911, cross-class7.2738/11.8022. Cross-class donor top1 adoption58.3333/39.5349percent, original top1zero, and class-macro donor-versus-original margins become positive on both splits. Donor transfer demonstrates semantic replacement and cannot establish recovery of information already in the recipient. Same-source advantage remains descriptive. Independent donor hashing, features within2.39e-7, exact queries and official per-query metrics verified. Initial loader error logs retained; binary tensor transfer verified with unchanged SHA256 after changing transport encoding.",
+      "evidence_directory": "docs/results/value-transfer-specificity-v1",
+      "evidence_sha256": "2a3ff03dd1cce6c6530739e6bf9f888bef7de73f978227c2701ab9f2397a87ec"
     }
   ],
   "supplementary_analysis": [
