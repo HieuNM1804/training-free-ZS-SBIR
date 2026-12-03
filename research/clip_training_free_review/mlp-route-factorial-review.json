@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "title": "Interpreting the Second-Order Effects of Neurons in CLIP",
+      "url": "https://arxiv.org/html/2406.04341v3",
+      "venue": "ICLR2025",
+      "read": "Sections3.2-3.3,6 and AppendixA.6, plus existing detailed neuron-support review.",
+      "lesson": "Native late-neuron value paths omit their effect on attention routing. The paper's measured roles and dataset-fitted directions do not establish that a value-path readout contains every useful semantic effect.",
+      "adaptation": "Keep the same penultimate MLP/final attention site and explicitly separate finite QK and V paths, with an explicit component-centered frozen-normalization convention. No fitted means or PCA are imported."
+    },
+    {
+      "title": "How Few-Shot Examples Add Up: A Causal Decomposition of Function Vectors in In-Context Learning",
+      "url": "https://arxiv.org/html/2605.16591v1",
+      "status": "2026 arXiv preprint; venue not verified",
+      "read": "Sections4.1-5, limitations, AppendixG operational patching controls, AppendixI causal regimes and Table7.",
+      "lesson": "A two-by-two intervention separates query-key routing from value content. Routing effects were more consistent under ambiguity in the studied language-model tasks; their ordinary-task results are mixed. This is not evidence that the same phenomenon occurs in CLIP or that routing should be removed.",
+      "adaptation": "Apply the factorial to one image's MLP message, with no demonstration donors or task-label input. Decompose actual retrieval AP and fixed-rival concept margins only after inference. The two-factor Shapley efficiency identity holds algebraically even with interactions; interaction is reported separately."
+    }
+  ],
+  "own_hypothesis": "A message can help the value path but hurt its own spatial routing on sketches. If supported, this would distinguish a routing failure from missing value content and explain why unsummed native-value profiles do not recover hard pairs.",
+  "prior_local_overlap": "Compared with last-block-causal, qk-geometry, final-MLP gates, affine-query-origin, neuron-support and neuron-correspondence. None measures this same-message penultimate-MLP QK/V factorial.",
+  "novelty_limit": "Path patching, component ablation and factorial attribution are established tools. Neither a new location nor a large attribution is sufficient novelty. The hypothesis needs a consistent semantic/retrieval effect, alternative-explanation controls and a coherent final method.",
+  "not_imported": "Model training, gradient attribution, extra models, learned causal dictionaries, donor class averages, target class lists, selected heads or parameter sweeps."
+}

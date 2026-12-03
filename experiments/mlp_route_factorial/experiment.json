@@ -1,0 +1,23 @@
+{
+  "id": "mlp-route-factorial-v1",
+  "type": "fixed_mechanism_diagnostic",
+  "hypothesis": "The penultimate visual MLP may supply useful value content but distort the final Query-Key routing on sketches. Its native value-path attribution cannot test this because attention is held fixed.",
+  "site": "Penultimate MLP(index10), final attention(index11), all neurons, heads and tokens. No site selection after results.",
+  "signal": "The complete bias-free penultimate MLP output, equal to the sum of its post-QuickGELU neuron messages. Retain the MLP output bias and every residual contribution.",
+  "factorial": "With the original final-LN1 scale frozen, center each MLP message across channels and multiply by the learned gain divided by that scale. Subtract this normalized message independently from QK and V inputs. Evaluate all four presence combinations. Keep the incoming CLS residual original; recompute final attention, final MLP, final LayerNorm and visual projection. These are finite forward interventions, not gradients or an additive logit approximation.",
+  "conditions": ["native", "remove_mlp_from_qk", "remove_mlp_from_v", "remove_mlp_from_qkv", "remove_mlp_from_qk_rms", "remove_mlp_from_qk_refreshed_ln"],
+  "primary": "remove_mlp_from_qk",
+  "controls": "QK-RMS matches each image/head's original centered attention-logit RMS, testing dispersion as an alternative explanation. Refreshed-LN QK recomputes LayerNorm on the message-removed residual, testing dependence on the frozen-scale convention. No test labels or population statistics enter either control.",
+  "readout": "Each resulting sketch feature enters the unchanged NativePosterior public601, top8, scale100 query builder, including its original geometry and text-derived transport. All RGB gallery vectors remain original.",
+  "sampling": "The existing fixed1024 sketches and hash-ordered1024 photos per split. Photo interventions diagnose domain specificity only. Retrieval evaluates those1024 sketches against the complete official gallery; not a full-query benchmark.",
+  "analysis": "After all inference is fixed, report exact-name recognition, corrected/broken counts, actual KD-SBIR per-query AP, and class-balanced changes. On covered queries fix the strongest native competing word, then decompose true-minus-fixed-rival margins and AP with the exact symmetric two-factor Shapley formula and report interaction separately. This sum identity holds even when interactions are nonzero.",
+  "gate": "Require primary mAP delta and class-macro AP delta above zero, primary net exact-name corrections above zero, and QK-RMS mAP delta above zero on all3 splits. Require V-only removal not to improve mAP on any split to support the routing-specific hypothesis. Otherwise reject this fixed intervention without a layer/head/strength search. A passed screen still requires novelty assessment and full evaluation.",
+  "checks": ["Frozen checkpoint and public-asset hashes", "Bitwise native batch32 sketch-cache replay", "Photo-cache replay within1e-5", "Manual final-block native replay", "Message-to-normalized-input identity", "Channel-shift invariance", "Attention logit RMS equality", "Singleton and order invariance", "Original NativePosterior per-query AP replay", "Two-factor decomposition identity", "No gradients or changed parameters"],
+  "overlap": "Earlier last-block-causal removed the final MLP output, neuron-support and neuron-correspondence held routing fixed, QK-geometry changed QK matrices, and pair-gate changed final MLP gates using donor images. This diagnostic separates one earlier MLP's native QK and V effects without donor images or edited weights.",
+  "limits": "A zero-message intervention can leave the training distribution. Frozen normalization defines an explicit path convention, not the total causal effect of removing the full MLP. A large contribution is not evidence of harm. No labels, class lists, fitted directions or gallery statistics are inference inputs.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
