@@ -1,0 +1,25 @@
+{
+  "id": "visual-response-calibration-v1",
+  "kind": "fixed_factorial_diagnostic",
+  "hypothesis": "Unit text vectors need not define equal-strength classifiers in the visual residual space. The frozen visual head maps each text into a differently scaled functional, potentially preferring some unrelated words. Determine whether this magnitude effect contributes to source concept failures before proposing a repair.",
+  "derivation": "Let u be the centered variance-normalized final visual CLS, h=u*gamma+beta, raw image z=hP, unit source text t_j, and C the centering projector in768 dimensions. Define w_j=C diag(gamma) P t_j and b_j=beta P t_j. Then raw dot(z,t_j)=dot(u,w_j)+b_j. Under an explicitly hypothetical isotropic centered u of fixed radius r, the mean is b_j and variance is r^2 norm(w_j)^2/767. This null distribution is a diagnostic model, not an asserted distribution of real CLIP states.",
+  "conditions": {
+    "native": "Original cached unit image q dot original source t_j.",
+    "offset_only": "native minus b_j/norm(z), retaining the native denominator.",
+    "gain_only": "native times mean_public(norm(w))/norm(w_j).",
+    "offset_and_gain": "offset_only times mean_public(norm(w))/norm(w_j)."
+  },
+  "fixed_choices": "All601 public source texts; full visual-head geometry without singular truncation; normalization power exactly1, no exponent sweep; shared mean gain from this fixed public bank only to retain the typical score scale; unchanged top8, pretrained scale100, mass8 and baseline output geometry. Gallery vectors unchanged. No image or feature averaging.",
+  "controls": "The factorial distinguishes affine origin from directional magnitude. Verify exact affine and covariance identities, compare projected-space with residual-space evaluation, reproduce native posterior, and test batch/order independence. Observations about normative null variance are not proof of nuisance.",
+  "evaluation": "Fixed1024 original queries per split and complete official RGB galleries. KD-SBIR per-query AP and precision; class-balanced delta also reported. Query labels and true public names enter only evaluation after outputs exist.",
+  "diagnostics": ["Distribution of601 frozen pullback norms and offsets", "On covered native errors, compare norms of true and winning false concepts", "Corrected versus broken source-name decisions", "True-versus-fixed-false margins before and after each intervention", "Per-query and class-balanced AP differences"],
+  "gate": "A promising magnitude mechanism requires gain_only to improve source recognition and retrieval consistently, and the combined primary to improve native by more than1mAP point on every fixed split with positive class-balanced deltas. Otherwise reject this fixed null calibration and do not tune an exponent or layer on unseen scores.",
+  "prior_overlap": "Classifier weight normalization is established prior art. Earlier text-head-score varied text-side output bias/norm; IsoCLIP truncated an intermodal projector; projection-completion retained a visual projector kernel. This test instead isolates visual-head-induced concept magnitude while preserving original RGB retrieval. No novelty claim from normalization alone.",
+  "limits": "The learned projector and offset may encode useful calibration. Isotropy is not established by algebra. Any gains must be distinguished from an accidental temperature or vocabulary preference change. These repeatedly inspected unseen data remain exploratory.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "gallery_population_statistics": false,
+  "full_benchmark": false
+}
