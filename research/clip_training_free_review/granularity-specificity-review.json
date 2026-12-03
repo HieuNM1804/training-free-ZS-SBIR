@@ -1,0 +1,30 @@
+{
+  "question": "How much of the shared sketch and photo text response reflects object identity, and how much reflects a preference for a particular degree of detail?",
+  "sources": [
+    {
+      "title": "Benchmarking Zero-Shot Recognition with Vision-Language Models: Challenges on Granularity and Specificity",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024W/MMFM/papers/Xu_Benchmarking_Zero-Shot_Recognition_with_Vision-Language_Models_Challenges_on_Granularity_and_CVPRW_2024_paper.pdf",
+      "sections": "Sections 4 and 5, Figure 4, Figure 5 and Table 3",
+      "method": "Measure ancestor and leaf recognition across a taxonomy. Pair different levels of correct caption specificity with negative captions that vary in relevance, including captions with one annotated noun replaced.",
+      "finding": "Concept frequency in the pretraining caption corpus correlates with the gap between recognition of ancestors and leaves. Correct single-label prompts can rank below slightly altered false captions. The test distinguishes sensitivity to text specificity from image-caption correctness.",
+      "application": "A strong response to nouns near the anchor is consistent with visual evidence for that group and with a contextual preference for detail. Use semantically related false alternatives matched by text similarity to help distinguish these effects in CLIP ViT-B/32."
+    },
+    {
+      "title": "Benchmark Granularity and Model Robustness for Image-Text Retrieval: A Reproducibility Study",
+      "url": "https://doi.org/10.1145/3726302.3730290",
+      "sections": "Sections 3.2, 4.1 and 5.3",
+      "method": "Compare original and extended captions on standard retrieval splits, and evaluate perturbations of word order and lexical content in both retrieval directions.",
+      "finding": "Richer captions often improve retrieval. The size of the effect and sensitivity to perturbations depend on the model, dataset and direction. The extra captions add more descriptors than they add semantic depth.",
+      "application": "Report effects independently by modality. The fixed scoring ablations in SBIR show that marginalizing fine words on photos is more effective than the analogous sketch-only operation."
+    },
+    {
+      "title": "GraSP-VL: Length as a Semantic Granularity Interface for Vision-Language Representations",
+      "url": "https://arxiv.org/html/2605.17727v2",
+      "sections": "Sections 3.2–3.3, 4.2 and 4.4, Table 2",
+      "method": "Use caption variants and hard negatives at different granularities to learn a near-orthogonal transform shared by the frozen text and image encoders. Compare against direct, PCA, random and learned coordinate prefixes.",
+      "finding": "Frozen full embeddings support multiple granularities, while untrained coordinate prefixes lack a stable ordering by granularity. Learned dense mixing extracts ordered prefixes with small full-space drift.",
+      "application": "The evidence favors testing interpretable text comparisons as a way to access distinctions already encoded in CLIP. The learned transform requires training and is outside the SBIR protocol."
+    }
+  ],
+  "next_diagnostic": "On fixed hard retrieval pairs, compare the effects of the scope-conditioned score for distractors supported by a nearby fine word and for semantic geometry controls. Match the controls by anchor and baseline similarity and use the official relevance labels after inference."
+}

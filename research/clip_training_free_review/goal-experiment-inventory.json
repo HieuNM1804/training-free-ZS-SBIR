@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 102,
-  "full_benchmark_groups": 10,
+  "completed_groups": 103,
+  "full_benchmark_groups": 11,
   "diagnostic_groups": 92,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88637,6 +88637,14 @@
       "finding": "The shared assignment scores 76.9813/74.5183/74.1592%, a change of -0.1517/-0.0347/-0.0104 points relative to the exactly replayed photo assignment. Sketch-only assignment is also lower on all three. The expanded-name cohort gains 0.65 points on Ext2 and loses 0.51 on Ext1 under the shared rule. Reducing prompt-to-prompt group disagreement is insufficient to improve average precision consistently.",
       "evidence_directory": "docs/results/shared-catalog-assignment-v1",
       "evidence_sha256": "9084549d34c2ac18d4f2f0330f2d16c943224ff3375b22dd688598043f506467"
+    },
+    {
+      "id": "scope-conditioned-photo-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Use the sketch scope probabilities to marginalize which photo group evidence contributes to the score at each level of detail.",
+      "finding": "The conditional score reaches 77.6502/74.6330/74.9147%, gaining 0.5172/0.0800/0.7451 points over the previous best common configuration and 10.9981/6.1896/6.8490 over exact beta30. Reversing the scope assignments loses 2.6566/1.0355/0.3804 points relative to the previous best. In TU-Berlin, conditioning recovers 1.2157 points on queries with exact anchor names and preserves a 3.0013-point gain over the anchor-only photo counterpart where the exact name requires the expanded catalog. Both previous per-query references, pair-score identities and cohorts replay exactly or within the numeric tolerance.",
+      "evidence_directory": "docs/results/scope-conditioned-photo-v1",
+      "evidence_sha256": "f0ff50e53ddee99f7af336a92f26ba9d5eec18871dc384b6df0d843b14ab35af"
     }
   ],
   "supplementary_analysis": [
