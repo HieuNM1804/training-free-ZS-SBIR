@@ -119,7 +119,8 @@ def load_assets():
     return catalog, bank, model
 
 
-def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False, extra_scores=None):
+def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False, extra_scores=None,
+                     diagnostic=None):
     scope = Scope(partition)
     source_text, photo_text = bank['source'], bank['target']
     source32, photo32 = source_text.float(), photo_text.float()
@@ -175,6 +176,8 @@ def evaluate_catalog(split, data, bank, model, partition, arms, with_trace=False
             assert torch.isfinite(score).all() and float(score.abs().max()) < 1
             ap, precision, map_k, p_k = evaluate(score.cpu(), photos, labels[lo:hi], photo_labels, split)
             result_batches.setdefault(name, []).append((ap, precision))
+        if diagnostic is not None:
+            diagnostic(query, gallery, scores, labels[lo:hi], photo_labels)
         if lo % 3072 == 0:
             print('EVALUATED', split, min(hi, len(sketches)), flush=True)
 
