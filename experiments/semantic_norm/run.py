@@ -68,6 +68,8 @@ def main():
     start=time.time();torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     O.mkdir(exist_ok=True)
+    dependencies=json.loads((Path(__file__).parent/'dependencies.json').read_text())
+    for relative,expected in dependencies.items():assert sha(P/relative)==expected,relative
     config=json.loads((B/'config.json').read_text())
     for name in ['raw-text-bank.pt','words.json']:assert sha(B/name)==config['assets'][name]
     words=json.loads((B/'words.json').read_text());bank=torch.load(B/'raw-text-bank.pt',weights_only=True,map_location='cuda')
@@ -148,7 +150,7 @@ def main():
     output=dict(id='semantic-norm-v1',diagnostic_only=True,inference_changed=False,full_benchmark=False,
         results=summaries,text=text_report,checks=checks,parameter_sha256=config['clip_parameter_sha256'],parameters_unchanged=True,
         artifacts=artifacts,source_sha256={p.name:sha(p) for p in Path(__file__).parent.iterdir() if p.is_file()},
-        protocol=protocol(),training=False,gradients=False,augmentation=False,ensemble=False,seconds=time.time()-start)
+        dependencies=dependencies,protocol=protocol(),training=False,gradients=False,augmentation=False,ensemble=False,seconds=time.time()-start)
     (O/'summary.json').write_text(json.dumps(output,indent=2));print('TEXT',json.dumps(text_report),flush=True)
     print('COMPLETE',flush=True)
 
