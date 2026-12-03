@@ -1,0 +1,25 @@
+{
+  "id": "paired-reference-semantics-v1",
+  "kind": "privileged_diagnostic_only",
+  "question": "When a sketch selects incorrect public concepts, does its actual source photograph resolve the ambiguity, or does the same mistake persist in both modalities?",
+  "sample": "Existing fixed1024 queries in each Sketchy split. TU-Berlin has no asserted source-photo mapping and is excluded. Report overlap between the two Sketchy samples.",
+  "pairing": "Remove only the terminal drawing index from the sketch filename stem. Require an unambiguous photo stem in the official gallery and equal class labels after pairing. Never silently choose duplicate matches.",
+  "conditions": [
+    "native",
+    "native_dense_replay",
+    "reference_target",
+    "reference_source",
+    "same_class_other_target"
+  ],
+  "construction": "Original601 words, original native scale100 and top8. Native uses sketch-to-source-text weights. Reference-target uses the individual source photo to target-text weights; reference-source changes only the prompt domain. Same-class-other-target uses one deterministic different original reference photo per query, selected by stable path hash within its class. All conditions retain the original sketch transport and frozen output geometry. No image averaging.",
+  "privilege": "Reference identity, and labels for the same-class control, are diagnostic privileges. No condition using them is an inductive candidate or a method score.",
+  "metrics": "Official KD-SBIR evaluator on each full gallery with fixed1024 queries, plus a separate diagnostic removing both privileged oracle photos for every condition and every query. Changed galleries are never called an official benchmark.",
+  "analysis": "Covered-name sketch/photo correctness contingency; exact-word and top8 agreement; AP change by contingency; class and source-photo grouped means; sibling sketch disagreement. No settings chosen from these outcomes.",
+  "mechanism_test": "If source-photo semantics rescue sketch errors after self exclusion, missing sketch semantic identification remains plausible. If errors persist in the photo, class granularity or image-text vocabulary alignment must be considered. A class-matched alternate photo separates shared label evidence from instance-specific content. None of these observations alone proves a specific CLIP circuit cause.",
+  "limits": "Photos preserve more information than sketches. An oracle transfer gain is diagnostic headroom, not an achievable improvement or a deployable retrieval method. Repeatedly inspected benchmark samples are exploratory.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
