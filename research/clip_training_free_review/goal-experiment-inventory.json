@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 49,
+  "completed_groups": 50,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 46,
+  "diagnostic_groups": 47,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -58733,6 +58733,499 @@
           "ensemble": false,
           "inductive": true,
           "seconds": 37.97849464416504
+        }
+      ]
+    },
+    {
+      "id": "affine-query-origin-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Effective affine query origin q0=Wq*LayerNorm.beta+bq, observed at all12 native layers and intervened only at the fixed final CLS readout. Includes bare-bias, unscaled, RMS-matched and origin-only controls plus1024 photos per split.",
+      "finding": "Reject final effective-query-origin removal with matched logit RMS. Pilot mAP62.641114/65.382826/63.227737 versus native65.751731/67.165107/66.816765: -3.110621/-1.782283/-3.589031 points. Unscaled effective-origin removal also falls on all three samples. Bare-bias removal is mixed and not promoted. The final effective-origin logit RMS is about0.63 of native on sketches, compared with0.60/0.60/0.58 on photos; this ratio is not an additive attribution fraction. Large origin terms are not consistent error markers, and removal reduces both sketch and photo recognition. Matching dispersion does not fix the harmful intervention. No head/layer/strength sweep follows.",
+      "evidence_directory": "docs/results/affine-query-origin-v1",
+      "evidence_sha256": "caf76feed7dc6b25f47751c3682d2e2ba22950fb4e67802e5ddfb3e7f457d11c",
+      "results_by_split": [
+        {
+          "split": "sketchy_1",
+          "queries": 1024,
+          "gallery": 17100,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6575173139572144,
+              "precision": 0.6942773461341858,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "class_macro_delta": 0.0,
+              "top1_covered": 0.5434782608695652,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "remove_bare_bias",
+              "mAP": 0.6552160382270813,
+              "precision": 0.6954492330551147,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.002301307860761881,
+              "paired_se": 0.003272273577749729,
+              "class_macro_delta": -0.0019805636256933212,
+              "top1_covered": 0.532608695652174,
+              "corrected": 18,
+              "broken": 26
+            },
+            {
+              "condition": "remove_effective_origin",
+              "mAP": 0.6427850723266602,
+              "precision": 0.6800390481948853,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.014732299372553825,
+              "paired_se": 0.0044262586161494255,
+              "class_macro_delta": -0.015886126086115837,
+              "top1_covered": 0.5271739130434783,
+              "corrected": 24,
+              "broken": 36
+            },
+            {
+              "condition": "remove_effective_origin_rms",
+              "mAP": 0.6264111399650574,
+              "precision": 0.663037121295929,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.031106213107705116,
+              "paired_se": 0.0050057303160429,
+              "class_macro_delta": -0.03230372071266174,
+              "top1_covered": 0.501358695652174,
+              "corrected": 23,
+              "broken": 54
+            },
+            {
+              "condition": "origin_only",
+              "mAP": 0.6519684195518494,
+              "precision": 0.6922656297683716,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.005548871587961912,
+              "paired_se": 0.0030498409178107977,
+              "class_macro_delta": -0.004059400875121355,
+              "top1_covered": 0.5271739130434783,
+              "corrected": 18,
+              "broken": 30
+            }
+          ],
+          "equal_shared_class_top1": {
+            "sketch": {
+              "native": 0.5383173040897989,
+              "remove_bare_bias": 0.5241270327191514,
+              "remove_effective_origin": 0.5158177398578957,
+              "remove_effective_origin_rms": 0.48991388734003444,
+              "origin_only": 0.5238844230852372
+            },
+            "photo": {
+              "native": 0.8026187364512546,
+              "remove_bare_bias": 0.7994344814331955,
+              "remove_effective_origin": 0.7710896919580299,
+              "remove_effective_origin_rms": 0.7213415243067964,
+              "origin_only": 0.794311825845963
+            }
+          },
+          "origin_ratio_quartiles": [
+            {
+              "queries": 256,
+              "origin_ratio": 0.5822416627779603,
+              "native_mAP": 0.5070772230319562,
+              "primary_delta": -0.027127120476507116
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6134413499385118,
+              "native_mAP": 0.6437675055640284,
+              "primary_delta": -0.015919345823931508
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.641303138807416,
+              "native_mAP": 0.6660771113674855,
+              "primary_delta": -0.043300004701450234
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6894920566119254,
+              "native_mAP": 0.813147574364848,
+              "primary_delta": -0.0380783809669083
+            }
+          ],
+          "errors": {
+            "sketch_rms_match_relative": 2.211630771853379e-07,
+            "sketch_native_final_replay": 2.384185791015625e-07,
+            "sketch_feature_order": 0.0,
+            "sketch_feature_singleton": 5.513429641723633e-07,
+            "sketch_native_cache": 0.0,
+            "photo_rms_match_relative": 2.3148592731558892e-07,
+            "photo_native_final_replay": 2.384185791015625e-07,
+            "photo_feature_order": 0.0,
+            "photo_feature_singleton": 5.289912223815918e-07,
+            "photo_native_cache": 2.2277235984802246e-06,
+            "native_query_singleton": 0.0,
+            "native_query_order": 0.0,
+            "remove_bare_bias_query_singleton": 0.0,
+            "remove_bare_bias_query_order": 0.0,
+            "remove_effective_origin_query_singleton": 0.0,
+            "remove_effective_origin_query_order": 0.0,
+            "remove_effective_origin_rms_query_singleton": 0.0,
+            "remove_effective_origin_rms_query_order": 0.0,
+            "origin_only_query_singleton": 0.0,
+            "origin_only_query_order": 0.0
+          },
+          "fixtures": {
+            "sketch": {
+              "affine_decomposition": 2.6645352591003757e-15,
+              "shifted_qkv_identity": 4.440892098500626e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 2.220446049250313e-16,
+              "logit_decomposition": 3.1086244689504383e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            },
+            "photo": {
+              "affine_decomposition": 1.7763568394002505e-15,
+              "shifted_qkv_identity": 5.329070518200751e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 1.6653345369377348e-16,
+              "logit_decomposition": 2.6645352591003757e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "parameters_unchanged": true
+        },
+        {
+          "split": "sketchy_2",
+          "queries": 1024,
+          "gallery": 12552,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6716510653495789,
+              "precision": 0.6567138433456421,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "class_macro_delta": 0.0,
+              "top1_covered": 0.42251461988304095,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "remove_bare_bias",
+              "mAP": 0.6775038838386536,
+              "precision": 0.6624316573143005,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": 0.005852788686752319,
+              "paired_se": 0.0042609055526554585,
+              "class_macro_delta": 0.005412064492702484,
+              "top1_covered": 0.42105263157894735,
+              "corrected": 32,
+              "broken": 33
+            },
+            {
+              "condition": "remove_effective_origin",
+              "mAP": 0.6714783906936646,
+              "precision": 0.6564844250679016,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.00017265044152736664,
+              "paired_se": 0.0050793481059372425,
+              "class_macro_delta": -0.002795395441353321,
+              "top1_covered": 0.4064327485380117,
+              "corrected": 34,
+              "broken": 45
+            },
+            {
+              "condition": "remove_effective_origin_rms",
+              "mAP": 0.6538282632827759,
+              "precision": 0.6387401819229126,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.017822831869125366,
+              "paired_se": 0.005902528762817383,
+              "class_macro_delta": -0.019502360373735428,
+              "top1_covered": 0.3830409356725146,
+              "corrected": 31,
+              "broken": 58
+            },
+            {
+              "condition": "origin_only",
+              "mAP": 0.6648310422897339,
+              "precision": 0.6484472751617432,
+              "map_k": 200,
+              "p_k": 200,
+              "delta_native": -0.0068200030364096165,
+              "paired_se": 0.005021761171519756,
+              "class_macro_delta": -0.004255774896591902,
+              "top1_covered": 0.4195906432748538,
+              "corrected": 29,
+              "broken": 31
+            }
+          ],
+          "equal_shared_class_top1": {
+            "sketch": {
+              "native": 0.42517528744535255,
+              "remove_bare_bias": 0.41924225109945196,
+              "remove_effective_origin": 0.4013476575507316,
+              "remove_effective_origin_rms": 0.38059672795654204,
+              "origin_only": 0.4238819719296857
+            },
+            "photo": {
+              "native": 0.7554032559538321,
+              "remove_bare_bias": 0.7488935885612316,
+              "remove_effective_origin": 0.7346462887454541,
+              "remove_effective_origin_rms": 0.7031019075585113,
+              "origin_only": 0.722989004795422
+            }
+          },
+          "origin_ratio_quartiles": [
+            {
+              "queries": 256,
+              "origin_ratio": 0.5749446888221428,
+              "native_mAP": 0.6295607945612574,
+              "primary_delta": 0.006132733253252809
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6062077484093606,
+              "native_mAP": 0.6271468018421729,
+              "primary_delta": -0.012489434509916464
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6375882567372173,
+              "native_mAP": 0.6743255450273864,
+              "primary_delta": -0.033876745867019054
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6879941637162119,
+              "native_mAP": 0.7555711368277116,
+              "primary_delta": -0.03105788116590702
+            }
+          ],
+          "errors": {
+            "sketch_rms_match_relative": 2.2166436508541665e-07,
+            "sketch_native_final_replay": 2.384185791015625e-07,
+            "sketch_feature_order": 0.0,
+            "sketch_feature_singleton": 5.662441253662109e-07,
+            "sketch_native_cache": 0.0,
+            "photo_rms_match_relative": 2.279378605862803e-07,
+            "photo_native_final_replay": 2.384185791015625e-07,
+            "photo_feature_order": 0.0,
+            "photo_feature_singleton": 2.8312206268310547e-07,
+            "photo_native_cache": 2.3068860173225403e-06,
+            "native_query_singleton": 0.0,
+            "native_query_order": 0.0,
+            "remove_bare_bias_query_singleton": 0.0,
+            "remove_bare_bias_query_order": 0.0,
+            "remove_effective_origin_query_singleton": 0.0,
+            "remove_effective_origin_query_order": 0.0,
+            "remove_effective_origin_rms_query_singleton": 0.0,
+            "remove_effective_origin_rms_query_order": 0.0,
+            "origin_only_query_singleton": 0.0,
+            "origin_only_query_order": 0.0
+          },
+          "fixtures": {
+            "sketch": {
+              "affine_decomposition": 1.7763568394002505e-15,
+              "shifted_qkv_identity": 4.440892098500626e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 2.220446049250313e-16,
+              "logit_decomposition": 2.6645352591003757e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            },
+            "photo": {
+              "affine_decomposition": 1.7763568394002505e-15,
+              "shifted_qkv_identity": 5.329070518200751e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 1.1102230246251565e-16,
+              "logit_decomposition": 3.1086244689504383e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "parameters_unchanged": true
+        },
+        {
+          "split": "tuberlin",
+          "queries": 1024,
+          "gallery": 27262,
+          "full_benchmark": false,
+          "results": [
+            {
+              "condition": "native",
+              "mAP": 0.6681676506996155,
+              "precision": 0.7146191596984863,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0,
+              "paired_se": 0.0,
+              "class_macro_delta": 0.0,
+              "top1_covered": 0.6093189964157706,
+              "corrected": 0,
+              "broken": 0
+            },
+            {
+              "condition": "remove_bare_bias",
+              "mAP": 0.6640891432762146,
+              "precision": 0.7104589939117432,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.0040785325691103935,
+              "paired_se": 0.0035234999377280474,
+              "class_macro_delta": -0.003767610527575016,
+              "top1_covered": 0.6093189964157706,
+              "corrected": 21,
+              "broken": 21
+            },
+            {
+              "condition": "remove_effective_origin",
+              "mAP": 0.6562923192977905,
+              "precision": 0.7004589438438416,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.01187533512711525,
+              "paired_se": 0.00437735253944993,
+              "class_macro_delta": -0.010906722396612167,
+              "top1_covered": 0.5860215053763441,
+              "corrected": 14,
+              "broken": 27
+            },
+            {
+              "condition": "remove_effective_origin_rms",
+              "mAP": 0.6322773694992065,
+              "precision": 0.674609363079071,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": -0.03589031472802162,
+              "paired_se": 0.005108950659632683,
+              "class_macro_delta": -0.03484541177749634,
+              "top1_covered": 0.5770609318996416,
+              "corrected": 14,
+              "broken": 32
+            },
+            {
+              "condition": "origin_only",
+              "mAP": 0.6697553396224976,
+              "precision": 0.7217480540275574,
+              "map_k": 0,
+              "p_k": 100,
+              "delta_native": 0.0015876139514148235,
+              "paired_se": 0.0036700956989079714,
+              "class_macro_delta": 0.0015718041686341166,
+              "top1_covered": 0.5878136200716846,
+              "corrected": 18,
+              "broken": 30
+            }
+          ],
+          "equal_shared_class_top1": {
+            "sketch": {
+              "native": 0.6250578275224545,
+              "remove_bare_bias": 0.6280496978359862,
+              "remove_effective_origin": 0.6067480179957152,
+              "remove_effective_origin_rms": 0.5956963018454633,
+              "origin_only": 0.6057951710919718
+            },
+            "photo": {
+              "native": 0.6915766169208641,
+              "remove_bare_bias": 0.6883794713067204,
+              "remove_effective_origin": 0.6695002419834121,
+              "remove_effective_origin_rms": 0.6455932355871157,
+              "origin_only": 0.6935772128416712
+            }
+          },
+          "origin_ratio_quartiles": [
+            {
+              "queries": 256,
+              "origin_ratio": 0.5815258889924735,
+              "native_mAP": 0.6610728733212454,
+              "primary_delta": -0.04810964979697019
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6147363192867488,
+              "native_mAP": 0.597038702959253,
+              "primary_delta": -0.03275200639563991
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6400115392170846,
+              "native_mAP": 0.6828505824887543,
+              "primary_delta": -0.019011529844647157
+            },
+            {
+              "queries": 256,
+              "origin_ratio": 0.6801895154640079,
+              "native_mAP": 0.7317085964386933,
+              "primary_delta": -0.04368808615799935
+            }
+          ],
+          "errors": {
+            "sketch_rms_match_relative": 2.1108515113610338e-07,
+            "sketch_native_final_replay": 2.1606683731079102e-07,
+            "sketch_feature_order": 0.0,
+            "sketch_feature_singleton": 5.364418029785156e-07,
+            "sketch_native_cache": 0.0,
+            "photo_rms_match_relative": 2.2414616296373424e-07,
+            "photo_native_final_replay": 2.7939677238464355e-07,
+            "photo_feature_order": 0.0,
+            "photo_feature_singleton": 4.76837158203125e-07,
+            "photo_native_cache": 1.1976808309555054e-06,
+            "native_query_singleton": 0.0,
+            "native_query_order": 0.0,
+            "remove_bare_bias_query_singleton": 0.0,
+            "remove_bare_bias_query_order": 0.0,
+            "remove_effective_origin_query_singleton": 0.0,
+            "remove_effective_origin_query_order": 0.0,
+            "remove_effective_origin_rms_query_singleton": 0.0,
+            "remove_effective_origin_rms_query_order": 0.0,
+            "origin_only_query_singleton": 0.0,
+            "origin_only_query_order": 0.0
+          },
+          "fixtures": {
+            "sketch": {
+              "affine_decomposition": 1.7763568394002505e-15,
+              "shifted_qkv_identity": 4.440892098500626e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 2.7755575615628914e-16,
+              "logit_decomposition": 3.1086244689504383e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            },
+            "photo": {
+              "affine_decomposition": 1.7763568394002505e-15,
+              "shifted_qkv_identity": 4.440892098500626e-15,
+              "effective_origin_shift_identity": 4.440892098500626e-16,
+              "key_origin_softmax_identity": 2.220446049250313e-16,
+              "logit_decomposition": 3.1086244689504383e-15,
+              "bare_bias_shift_norm": 8.688381841168308
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+          "parameters_unchanged": true
         }
       ]
     }

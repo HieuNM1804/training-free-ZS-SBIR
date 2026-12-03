@@ -1,11 +1,11 @@
 {
-  "previous_goal_turn": "Progress: verified/archived projection-completion-v1 and launched preregistered canvas-multiplicity-v1; workers were verified running.",
+  "previous_goal_turn": "Progress: completed, rejected and hash-verified canvas-multiplicity-v1; no running worker remained.",
   "current_goal_status": "active",
   "runtime": "A fresh idle Kaggle runtime was detected by inspecting the filesystem and live processes. Original-image caches were rebuilt with the original frozen B/32 checkpoint and hash-verified. The100k public caption bank was reconstructed to the exact prior SHA256.",
   "recovery_evidence": "docs/results/runtime-recovery-dec3/evidence.zip",
   "recovery_sha256": "d70fa18d96b219d0b201acb3408211e3772db16b33aa98c3705e262c0878c040",
   "experiments_in_progress": [],
-  "novelty_review": "research/clip_training_free_review/canvas-multiplicity-review.json",
+  "novelty_review": "research/clip_training_free_review/affine-query-origin-review.json",
   "goal_achieved": false,
   "completion_reason": "No method has demonstrated approximately ten points improvement with the required mechanism, novelty evidence and full benchmark verification.",
   "completed_diagnostics": [
@@ -17,21 +17,22 @@
     "public-hierarchy-v1",
     "achromatic-geometry-v1",
     "projection-completion-v1",
-    "canvas-multiplicity-v1"
+    "canvas-multiplicity-v1",
+    "affine-query-origin-v1"
   ],
   "completed_full_benchmark": {
     "id": "cls-redistribution-full-v1",
     "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046",
     "decision": "Rejected;best full method remains text-route-full-v1"
   },
-  "current_turn_classification": "Progress: completed and rejected canvas-multiplicity-v1 on all three samples/full galleries; verified19 archive member hashes and exact executed sources, inspected contextual key/value differences and count quartiles.",
-  "next_research": "Examine source-independent affine query preferences in the actual CLIP attention computation, distinguishing learned query bias, LayerNorm origin, content routing and attention scale. Review primary causal evidence and prior implementation overlap before proposing an intervention. A sink or bias term is not automatically harmful.",
+  "current_turn_classification": "Progress: researched primary query-bias and LayerNorm findings, preregistered then completed affine-query-origin-v1 on Kaggle, rejected it on all three samples, verified22 archive members and exact executed source.",
+  "next_research": "Revisit the semantic evidence bottleneck using the archived actual failure cases and broader primary work on evidence accessibility. Final affine routing is not supported as a removable common error source. New work must distinguish semantic ambiguity in the image from text vocabulary/scoring limitations; do not turn the mixed bias control into a parameter sweep.",
   "last_verified_job": {
-    "id": "canvas-multiplicity-v1",
-    "pid": 1181,
+    "id": "affine-query-origin-v1",
+    "pid": 1270,
     "process_state": "Z",
     "pipeline_phase": "complete",
-    "evidence_sha256": "8fb095580ab61da2cbde235ecf23e88ddcc412d174a1fbdb5b28cca08446ce49"
+    "evidence_sha256": "caf76feed7dc6b25f47751c3682d2e2ba22950fb4e67802e5ddfb3e7f457d11c"
   },
   "local_storage": {
     "cleanup_report": "D:/training free/.review/disk-cleanup-20261203.json",
@@ -39,5 +40,6 @@
     "removed_GiB": 12.199,
     "preserved": "Code, all Git branches/history, baseline, result archives/reports, original image directories and Kaggle bridge recovery",
     "policy": "Compute experiments on Kaggle. Keep compact evidence and code locally; do not download regenerable full feature banks or raw tensors without a concrete need."
-  }
+  },
+  "branch": "research/affine-query-origin"
 }

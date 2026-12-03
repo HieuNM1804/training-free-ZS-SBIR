@@ -1,6 +1,6 @@
 {
   "id": "affine-query-origin-v1",
-  "status": "preregistered; no results seen",
+  "status": "Completed; primary rejected on all three fixed samples",
   "sources": [
     {
       "title": "A Mechanistic Account of Attention Sinks in GPT-2: One Circuit, Broader Implications for Mitigation",
@@ -36,5 +36,7 @@
   "contribution_if_supported": "A bounded CLIP-specific diagnosis of the effective affine query origin, with its LayerNorm shift included and attention dispersion controlled. Neither the algebra nor bias removal is claimed novel by itself.",
   "selection": "Final block fixed by readout role; no layer/head/strength selection from unseen results.",
   "protocol": "Original CLIP ViT-B/32; no gradients, optimization, views, ensemble, target names in inference or gallery adaptation.",
-  "goal_achieved": false
+  "goal_achieved": false,
+  "completed_outcome": "Reject final effective-query-origin removal with matched logit RMS. Pilot mAP62.641114/65.382826/63.227737 versus native65.751731/67.165107/66.816765: -3.110621/-1.782283/-3.589031 points. Unscaled effective-origin removal also falls on all three samples. Bare-bias removal is mixed and not promoted. The final effective-origin logit RMS is about0.63 of native on sketches, compared with0.60/0.60/0.58 on photos; this ratio is not an additive attribution fraction. Large origin terms are not consistent error markers, and removal reduces both sketch and photo recognition. Matching dispersion does not fix the harmful intervention. No head/layer/strength sweep follows.",
+  "interpretation_limit": "Origin-only attention retains image-dependent keys/values and the entire native CLS residual; its near-native results do not mean a constant vector alone recognizes images. White-attention changes are observations, not proof that white-token mass alone causes the retrieval loss. The folding identity does not establish invariance to all model gauges."
 }
