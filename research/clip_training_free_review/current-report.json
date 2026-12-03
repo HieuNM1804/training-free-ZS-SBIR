@@ -443,264 +443,301 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "value-transfer-specificity-v1",
+    "id": "local-semantic-transport-v1",
     "status": "verified",
     "results": {
       "sketchy_1": {
-        "id": "value-transfer-specificity-v1",
+        "id": "local-semantic-transport-v1",
         "split": "sketchy_1",
-        "pairs": 36,
-        "excluded_pairs": [],
         "results": {
           "native": {
-            "mAP": 0.4860568642616272,
-            "precision": 0.4519444704055786,
-            "original_top1": 0.0,
-            "original_top8": 0.7222222222222222,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 36,
-              "mean": -0.017102593797517038,
-              "class_macro": -0.019186590792123596,
-              "source_macro": -0.017102593797517038,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.0
+            "all": {
+              "count": 1024,
+              "success": 0.697265625,
+              "class_macro": 0.6914819862654356,
+              "mean_margin": 0.04816408344731826
             },
-            "donor_margin": {
-              "count": 36,
-              "mean": -0.054870452811079926,
-              "class_macro": -0.051670922303461035,
-              "source_macro": -0.054870452811079926,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.05555555555555555
+            "native_failed": {
+              "count": 310,
+              "success": 0.0,
+              "class_macro": 0.0,
+              "mean_margin": -0.05607028284050043
             }
           },
-          "same_source": {
-            "mAP": 0.9201680421829224,
-            "precision": 0.9399999976158142,
-            "original_top1": 0.75,
-            "original_top8": 1.0,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 36,
-              "mean": 0.024016493970258464,
-              "class_macro": 0.022641541177360894,
-              "source_macro": 0.024016493970258464,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.8888888888888888
+          "transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.681640625,
+              "class_macro": 0.6769607457142215,
+              "mean_margin": 0.05505970125127681
             },
-            "donor_margin": {
-              "count": 36,
-              "mean": -0.07441157467931898,
-              "class_macro": -0.07266368603442705,
-              "source_macro": -0.07441157467931898,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.0
+            "native_failed": {
+              "count": 310,
+              "success": 0.5483870967741935,
+              "class_macro": 0.504056581341364,
+              "mean_margin": 0.01622321325919866
             }
           },
-          "same_class": {
-            "mAP": 0.8342748880386353,
-            "precision": 0.8424999713897705,
-            "original_top1": 0.6944444444444444,
-            "original_top8": 0.9166666666666666,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 36,
-              "mean": 0.02386284264310888,
-              "class_macro": 0.02378161782868299,
-              "source_macro": 0.02386284264310888,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.8055555555555556
+          "independent": {
+            "all": {
+              "count": 1024,
+              "success": 0.69921875,
+              "class_macro": 0.6919982313501747,
+              "mean_margin": 0.048931228101426
             },
-            "donor_margin": {
-              "count": 36,
-              "mean": -0.07277119192380968,
-              "class_macro": -0.0705631325622494,
-              "source_macro": -0.07277119192380968,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.0
+            "native_failed": {
+              "count": 310,
+              "success": 0.5935483870967742,
+              "class_macro": 0.5419602860907209,
+              "mean_margin": 0.02250970162957283
             }
           },
-          "cross_class": {
-            "mAP": 0.072737917304039,
-            "precision": 0.014722221530973911,
-            "original_top1": 0.0,
-            "original_top8": 0.05555555555555555,
-            "cross_donor_top1": 0.5833333333333334,
-            "original_margin": {
-              "count": 36,
-              "mean": -0.009745964064131588,
-              "class_macro": -0.011666395688275585,
-              "source_macro": -0.009745964064131588,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.3611111111111111
+          "permuted_transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.4560546875,
+              "class_macro": 0.45564738070804855,
+              "mean_margin": -0.00793459214522193
             },
-            "donor_margin": {
-              "count": 36,
-              "mean": 0.0435798672375257,
-              "class_macro": 0.046153880127848046,
-              "source_macro": 0.0435798672375257,
-              "class_count": 14,
-              "source_count": 36,
-              "positive_fraction": 0.8888888888888888
+            "native_failed": {
+              "count": 310,
+              "success": 0.7129032258064516,
+              "class_macro": 0.639711682037769,
+              "mean_margin": 0.03575748954067131
             }
           }
         },
+        "gate_passed": false,
         "errors": {
-          "native": 1.341104507446289e-07,
-          "same_source": 1.862645149230957e-07
+          "native_features": 1.6577541828155518e-06,
+          "batch_order": 0.0,
+          "singleton": 1.2814998626708984e-06,
+          "marginal": 3.365363543395006e-16,
+          "negativity": 0.0,
+          "dual": 0.0,
+          "gap": 8.326672684688674e-16,
+          "complementarity": 0.0
         },
+        "reference_sha256": "fcdc99b7cee21bb47724493a78e842dbedad2c0bbabed5fd66d56ce0812b25be",
+        "raw": {
+          "sha256": "c5cc8790923e88f03cabc8daddea7d61ec3234485c1ca7623628b718976020a7",
+          "bytes": 139307353
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "diagnostic_only": true,
+        "full_benchmark": false,
         "training": false,
         "gradients": false,
-        "deployable": false,
-        "full_benchmark": false,
-        "diagnostic_only": true,
-        "seconds": 14.223720073699951
+        "seconds": 108.87073826789856
       },
       "sketchy_2": {
-        "id": "value-transfer-specificity-v1",
+        "id": "local-semantic-transport-v1",
         "split": "sketchy_2",
-        "pairs": 43,
-        "excluded_pairs": [],
         "results": {
           "native": {
-            "mAP": 0.5000759363174438,
-            "precision": 0.48639532923698425,
-            "original_top1": 0.0,
-            "original_top8": 0.6744186046511628,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 43,
-              "mean": -0.01837311198842989,
-              "class_macro": -0.01708094299167277,
-              "source_macro": -0.01837311198842989,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.0
+            "all": {
+              "count": 1024,
+              "success": 0.6669921875,
+              "class_macro": 0.6704892324199692,
+              "mean_margin": 0.03480795833456796
             },
-            "donor_margin": {
-              "count": 43,
-              "mean": -0.05736193768593398,
-              "class_macro": -0.05720619981447329,
-              "source_macro": -0.05736193768593398,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.06976744186046512
+            "native_failed": {
+              "count": 341,
+              "success": 0.0,
+              "class_macro": 0.0,
+              "mean_margin": -0.0644149921856318
             }
           },
-          "same_source": {
-            "mAP": 0.9357067346572876,
-            "precision": 0.9267442226409912,
-            "original_top1": 0.7906976744186046,
-            "original_top8": 1.0,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 43,
-              "mean": 0.021229534973459915,
-              "class_macro": 0.014232542860506304,
-              "source_macro": 0.021229534973459915,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.8372093023255814
+          "transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.5712890625,
+              "class_macro": 0.5801230886298563,
+              "mean_margin": 0.026674606136665294
             },
-            "donor_margin": {
-              "count": 43,
-              "mean": -0.07211513187777883,
-              "class_macro": -0.06686080870859587,
-              "source_macro": -0.07211513187777883,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.0
+            "native_failed": {
+              "count": 341,
+              "success": 0.5278592375366569,
+              "class_macro": 0.5293219424521945,
+              "mean_margin": 0.003223037892508245
             }
           },
-          "same_class": {
-            "mAP": 0.8699109554290771,
-            "precision": 0.8575580716133118,
-            "original_top1": 0.6976744186046512,
-            "original_top8": 0.9534883720930233,
-            "cross_donor_top1": 0.0,
-            "original_margin": {
-              "count": 43,
-              "mean": 0.021069155769386918,
-              "class_macro": 0.018794637697374317,
-              "source_macro": 0.021069155769386918,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.8837209302325582
+          "independent": {
+            "all": {
+              "count": 1024,
+              "success": 0.6025390625,
+              "class_macro": 0.6149883813840097,
+              "mean_margin": 0.025136622753156937
             },
-            "donor_margin": {
-              "count": 43,
-              "mean": -0.07116604748180118,
-              "class_macro": -0.06832322576943942,
-              "source_macro": -0.07116604748180118,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.0
+            "native_failed": {
+              "count": 341,
+              "success": 0.5454545454545454,
+              "class_macro": 0.5556323384054477,
+              "mean_margin": 0.006158645132546857
             }
           },
-          "cross_class": {
-            "mAP": 0.11802185326814651,
-            "precision": 0.1158139556646347,
-            "original_top1": 0.0,
-            "original_top8": 0.16279069767441862,
-            "cross_donor_top1": 0.3953488372093023,
-            "original_margin": {
-              "count": 43,
-              "mean": -0.0067484077151467575,
-              "class_macro": -0.00788140982582383,
-              "source_macro": -0.0067484077151467575,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.3023255813953488
+          "permuted_transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.4267578125,
+              "class_macro": 0.43223745472616126,
+              "mean_margin": -0.021037951791749297
             },
-            "donor_margin": {
-              "count": 43,
-              "mean": 0.03551048533039454,
-              "class_macro": 0.033694808277895325,
-              "source_macro": 0.03551048533039454,
-              "class_count": 13,
-              "source_count": 43,
-              "positive_fraction": 0.9069767441860465
+            "native_failed": {
+              "count": 341,
+              "success": 0.6744868035190615,
+              "class_macro": 0.6689058956916101,
+              "mean_margin": 0.031903122193665784
             }
           }
         },
+        "gate_passed": false,
         "errors": {
-          "native": 2.384185791015625e-07,
-          "same_source": 1.7881393432617188e-07
+          "native_features": 1.3262033462524414e-06,
+          "batch_order": 0.0,
+          "singleton": 6.370246410369873e-07,
+          "marginal": 4.40619762898109e-16,
+          "negativity": 0.0,
+          "dual": 0.0,
+          "gap": 7.494005416219807e-16,
+          "complementarity": 0.0
         },
+        "reference_sha256": "86fe3717c01edec2ff912148d720a8d0a484d1219a83d585a1d1c2e2f0aba91a",
+        "raw": {
+          "sha256": "6b45498a5d7e56e2744360f452b5d912ba83643c5cbe711269c50f2dceeb0c7b",
+          "bytes": 139311065
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
+        "diagnostic_only": true,
+        "full_benchmark": false,
         "training": false,
         "gradients": false,
-        "deployable": false,
-        "full_benchmark": false,
+        "seconds": 110.90150809288025
+      },
+      "tuberlin": {
+        "id": "local-semantic-transport-v1",
+        "split": "tuberlin",
+        "results": {
+          "native": {
+            "all": {
+              "count": 1024,
+              "success": 0.708984375,
+              "class_macro": 0.7131158491195871,
+              "mean_margin": 0.03333367080085736
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.09146341463414634,
+              "class_macro": 0.029644563918757465,
+              "mean_margin": -0.046282094647744444
+            }
+          },
+          "transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.609375,
+              "class_macro": 0.6119704721362768,
+              "mean_margin": 0.03780340356574292
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.5579268292682927,
+              "class_macro": 0.4689061945679593,
+              "mean_margin": 0.012821250992080094
+            }
+          },
+          "independent": {
+            "all": {
+              "count": 1024,
+              "success": 0.6591796875,
+              "class_macro": 0.6587733714153503,
+              "mean_margin": 0.037833685802623265
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.5945121951219512,
+              "class_macro": 0.563065521080227,
+              "mean_margin": 0.015032608699636093
+            }
+          },
+          "permuted_transport": {
+            "all": {
+              "count": 1024,
+              "success": 0.41796875,
+              "class_macro": 0.4137527388378256,
+              "mean_margin": -0.011170058840072149
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.6707317073170732,
+              "class_macro": 0.6540295585361999,
+              "mean_margin": 0.026861478897280258
+            }
+          }
+        },
+        "gate_passed": false,
+        "errors": {
+          "native_features": 1.3494864106178284e-06,
+          "batch_order": 0.0,
+          "singleton": 8.195638656616211e-07,
+          "marginal": 3.3306690738754696e-16,
+          "negativity": 0.0,
+          "dual": 0.0,
+          "gap": 7.216449660063518e-16,
+          "complementarity": 0.0
+        },
+        "reference_sha256": "228935b91e7430292df831b51f13c3f47f9175e4e2f2b89b200768224038a20b",
+        "raw": {
+          "sha256": "790c852be7708fd799c155cebd520aeb4ce7a33a47caaf201fdf19a3bc911726",
+          "bytes": 139359375
+        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+        "parameters_unchanged": true,
         "diagnostic_only": true,
-        "seconds": 13.820597171783447
+        "full_benchmark": false,
+        "training": false,
+        "gradients": false,
+        "seconds": 107.01174402236938
       }
     },
     "verified": {
       "sketchy_1": {
-        "native_feature": 2.1606683731079102e-07,
-        "same_source_feature": 1.1920928955078125e-07,
-        "same_class_feature": 2.086162567138672e-07,
-        "cross_class_feature": 1.825392246246338e-07
+        "marginal": 3.365363543395006e-16,
+        "negative": 0.0,
+        "dual": 0.0,
+        "gap": 2.220446049250313e-16,
+        "score": 7.771561172376096e-16,
+        "independent": 0.0,
+        "alternate_solver": 2.220446049250313e-16,
+        "fixture": 1.6653345369377348e-15
       },
       "sketchy_2": {
-        "native_feature": 2.384185791015625e-07,
-        "same_source_feature": 1.1920928955078125e-07,
-        "same_class_feature": 1.6391277313232422e-07,
-        "cross_class_feature": 1.7881393432617188e-07
+        "marginal": 4.40619762898109e-16,
+        "negative": 0.0,
+        "dual": 0.0,
+        "gap": 2.220446049250313e-16,
+        "score": 7.771561172376096e-16,
+        "independent": 0.0,
+        "alternate_solver": 2.220446049250313e-16,
+        "fixture": 2.6645352591003757e-15
+      },
+      "tuberlin": {
+        "marginal": 3.3306690738754696e-16,
+        "negative": 0.0,
+        "dual": 0.0,
+        "gap": 2.220446049250313e-16,
+        "score": 7.771561172376096e-16,
+        "independent": 0.0,
+        "alternate_solver": 2.220446049250313e-16,
+        "fixture": 1.7763568394002505e-15
       }
     },
+    "gate_passed": false,
     "diagnostic_only": true,
-    "deployable": false,
     "full_benchmark": false,
-    "limitation": "Privileged donor transfer cannot establish that correct information was recoverable from the recipient alone. Cross-class donor adoption measures semantic replacement."
+    "limitation": "Pair-local optimal transport does not use gallery population statistics. An optimum certificate establishes the distance calculation, not correct semantic correspondence or full retrieval performance."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -925,11 +962,11 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "value-transfer-specificity-v1",
+    "id": "local-semantic-transport-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Natural patch value donors from the same source, a different source in the same class, and a different class; all donor-source photos excluded from every condition.",
-    "finding": "All36/43 recipients retained. Original-class mAP: native48.6057/50.0076percent, same-source92.0168/93.5707, same-class different-source83.4275/86.9911, cross-class7.2738/11.8022. Cross-class donor top1 adoption58.3333/39.5349percent, original top1zero, and class-macro donor-versus-original margins become positive on both splits. Donor transfer demonstrates semantic replacement and cannot establish recovery of information already in the recipient. Same-source advantage remains descriptive. Independent donor hashing, features within2.39e-7, exact queries and official per-query metrics verified. Initial loader error logs retained; binary tensor transfer verified with unchanged SHA256 after changing transport encoding.",
-    "evidence_directory": "docs/results/value-transfer-specificity-v1",
-    "evidence_sha256": "2a3ff03dd1cce6c6530739e6bf9f888bef7de73f978227c2701ab9f2397a87ec"
+    "description": "Exact pair-local balanced transport of native patch public-concept posteriors with Hellinger cost and attention marginals.",
+    "finding": "Transport class-macro hard-pair accuracy67.6961/58.0123/61.1970percent is below native69.1482/67.0489/71.3116 and independent coupling69.1998/61.4988/65.8773. Posthoc paired flips show57/75/91 independent-correct pairs become wrong versus39/43/40 repaired. Mean margin nevertheless increases on both Sketchy splits; optimum cost reduction is not a correctness certificate. Every primal/dual certificate verified, alternate HiGHS-IPM solutions agree within2.23e-16, and cost fixtures within2.67e-15. No gallery population statistics, tuning, blend or full-benchmark promotion.",
+    "evidence_directory": "docs/results/local-semantic-transport-v1",
+    "evidence_sha256": "27f1a47a67ab9abfe0ef7e68b80e8def076d8b4811674a8ded1196962404e786"
   }
 }
