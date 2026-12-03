@@ -248,14 +248,14 @@
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "cls-redistribution-v1",
-    "next": "Complete fixed CLS redistribution full evaluation; distinguish published transfer performance from novelty. Caption magnitude follow-up rejects contextual deletion as a competitive method."
+    "next": "Complete the caption context-selection causal control, then pursue a new evidence-supported mechanism. Final CLS redistribution is rejected after full evaluation."
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "text-route-full-v1",
+    "name": "cls-redistribution-full-v1",
     "full_benchmark": true,
     "results": [
       {
@@ -265,18 +265,25 @@
         "full_benchmark": true,
         "official_evaluator": true,
         "inductive": true,
-        "mAP": 0.674034595489502,
-        "precision": 0.7142548561096191,
+        "mAP": 0.6748446226119995,
+        "precision": 0.7171352505683899,
         "map_k": 0,
         "p_k": 100,
         "baseline_mAP": 0.6224220395088196,
         "native_posterior_mAP": 0.6729541420936584,
-        "delta_native": 0.0010804533958435059,
+        "delta_native": 0.0018904805183410645,
+        "same_batch_native_mAP": 0.6729539632797241,
         "baseline_exact": true,
         "native_reference_error": 0.0,
         "errors": {
-          "batch": 0.0,
-          "order": 0.0
+          "attention": 2.86102294921875e-06,
+          "native_suffix": 2.5331974029541016e-07,
+          "masked_redistribution": 2.384185791015625e-07,
+          "native_cache_max": 1.6987323760986328e-06,
+          "encoder_singleton": 5.699694156646729e-07,
+          "encoder_permutation": 0.0,
+          "query_singleton": 0.0,
+          "query_permutation": 0.0
         },
         "coverage": {
           "sketch": {
@@ -292,31 +299,13 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
-        "construction": {
-          "words": 601,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "errors": {
-            "attention": 1.6689300537109375e-06,
-            "replay": 1.7881393432617188e-07,
-            "public_bank": 0.0
-          },
-          "prefix_length": 5,
-          "merged_punctuation_count": 14,
-          "mean_attention_mass": {
-            "sot": 0.6158964037895203,
-            "template": 0.15492840111255646,
-            "noun": 0.20702359080314636,
-            "eos_self": 0.02215157449245453
-          },
-          "seconds": 8.69257926940918
-        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "training": false,
         "gradients": false,
         "augmentation": false,
         "ensemble": false,
         "selection_uses_prior_unseen_diagnostics": true,
-        "seconds": 157.1091446876526
+        "seconds": 272.719699382782
       },
       {
         "split": "sketchy_2",
@@ -325,18 +314,25 @@
         "full_benchmark": true,
         "official_evaluator": true,
         "inductive": true,
-        "mAP": 0.6799169182777405,
-        "precision": 0.6626279950141907,
+        "mAP": 0.6733895540237427,
+        "precision": 0.6586390733718872,
         "map_k": 200,
         "p_k": 200,
         "baseline_mAP": 0.6742901802062988,
         "native_posterior_mAP": 0.6786208748817444,
-        "delta_native": 0.0012960433959960938,
+        "delta_native": -0.005231320858001709,
+        "same_batch_native_mAP": 0.6786208748817444,
         "baseline_exact": true,
         "native_reference_error": 0.0,
         "errors": {
-          "batch": 0.0,
-          "order": 0.0
+          "attention": 2.86102294921875e-06,
+          "native_suffix": 2.384185791015625e-07,
+          "masked_redistribution": 2.384185791015625e-07,
+          "native_cache_max": 1.7313286662101746e-06,
+          "encoder_singleton": 1.3606622815132141e-06,
+          "encoder_permutation": 0.0,
+          "query_singleton": 0.0,
+          "query_permutation": 0.0
         },
         "coverage": {
           "sketch": {
@@ -352,31 +348,13 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
-        "construction": {
-          "words": 601,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "errors": {
-            "attention": 1.6689300537109375e-06,
-            "replay": 1.7881393432617188e-07,
-            "public_bank": 0.0
-          },
-          "prefix_length": 5,
-          "merged_punctuation_count": 14,
-          "mean_attention_mass": {
-            "sot": 0.6158964037895203,
-            "template": 0.15492840111255646,
-            "noun": 0.20702359080314636,
-            "eos_self": 0.02215157449245453
-          },
-          "seconds": 8.69257926940918
-        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "training": false,
         "gradients": false,
         "augmentation": false,
         "ensemble": false,
         "selection_uses_prior_unseen_diagnostics": true,
-        "seconds": 72.17832398414612
+        "seconds": 149.00788593292236
       },
       {
         "split": "tuberlin",
@@ -385,18 +363,25 @@
         "full_benchmark": true,
         "official_evaluator": true,
         "inductive": true,
-        "mAP": 0.6776843667030334,
-        "precision": 0.7208215594291687,
+        "mAP": 0.6760247945785522,
+        "precision": 0.7204976081848145,
         "map_k": 0,
         "p_k": 100,
         "baseline_mAP": 0.6264021396636963,
         "native_posterior_mAP": 0.6771629452705383,
-        "delta_native": 0.0005214214324951172,
+        "delta_native": -0.001138150691986084,
+        "same_batch_native_mAP": 0.677164614200592,
         "baseline_exact": true,
         "native_reference_error": 0.0,
         "errors": {
-          "batch": 0.0,
-          "order": 0.0
+          "attention": 1.9073486328125e-06,
+          "native_suffix": 2.384185791015625e-07,
+          "masked_redistribution": 2.384185791015625e-07,
+          "native_cache_max": 1.751817762851715e-06,
+          "encoder_singleton": 5.736947059631348e-07,
+          "encoder_permutation": 0.0,
+          "query_singleton": 0.0,
+          "query_permutation": 0.0
         },
         "coverage": {
           "sketch": {
@@ -412,35 +397,18 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "bank_sha256": "821992e2aca96459c9f651e9042e1481f51f6d2faae30294d4eb3a7aec5d0785",
-        "construction": {
-          "words": 601,
-          "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
-          "errors": {
-            "attention": 1.6689300537109375e-06,
-            "replay": 1.7881393432617188e-07,
-            "public_bank": 0.0
-          },
-          "prefix_length": 5,
-          "merged_punctuation_count": 14,
-          "mean_attention_mass": {
-            "sot": 0.6158964037895203,
-            "template": 0.15492840111255646,
-            "noun": 0.20702359080314636,
-            "eos_self": 0.02215157449245453
-          },
-          "seconds": 8.69257926940918
-        },
+        "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "training": false,
         "gradients": false,
         "augmentation": false,
         "ensemble": false,
         "selection_uses_prior_unseen_diagnostics": true,
-        "seconds": 34.68338227272034
+        "seconds": 63.34653306007385
       }
     ],
-    "evidence_sha256": "6deff56a84e0086ca70f0563fbb5d06947108a92152f2800640ef5311b96b3c7",
-    "decision": "Small descriptive improvement on all splits; not approximately10points and no established novelty. Configuration chosen after diagnostics, so this is not an untouched-test claim."
+    "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046",
+    "evidence_directory": "docs/results/cls-redistribution-full-v1",
+    "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
     "id": "stem-canvas-v1",

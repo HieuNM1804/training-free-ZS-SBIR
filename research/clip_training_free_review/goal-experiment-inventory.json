@@ -2,8 +2,8 @@
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
   "completed_groups": 43,
-  "full_benchmark_groups": 2,
-  "diagnostic_groups": 41,
+  "full_benchmark_groups": 3,
+  "diagnostic_groups": 40,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -35614,9 +35614,163 @@
           "interpretation": "Final patch-relative attention weights are identical under redistribution. Spatial associations alone do not establish center bias."
         }
       ],
-      "evaluation_scope": "diagnostic",
+      "evaluation_scope": "full_benchmark",
       "description": "Published final CLS redistribution with separate self-message removal and per-head gain controls.",
-      "finding": "Redistribution gives small positive diagnostic deltas on all three splits. Self removal alone and gain alone reduce AP. Weak ink-centroid associations do not establish center bias. Full benchmark is pending; the published operation is not a novelty claim."
+      "finding": "The small positive diagnostic trend does not persist on full benchmarks:67.48446/67.33896/67.60248. Native posterior and the selected k8 baseline replay exactly. Only Ext1 improves over Native posterior; Ext2 and TU decline. The operation is published prior art and is rejected as the main method. Separate self removal and gain-only interventions are negative; centroid associations are weak.",
+      "full_benchmark": {
+        "id": "cls-redistribution-full-v1",
+        "results": [
+          {
+            "split": "sketchy_1",
+            "queries": 14179,
+            "gallery": 17100,
+            "full_benchmark": true,
+            "official_evaluator": true,
+            "inductive": true,
+            "mAP": 0.6748446226119995,
+            "precision": 0.7171352505683899,
+            "map_k": 0,
+            "p_k": 100,
+            "baseline_mAP": 0.6224220395088196,
+            "native_posterior_mAP": 0.6729541420936584,
+            "delta_native": 0.0018904805183410645,
+            "same_batch_native_mAP": 0.6729539632797241,
+            "baseline_exact": true,
+            "native_reference_error": 0.0,
+            "errors": {
+              "attention": 2.86102294921875e-06,
+              "native_suffix": 2.5331974029541016e-07,
+              "masked_redistribution": 2.384185791015625e-07,
+              "native_cache_max": 1.6987323760986328e-06,
+              "encoder_singleton": 5.699694156646729e-07,
+              "encoder_permutation": 0.0,
+              "query_singleton": 0.0,
+              "query_permutation": 0.0
+            },
+            "coverage": {
+              "sketch": {
+                "count": 14179,
+                "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+              },
+              "photo": {
+                "count": 17100,
+                "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+              }
+            },
+            "protocol": {
+              "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+              "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "training": false,
+            "gradients": false,
+            "augmentation": false,
+            "ensemble": false,
+            "selection_uses_prior_unseen_diagnostics": true,
+            "seconds": 272.719699382782
+          },
+          {
+            "split": "sketchy_2",
+            "queries": 12694,
+            "gallery": 12552,
+            "full_benchmark": true,
+            "official_evaluator": true,
+            "inductive": true,
+            "mAP": 0.6733895540237427,
+            "precision": 0.6586390733718872,
+            "map_k": 200,
+            "p_k": 200,
+            "baseline_mAP": 0.6742901802062988,
+            "native_posterior_mAP": 0.6786208748817444,
+            "delta_native": -0.005231320858001709,
+            "same_batch_native_mAP": 0.6786208748817444,
+            "baseline_exact": true,
+            "native_reference_error": 0.0,
+            "errors": {
+              "attention": 2.86102294921875e-06,
+              "native_suffix": 2.384185791015625e-07,
+              "masked_redistribution": 2.384185791015625e-07,
+              "native_cache_max": 1.7313286662101746e-06,
+              "encoder_singleton": 1.3606622815132141e-06,
+              "encoder_permutation": 0.0,
+              "query_singleton": 0.0,
+              "query_permutation": 0.0
+            },
+            "coverage": {
+              "sketch": {
+                "count": 12694,
+                "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+              },
+              "photo": {
+                "count": 12552,
+                "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+              }
+            },
+            "protocol": {
+              "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+              "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "training": false,
+            "gradients": false,
+            "augmentation": false,
+            "ensemble": false,
+            "selection_uses_prior_unseen_diagnostics": true,
+            "seconds": 149.00788593292236
+          },
+          {
+            "split": "tuberlin",
+            "queries": 2130,
+            "gallery": 27262,
+            "full_benchmark": true,
+            "official_evaluator": true,
+            "inductive": true,
+            "mAP": 0.6760247945785522,
+            "precision": 0.7204976081848145,
+            "map_k": 0,
+            "p_k": 100,
+            "baseline_mAP": 0.6264021396636963,
+            "native_posterior_mAP": 0.6771629452705383,
+            "delta_native": -0.001138150691986084,
+            "same_batch_native_mAP": 0.677164614200592,
+            "baseline_exact": true,
+            "native_reference_error": 0.0,
+            "errors": {
+              "attention": 1.9073486328125e-06,
+              "native_suffix": 2.384185791015625e-07,
+              "masked_redistribution": 2.384185791015625e-07,
+              "native_cache_max": 1.751817762851715e-06,
+              "encoder_singleton": 5.736947059631348e-07,
+              "encoder_permutation": 0.0,
+              "query_singleton": 0.0,
+              "query_permutation": 0.0
+            },
+            "coverage": {
+              "sketch": {
+                "count": 2130,
+                "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+              },
+              "photo": {
+                "count": 27262,
+                "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+              }
+            },
+            "protocol": {
+              "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+              "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+            },
+            "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+            "training": false,
+            "gradients": false,
+            "augmentation": false,
+            "ensemble": false,
+            "selection_uses_prior_unseen_diagnostics": true,
+            "seconds": 63.34653306007385
+          }
+        ],
+        "evidence_directory": "docs/results/cls-redistribution-full-v1",
+        "evidence_sha256": "3940a547819cd431858b3ac422de485c8a8754cf89cf5f184fcb1cee1968b046"
+      }
     }
   ],
   "supplementary_analysis": [
