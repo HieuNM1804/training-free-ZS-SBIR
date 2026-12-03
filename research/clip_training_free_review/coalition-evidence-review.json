@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "title": "Concept Regions Matter: Benchmarking CLIP with a New Cluster-Importance Approach",
+      "url": "https://arxiv.org/html/2511.12978v1",
+      "read": "Section 3 clustering, all-layer key masking and similarity-drop equations; section 3.1 deletion/insertion evaluation and error taxonomy; appendix A.2 B/32 examples and A.3-A.4 external-model attribution.",
+      "finding": "CCI groups native patch embeddings, masks each group as attention keys across all layers and measures similarity drops. K=7 appears in its example. Main quantitative evidence uses B/16; B/32 receives qualitative examples. Accuracy alone does not diagnose background reliance. Its foreground/error categorization uses GroundedSAM and GPT-4o, which are excluded here.",
+      "scope": "This is an adaptation of the masking idea, not an exact reproduction. The accessible article does not fully specify the embedding tap and clustering initialization. We explicitly fix final raw residual patch states and deterministic farthest-point initialized Euclidean Lloyd clustering. We do not import external models, synthetic images, trained weights or attribution accuracy claims."
+    },
+    {
+      "title": "Towards Alleviating Text-to-Image Retrieval Hallucination for CLIP in Zero-shot Learning",
+      "url": "https://arxiv.org/html/2402.18400v2",
+      "read": "Sections III-IV, equation 4, VI-C and VI-D ablation tables V-VII.",
+      "finding": "Correct image classification need not produce correct cross-image ranking. BSAP uses auxiliary text scores; its experiments select category banks, normalization and template lengths. The displayed equation 4 uses exp(sum auxiliary scores), so it must not silently be represented as a verified ordinary logsumexp implementation.",
+      "decision": "Do not introduce another calibration run as novel: repository public_text_query and sketch_text_query already include photo log-posterior and rival-score families. Its external template generation and hybrid score tuning are not imported."
+    }
+  ],
+  "own_question": "Does source-level removal of coherent patch coalitions reveal useful concept evidence that the previous final-block-only necessity test could not observe?",
+  "controlled_distinction": "Previous patch-necessity-v1 removed one late value message with upstream CLS information retained. The new diagnostic removes source access at every attention layer. Cardinality-matched permuted coalitions test whether coherence adds information; a fixed white input under identical masks quantifies graph and positional effects without ink content.",
+  "hypothesis_limit": "Neither a faithful heatmap nor a large ablation response proves that a predicted word is correct. Promotion requires additional information over native confidence, the permuted-mask control and the previous diagnostic.",
+  "goal_achieved": false
+}

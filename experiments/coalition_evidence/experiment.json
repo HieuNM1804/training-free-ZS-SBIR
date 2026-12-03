@@ -1,0 +1,22 @@
+{
+  "id": "coalition-evidence-v1",
+  "kind": "diagnostic_only",
+  "hypothesis": "Useful sketch concepts depend on coherent groups of original visual sources; final-block message removal understates this dependence because earlier CLS paths retain the sources.",
+  "backbone": "Original frozen CLIP ViT-B/32 only",
+  "groups": "K=7, fixed from the CCI illustration before outcomes. Cluster the final raw residual patch states in 768 dimensions with Euclidean Lloyd iterations. Initialize with the patch farthest from the per-image patch mean, then farthest from existing centers; deterministic index tie-breaking. Stop at stable assignments, with a maximum of 100 iterations; retain previous centers for empty groups. This is within-image grouping, not fitting model weights or an inference-time classifier.",
+  "conditions": ["native", "coherent source coalition removed", "fixed-permutation coalition removed with identical cardinality", "same two masks applied to a fixed all-white input"],
+  "intervention": "Mask the selected patch keys at every head and all 12 visual layers, retaining original pixels and positional indices. CLS is never masked. Recompute all attention, MLP and LayerNorm operations. Clustering and masks are computed once from the original image and held fixed during interventions.",
+  "control_permutation": "One fixed permutation of the 49 positions, seed137, independent of benchmark identities; no permutation averaging.",
+  "observables": ["native cosine and original top8 posterior", "all601 cosine drops for every group", "signed sum, positive sum and maximum drop over groups", "the same quantities after subtracting white-input graph responses", "group size and ink fraction", "response correlation with white and permuted controls"],
+  "outcomes": "Only after extraction, compare exact-name top1/top8 recognition for the declared signed-sum and maximum-drop rankings, with and without white subtraction. Associate original top8 observables with archived leave-one-concept-out AP utility globally, within-query, within-rank and by partial correlation controlling native posterior. Report coherent and permuted controls side by side.",
+  "checks": ["Exact batch32 cached native image replay", "All-false mask agrees with native encoder", "All-layer key masking agrees with physical token deletion with positions preserved", "Masking every patch leaves image-independent CLS-only output", "Fixed masks and grouping invariant to batch order", "Unchanged model parameter digest and no gradients"],
+  "sample": "Same1024 diagnostic sketches per split. All601 public text scores computed before reading truth or utility. No gallery statistics enter observables. No new retrieval metric in this diagnostic.",
+  "decision": "Do not promote if coherent removal fails to outperform native confidence and the cardinality-matched control consistently. No K, layer, strength or temperature sweep and no ensemble follows from this diagnostic.",
+  "limitations": "Mask selection depends on the full original image. Large ablation effects are not semantic correctness certificates. No foreground labels or extra segmentation model are used. Attribution uses the unchanged public CLIP text reference; repeated unseen analysis is disclosed.",
+  "training": false,
+  "gradients": false,
+  "image_augmentation": false,
+  "ensemble": false,
+  "inductive_observables": true,
+  "full_benchmark": false
+}
