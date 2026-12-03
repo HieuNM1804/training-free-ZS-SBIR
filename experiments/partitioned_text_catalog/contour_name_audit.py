@@ -58,19 +58,24 @@ def sketchy_sources(paths, indices, labels, photo_labels, hard):
 
 def contour_scores(layout, sketch, gallery, pairs, posterior, predicted, gold):
     measured = {}
-    for name, weights in (('full', posterior), ('top1', one_hot(predicted, ANCHORS).double()),
-                          ('known', one_hot(gold, ANCHORS).double())):
+    top_word = one_hot(predicted, ANCHORS).double()
+    exact_word = one_hot(gold, ANCHORS).double()
+    correct = predicted == gold
+    assert top_word[correct].equal(exact_word[correct])
+    symmetry_error = 0.
+    for name, weights in (('full', posterior), ('top1', top_word), ('known', exact_word)):
         result, batch_error = evaluate(layout, sketch, gallery, pairs, weights)
         assert batch_error < 1e-10
         if name == 'full':
             measured['unguided'] = result['unguided']
-        else:
-            correct = (predicted == gold).cpu()
-            if name == 'known':
-                assert all(result[key][correct].equal(measured[f'top1_{key}'][correct])
-                           for key in SHAPE_READOUTS)
+        if name == 'known' and correct.any():
+            # Independent CUDA index-add reductions can accumulate the same terms in a different order.
+            same_rows = correct.cpu()
+            symmetry_error = max(float((result[key][same_rows] - measured[f'top1_{key}'][same_rows])
+                                       .abs().max()) for key in SHAPE_READOUTS)
+            assert symmetry_error < 1e-12, symmetry_error
         measured.update({f'{name}_{key}': result[key] for key in SHAPE_READOUTS})
-    return measured
+    return measured, symmetry_error
 
 
 def source_metrics(scores, labels):
@@ -165,7 +170,7 @@ def main(split):
                                         bank['target'][:ANCHORS], bank['photo_scale'], layout, model)
     assert parameter_digest(model) == prior_report['model_sha256']
     assert all(v.grad is None and not v.requires_grad for v in model.parameters())
-    scores = contour_scores(layout, sketch[:2], gallery, base_pairs, posterior, predicted, gold)
+    scores, symmetry = contour_scores(layout, sketch[:2], gallery, base_pairs, posterior, predicted, gold)
     expected = {*SHAPE_READOUTS, 'unguided'}
     replay = max(float((scores[key if key == 'unguided' else f'full_{key}']
                         - prior['visual'][key][covered]).abs().max()) for key in expected)
@@ -187,12 +192,13 @@ def main(split):
     wrong = cohorts['native_wrong']
     contrasts = category_contrasts({key: val[wrong, 0] for key, val in scores.items()},
                                    gold_labels[wrong], original[wrong, 0])
-    instance = {}
+    instance, instance_symmetry = {}, 0.
     instance_scores = {}
     if len(source):
-        instance_scores = contour_scores(layout, (sketch[0][source_rows], sketch[1][source_rows]),
-                                         gallery, source_pairs, posterior[source_rows],
-                                         predicted[source_rows], gold[source_rows])
+        instance_scores, instance_symmetry = contour_scores(
+            layout, (sketch[0][source_rows], sketch[1][source_rows]), gallery, source_pairs,
+            posterior[source_rows], predicted[source_rows], gold[source_rows],
+        )
         instance_scores['raw_cosine'] = (normalize(q[source_rows].double(), dim=-1)[:, None, None]
                                          * normalize(p.double(), dim=-1)[source_pairs]).sum(-1).cpu()
         instance = source_metrics(instance_scores, gold_labels[source_rows])
@@ -208,7 +214,8 @@ def main(split):
                   sample_count=len(sample), covered_count=len(indices), top1_correct=int(correct.sum()),
                   source_photo_count=len(source), unique_source_photos=len(source[:, 0, 0].unique()),
                   source_control_fallback_count=int((source[:, 0, 1] == source[:, 1, 1]).sum()),
-                  replay_error=replay, encoder=encoder, contour=sketch[2], category=results,
+                  replay_error=replay, identical_word_max_error=max(symmetry, instance_symmetry),
+                  encoder=encoder, contour=sketch[2], category=results,
                   wrong_hard_pair_contrasts=contrasts, same_category_instance=instance,
                   seconds=time.monotonic() - started)
     target = OUT / f'{split}.json'
