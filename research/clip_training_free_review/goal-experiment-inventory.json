@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 76,
+  "completed_groups": 77,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 73,
+  "diagnostic_groups": 74,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88429,6 +88429,14 @@
       "finding": "All three fixed1024-query retrieval screens decline: micro mAP deltas minus0.0119/0.2237/0.2911 points. The actual denominator also loses to the permuted denominator on SketchyExt2 and TU. Broad key popularity is not supported as a harmful final-read cause. Independent PyTorch attention reconstruction agrees within1.79e-7; all query, AP and precision replays are exact. No layer, exponent, temperature or iteration sweep and no full-benchmark promotion.",
       "evidence_directory": "docs/results/key-popularity-v1",
       "evidence_sha256": "d0755b8368c524fbf93342b8eccec2a4de2d7f2892e97c531f134a055c73ed81"
+    },
+    {
+      "id": "sibling-read-factorial-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Complete3-factor interchange of final CLS query,49 paired patch keys and values, and CLS residual plus self key/value on fixed natural same-source sibling cohorts.",
+      "finding": "Independent reconstruction confirms patch memory dominates final CLS query on both selected Sketchy cohorts. Class-macro Shapley AP effects for query are minus0.9065/minus0.8201points, patch memory44.0675/32.2661points, and residual-self8.5832/12.8132points. Query-minus-memory descriptive class t intervals exclude zero for AP and true-versus-original-rival margin on both splits. These are privileged36/43-pair diagnostics, not benchmark gains or a deployable method. All8 independent MultiheadAttention reconstructions agree within2.54e-7, exact query and per-query metric replay, and independent permutation Shapley residual below3.34e-16.",
+      "evidence_directory": "docs/results/sibling-read-factorial-v1",
+      "evidence_sha256": "9049c2dee7ff65e99bee754ac776929a7eac946dfcb25a4c34b9d86516e955b5"
     }
   ],
   "supplementary_analysis": [
