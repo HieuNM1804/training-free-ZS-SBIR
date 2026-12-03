@@ -1,0 +1,31 @@
+{
+  "id": "penultimate-attention-route-v1",
+  "kind": "native mechanism diagnostic",
+  "motivation": "Sibling value-source factorial found negative transferred penultimate attention effects. This does not prove native attention is harmful; directly test the necessary causal prediction.",
+  "primary": "Subtract the penultimate attention output including its fixed output bias from original incoming final patch states, then recompute final patch value normalization and projection. Preserve original final keys, CLS query, residual and self value, and original final MLP/LN.",
+  "controls": [
+    "native model",
+    "same subtraction on both final patch keys and values",
+    "subtract only fixed attention output bias on the value route",
+    "independent native MultiheadAttention reconstruction",
+    "same-cache exact query/AP/precision replay",
+    "reverse batch and singleton consistency"
+  ],
+  "fixed": [
+    "block10 attention and block11 value path",
+    "one subtraction, coefficient1",
+    "one original image, original B32",
+    "native601 posterior top8 scale100 and unchanged output transport",
+    "fixed1024 queries per split, all original gallery images"
+  ],
+  "gate": "Primary must improve micro AP, class-macro AP and covered-name top8 on all3 splits and exceed both controls before any full benchmark.",
+  "limits": [
+    "Finite deletion can be off the native activation distribution.",
+    "No gain does not exclude every possible effect of attention.",
+    "Positive donor effects and negative donor effects are not inference-time evidence.",
+    "No independent novelty claim for ablation alone."
+  ],
+  "training": false,
+  "gradients": false,
+  "labels_at_inference": false
+}
