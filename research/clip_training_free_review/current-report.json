@@ -443,320 +443,351 @@
     "decision": "Rejected: no consistent full improvement, prior-art operation, goal not achieved."
   },
   "latest_diagnostic_result": {
-    "id": "penultimate-attention-route-v1",
-    "status": "complete",
-    "pipeline_pid": 2326,
-    "process_state": "missing",
+    "id": "patch-semantic-dependence-v1",
+    "status": "verified",
     "results": {
       "sketchy_1": {
-        "id": "penultimate-attention-route-v1",
+        "id": "patch-semantic-dependence-v1",
         "split": "sketchy_1",
         "results": {
           "native": {
-            "mAP": 0.6575173139572144,
-            "precision": 0.6942773461341858,
-            "delta": 0.0,
-            "class_macro_delta": 0.0,
-            "top1": 0.5434782608695652,
-            "top8": 0.7975543478260869,
-            "map_k": 0,
-            "p_k": 100
+            "all": {
+              "count": 1024,
+              "success": 0.697265625,
+              "class_macro": 0.6914819862654356,
+              "mean_margin": 0.04816408344731826
+            },
+            "native_failed": {
+              "count": 310,
+              "success": 0.0,
+              "class_macro": 0.0,
+              "mean_margin": -0.05607028284050043
+            }
           },
-          "remove_values": {
-            "mAP": 0.6574786305427551,
-            "precision": 0.6981250643730164,
-            "delta": -3.876606933772564e-05,
-            "class_macro_delta": -0.00028462791336373195,
-            "top1": 0.5190217391304348,
-            "top8": 0.7934782608695652,
-            "map_k": 0,
-            "p_k": 100
+          "dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.548828125,
+              "class_macro": 0.5548014993168937,
+              "mean_margin": 0.014093551067628989
+            },
+            "native_failed": {
+              "count": 310,
+              "success": 0.5096774193548387,
+              "class_macro": 0.48385773260555864,
+              "mean_margin": 0.007273469935583375
+            }
           },
-          "remove_keys_values": {
-            "mAP": 0.6562179923057556,
-            "precision": 0.6968455910682678,
-            "delta": -0.0012993768323212862,
-            "class_macro_delta": -0.0007790127128402308,
-            "top1": 0.5258152173913043,
-            "top8": 0.7934782608695652,
-            "map_k": 0,
-            "p_k": 100
+          "mean_profile": {
+            "all": {
+              "count": 1024,
+              "success": 0.4306640625,
+              "class_macro": 0.43836555638662006,
+              "mean_margin": -0.0006135001502531303
+            },
+            "native_failed": {
+              "count": 310,
+              "success": 0.6225806451612903,
+              "class_macro": 0.5736890739695087,
+              "mean_margin": 0.0009699267270063102
+            }
           },
-          "remove_bias": {
-            "mAP": 0.6628360748291016,
-            "precision": 0.7025488615036011,
-            "delta": 0.005318735726177692,
-            "class_macro_delta": 0.00515359019922848,
-            "top1": 0.5394021739130435,
-            "top8": 0.8002717391304348,
-            "map_k": 0,
-            "p_k": 100
+          "covariance": {
+            "all": {
+              "count": 1024,
+              "success": 0.5029296875,
+              "class_macro": 0.5196723152889475,
+              "mean_margin": -0.002095018283865113
+            },
+            "native_failed": {
+              "count": 310,
+              "success": 0.5838709677419355,
+              "class_macro": 0.5504725516029864,
+              "mean_margin": 0.025397369035236053
+            }
+          },
+          "shuffled_dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.458984375,
+              "class_macro": 0.47192227653949737,
+              "mean_margin": -0.004901668278448283
+            },
+            "native_failed": {
+              "count": 310,
+              "success": 0.5806451612903226,
+              "class_macro": 0.5408571554049815,
+              "mean_margin": 0.022178226128502915
+            }
           }
         },
         "gate_passed": false,
-        "checks": {
-          "native_reconstruction": 1.564621925354004e-07,
-          "order": 0.0,
-          "singleton": 5.289912223815918e-07
+        "errors": {
+          "native_features": 1.6577541828155518e-06,
+          "row_permutation": 0.0,
+          "column_permutation": 2.220446049250313e-16,
+          "self_score": 2.220446049250313e-16,
+          "batch_order": 0.0,
+          "singleton": 1.2814998626708984e-06
         },
-        "queries": 1024,
-        "gallery": 17100,
+        "reference_sha256": "fcdc99b7cee21bb47724493a78e842dbedad2c0bbabed5fd66d56ce0812b25be",
+        "raw": {
+          "sha256": "96c4a7f1651d2de11c3f1c490c782bb20cf89696e1f4531e8c74146a671a3ae6",
+          "bytes": 12912900
+        },
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
-        "raw_remote": {
-          "path": "/kaggle/working/clip-rank/penultimate-attention-route-v1/sketchy_1-raw.pt",
-          "sha256": "84f07ef86fcf4cd4fbb000ddaf045fa232a77e9a71e52a62aaa4fae8a44010e1",
-          "bytes": 16780769
-        },
-        "source_sha256": {
-          "provenance.json": "417a5b4e2e18d6d0f3dd24415dfffd54d5339d0e0e057827db439c3bd5ab5f79",
-          "experiment.json": "b1ef78e07d4e0b5041fdf570c3e13ee70b4155fa4025fff3a575c1543cfbe9fe",
-          "run.py": "ab4a733a8a0894eb7a50ddf69017106f573b8c7eff886fb89db76a2cbedb6961",
-          "pipeline.py": "c745478726595651510ddba95fd1a434b122ed640625d79a3a986719ce9a4e25",
-          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
-          "attention_audit.py": "68bafb613c0c24ffbab472c6490a4f0b27a4f8e46c7586dddcf9100c8fe59b20",
-          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
-          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "ed54885974192e6626bdb57b3a12ea4b77a2a6c1a5651dcc3d4013d9aeb9314b",
-          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
-          "reader.py": "6e99c787a6ff996f940d75844bfdc7fd2aef9a320899e94475f80cce9b0716c6",
-          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c"
-        },
-        "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
+        "full_benchmark": false,
         "training": false,
         "gradients": false,
-        "seconds": 29.895686864852905
+        "seconds": 23.172484397888184
       },
       "sketchy_2": {
-        "id": "penultimate-attention-route-v1",
+        "id": "patch-semantic-dependence-v1",
         "split": "sketchy_2",
         "results": {
           "native": {
-            "mAP": 0.6716510653495789,
-            "precision": 0.6567138433456421,
-            "delta": 0.0,
-            "class_macro_delta": 0.0,
-            "top1": 0.42251461988304095,
-            "top8": 0.7543859649122807,
-            "map_k": 200,
-            "p_k": 200
+            "all": {
+              "count": 1024,
+              "success": 0.6669921875,
+              "class_macro": 0.6704892324199692,
+              "mean_margin": 0.03480795833456796
+            },
+            "native_failed": {
+              "count": 341,
+              "success": 0.0,
+              "class_macro": 0.0,
+              "mean_margin": -0.0644149921856318
+            }
           },
-          "remove_values": {
-            "mAP": 0.6610950231552124,
-            "precision": 0.6471191644668579,
-            "delta": -0.010555995628237724,
-            "class_macro_delta": -0.010139366312885634,
-            "top1": 0.4064327485380117,
-            "top8": 0.7470760233918129,
-            "map_k": 200,
-            "p_k": 200
+          "dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.5673828125,
+              "class_macro": 0.5752036865636483,
+              "mean_margin": 0.015933099795173926
+            },
+            "native_failed": {
+              "count": 341,
+              "success": 0.5073313782991202,
+              "class_macro": 0.5103560013749091,
+              "mean_margin": 0.003713426877378295
+            }
           },
-          "remove_keys_values": {
-            "mAP": 0.6640447974205017,
-            "precision": 0.6498633027076721,
-            "delta": -0.0076062739826738834,
-            "class_macro_delta": -0.006445551921297141,
-            "top1": 0.4108187134502924,
-            "top8": 0.7470760233918129,
-            "map_k": 200,
-            "p_k": 200
+          "mean_profile": {
+            "all": {
+              "count": 1024,
+              "success": 0.466796875,
+              "class_macro": 0.46785064452287406,
+              "mean_margin": -0.0003739748223140325
+            },
+            "native_failed": {
+              "count": 341,
+              "success": 0.6041055718475073,
+              "class_macro": 0.6155231750819986,
+              "mean_margin": 0.0010670041516273635
+            }
           },
-          "remove_bias": {
-            "mAP": 0.6700347065925598,
-            "precision": 0.6561719179153442,
-            "delta": -0.0016163724940270185,
-            "class_macro_delta": -0.0015480805552398114,
-            "top1": 0.42251461988304095,
-            "top8": 0.7558479532163743,
-            "map_k": 200,
-            "p_k": 200
+          "covariance": {
+            "all": {
+              "count": 1024,
+              "success": 0.484375,
+              "class_macro": 0.48298135998977376,
+              "mean_margin": -0.010109220254826157
+            },
+            "native_failed": {
+              "count": 341,
+              "success": 0.5659824046920822,
+              "class_macro": 0.5698924014050064,
+              "mean_margin": 0.028451389340455064
+            }
+          },
+          "shuffled_dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.5185546875,
+              "class_macro": 0.526582469382981,
+              "mean_margin": 0.0009580036025478671
+            },
+            "native_failed": {
+              "count": 341,
+              "success": 0.6392961876832844,
+              "class_macro": 0.6433080283395409,
+              "mean_margin": 0.02697635728693702
+            }
           }
         },
         "gate_passed": false,
-        "checks": {
-          "native_reconstruction": 1.7881393432617188e-07,
-          "order": 0.0,
-          "singleton": 5.206093192100525e-07
+        "errors": {
+          "native_features": 1.3262033462524414e-06,
+          "row_permutation": 0.0,
+          "column_permutation": 3.3306690738754696e-16,
+          "self_score": 2.220446049250313e-16,
+          "batch_order": 0.0,
+          "singleton": 6.370246410369873e-07
         },
-        "queries": 1024,
-        "gallery": 12552,
+        "reference_sha256": "86fe3717c01edec2ff912148d720a8d0a484d1219a83d585a1d1c2e2f0aba91a",
+        "raw": {
+          "sha256": "089f783f0c7486c296fb545aca900b78a0189f3d098073e4ef076c032fbdb2e3",
+          "bytes": 12912900
+        },
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
-        "raw_remote": {
-          "path": "/kaggle/working/clip-rank/penultimate-attention-route-v1/sketchy_2-raw.pt",
-          "sha256": "bc4ca8314f3e91dd8c78f21ad6fa92b0a14ce440b95a80a406f60a3fa43434f8",
-          "bytes": 16780769
-        },
-        "source_sha256": {
-          "provenance.json": "417a5b4e2e18d6d0f3dd24415dfffd54d5339d0e0e057827db439c3bd5ab5f79",
-          "experiment.json": "b1ef78e07d4e0b5041fdf570c3e13ee70b4155fa4025fff3a575c1543cfbe9fe",
-          "run.py": "ab4a733a8a0894eb7a50ddf69017106f573b8c7eff886fb89db76a2cbedb6961",
-          "pipeline.py": "c745478726595651510ddba95fd1a434b122ed640625d79a3a986719ce9a4e25",
-          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
-          "attention_audit.py": "68bafb613c0c24ffbab472c6490a4f0b27a4f8e46c7586dddcf9100c8fe59b20",
-          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
-          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "ed54885974192e6626bdb57b3a12ea4b77a2a6c1a5651dcc3d4013d9aeb9314b",
-          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
-          "reader.py": "6e99c787a6ff996f940d75844bfdc7fd2aef9a320899e94475f80cce9b0716c6",
-          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c"
-        },
-        "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
+        "full_benchmark": false,
         "training": false,
         "gradients": false,
-        "seconds": 21.186980485916138
+        "seconds": 23.000074863433838
       },
       "tuberlin": {
-        "id": "penultimate-attention-route-v1",
+        "id": "patch-semantic-dependence-v1",
         "split": "tuberlin",
         "results": {
           "native": {
-            "mAP": 0.6681676506996155,
-            "precision": 0.7146191596984863,
-            "delta": 0.0,
-            "class_macro_delta": 0.0,
-            "top1": 0.6093189964157706,
-            "top8": 0.7956989247311828,
-            "map_k": 0,
-            "p_k": 100
+            "all": {
+              "count": 1024,
+              "success": 0.708984375,
+              "class_macro": 0.7131158491195871,
+              "mean_margin": 0.03333367080085736
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.09146341463414634,
+              "class_macro": 0.029644563918757465,
+              "mean_margin": -0.046282094647744444
+            }
           },
-          "remove_values": {
-            "mAP": 0.6699008941650391,
-            "precision": 0.7159668207168579,
-            "delta": 0.0017332336865365505,
-            "class_macro_delta": 0.0015265107542237935,
-            "top1": 0.589605734767025,
-            "top8": 0.7921146953405018,
-            "map_k": 0,
-            "p_k": 100
+          "dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.5654296875,
+              "class_macro": 0.5663062556093775,
+              "mean_margin": 0.016717318739757667
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.5548780487804879,
+              "class_macro": 0.613726386499157,
+              "mean_margin": 0.002334692442611406
+            }
           },
-          "remove_keys_values": {
-            "mAP": 0.6704615354537964,
-            "precision": 0.7168847918510437,
-            "delta": 0.002293864032253623,
-            "class_macro_delta": 0.0019263260604905732,
-            "top1": 0.600358422939068,
-            "top8": 0.7956989247311828,
-            "map_k": 0,
-            "p_k": 100
+          "mean_profile": {
+            "all": {
+              "count": 1024,
+              "success": 0.404296875,
+              "class_macro": 0.403987155641594,
+              "mean_margin": -0.00035868615751737554
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.573170731707317,
+              "class_macro": 0.6408439339843515,
+              "mean_margin": 0.0008437350904927555
+            }
           },
-          "remove_bias": {
-            "mAP": 0.6712655425071716,
-            "precision": 0.7172753810882568,
-            "delta": 0.003097846871241927,
-            "class_macro_delta": 0.0030592263294960307,
-            "top1": 0.5913978494623656,
-            "top8": 0.8028673835125448,
-            "map_k": 0,
-            "p_k": 100
+          "covariance": {
+            "all": {
+              "count": 1024,
+              "success": 0.5,
+              "class_macro": 0.5024335469671071,
+              "mean_margin": -0.0006887001252162859
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.5274390243902439,
+              "class_macro": 0.5377915496724793,
+              "mean_margin": 0.009310499736594658
+            }
+          },
+          "shuffled_dependence": {
+            "all": {
+              "count": 1024,
+              "success": 0.5263671875,
+              "class_macro": 0.5246162349199069,
+              "mean_margin": 0.003766657965364131
+            },
+            "native_failed": {
+              "count": 328,
+              "success": 0.5640243902439024,
+              "class_macro": 0.6175091424142657,
+              "mean_margin": 0.016026411039726948
+            }
           }
         },
         "gate_passed": false,
-        "checks": {
-          "native_reconstruction": 1.7881393432617188e-07,
-          "order": 0.0,
-          "singleton": 5.364418029785156e-07
+        "errors": {
+          "native_features": 1.3494864106178284e-06,
+          "row_permutation": 0.0,
+          "column_permutation": 1.1102230246251565e-16,
+          "self_score": 2.220446049250313e-16,
+          "batch_order": 0.0,
+          "singleton": 8.195638656616211e-07
         },
-        "queries": 1024,
-        "gallery": 27262,
+        "reference_sha256": "228935b91e7430292df831b51f13c3f47f9175e4e2f2b89b200768224038a20b",
+        "raw": {
+          "sha256": "b9b6fb574f9531536e77c0283b0ee166824ee5783b27f523f230cb01670c9fd1",
+          "bytes": 12912891
+        },
         "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
         "parameters_unchanged": true,
-        "raw_remote": {
-          "path": "/kaggle/working/clip-rank/penultimate-attention-route-v1/tuberlin-raw.pt",
-          "sha256": "84986df948d7680e071dd3354d2063adba60d18e4b3c622525bb7f78f7adbf1c",
-          "bytes": 16780755
-        },
-        "source_sha256": {
-          "provenance.json": "417a5b4e2e18d6d0f3dd24415dfffd54d5339d0e0e057827db439c3bd5ab5f79",
-          "experiment.json": "b1ef78e07d4e0b5041fdf570c3e13ee70b4155fa4025fff3a575c1543cfbe9fe",
-          "run.py": "ab4a733a8a0894eb7a50ddf69017106f573b8c7eff886fb89db76a2cbedb6961",
-          "pipeline.py": "c745478726595651510ddba95fd1a434b122ed640625d79a3a986719ce9a4e25",
-          "native_posterior.py": "e20b584ff6cf4114a96ff2e0c64a77a5cf4f5ebf70b406011765c98cb9dab0ed",
-          "attention_audit.py": "68bafb613c0c24ffbab472c6490a4f0b27a4f8e46c7586dddcf9100c8fe59b20",
-          "analysis.py": "34ed18817bafe02a3b4488eb4ef5a4323faa53651c9bdef21c441d0199d9dab2",
-          "dependencies.json": "7e37ed46a744f7b7fab23b80d4cb7e21ff4896a30acece475c581374eba1be7d",
-          "validate_archive.py": "ed54885974192e6626bdb57b3a12ea4b77a2a6c1a5651dcc3d4013d9aeb9314b",
-          "vector_query.py": "acc18f5969d74a179d02f7901af166ebf3279173f3ffeb5390a731dd44564384",
-          "reader.py": "6e99c787a6ff996f940d75844bfdc7fd2aef9a320899e94475f80cce9b0716c6",
-          "diagnostics.py": "e57e9702a1a6ced23c72a9376d8e2d18a6566cbf7bbe2a56009a40a6eb63888c"
-        },
-        "full_benchmark": false,
         "diagnostic_only": true,
-        "inductive": true,
+        "full_benchmark": false,
         "training": false,
         "gradients": false,
-        "seconds": 35.02952694892883
+        "seconds": 22.30490803718567
       }
     },
     "verified": {
       "sketchy_1": {
-        "native_query": 0.0,
-        "remove_values_query": 0.0,
-        "remove_keys_values_query": 0.0,
-        "remove_bias_query": 0.0,
-        "native_AP": 0.0,
-        "native_precision": 0.0,
-        "remove_values_AP": 0.0,
-        "remove_values_precision": 0.0,
-        "remove_keys_values_AP": 0.0,
-        "remove_keys_values_precision": 0.0,
-        "remove_bias_AP": 0.0,
-        "remove_bias_precision": 0.0
+        "dependence": 6.661338147750939e-16,
+        "mean_profile": 6.661338147750939e-16,
+        "covariance": 5.551115123125783e-16,
+        "shuffled_dependence": 5.551115123125783e-16
       },
       "sketchy_2": {
-        "native_query": 0.0,
-        "remove_values_query": 0.0,
-        "remove_keys_values_query": 0.0,
-        "remove_bias_query": 0.0,
-        "native_AP": 0.0,
-        "native_precision": 0.0,
-        "remove_values_AP": 0.0,
-        "remove_values_precision": 0.0,
-        "remove_keys_values_AP": 0.0,
-        "remove_keys_values_precision": 0.0,
-        "remove_bias_AP": 0.0,
-        "remove_bias_precision": 0.0
+        "dependence": 4.440892098500626e-16,
+        "mean_profile": 5.551115123125783e-16,
+        "covariance": 5.551115123125783e-16,
+        "shuffled_dependence": 5.551115123125783e-16
       },
       "tuberlin": {
-        "native_query": 0.0,
-        "remove_values_query": 0.0,
-        "remove_keys_values_query": 0.0,
-        "remove_bias_query": 0.0,
-        "native_AP": 0.0,
-        "native_precision": 0.0,
-        "remove_values_AP": 0.0,
-        "remove_values_precision": 0.0,
-        "remove_keys_values_AP": 0.0,
-        "remove_keys_values_precision": 0.0,
-        "remove_bias_AP": 0.0,
-        "remove_bias_precision": 0.0
+        "dependence": 5.551115123125783e-16,
+        "mean_profile": 5.551115123125783e-16,
+        "covariance": 5.551115123125783e-16,
+        "shuffled_dependence": 5.551115123125783e-16
       }
     },
-    "attention_verified": {
-      "sketchy_1": {
-        "remove_values": 1.1920928955078125e-07,
-        "remove_keys_values": 1.1920928955078125e-07,
-        "remove_bias": 1.1920928955078125e-07
+    "local_verified": {
+      "sketchy_1_sketch": {
+        "feature": 1.7881393432617188e-07,
+        "profile": 5.662441253662109e-07
       },
-      "sketchy_2": {
-        "remove_values": 1.1920928955078125e-07,
-        "remove_keys_values": 1.1920928955078125e-07,
-        "remove_bias": 1.1920928955078125e-07
+      "sketchy_1_photo": {
+        "feature": 1.1920928955078125e-07,
+        "profile": 4.3213367462158203e-07
       },
-      "tuberlin": {
-        "remove_values": 1.1920928955078125e-07,
-        "remove_keys_values": 1.1920928955078125e-07,
-        "remove_bias": 1.1920928955078125e-07
+      "sketchy_2_sketch": {
+        "feature": 1.7881393432617188e-07,
+        "profile": 6.854534149169922e-07
+      },
+      "sketchy_2_photo": {
+        "feature": 1.4156103134155273e-07,
+        "profile": 5.513429641723633e-07
+      },
+      "tuberlin_sketch": {
+        "feature": 1.7881393432617188e-07,
+        "profile": 6.258487701416016e-07
+      },
+      "tuberlin_photo": {
+        "feature": 1.7881393432617188e-07,
+        "profile": 3.5762786865234375e-07
       }
     },
     "gate_passed": false,
     "diagnostic_only": true,
     "full_benchmark": false,
-    "limits": "Native penultimate attention contribution removed from final patch value route. No donor, learned correction, augmentation or layer sweep. Selected sibling donor effects motivated a diagnostic, not a prior claim of harmful native attention."
+    "limitation": "Label-selected hard pairs do not establish full-benchmark mAP. Public text defines channels; no learned DeepBDC projection is used."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -981,11 +1012,11 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "penultimate-attention-route-v1",
+    "id": "patch-semantic-dependence-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Native penultimate attention removed only from final patch values, with key/value and fixed-bias controls.",
-    "finding": "The primary native intervention fails the all-split mechanism gate: Sketchy does not improve, TU improves slightly but loses to fixed-bias removal, and covered-name top8 decreases on all3 splits. Negative natural donor-attention effects do not imply that deleting native attention repairs value content. Independent MultiheadAttention features agree within1.20e-7 and all queries, AP and precision replay exactly. No strength sweep, full-benchmark promotion or novelty claim.",
-    "evidence_directory": "docs/results/penultimate-attention-route-v1",
-    "evidence_sha256": "1a1c3128f11b08b08320cc464e899ff8ffbb965aa3edc18e3519737783c915e1"
+    "description": "Frozen public top8 text channels define within-image patch dependence; compare normalized Brownian distance covariance against native retrieval, mean profiles, covariance and shuffled controls.",
+    "finding": "Primary hard-pair class-macro accuracy55.4801/57.5204/56.6306percent is below native69.1482/67.0489/71.3116percent. Native-failure class-macro accuracy48.3858/51.0356/61.3726percent does not pass the all-split gate. Dependence exceeds shuffled controls in aggregate but is not sufficient retrieval evidence. Independent SciPy/NumPy scores agree within6.67e-16 and independent local features within1.79e-7; profile batch-roundoff below6.86e-7. No score blending, top-k sweep, full benchmark or novelty claim.",
+    "evidence_directory": "docs/results/patch-semantic-dependence-v1",
+    "evidence_sha256": "d26f1531748497dd09e893f62567336a55042fe71bb6ca1854e7f3f7382316fb"
   }
 }

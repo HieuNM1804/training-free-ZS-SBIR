@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 84,
+  "completed_groups": 85,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 81,
+  "diagnostic_groups": 82,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88493,6 +88493,14 @@
       "finding": "The primary native intervention fails the all-split mechanism gate: Sketchy does not improve, TU improves slightly but loses to fixed-bias removal, and covered-name top8 decreases on all3 splits. Negative natural donor-attention effects do not imply that deleting native attention repairs value content. Independent MultiheadAttention features agree within1.20e-7 and all queries, AP and precision replay exactly. No strength sweep, full-benchmark promotion or novelty claim.",
       "evidence_directory": "docs/results/penultimate-attention-route-v1",
       "evidence_sha256": "1a1c3128f11b08b08320cc464e899ff8ffbb965aa3edc18e3519737783c915e1"
+    },
+    {
+      "id": "patch-semantic-dependence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Frozen public top8 text channels define within-image patch dependence; compare normalized Brownian distance covariance against native retrieval, mean profiles, covariance and shuffled controls.",
+      "finding": "Primary hard-pair class-macro accuracy55.4801/57.5204/56.6306percent is below native69.1482/67.0489/71.3116percent. Native-failure class-macro accuracy48.3858/51.0356/61.3726percent does not pass the all-split gate. Dependence exceeds shuffled controls in aggregate but is not sufficient retrieval evidence. Independent SciPy/NumPy scores agree within6.67e-16 and independent local features within1.79e-7; profile batch-roundoff below6.86e-7. No score blending, top-k sweep, full benchmark or novelty claim.",
+      "evidence_directory": "docs/results/patch-semantic-dependence-v1",
+      "evidence_sha256": "d26f1531748497dd09e893f62567336a55042fe71bb6ca1854e7f3f7382316fb"
     }
   ],
   "supplementary_analysis": [
