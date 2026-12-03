@@ -1,0 +1,18 @@
+{
+  "prior_sources": [
+    {
+      "title": "Interpreting the Second-Order Effects of Neurons in CLIP",
+      "url": "https://arxiv.org/html/2406.04341v3",
+      "use": "The native value lens leaves QK effects unmeasured; sections3.2-3.3 and limitations reviewed previously."
+    },
+    {
+      "title": "How Few-Shot Examples Add Up: A Causal Decomposition of Function Vectors in In-Context Learning",
+      "url": "https://arxiv.org/html/2605.16591v1",
+      "use": "Sections4-5 and appendix interventions motivate separating routing from stored values. Language-model findings do not establish CLIP behavior."
+    }
+  ],
+  "local_evidence": "Paired support/weight diagnostic shows missing public-concept support dominates oracle transfer gains. Same-image MLP QK removal was negative. This test asks whether privileged semantic Q can recover sketch content without importing photo values.",
+  "controls": "Original native self mass and residual preserved; same-class alternative Q; fixed head permutation and fixed value permutation. Every diagnostic gallery excludes both privileged donors.",
+  "overlap": "Conditional gallery memory uses sketch Q on photo K/V. Conditional patch memory also reads photo K/V. Here K/V are exclusively sketch content. Generic activation patching is prior art and is not claimed as novelty.",
+  "limits": "Positive oracle routing is only a diagnostic. It would not establish a legal source of improved Q or justify target labels, nearest images, photo aggregation or votes at inference."
+}

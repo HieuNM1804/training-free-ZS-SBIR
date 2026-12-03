@@ -1,0 +1,33 @@
+{
+  "id": "paired-query-routing-v1",
+  "kind": "privileged_diagnostic_only",
+  "question": "Can reference-photo CLS queries recover useful semantics from the sketch own final-layer keys and values?",
+  "prior": "Previous conditional memory used sketch queries with photo memory. Here only the donor Query changes while all sketch keys, values, original self mass/value, CLS residual, MLP and readout remain original. No photo content is added through Values.",
+  "samples": "Same two fixed1024 Sketchy samples and exact individual donor identities from paired-reference-semantics-v1. No TU pairing claim.",
+  "conditions": [
+    "native",
+    "reference_query",
+    "same_class_query",
+    "reference_query_permuted_heads",
+    "reference_query_permuted_values"
+  ],
+  "intervention": "Read native sketch patch K/V with the individual donor final CLS Q. Preserve native CLS self mass and self value and recompute the final MLP and normalized output. Permute donor Q head indices once with seed137; independently permute49 patch Values with seed137 as a content-addressing control. No head selection or averaging.",
+  "query_synthesis": "Only concept selection and weights use the altered feature. Keep the original sketch transport and fixed601/8/100 text synthesis.",
+  "metric": "KD evaluator on the same two-donor-excluded per-query galleries as the paired-support audit. These are diagnostic galleries, not official full-benchmark results.",
+  "gate": "Require reference_query AP and class-macro AP gain positive on both splits; it must exceed both permuted controls and improve exact-public-name top8 coverage. Even if passed this is oracle evidence, not a deployable method.",
+  "checks": [
+    "Checkpoint and dependency hashes",
+    "Native sketch exact batch32 replay",
+    "Manual final native attention replay",
+    "Photo cache tolerance1e-5",
+    "Singleton and batch-order invariance",
+    "Original native AP and precision replay",
+    "No changed parameters or gradients"
+  ],
+  "limits": "Donor Q contains privileged semantics. Improvement can establish recoverable sketch memory only relative to addressing controls, not a usable source of new Q. Same-class donor uses evaluation labels. Never deploy any oracle identity or label-selected photo.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
