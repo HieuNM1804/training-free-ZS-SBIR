@@ -1,0 +1,456 @@
+{
+  "diagnostic_only": true,
+  "full_gallery_metrics": false,
+  "used_labels_for_analysis": true,
+  "used_scale_for_inference": false,
+  "archives": {
+    "tangent": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3",
+    "patch_relations": "7216b53c5ea1c0f48f22fde0d5a428519863591d7087b39d534025a9e6b45c32"
+  },
+  "splits": {
+    "sketchy_1": {
+      "all_query_pairs": {
+        "queries": 14179,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 3554,
+            "all_visual_favor_wrong_or_tie": 2050,
+            "all_visual_wrong_fraction": 0.5768148564997186
+          },
+          "both_text_terms_wrong": {
+            "pairs": 1585,
+            "all_visual_favor_wrong_or_tie": 1007,
+            "all_visual_wrong_fraction": 0.6353312302839117
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.7468440613420488,
+            "single_scale_ceiling": 0.747771917344995,
+            "single_scale_headroom": 0.0009278560029462035,
+            "any_per_pair_scale_ceiling": 0.8527322905788548,
+            "recoverable_when_scaled": 1469,
+            "correct_at_risk": 4274,
+            "scale_one_repair": 69,
+            "scale_one_harm": 77,
+            "required_scale_quantiles": [
+              6.299294623721667,
+              15.455778497077624,
+              41.26432438648388
+            ],
+            "direct_replay_error": 2.9976021664879227e-15
+          },
+          "transport": {
+            "original": 0.7468440613420488,
+            "single_scale_ceiling": 0.7478468237120363,
+            "single_scale_headroom": 0.00100276236998742,
+            "any_per_pair_scale_ceiling": 0.8537793546238324,
+            "recoverable_when_scaled": 1485,
+            "correct_at_risk": 4282,
+            "scale_one_repair": 73,
+            "scale_one_harm": 78,
+            "required_scale_quantiles": [
+              6.148879382550306,
+              15.130730138768069,
+              40.40608622808298
+            ],
+            "direct_replay_error": 3.4416913763379853e-15
+          }
+        }
+      },
+      "fixed_1024_query_pairs": {
+        "queries": 1024,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 256,
+            "all_visual_favor_wrong_or_tie": 77,
+            "all_visual_wrong_fraction": 0.30078125
+          },
+          "both_text_terms_wrong": {
+            "pairs": 115,
+            "all_visual_favor_wrong_or_tie": 36,
+            "all_visual_wrong_fraction": 0.3130434782608696
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.7476955374862718,
+            "single_scale_ceiling": 0.7476955374862718,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8369818482014095,
+            "recoverable_when_scaled": 90,
+            "correct_at_risk": 304,
+            "scale_one_repair": 1,
+            "scale_one_harm": 5,
+            "required_scale_quantiles": [
+              9.13337551231214,
+              19.777217044385555,
+              42.05526276551596
+            ],
+            "direct_replay_error": 1.1102230246251565e-16
+          },
+          "transport": {
+            "original": 0.7476955374862718,
+            "single_scale_ceiling": 0.7476955374862718,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8368053776131743,
+            "recoverable_when_scaled": 90,
+            "correct_at_risk": 308,
+            "scale_one_repair": 1,
+            "scale_one_harm": 5,
+            "required_scale_quantiles": [
+              8.505971444952523,
+              16.003031948749026,
+              37.96262002991933
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "visible_gram": {
+            "original": 0.7476955374862718,
+            "single_scale_ceiling": 0.7545146350337043,
+            "single_scale_headroom": 0.006819097547432484,
+            "any_per_pair_scale_ceiling": 0.8781776896006093,
+            "recoverable_when_scaled": 129,
+            "correct_at_risk": 349,
+            "scale_one_repair": 10,
+            "scale_one_harm": 4,
+            "required_scale_quantiles": [
+              4.276593953479787,
+              11.083166416663923,
+              30.343410392525822
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "null_gram": {
+            "original": 0.7476955374862718,
+            "single_scale_ceiling": 0.7544725064306,
+            "single_scale_headroom": 0.006776968944328221,
+            "any_per_pair_scale_ceiling": 0.8741166914865726,
+            "recoverable_when_scaled": 125,
+            "correct_at_risk": 365,
+            "scale_one_repair": 10,
+            "scale_one_harm": 5,
+            "required_scale_quantiles": [
+              3.9602312823370083,
+              9.901448726732179,
+              25.06659464950927
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "null_linear": {
+            "original": 0.7476955374862718,
+            "single_scale_ceiling": 0.7508377260264623,
+            "single_scale_headroom": 0.003142188540190438,
+            "any_per_pair_scale_ceiling": 0.8705371201934722,
+            "recoverable_when_scaled": 122,
+            "correct_at_risk": 265,
+            "scale_one_repair": 8,
+            "scale_one_harm": 6,
+            "required_scale_quantiles": [
+              4.943718483642159,
+              11.975780124791001,
+              34.73020549731177
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          }
+        }
+      }
+    },
+    "sketchy_2": {
+      "all_query_pairs": {
+        "queries": 12694,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 4154,
+            "all_visual_favor_wrong_or_tie": 2228,
+            "all_visual_wrong_fraction": 0.536350505536832
+          },
+          "both_text_terms_wrong": {
+            "pairs": 1947,
+            "all_visual_favor_wrong_or_tie": 993,
+            "all_visual_wrong_fraction": 0.5100154083204931
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.6770977443970916,
+            "single_scale_ceiling": 0.6770977443970916,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8207725468419202,
+            "recoverable_when_scaled": 1890,
+            "correct_at_risk": 3388,
+            "scale_one_repair": 94,
+            "scale_one_harm": 112,
+            "required_scale_quantiles": [
+              5.985366511579514,
+              16.49948210179985,
+              42.41393976296027
+            ],
+            "direct_replay_error": 8.881784197001252e-16
+          },
+          "transport": {
+            "original": 0.6770977443970916,
+            "single_scale_ceiling": 0.6770977443970916,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8209925892705456,
+            "recoverable_when_scaled": 1892,
+            "correct_at_risk": 3388,
+            "scale_one_repair": 95,
+            "scale_one_harm": 119,
+            "required_scale_quantiles": [
+              5.846926688559465,
+              15.819987539606569,
+              39.91473835097857
+            ],
+            "direct_replay_error": 6.661338147750939e-16
+          }
+        }
+      },
+      "fixed_1024_query_pairs": {
+        "queries": 1024,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 332,
+            "all_visual_favor_wrong_or_tie": 100,
+            "all_visual_wrong_fraction": 0.30120481927710846
+          },
+          "both_text_terms_wrong": {
+            "pairs": 152,
+            "all_visual_favor_wrong_or_tie": 48,
+            "all_visual_wrong_fraction": 0.3157894736842105
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.6793533453435324,
+            "single_scale_ceiling": 0.6851733624570593,
+            "single_scale_headroom": 0.005820017113526865,
+            "any_per_pair_scale_ceiling": 0.8197553571880438,
+            "recoverable_when_scaled": 149,
+            "correct_at_risk": 282,
+            "scale_one_repair": 14,
+            "scale_one_harm": 10,
+            "required_scale_quantiles": [
+              4.632495225579985,
+              13.041927774081755,
+              30.82340118223521
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "transport": {
+            "original": 0.6793533453435324,
+            "single_scale_ceiling": 0.6832783570159545,
+            "single_scale_headroom": 0.003925011672422096,
+            "any_per_pair_scale_ceiling": 0.8270156535956272,
+            "recoverable_when_scaled": 156,
+            "correct_at_risk": 288,
+            "scale_one_repair": 14,
+            "scale_one_harm": 10,
+            "required_scale_quantiles": [
+              4.76661581347976,
+              13.218768539415617,
+              37.082719105137414
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "visible_gram": {
+            "original": 0.6793533453435324,
+            "single_scale_ceiling": 0.6793533453435324,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8130954172631546,
+            "recoverable_when_scaled": 139,
+            "correct_at_risk": 316,
+            "scale_one_repair": 15,
+            "scale_one_harm": 24,
+            "required_scale_quantiles": [
+              3.0811888126885956,
+              7.998426914054271,
+              18.8907950892316
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "null_gram": {
+            "original": 0.6793533453435324,
+            "single_scale_ceiling": 0.6793533453435324,
+            "single_scale_headroom": 0.0,
+            "any_per_pair_scale_ceiling": 0.8241495027506123,
+            "recoverable_when_scaled": 150,
+            "correct_at_risk": 306,
+            "scale_one_repair": 14,
+            "scale_one_harm": 26,
+            "required_scale_quantiles": [
+              3.315438314618491,
+              9.630748982719433,
+              23.05091616150852
+            ],
+            "direct_replay_error": 1.1102230246251565e-16
+          },
+          "null_linear": {
+            "original": 0.6793533453435324,
+            "single_scale_ceiling": 0.6834040409276091,
+            "single_scale_headroom": 0.004050695584076669,
+            "any_per_pair_scale_ceiling": 0.8122931653542294,
+            "recoverable_when_scaled": 137,
+            "correct_at_risk": 312,
+            "scale_one_repair": 12,
+            "scale_one_harm": 11,
+            "required_scale_quantiles": [
+              2.755921516201209,
+              7.84331736150813,
+              26.689133028221367
+            ],
+            "direct_replay_error": 3.3306690738754696e-16
+          }
+        }
+      }
+    },
+    "tuberlin": {
+      "all_query_pairs": {
+        "queries": 2130,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 583,
+            "all_visual_favor_wrong_or_tie": 330,
+            "all_visual_wrong_fraction": 0.5660377358490566
+          },
+          "both_text_terms_wrong": {
+            "pairs": 324,
+            "all_visual_favor_wrong_or_tie": 215,
+            "all_visual_wrong_fraction": 0.6635802469135802
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.7246428571428574,
+            "single_scale_ceiling": 0.7294047619047621,
+            "single_scale_headroom": 0.004761904761904745,
+            "any_per_pair_scale_ceiling": 0.8329761904761908,
+            "recoverable_when_scaled": 228,
+            "correct_at_risk": 551,
+            "scale_one_repair": 23,
+            "scale_one_harm": 20,
+            "required_scale_quantiles": [
+              2.681418526365455,
+              10.056809962729883,
+              20.8167953130368
+            ],
+            "direct_replay_error": 4.440892098500626e-16
+          },
+          "transport": {
+            "original": 0.7246428571428574,
+            "single_scale_ceiling": 0.7392857142857145,
+            "single_scale_headroom": 0.01464285714285718,
+            "any_per_pair_scale_ceiling": 0.8415476190476193,
+            "recoverable_when_scaled": 246,
+            "correct_at_risk": 543,
+            "scale_one_repair": 45,
+            "scale_one_harm": 19,
+            "required_scale_quantiles": [
+              1.7357766990301406,
+              8.32244694665182,
+              18.90180499682505
+            ],
+            "direct_replay_error": 3.3306690738754696e-16
+          }
+        }
+      },
+      "fixed_1024_query_pairs": {
+        "queries": 1024,
+        "monotone_limits": {
+          "text_wrong": {
+            "pairs": 279,
+            "all_visual_favor_wrong_or_tie": 85,
+            "all_visual_wrong_fraction": 0.3046594982078853
+          },
+          "both_text_terms_wrong": {
+            "pairs": 170,
+            "all_visual_favor_wrong_or_tie": 61,
+            "all_visual_wrong_fraction": 0.3588235294117647
+          }
+        },
+        "shared_scale": {
+          "raw": {
+            "original": 0.7256543765831691,
+            "single_scale_ceiling": 0.7345373237014103,
+            "single_scale_headroom": 0.008882947118241225,
+            "any_per_pair_scale_ceiling": 0.835028301591769,
+            "recoverable_when_scaled": 111,
+            "correct_at_risk": 253,
+            "scale_one_repair": 11,
+            "scale_one_harm": 8,
+            "required_scale_quantiles": [
+              3.592998698980157,
+              10.96772645384702,
+              32.49210770895438
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "transport": {
+            "original": 0.7256543765831691,
+            "single_scale_ceiling": 0.7445194983894673,
+            "single_scale_headroom": 0.01886512180629818,
+            "any_per_pair_scale_ceiling": 0.8400490977890359,
+            "recoverable_when_scaled": 116,
+            "correct_at_risk": 250,
+            "scale_one_repair": 20,
+            "scale_one_harm": 7,
+            "required_scale_quantiles": [
+              2.04083063276536,
+              9.441858028782487,
+              21.31366547769443
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "visible_gram": {
+            "original": 0.7256543765831691,
+            "single_scale_ceiling": 0.7385480188885761,
+            "single_scale_headroom": 0.012893642305407016,
+            "any_per_pair_scale_ceiling": 0.8370203583825875,
+            "recoverable_when_scaled": 113,
+            "correct_at_risk": 344,
+            "scale_one_repair": 24,
+            "scale_one_harm": 19,
+            "required_scale_quantiles": [
+              1.4044256909528,
+              4.901394446256494,
+              11.141875816483854
+            ],
+            "direct_replay_error": 1.1102230246251565e-16
+          },
+          "null_gram": {
+            "original": 0.7256543765831691,
+            "single_scale_ceiling": 0.7426181317822185,
+            "single_scale_headroom": 0.016963755199049357,
+            "any_per_pair_scale_ceiling": 0.8479391437595771,
+            "recoverable_when_scaled": 124,
+            "correct_at_risk": 351,
+            "scale_one_repair": 29,
+            "scale_one_harm": 18,
+            "required_scale_quantiles": [
+              1.2852831951300177,
+              4.364712868296533,
+              15.03202479487171
+            ],
+            "direct_replay_error": 2.220446049250313e-16
+          },
+          "null_linear": {
+            "original": 0.7256543765831691,
+            "single_scale_ceiling": 0.7534165181224004,
+            "single_scale_headroom": 0.02776214153923129,
+            "any_per_pair_scale_ceiling": 0.8500171998624011,
+            "recoverable_when_scaled": 126,
+            "correct_at_risk": 257,
+            "scale_one_repair": 32,
+            "scale_one_harm": 9,
+            "required_scale_quantiles": [
+              0.8793549992222282,
+              6.613472463132556,
+              23.27145604561664
+            ],
+            "direct_replay_error": 1.1102230246251565e-16
+          }
+        }
+      }
+    }
+  }
+}

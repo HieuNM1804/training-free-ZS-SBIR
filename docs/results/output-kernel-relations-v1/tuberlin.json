@@ -1,0 +1,799 @@
+{
+  "split": "tuberlin",
+  "full_gallery_metrics": false,
+  "diagnostic_only": true,
+  "training": false,
+  "augmentation": false,
+  "gradients": false,
+  "exact_coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "sample_queries": 1024,
+  "unique_pair_photos": 824,
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "public_catalog_sha256": "3ba1409a9fbe0970dbe638f8682d6fb858f97ec2862942f1f12863749ea99c3c",
+  "pair_source_sha256": "486afc889f08d02ec03c1b5c1a0091b18aeb90017d85cf4a70d4b3c3d566d6bb",
+  "evidence_sha256": "79a371fa6d90b47d10215352d18eb32890aa48ee69871f03361c083d94a66835",
+  "checks": {
+    "null_projection_max_error": 1.3183898417423734e-16,
+    "sketch": {
+      "image_replay_error": 1.3932585716247559e-06,
+      "local_replay_error": 5.181335621662342e-07
+    },
+    "photo": {
+      "image_replay_error": 1.519918441772461e-06,
+      "local_replay_error": 7.388587872636521e-07
+    },
+    "visible_gram": 1.6653345369377348e-16,
+    "null_gram": 2.7755575615628914e-16,
+    "null_diagonal": 3.3306690738754696e-16,
+    "null_permuted": 6.938893903907228e-17,
+    "null_linear": 8.326672684688674e-17,
+    "independent_rotation": 5.551115123125783e-17,
+    "independent_translation": 0.0
+  },
+  "results": {
+    "hard": {
+      "all": {
+        "count": 1024,
+        "classes": 30,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.7275390625,
+            "class_macro_win": 0.7256543765831691,
+            "positive": 745,
+            "ties": 58,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": 0.052333001689298206
+          },
+          "visible_gram": {
+            "query_win": 0.50390625,
+            "class_macro_win": 0.5075948818982874,
+            "positive": 516,
+            "ties": 35,
+            "repairs": 115,
+            "harms": 344,
+            "mean_margin": 0.0027614513700808694
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.7294921875,
+            "class_macro_win": 0.7280275967582469,
+            "positive": 747,
+            "ties": 48,
+            "repairs": 21,
+            "harms": 19,
+            "mean_margin": 0.08476028596830948
+          },
+          "null_gram": {
+            "query_win": 0.505859375,
+            "class_macro_win": 0.5093351952485079,
+            "positive": 518,
+            "ties": 33,
+            "repairs": 124,
+            "harms": 351,
+            "mean_margin": 0.0021357660604134406
+          },
+          "text_with_null_gram": {
+            "query_win": 0.7314453125,
+            "class_macro_win": 0.729766707320887,
+            "positive": 749,
+            "ties": 48,
+            "repairs": 22,
+            "harms": 18,
+            "mean_margin": 0.08421931711300479
+          },
+          "null_diagonal": {
+            "query_win": 0.3564453125,
+            "class_macro_win": 0.3590009405798879,
+            "positive": 365,
+            "ties": 20,
+            "repairs": 122,
+            "harms": 502,
+            "mean_margin": -0.048648687200603134
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.73046875,
+            "class_macro_win": 0.7286618266494428,
+            "positive": 748,
+            "ties": 37,
+            "repairs": 21,
+            "harms": 18,
+            "mean_margin": 0.09294502770853288
+          },
+          "null_linear": {
+            "query_win": 0.6005859375,
+            "class_macro_win": 0.6031445678504502,
+            "positive": 615,
+            "ties": 24,
+            "repairs": 127,
+            "harms": 257,
+            "mean_margin": 0.033902483895440844
+          },
+          "text_with_null_linear": {
+            "query_win": 0.7373046875,
+            "class_macro_win": 0.7356944053538482,
+            "positive": 755,
+            "ties": 45,
+            "repairs": 19,
+            "harms": 9,
+            "mean_margin": 0.07524293686966949
+          },
+          "null_permuted": {
+            "query_win": 0.447265625,
+            "class_macro_win": 0.4478763582478752,
+            "positive": 458,
+            "ties": 23,
+            "repairs": 111,
+            "harms": 398,
+            "mean_margin": -0.0036287741849257422
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.7275390625,
+            "class_macro_win": 0.7256840854364074,
+            "positive": 745,
+            "ties": 57,
+            "repairs": 2,
+            "harms": 2,
+            "mean_margin": 0.058298018308943864
+          },
+          "raw": {
+            "query_win": 0.5888671875,
+            "class_macro_win": 0.5886180211257611,
+            "positive": 603,
+            "ties": 58,
+            "repairs": 111,
+            "harms": 253,
+            "mean_margin": 0.02607344474955122
+          },
+          "text_with_raw": {
+            "query_win": 0.73046875,
+            "class_macro_win": 0.7286096256684492,
+            "positive": 748,
+            "ties": 58,
+            "repairs": 11,
+            "harms": 8,
+            "mean_margin": 0.08766291401611401
+          }
+        }
+      },
+      "text_wrong": {
+        "count": 279,
+        "classes": 28,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 58,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.011602650238236928
+          },
+          "visible_gram": {
+            "query_win": 0.4121863799283154,
+            "class_macro_win": 0.45543949483854396,
+            "positive": 115,
+            "ties": 35,
+            "repairs": 115,
+            "harms": 0,
+            "mean_margin": -0.014341772316301044
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.07526881720430108,
+            "class_macro_win": 0.05508375067198596,
+            "positive": 21,
+            "ties": 48,
+            "repairs": 21,
+            "harms": 0,
+            "mean_margin": -0.0163787549200113
+          },
+          "null_gram": {
+            "query_win": 0.4444444444444444,
+            "class_macro_win": 0.5003485540333175,
+            "positive": 124,
+            "ties": 33,
+            "repairs": 124,
+            "harms": 0,
+            "mean_margin": -0.011774013832484257
+          },
+          "text_with_null_gram": {
+            "query_win": 0.07885304659498207,
+            "class_macro_win": 0.061276699879641065,
+            "positive": 22,
+            "ties": 48,
+            "repairs": 22,
+            "harms": 0,
+            "mean_margin": -0.0162127636341694
+          },
+          "null_diagonal": {
+            "query_win": 0.43727598566308246,
+            "class_macro_win": 0.4704018520056777,
+            "positive": 122,
+            "ties": 20,
+            "repairs": 122,
+            "harms": 0,
+            "mean_margin": -0.0044922613478514915
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.07526881720430108,
+            "class_macro_win": 0.08286099793452736,
+            "positive": 21,
+            "ties": 37,
+            "repairs": 21,
+            "harms": 0,
+            "mean_margin": -0.020455758166754965
+          },
+          "null_linear": {
+            "query_win": 0.4551971326164875,
+            "class_macro_win": 0.4682142020100888,
+            "positive": 127,
+            "ties": 24,
+            "repairs": 127,
+            "harms": 0,
+            "mean_margin": -0.004834590501505155
+          },
+          "text_with_null_linear": {
+            "query_win": 0.06810035842293907,
+            "class_macro_win": 0.039602338808995156,
+            "positive": 19,
+            "ties": 45,
+            "repairs": 19,
+            "harms": 0,
+            "mean_margin": -0.014196986486553802
+          },
+          "null_permuted": {
+            "query_win": 0.3978494623655914,
+            "class_macro_win": 0.38736378573839875,
+            "positive": 111,
+            "ties": 23,
+            "repairs": 111,
+            "harms": 0,
+            "mean_margin": 0.00026731148335477293
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.007168458781362007,
+            "class_macro_win": 0.0086996336996337,
+            "positive": 2,
+            "ties": 57,
+            "repairs": 2,
+            "harms": 0,
+            "mean_margin": -0.01230042236639868
+          },
+          "raw": {
+            "query_win": 0.3978494623655914,
+            "class_macro_win": 0.4701256185416955,
+            "positive": 111,
+            "ties": 58,
+            "repairs": 111,
+            "harms": 0,
+            "mean_margin": -0.0015457676934060812
+          },
+          "text_with_raw": {
+            "query_win": 0.03942652329749104,
+            "class_macro_win": 0.04249032946511938,
+            "positive": 11,
+            "ties": 58,
+            "repairs": 11,
+            "harms": 0,
+            "mean_margin": -0.01855737776913755
+          }
+        }
+      },
+      "both_terms_wrong": {
+        "count": 170,
+        "classes": 25,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 58,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.012047945044276016
+          },
+          "visible_gram": {
+            "query_win": 0.3411764705882353,
+            "class_macro_win": 0.44554229486988106,
+            "positive": 58,
+            "ties": 35,
+            "repairs": 58,
+            "harms": 0,
+            "mean_margin": -0.027446720353099655
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.047058823529411764,
+            "class_macro_win": 0.02407840722495895,
+            "positive": 8,
+            "ties": 48,
+            "repairs": 8,
+            "harms": 0,
+            "mean_margin": -0.017136958738344327
+          },
+          "null_gram": {
+            "query_win": 0.37058823529411766,
+            "class_macro_win": 0.4504034059809922,
+            "positive": 63,
+            "ties": 33,
+            "repairs": 63,
+            "harms": 0,
+            "mean_margin": -0.02750094582606983
+          },
+          "text_with_null_gram": {
+            "query_win": 0.052941176470588235,
+            "class_macro_win": 0.030615763546798028,
+            "positive": 9,
+            "ties": 48,
+            "repairs": 9,
+            "harms": 0,
+            "mean_margin": -0.017065374093680544
+          },
+          "null_diagonal": {
+            "query_win": 0.43529411764705883,
+            "class_macro_win": 0.4415147285664527,
+            "positive": 74,
+            "ties": 20,
+            "repairs": 74,
+            "harms": 0,
+            "mean_margin": -0.00476684051150934
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.08235294117647059,
+            "class_macro_win": 0.02382183908045977,
+            "positive": 14,
+            "ties": 37,
+            "repairs": 14,
+            "harms": 0,
+            "mean_margin": -0.021715531490652636
+          },
+          "null_linear": {
+            "query_win": 0.3764705882352941,
+            "class_macro_win": 0.4248008409215306,
+            "positive": 64,
+            "ties": 24,
+            "repairs": 64,
+            "harms": 0,
+            "mean_margin": -0.019776193957617275
+          },
+          "text_with_null_linear": {
+            "query_win": 0.052941176470588235,
+            "class_macro_win": 0.018661740558292284,
+            "positive": 9,
+            "ties": 45,
+            "repairs": 9,
+            "harms": 0,
+            "mean_margin": -0.01517598458184375
+          },
+          "null_permuted": {
+            "query_win": 0.4,
+            "class_macro_win": 0.41484604667363284,
+            "positive": 68,
+            "ties": 23,
+            "repairs": 68,
+            "harms": 0,
+            "mean_margin": 0.0033756880266191495
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 57,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.012705275136254093
+          },
+          "raw": {
+            "query_win": 0.29411764705882354,
+            "class_macro_win": 0.471015873015873,
+            "positive": 50,
+            "ties": 58,
+            "repairs": 50,
+            "harms": 0,
+            "mean_margin": -0.013592487032292721
+          },
+          "text_with_raw": {
+            "query_win": 0.0058823529411764705,
+            "class_macro_win": 0.013333333333333332,
+            "positive": 1,
+            "ties": 58,
+            "repairs": 1,
+            "harms": 0,
+            "mean_margin": -0.01969204558548456
+          }
+        }
+      }
+    },
+    "coarse_matched": {
+      "all": {
+        "count": 1024,
+        "classes": 30,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.82421875,
+            "class_macro_win": 0.8230061991671899,
+            "positive": 844,
+            "ties": 67,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": 0.04316298288081862
+          },
+          "visible_gram": {
+            "query_win": 0.5107421875,
+            "class_macro_win": 0.5145411004544133,
+            "positive": 523,
+            "ties": 38,
+            "repairs": 75,
+            "harms": 396,
+            "mean_margin": -0.0001051319656654524
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.8125,
+            "class_macro_win": 0.8117502724313871,
+            "positive": 832,
+            "ties": 52,
+            "repairs": 46,
+            "harms": 58,
+            "mean_margin": 0.06615763091984729
+          },
+          "null_gram": {
+            "query_win": 0.515625,
+            "class_macro_win": 0.5190599733943386,
+            "positive": 528,
+            "ties": 36,
+            "repairs": 72,
+            "harms": 388,
+            "mean_margin": -1.1105015573349437e-05
+          },
+          "text_with_null_gram": {
+            "query_win": 0.8115234375,
+            "class_macro_win": 0.810747388146769,
+            "positive": 831,
+            "ties": 51,
+            "repairs": 41,
+            "harms": 54,
+            "mean_margin": 0.06622478059239649
+          },
+          "null_diagonal": {
+            "query_win": 0.328125,
+            "class_macro_win": 0.33015400492180674,
+            "positive": 336,
+            "ties": 18,
+            "repairs": 72,
+            "harms": 580,
+            "mean_margin": -0.056957998668396646
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.802734375,
+            "class_macro_win": 0.8014657169455931,
+            "positive": 822,
+            "ties": 42,
+            "repairs": 36,
+            "harms": 58,
+            "mean_margin": 0.07094487825817697
+          },
+          "null_linear": {
+            "query_win": 0.619140625,
+            "class_macro_win": 0.6217144053057366,
+            "positive": 634,
+            "ties": 37,
+            "repairs": 77,
+            "harms": 287,
+            "mean_margin": 0.03465600605924947
+          },
+          "text_with_null_linear": {
+            "query_win": 0.82421875,
+            "class_macro_win": 0.8233173603142644,
+            "positive": 844,
+            "ties": 60,
+            "repairs": 39,
+            "harms": 39,
+            "mean_margin": 0.06149698815017869
+          },
+          "null_permuted": {
+            "query_win": 0.451171875,
+            "class_macro_win": 0.4520221264803308,
+            "positive": 462,
+            "ties": 35,
+            "repairs": 73,
+            "harms": 455,
+            "mean_margin": -0.0013487923995243287
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.8134765625,
+            "class_macro_win": 0.8119038684054163,
+            "positive": 833,
+            "ties": 65,
+            "repairs": 12,
+            "harms": 23,
+            "mean_margin": 0.04942804652230906
+          },
+          "raw": {
+            "query_win": 0.58984375,
+            "class_macro_win": 0.587637027575108,
+            "positive": 604,
+            "ties": 67,
+            "repairs": 58,
+            "harms": 298,
+            "mean_margin": 0.029081255293401914
+          },
+          "text_with_raw": {
+            "query_win": 0.8232421875,
+            "class_macro_win": 0.8220611689651938,
+            "positive": 843,
+            "ties": 67,
+            "repairs": 33,
+            "harms": 34,
+            "mean_margin": 0.073185480322052
+          }
+        }
+      },
+      "text_wrong": {
+        "count": 180,
+        "classes": 25,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 67,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.001470030414963649
+          },
+          "visible_gram": {
+            "query_win": 0.4166666666666667,
+            "class_macro_win": 0.5039928698752228,
+            "positive": 75,
+            "ties": 38,
+            "repairs": 75,
+            "harms": 0,
+            "mean_margin": -0.01834610380006805
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.25555555555555554,
+            "class_macro_win": 0.31094830659536543,
+            "positive": 46,
+            "ties": 52,
+            "repairs": 46,
+            "harms": 0,
+            "mean_margin": -0.005207209728952815
+          },
+          "null_gram": {
+            "query_win": 0.4,
+            "class_macro_win": 0.49400356506238857,
+            "positive": 72,
+            "ties": 36,
+            "repairs": 72,
+            "harms": 0,
+            "mean_margin": -0.015099205648523533
+          },
+          "text_with_null_gram": {
+            "query_win": 0.22777777777777777,
+            "class_macro_win": 0.3072822341057635,
+            "positive": 41,
+            "ties": 51,
+            "repairs": 41,
+            "harms": 0,
+            "mean_margin": -0.004800641551062497
+          },
+          "null_diagonal": {
+            "query_win": 0.4,
+            "class_macro_win": 0.4241378490790255,
+            "positive": 72,
+            "ties": 18,
+            "repairs": 72,
+            "harms": 0,
+            "mean_margin": -0.017180303884036765
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.2,
+            "class_macro_win": 0.2315133689839572,
+            "positive": 36,
+            "ties": 42,
+            "repairs": 36,
+            "harms": 0,
+            "mean_margin": -0.00462500403461064
+          },
+          "null_linear": {
+            "query_win": 0.42777777777777776,
+            "class_macro_win": 0.5311479500891266,
+            "positive": 77,
+            "ties": 37,
+            "repairs": 77,
+            "harms": 0,
+            "mean_margin": -0.00024006057290402349
+          },
+          "text_with_null_linear": {
+            "query_win": 0.21666666666666667,
+            "class_macro_win": 0.26248366013071894,
+            "positive": 39,
+            "ties": 60,
+            "repairs": 39,
+            "harms": 0,
+            "mean_margin": -0.002045010412062326
+          },
+          "null_permuted": {
+            "query_win": 0.40555555555555556,
+            "class_macro_win": 0.49448187759952467,
+            "positive": 73,
+            "ties": 35,
+            "repairs": 73,
+            "harms": 0,
+            "mean_margin": 0.0005666037671323619
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.06666666666666667,
+            "class_macro_win": 0.16977777777777778,
+            "positive": 12,
+            "ties": 65,
+            "repairs": 12,
+            "harms": 0,
+            "mean_margin": -0.0016895709231963365
+          },
+          "raw": {
+            "query_win": 0.32222222222222224,
+            "class_macro_win": 0.5427373737373737,
+            "positive": 58,
+            "ties": 67,
+            "repairs": 58,
+            "harms": 0,
+            "mean_margin": -0.0011365862671692114
+          },
+          "text_with_raw": {
+            "query_win": 0.18333333333333332,
+            "class_macro_win": 0.37144444444444447,
+            "positive": 33,
+            "ties": 67,
+            "repairs": 33,
+            "harms": 0,
+            "mean_margin": -0.0028315182680701593
+          }
+        }
+      },
+      "both_terms_wrong": {
+        "count": 119,
+        "classes": 21,
+        "scores": {
+          "conditional_text": {
+            "query_win": 0.0,
+            "class_macro_win": 0.0,
+            "positive": 0,
+            "ties": 67,
+            "repairs": 0,
+            "harms": 0,
+            "mean_margin": -0.00035830316696000824
+          },
+          "visible_gram": {
+            "query_win": 0.36134453781512604,
+            "class_macro_win": 0.49963076139546725,
+            "positive": 43,
+            "ties": 38,
+            "repairs": 43,
+            "harms": 0,
+            "mean_margin": -0.012242128475854862
+          },
+          "text_with_visible_gram": {
+            "query_win": 0.21008403361344538,
+            "class_macro_win": 0.2503713606654783,
+            "positive": 25,
+            "ties": 52,
+            "repairs": 25,
+            "harms": 0,
+            "mean_margin": -0.0008391351014158108
+          },
+          "null_gram": {
+            "query_win": 0.31932773109243695,
+            "class_macro_win": 0.4464688905865376,
+            "positive": 38,
+            "ties": 36,
+            "repairs": 38,
+            "harms": 0,
+            "mean_margin": -0.01005096125583718
+          },
+          "text_with_null_gram": {
+            "query_win": 0.18487394957983194,
+            "class_macro_win": 0.260557253204312,
+            "positive": 22,
+            "ties": 51,
+            "repairs": 22,
+            "harms": 0,
+            "mean_margin": -0.0007546877758733878
+          },
+          "null_diagonal": {
+            "query_win": 0.40336134453781514,
+            "class_macro_win": 0.4709192768016297,
+            "positive": 48,
+            "ties": 18,
+            "repairs": 48,
+            "harms": 0,
+            "mean_margin": -0.012510546575386845
+          },
+          "text_with_null_diagonal": {
+            "query_win": 0.19327731092436976,
+            "class_macro_win": 0.17683770477888125,
+            "positive": 23,
+            "ties": 42,
+            "repairs": 23,
+            "harms": 0,
+            "mean_margin": -0.000760545337945927
+          },
+          "null_linear": {
+            "query_win": 0.3865546218487395,
+            "class_macro_win": 0.47849503437738733,
+            "positive": 46,
+            "ties": 37,
+            "repairs": 46,
+            "harms": 0,
+            "mean_margin": -0.002005386689330807
+          },
+          "text_with_null_linear": {
+            "query_win": 0.17647058823529413,
+            "class_macro_win": 0.20888506917918684,
+            "positive": 21,
+            "ties": 60,
+            "repairs": 21,
+            "harms": 0,
+            "mean_margin": -0.0004401013620163897
+          },
+          "null_permuted": {
+            "query_win": 0.35294117647058826,
+            "class_macro_win": 0.47995076818606225,
+            "positive": 42,
+            "ties": 35,
+            "repairs": 42,
+            "harms": 0,
+            "mean_margin": -0.001806065220988569
+          },
+          "text_with_null_permuted": {
+            "query_win": 0.01680672268907563,
+            "class_macro_win": 0.03571428571428571,
+            "positive": 2,
+            "ties": 65,
+            "repairs": 2,
+            "harms": 0,
+            "mean_margin": -0.0003581961943137392
+          },
+          "raw": {
+            "query_win": 0.24369747899159663,
+            "class_macro_win": 0.4583333333333333,
+            "positive": 29,
+            "ties": 67,
+            "repairs": 29,
+            "harms": 0,
+            "mean_margin": -0.000919334304121076
+          },
+          "text_with_raw": {
+            "query_win": 0.13445378151260504,
+            "class_macro_win": 0.2996031746031746,
+            "positive": 16,
+            "ties": 67,
+            "repairs": 16,
+            "harms": 0,
+            "mean_margin": -0.0007889870075385623
+          }
+        }
+      }
+    }
+  },
+  "primary_differences": {
+    "conditional_text": 0.004112330737717884,
+    "text_with_visible_gram": 0.0017391105626400893,
+    "text_with_null_diagonal": 0.0011048806714442083,
+    "text_with_null_permuted": 0.004082621884479609,
+    "text_with_raw": 0.0011570816524377747
+  },
+  "gate_passed": true,
+  "seconds": 20.019881865999196
+}

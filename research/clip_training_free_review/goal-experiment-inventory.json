@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 109,
+  "completed_groups": 111,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 95,
+  "diagnostic_groups": 97,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88693,6 +88693,22 @@
       "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
       "evidence_directory": "docs/results/text-tangent-audit-v1",
       "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
+    },
+    {
+      "id": "output-kernel-relations-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Compare word-conditioned patch Gram matrices in the 512-dimensional visible span and exact 256-dimensional null space of the frozen CLIP visual projector, anchored to a full lexical posterior.",
+      "finding": "On the fixed1024-query screens, class-macro hard-pair accuracy for the fused null-space relation changes by +0.5263/-1.1761/+0.4112 points versus conditional text. The raw visual factor changes by -0.4114/+0.3787/+0.2955 points and the visible-span Gram factor by +0.6819/-0.9417/+0.2373. The null-space factor repairs 10/14/22 hard pairs and harms 5/26/18. It fails the all-split diagnostic gate. Exact reference scores and pairs replay, original CLIP features replay within 1.88e-6 and explicit Gram contraction within 3.34e-16. The output projector annihilates the 256-dimensional complement within 1.32e-16.",
+      "evidence_directory": "docs/results/output-kernel-relations-v1",
+      "evidence_sha256": "7216b53c5ea1c0f48f22fde0d5a428519863591d7087b39d534025a9e6b45c32"
+    },
+    {
+      "id": "visual-factor-feasibility-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Analytically compute the maximal hard-pair accuracy under any single nonnegative exponent on each image evidence factor. Assess pairs on which observed cue directions leave no monotone repair.",
+      "finding": "On all 3554/4154/583 original hard pairs that text misranks, raw and transported visual similarity both favor the same wrong result or tie on 57.68/53.64/56.60 percent. Even the best diagnostic global exponent for transported cosine yields at most +0.1003/0/+1.4643 class-macro pair points. On the 1024 screens, more than 30 percent of text-failed pairs also resist any monotone combination of the five measured visual scores. The complement Gram has at most +0.6777/0/+1.6964 class-macro pair points under a single exponent. These are fixed-pair statements, without a claim about full ranking AP or unmeasured visual evidence.",
+      "evidence_directory": "docs/results/visual-factor-feasibility-v1",
+      "evidence_sha256": "7c901f75d8fb4f76a4aaddfec1ccead55bfc7c042150f771b51465d5256b5339"
     }
   ],
   "supplementary_analysis": [

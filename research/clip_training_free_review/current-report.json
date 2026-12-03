@@ -221,11 +221,13 @@
       "cue-role-audit-v1",
       "role-corrected-scope-v1",
       "missing-catalog-audit-v1",
-      "text-tangent-audit-v1"
+      "text-tangent-audit-v1",
+      "output-kernel-relations-v1",
+      "visual-factor-feasibility-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "text-tangent-audit-v1",
-    "next": "Measure cross-domain relation matching through frozen CLIP patch features in the exact null space of the final visual projector, with visible geometry, diagonal, label-permuted and direct-cosine controls.",
+    "latest_diagnostic": "visual-factor-feasibility-v1",
+    "next": "Test whether original sketch and photo boundaries contain transferable shape evidence that is localized by frozen CLIP patch-to-text scores. Contrast semantic localization with feature geometry, spatial permutation of the same weights and traditional unguided edge scores before committing to a full method.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -363,12 +365,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "text-tangent-audit-v1",
+    "id": "visual-factor-feasibility-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Use the paired sketch/photo text directions for each public anchor to transport the two visual tangent vectors to a common point. Compare weighted residual cosine and its factor on the unchanged conditional score.",
-    "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
-    "evidence_directory": "docs/results/text-tangent-audit-v1",
-    "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
+    "description": "Analytically compute the maximal hard-pair accuracy under any single nonnegative exponent on each image evidence factor. Assess pairs on which observed cue directions leave no monotone repair.",
+    "finding": "On all 3554/4154/583 original hard pairs that text misranks, raw and transported visual similarity both favor the same wrong result or tie on 57.68/53.64/56.60 percent. Even the best diagnostic global exponent for transported cosine yields at most +0.1003/0/+1.4643 class-macro pair points. On the 1024 screens, more than 30 percent of text-failed pairs also resist any monotone combination of the five measured visual scores. The complement Gram has at most +0.6777/0/+1.6964 class-macro pair points under a single exponent. These are fixed-pair statements, without a claim about full ranking AP or unmeasured visual evidence.",
+    "evidence_directory": "docs/results/visual-factor-feasibility-v1",
+    "evidence_sha256": "7c901f75d8fb4f76a4aaddfec1ccead55bfc7c042150f771b51465d5256b5339"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1478,12 +1480,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "text-tangent-audit-v1",
+    "id": "visual-factor-feasibility-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Use the paired sketch/photo text directions for each public anchor to transport the two visual tangent vectors to a common point. Compare weighted residual cosine and its factor on the unchanged conditional score.",
-    "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
-    "evidence_directory": "docs/results/text-tangent-audit-v1",
-    "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
+    "description": "Analytically compute the maximal hard-pair accuracy under any single nonnegative exponent on each image evidence factor. Assess pairs on which observed cue directions leave no monotone repair.",
+    "finding": "On all 3554/4154/583 original hard pairs that text misranks, raw and transported visual similarity both favor the same wrong result or tie on 57.68/53.64/56.60 percent. Even the best diagnostic global exponent for transported cosine yields at most +0.1003/0/+1.4643 class-macro pair points. On the 1024 screens, more than 30 percent of text-failed pairs also resist any monotone combination of the five measured visual scores. The complement Gram has at most +0.6777/0/+1.6964 class-macro pair points under a single exponent. These are fixed-pair statements, without a claim about full ranking AP or unmeasured visual evidence.",
+    "evidence_directory": "docs/results/visual-factor-feasibility-v1",
+    "evidence_sha256": "7c901f75d8fb4f76a4aaddfec1ccead55bfc7c042150f771b51465d5256b5339"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
