@@ -1,0 +1,28 @@
+{
+  "id": "pair-context-interaction-v1",
+  "kind": "fixed_pair_diagnostic",
+  "question": "Does removing separate sketch and candidate effects reveal useful cross-image interaction after candidate attraction is observed?",
+  "construction": "Let F(a,b) be the unchanged601-word text query built from all-layer patch-context feature(a,b), preserving native transport from a. For a fixed white image w, define interaction vector F(s,p)-F(s,w)-F(w,p)+F(w,w). Score its unnormalized dot product with the original unit RGB feature. Do not normalize the difference.",
+  "controls": [
+    "Original native query",
+    "Original contextual pair score",
+    "Sketch main effect F(s,w)-F(w,w)",
+    "Candidate main effect F(w,p)-F(w,w)",
+    "Candidate-subtracted score F(s,p)-F(w,p)",
+    "Full four-term interaction"
+  ],
+  "scope": "Exact hard pairs from pair-patch-context-v1 on all3 splits. Labels select diagnostic pairs and report metrics only; pair inference uses one original sketch, one candidate photo, fixed public text and fixed white null.",
+  "gate": "Primary four-term interaction class-macro pair accuracy must exceed original NativePosterior on every split and exceed50percent on the original native-failure cohort. Otherwise reject without blending main effects or tuning layers/weights.",
+  "identities": [
+    "Full score equals grand mean plus sketch main plus photo main plus interaction",
+    "Interaction is zero if either input is the fixed null",
+    "Prior contextual scores replay",
+    "Batch and order independence"
+  ],
+  "limits": "A fixed white image is an explicit counterfactual, not an augmentation average. Difference-of-differences is established methodology. A positive pair diagnostic still requires a coherent mechanism, novelty review and full benchmark. No performance claim from main effects alone.",
+  "training": false,
+  "gradients": false,
+  "augmentation_averaging": false,
+  "ensemble": false,
+  "full_benchmark": false
+}
