@@ -5,9 +5,28 @@
   "intervention": "For the same resized photo, project raw RGB orthogonally onto equal channels: replace every channel by their arithmetic mean, then apply the unchanged CLIP normalization. This is a fixed diagnostic intervention, not luminance estimation, an augmented inference average, or a candidate method.",
   "sampling": "Existing1024 original sketches per split;1024 official-split photos chosen by lowest SHA256 of role/class/filename, independent of prediction or label values. No label balancing or performance-based sample selection.",
   "weight_geometry": "Let A be conv1 weights divided by the three CLIP input standard deviations. Ag=sum_c A_c/sqrt(3) maps the orthonormal achromatic input subspace. Compare Ag Ag^T with A A^T and their generalized eigenvalues. This is an isotropic input geometry diagnostic, not an estimate of natural-image covariance. Do not infer rank loss merely because inputs have one channel.",
-  "observables": ["paired original/achromatic final512 features", "per-image original/achromatic cosine and relative change of patch states at conv1, ln_pre and all12 blocks, plus CLS states", "raw chromatic energy and grayscale projection identities", "all601 original source and target text scores as separate readouts", "weight-only achromatic map rank, condition and generalized variance spectrum"],
-  "outcomes_after_predictions": ["exact-name top1/top8 on covered names", "paired photo predictions corrected and broken by color removal", "within-class and equal-shared-class photo/sketch recognition comparisons", "paired layer response magnitudes for native-correct and native-wrong photos"],
-  "controls": ["native sketch replay exact against batch32 archive", "native photo replay checked against hash-verified original feature shards within3e-6", "equal-channel projection idempotence and channel-mean preservation", "conv original-minus-gray equals conv chromatic residual with zero normalization bias", "query-order check at fixed batch size", "frozen parameter hash before and after", "source/target bank and official protocol hashes"],
+  "observables": [
+    "paired original/achromatic final512 features",
+    "per-image original/achromatic cosine and relative change of patch states at conv1, ln_pre and all12 blocks, plus CLS states",
+    "raw chromatic energy and grayscale projection identities",
+    "all601 original source and target text scores as separate readouts",
+    "weight-only achromatic map rank, condition and generalized variance spectrum"
+  ],
+  "outcomes_after_predictions": [
+    "exact-name top1/top8 on covered names",
+    "paired photo predictions corrected and broken by color removal",
+    "within-class and equal-shared-class photo/sketch recognition comparisons",
+    "paired layer response magnitudes for native-correct and native-wrong photos"
+  ],
+  "controls": [
+    "native sketch replay exact against batch32 archive",
+    "native photo replay checked against hash-verified original feature shards within3e-6",
+    "equal-channel projection idempotence and channel-mean preservation",
+    "conv original-minus-gray equals conv chromatic residual with zero normalization bias",
+    "query-order check at fixed batch size",
+    "frozen parameter hash before and after",
+    "source/target bank and official protocol hashes"
+  ],
   "interpretation_limits": "Grayscale photos retain texture, shading, boundaries and object completeness unlike sketches. Different domain populations cannot establish a mediated fraction of the sketch accuracy gap. A state difference does not establish semantic harm. Intermediate states are not projected through an untrained early-layer text readout. Labels and class aggregation are diagnostic only.",
   "decision": "If the achromatic map remains full row rank and grayscale photos retain strong naming while sketches remain weak, reject catastrophic missing-color subspace loss as a sufficient explanation. Do not launch arbitrary whitening, colorization, layer or scaling sweeps. A positive effect would still require a separate causal localization and eligible mechanism before retrieval evaluation.",
   "novelty": "Unproven; paired grayscale selectivity is established prior art. The diagnostic asks whether an untested architectural premise transfers to this original B/32 SBIR baseline.",
@@ -17,5 +36,6 @@
   "prompt_averaging": false,
   "ensemble": false,
   "full_benchmark": false,
-  "inference_method_proposed": false
+  "inference_method_proposed": false,
+  "numerical_control_correction": "Initial pipeline847 stopped before outcome aggregation because separately accumulated float32 convolutions differed by5.94e-5, just beyond an absolute5e-5 guard. An independent audit of its first32 Sketchy2 photos found native/gray convolution rounding errors3.77e-5/4.32e-5 and float64 linear-identity error1.15e-14. Preserve that bootstrap and audit. Replace only the cancellation guard with float64 identity checks on the first image of every batch plus normalized-chroma input consistency; retain all float32 discrepancies. Predictions, samples and interventions are unchanged."
 }

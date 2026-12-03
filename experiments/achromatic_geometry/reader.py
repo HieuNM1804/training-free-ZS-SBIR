@@ -51,10 +51,19 @@ class Reader:
             projection_idempotence=float((self.gray(gray) - gray).abs().max()),
             raw_mean_preserved=float((rgb.mean(1) - gray_rgb.mean(1)).abs().max()),
             conv_linear_residual=float((difference - residual).abs().max()),
+            normalized_chroma_identity=float((pixels - gray - chroma / self.std).abs().max()),
         )
+        # Cancellation of separately accumulated float32 convolutions is not an
+        # absolute-error identity. Audit the same linear map in float64 on the
+        # first image of every batch; retain float32 discrepancies as measurements.
+        weight64 = self.model.visual.conv1.weight.double()
+        first64, second64 = pixels[:1].double(), gray[:1].double()
+        conv64 = lambda x: torch.nn.functional.conv2d(x, weight64, stride=32)
+        checks['conv_linear_float64'] = float((conv64(first64) - conv64(second64) - conv64(first64 - second64)).abs().max())
         assert checks['projection_idempotence'] < 1e-6
         assert checks['raw_mean_preserved'] < 2e-7
-        assert checks['conv_linear_residual'] < 5e-5
+        assert checks['normalized_chroma_identity'] < 1e-6
+        assert checks['conv_linear_float64'] < 1e-10
         signals = dict(chromatic_energy=chroma.square().mean((1, 2, 3)),
                        raw_channel_disagreement=chroma.abs().amax((1, 2, 3)),
                        final_cosine=(native * removed).sum(-1))
