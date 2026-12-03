@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 108,
+  "completed_groups": 109,
   "full_benchmark_groups": 14,
-  "diagnostic_groups": 94,
+  "diagnostic_groups": 95,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88685,6 +88685,14 @@
       "finding": "The 20,000-word catalog lacks 1/3/7 exact names on Ext1/Ext2/TU, covering 468/2029/490 queries. Adding them to both branches changes full mAP by -0.0002/-0.0221/+0.0359 percentage points relative to the original catalog, or -0.0002/-0.0009/+0.0381 points relative to equally sized proxy arms. In the absent-name cohort changes versus the original are +0.0187/-0.0110/+0.1991 points. In originally misranked absent-name pairs, the exact sketch name outranks the public words of its assigned group in 0/1.82/4.90 percent, while exact photo cosine ranks the relevant image higher in 88.45/93.39/92.16 percent. The intervention is diagnostic because it uses benchmark names. The per-query reference, official coverage and aggregation were reproduced.",
       "evidence_directory": "docs/results/missing-catalog-audit-v1",
       "evidence_sha256": "292cebfbac81f6868fdda5591b8de88c5fafbd5d421fd50c92243ec2e4849519"
+    },
+    {
+      "id": "text-tangent-audit-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Use the paired sketch/photo text directions for each public anchor to transport the two visual tangent vectors to a common point. Compare weighted residual cosine and its factor on the unchanged conditional score.",
+      "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
+      "evidence_directory": "docs/results/text-tangent-audit-v1",
+      "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
     }
   ],
   "supplementary_analysis": [

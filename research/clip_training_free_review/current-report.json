@@ -220,11 +220,12 @@
       "query-scope-mass-v1",
       "cue-role-audit-v1",
       "role-corrected-scope-v1",
-      "missing-catalog-audit-v1"
+      "missing-catalog-audit-v1",
+      "text-tangent-audit-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "missing-catalog-audit-v1",
-    "next": "Test a concept-conditioned visual similarity in tangent coordinates derived from public paired sketch/photo phrases. Compare correctly oriented transport to shared anchor, reversed transport and raw visual controls on the frozen retrieval pairs.",
+    "latest_diagnostic": "text-tangent-audit-v1",
+    "next": "Measure cross-domain relation matching through frozen CLIP patch features in the exact null space of the final visual projector, with visible geometry, diagonal, label-permuted and direct-cosine controls.",
     "latest_verified_mechanism": {
       "id": "scope-conditioned-photo-v1",
       "evaluation_scope": "full_benchmark",
@@ -362,12 +363,12 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "missing-catalog-audit-v1",
+    "id": "text-tangent-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Cross sketch and photo exposure to exact missing benchmark names or public within-group proxy copies. Preserve all public logits and replay the original conditional model on every query.",
-    "finding": "The 20,000-word catalog lacks 1/3/7 exact names on Ext1/Ext2/TU, covering 468/2029/490 queries. Adding them to both branches changes full mAP by -0.0002/-0.0221/+0.0359 percentage points relative to the original catalog, or -0.0002/-0.0009/+0.0381 points relative to equally sized proxy arms. In the absent-name cohort changes versus the original are +0.0187/-0.0110/+0.1991 points. In originally misranked absent-name pairs, the exact sketch name outranks the public words of its assigned group in 0/1.82/4.90 percent, while exact photo cosine ranks the relevant image higher in 88.45/93.39/92.16 percent. The intervention is diagnostic because it uses benchmark names. The per-query reference, official coverage and aggregation were reproduced.",
-    "evidence_directory": "docs/results/missing-catalog-audit-v1",
-    "evidence_sha256": "292cebfbac81f6868fdda5591b8de88c5fafbd5d421fd50c92243ec2e4849519"
+    "description": "Use the paired sketch/photo text directions for each public anchor to transport the two visual tangent vectors to a common point. Compare weighted residual cosine and its factor on the unchanged conditional score.",
+    "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
+    "evidence_directory": "docs/results/text-tangent-audit-v1",
+    "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1477,12 +1478,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "missing-catalog-audit-v1",
+    "id": "text-tangent-audit-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Cross sketch and photo exposure to exact missing benchmark names or public within-group proxy copies. Preserve all public logits and replay the original conditional model on every query.",
-    "finding": "The 20,000-word catalog lacks 1/3/7 exact names on Ext1/Ext2/TU, covering 468/2029/490 queries. Adding them to both branches changes full mAP by -0.0002/-0.0221/+0.0359 percentage points relative to the original catalog, or -0.0002/-0.0009/+0.0381 points relative to equally sized proxy arms. In the absent-name cohort changes versus the original are +0.0187/-0.0110/+0.1991 points. In originally misranked absent-name pairs, the exact sketch name outranks the public words of its assigned group in 0/1.82/4.90 percent, while exact photo cosine ranks the relevant image higher in 88.45/93.39/92.16 percent. The intervention is diagnostic because it uses benchmark names. The per-query reference, official coverage and aggregation were reproduced.",
-    "evidence_directory": "docs/results/missing-catalog-audit-v1",
-    "evidence_sha256": "292cebfbac81f6868fdda5591b8de88c5fafbd5d421fd50c92243ec2e4849519"
+    "description": "Use the paired sketch/photo text directions for each public anchor to transport the two visual tangent vectors to a common point. Compare weighted residual cosine and its factor on the unchanged conditional score.",
+    "finding": "Hard-pair class-macro accuracy changes by -0.0331/-0.1902/+0.7202 points from the fixed text score. Relative to the factor based on raw visual cosine the changes are +0.0185/-0.0520/+0.5714 points. Swapping the text directions changes less than 0.29 points in any split. After centering the image and text shifts across the 24/18/23 covered classes, matched shift cosine is 0.0001/0.0288/0.0118 and only 3/5/3 matched directions rank first. The local text shifts are weak proxies for the observed class-varying sketch-photo shift. The all-split diagnostic gate fails, with exact pair replay and geometric error below 4.5e-16. No full-benchmark transport result is claimed.",
+    "evidence_directory": "docs/results/text-tangent-audit-v1",
+    "evidence_sha256": "0fa996d9a081c0b415d7fb45be39d7a082f427374ef0c70af95ab61e747a27c3"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
