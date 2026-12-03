@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 101,
-  "full_benchmark_groups": 9,
+  "completed_groups": 102,
+  "full_benchmark_groups": 10,
   "diagnostic_groups": 92,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88629,6 +88629,14 @@
       "finding": "5,600 of 19,399 alternatives use different sketch and photo anchors. The shared rule changes 3,154 photo assignments and cuts the mean maximum prompt cosine shortfall from 0.010664 to 0.005234 on disagreements. The two affected exact-name classes in each Sketchy split have fixed-coarse AP 31.0180/37.1188%, compared with 76.5759/80.5241% for the classes that agree. Photo group marginalization increases AP by 18.2150/11.2090 points for the affected classes. All seven expanded exact-name classes on TU-Berlin agree. The sample is observational and class composition differs. Exact original assignment, explicit minimax and cohort summaries pass verification.",
       "evidence_directory": "docs/results/cross-prompt-group-assignment-v1",
       "evidence_sha256": "b6a428edc785f58db6bd552691583dd79dc1a7f52c04b49c1516238bcecb74a6"
+    },
+    {
+      "id": "shared-catalog-assignment-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Hold photo-marginalized matching fixed and intervene on the fixed public assignment using sketch-prompt proximity, photo-prompt proximity or joint minimax cosine shortfall.",
+      "finding": "The shared assignment scores 76.9813/74.5183/74.1592%, a change of -0.1517/-0.0347/-0.0104 points relative to the exactly replayed photo assignment. Sketch-only assignment is also lower on all three. The expanded-name cohort gains 0.65 points on Ext2 and loses 0.51 on Ext1 under the shared rule. Reducing prompt-to-prompt group disagreement is insufficient to improve average precision consistently.",
+      "evidence_directory": "docs/results/shared-catalog-assignment-v1",
+      "evidence_sha256": "9084549d34c2ac18d4f2f0330f2d16c943224ff3375b22dd688598043f506467"
     }
   ],
   "supplementary_analysis": [

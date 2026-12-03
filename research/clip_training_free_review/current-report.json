@@ -212,11 +212,12 @@
       "partitioned-text-catalog-v1",
       "conditional-catalog-scope-v1",
       "marginal-catalog-evidence-v1",
-      "cross-prompt-group-assignment-v1"
+      "cross-prompt-group-assignment-v1",
+      "shared-catalog-assignment-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "cross-prompt-group-assignment-v1",
-    "next": "Compare sketch-only, photo-only and shared assignment on the full benchmarks with the photo-marginalized retrieval rule held fixed.",
+    "next": "Condition the photo group likelihood on independently inferred sketch scope. Compare against both fixed photo posteriors and a reversed assignment of evidence to scope.",
     "latest_verified_mechanism": {
       "id": "marginal-catalog-evidence-v1",
       "evaluation_scope": "full_benchmark",
@@ -231,7 +232,7 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "marginal-catalog-evidence-v1/marginal_both",
+    "name": "shared-catalog-assignment-v1/shared",
     "results": [
       {
         "split": "sketchy_1",
@@ -254,12 +255,11 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7747056484222412,
-        "precision": 0.8014543056488037,
+        "mAP": 0.7698132395744324,
+        "precision": 0.8001353740692139,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.10818511247634888,
-        "previous_best_mAP": 0.7487726211547852,
-        "delta_previous_best": 0.025933044031262398,
+        "delta_mAP": 0.10329270362854004,
+        "delta_current_best": -0.001516877324320376,
         "inductive": true
       },
       {
@@ -283,12 +283,11 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.741441547870636,
-        "precision": 0.7291988730430603,
+        "mAP": 0.7451827526092529,
+        "precision": 0.7275409698486328,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.05700725317001343,
-        "previous_best_mAP": 0.733978271484375,
-        "delta_previous_best": 0.007463282439857721,
+        "delta_mAP": 0.06074845790863037,
+        "delta_current_best": -0.000347194611094892,
         "inductive": true
       },
       {
@@ -312,47 +311,36 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.741522490978241,
-        "precision": 0.7749155759811401,
+        "mAP": 0.7415922284126282,
+        "precision": 0.7783803343772888,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.060865581035614014,
-        "previous_best_mAP": 0.7419184446334839,
-        "delta_previous_best": -0.00039597353315912187,
+        "delta_mAP": 0.06093531847000122,
+        "delta_current_best": -0.0001038635746226646,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/marginal-catalog-evidence-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/marginal-catalog-evidence-v1/sketchy_2.json",
-      "tuberlin": "docs/results/marginal-catalog-evidence-v1/tuberlin.json"
+      "sketchy_1": "docs/results/shared-catalog-assignment-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/shared-catalog-assignment-v1/sketchy_2.json",
+      "tuberlin": "docs/results/shared-catalog-assignment-v1/tuberlin.json"
     },
-    "preregistered_gate": {
-      "sketchy_1": true,
-      "sketchy_2": true,
-      "tuberlin": false
-    },
-    "ablation_mAP": {
-      "fixed": {
-        "sketchy_1": 0.7487726211547852,
-        "sketchy_2": 0.733978271484375,
-        "tuberlin": 0.7419184446334839
+    "assignment_ablation_mAP": {
+      "sketchy_1": {
+        "sketch": 0.7709482312202454,
+        "photo": 0.7713301777839661,
+        "shared": 0.7698132395744324
       },
-      "marginal_sketch": {
-        "sketchy_1": 0.7495744824409485,
-        "sketchy_2": 0.7336577773094177,
-        "tuberlin": 0.7396445870399475
+      "sketchy_2": {
+        "sketch": 0.743729829788208,
+        "photo": 0.7455300092697144,
+        "shared": 0.7451827526092529
       },
-      "marginal_photo": {
-        "sketchy_1": 0.7713301777839661,
-        "sketchy_2": 0.7455300092697144,
-        "tuberlin": 0.7416960597038269
-      },
-      "marginal_both": {
-        "sketchy_1": 0.7747056484222412,
-        "sketchy_2": 0.741441547870636,
-        "tuberlin": 0.741522490978241
+      "tuberlin": {
+        "sketch": 0.7397324442863464,
+        "photo": 0.7416960597038269,
+        "shared": 0.7415922284126282
       }
     }
   },
