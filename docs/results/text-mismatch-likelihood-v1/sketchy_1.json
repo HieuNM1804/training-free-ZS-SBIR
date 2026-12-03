@@ -1,0 +1,97 @@
+{
+  "split": "sketchy_1",
+  "k_reference": 8,
+  "sketch_scale": 30,
+  "photo_scale": 100.00000639508755,
+  "baseline_replay_exact": true,
+  "results": {
+    "overlap": {
+      "mAP": 0.7275032997131348,
+      "precision": 0.7372472882270813,
+      "delta": 0.0,
+      "repaired": 0,
+      "broken": 0,
+      "top_pair_correct": 9731
+    },
+    "matched_mismatch": {
+      "mAP": 0.45381084084510803,
+      "precision": 0.4549840986728668,
+      "delta": -0.2736925184726715,
+      "repaired": 822,
+      "broken": 1554,
+      "top_pair_correct": 8999
+    },
+    "permuted_mismatch": {
+      "mAP": 0.703779399394989,
+      "precision": 0.7233768105506897,
+      "delta": -0.023723963648080826,
+      "repaired": 600,
+      "broken": 691,
+      "top_pair_correct": 9640
+    },
+    "uniform_tail": {
+      "mAP": 0.6969582438468933,
+      "precision": 0.716073751449585,
+      "delta": -0.03054511547088623,
+      "repaired": 65,
+      "broken": 75,
+      "top_pair_correct": 9721
+    }
+  },
+  "groups": {
+    "covered_in_top8": {
+      "count": 7977,
+      "delta_all_vs_top8": -0.0051867542788386345,
+      "delta_all_vs_uniform_tail": -0.004965007770806551
+    },
+    "covered_outside_top8": {
+      "count": 2237,
+      "delta_all_vs_top8": 0.25233030319213867,
+      "delta_all_vs_uniform_tail": 0.25385260581970215
+    },
+    "uncovered": {
+      "count": 3965,
+      "delta_all_vs_top8": -0.026172397658228874,
+      "delta_all_vs_uniform_tail": -0.02400081790983677
+    }
+  },
+  "text_coupling": {
+    "balance_error": 9.44438971473005e-11,
+    "iterations": 1312,
+    "effective_alternatives": 4.507325668595739
+  },
+  "checks": {
+    "direct_contraction": 0.0,
+    "uniform_null_identity": 4.336808689942018e-18,
+    "order": 0.0,
+    "singleton": 8.881784197001252e-16
+  },
+  "gate_passed": false,
+  "overlap_failures": 4448,
+  "mean_tail_mass": 0.7031900667562097,
+  "queries": 14179,
+  "gallery": 17100,
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "map_k": 0,
+  "p_k": 100,
+  "evidence_sha256": "fb81456c72b45ac809cac53777d936e251d4150ebfc251597c8097a057bcade3",
+  "full_benchmark": true,
+  "training": false,
+  "gradients": false,
+  "inductive_inference": true,
+  "augmentation": false,
+  "seconds": 155.70265131700216
+}

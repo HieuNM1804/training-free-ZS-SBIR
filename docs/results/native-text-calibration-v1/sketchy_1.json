@@ -1,0 +1,137 @@
+{
+  "split": "sketchy_1",
+  "results": {
+    "reference_overlap": {
+      "mAP": 0.7275032997131348,
+      "precision": 0.7372472882270813,
+      "delta": 0.0,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 7977,
+          "delta": 0.0
+        },
+        "outside_reference_top8": {
+          "count": 2237,
+          "delta": 0.0
+        },
+        "uncovered": {
+          "count": 3965,
+          "delta": 0.0
+        }
+      }
+    },
+    "native_entropy_matched": {
+      "mAP": 0.7390612363815308,
+      "precision": 0.7518393993377686,
+      "delta": 0.011557957157492638,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 7977,
+          "delta": 0.003652542131021619
+        },
+        "outside_reference_top8": {
+          "count": 2237,
+          "delta": 0.029188819229602814
+        },
+        "uncovered": {
+          "count": 3965,
+          "delta": 0.017515404149889946
+        }
+      }
+    },
+    "native_rank_only": {
+      "mAP": 0.737334668636322,
+      "precision": 0.7486741542816162,
+      "delta": 0.00983128510415554,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 7977,
+          "delta": 0.0014611892402172089
+        },
+        "outside_reference_top8": {
+          "count": 2237,
+          "delta": 0.025392089039087296
+        },
+        "uncovered": {
+          "count": 3965,
+          "delta": 0.017891502007842064
+        }
+      }
+    },
+    "native_checkpoint_scale": {
+      "mAP": 0.7422215938568115,
+      "precision": 0.7463333606719971,
+      "delta": 0.014718219637870789,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 7977,
+          "delta": 0.0072752926498651505
+        },
+        "outside_reference_top8": {
+          "count": 2237,
+          "delta": 0.001335862441919744
+        },
+        "uncovered": {
+          "count": 3965,
+          "delta": 0.037242449820041656
+        }
+      }
+    }
+  },
+  "exact_name_coverage": {
+    "native": {
+      "top1": 0.5337771685921284,
+      "top8": 0.8109457607205796,
+      "mean_percentile": 0.9739514392010964
+    },
+    "domain_projection": {
+      "top1": 0.5144899158018406,
+      "top8": 0.806637947914627,
+      "mean_percentile": 0.9762034136152994
+    },
+    "common_projection": {
+      "top1": 0.49295085177207754,
+      "top8": 0.7938124143332681,
+      "mean_percentile": 0.9717879054891977
+    },
+    "baseline": {
+      "top1": 0.483454082631682,
+      "top8": 0.7809868807519091,
+      "mean_percentile": 0.968357156843548
+    }
+  },
+  "entropy_scales": {
+    "mean": 57.65707106166189,
+    "min": 44.7641987405884,
+    "max": 78.61623251152068
+  },
+  "source_reconstruction_error": 6.881102244532934e-16,
+  "max_entropy_error": 2.375877272697835e-13,
+  "gate_passed": true,
+  "queries": 14179,
+  "gallery": 17100,
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "map_k": 0,
+  "p_k": 100,
+  "overlap_reference_exact": true,
+  "inductive_inference": true,
+  "evidence_sha256": "9edde10bd9342de6176947afe4856c6f3fbaed16d7e3314a6551d240ae6b7dce",
+  "full_benchmark": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "seconds": 149.26822564300164
+}

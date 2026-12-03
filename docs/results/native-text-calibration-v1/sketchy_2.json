@@ -1,0 +1,137 @@
+{
+  "split": "sketchy_2",
+  "results": {
+    "reference_overlap": {
+      "mAP": 0.7103334665298462,
+      "precision": 0.6951248645782471,
+      "delta": 0.0,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 6030,
+          "delta": 0.0
+        },
+        "outside_reference_top8": {
+          "count": 2430,
+          "delta": 0.0
+        },
+        "uncovered": {
+          "count": 4234,
+          "delta": 0.0
+        }
+      }
+    },
+    "native_entropy_matched": {
+      "mAP": 0.7226598858833313,
+      "precision": 0.7012899518013,
+      "delta": 0.01232637744396925,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 6030,
+          "delta": 0.003853301517665386
+        },
+        "outside_reference_top8": {
+          "count": 2430,
+          "delta": 0.021959464997053146
+        },
+        "uncovered": {
+          "count": 4234,
+          "delta": 0.018864929676055908
+        }
+      }
+    },
+    "native_rank_only": {
+      "mAP": 0.7175078988075256,
+      "precision": 0.6979395151138306,
+      "delta": 0.007174382451921701,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 6030,
+          "delta": 0.0001507986889919266
+        },
+        "outside_reference_top8": {
+          "count": 2430,
+          "delta": 0.01985226571559906
+        },
+        "uncovered": {
+          "count": 4234,
+          "delta": 0.009901107288897038
+        }
+      }
+    },
+    "native_checkpoint_scale": {
+      "mAP": 0.7114850878715515,
+      "precision": 0.6970391273498535,
+      "delta": 0.0011516509111970663,
+      "cohorts": {
+        "inside_reference_top8": {
+          "count": 6030,
+          "delta": -0.009770461358129978
+        },
+        "outside_reference_top8": {
+          "count": 2430,
+          "delta": -0.0107255345210433
+        },
+        "uncovered": {
+          "count": 4234,
+          "delta": 0.023523379117250443
+        }
+      }
+    }
+  },
+  "exact_name_coverage": {
+    "native": {
+      "top1": 0.4151300236406619,
+      "top8": 0.7421985815602837,
+      "mean_percentile": 0.972009062253743
+    },
+    "domain_projection": {
+      "top1": 0.39408983451536644,
+      "top8": 0.7393617021276596,
+      "mean_percentile": 0.9741227344365644
+    },
+    "common_projection": {
+      "top1": 0.3884160756501182,
+      "top8": 0.7254137115839243,
+      "mean_percentile": 0.9745726950354611
+    },
+    "baseline": {
+      "top1": 0.36903073286052007,
+      "top8": 0.7127659574468085,
+      "mean_percentile": 0.9715756501182031
+    }
+  },
+  "entropy_scales": {
+    "mean": 56.75948396738469,
+    "min": 42.669869811143656,
+    "max": 80.26101856889798
+  },
+  "source_reconstruction_error": 6.881102244532934e-16,
+  "max_entropy_error": 2.375877272697835e-13,
+  "gate_passed": true,
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "map_k": 200,
+  "p_k": 200,
+  "overlap_reference_exact": true,
+  "inductive_inference": true,
+  "evidence_sha256": "99db77ccc0185357c8e336ac102ecd347170c3a0f5794e5aad8fd2e8fbd1db19",
+  "full_benchmark": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "seconds": 69.35516564600039
+}

@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 91,
-  "full_benchmark_groups": 3,
-  "diagnostic_groups": 88,
+  "completed_groups": 97,
+  "full_benchmark_groups": 6,
+  "diagnostic_groups": 91,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88549,6 +88549,54 @@
       "finding": "Every projected condition loses native mAP on all3 fixed1024-query screens. Projected pursuit NNLS mAP62.6516/65.3829/63.2886percent; positive-weight true-name coverage58.2880/52.6316/65.9498percent. The public mean is not supported as removable nuisance. Independent active-set coefficients agree within9.16e-16, greedy selections and all query/AP/precision replays are exact. No visual population statistics, projection-rank selection, parameter sweep, full benchmark or novelty claim.",
       "evidence_directory": "docs/results/public-cone-intercept-v1",
       "evidence_sha256": "2bd18ee2d75f67e8c6f39ff4e546a53f6fab871112c63db1350996477c341dbc"
+    },
+    {
+      "id": "typographic-role-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Literal-word versus object recognition.",
+      "finding": "Printed-word identity top1 is 98.1697%. The object-minus-literal contrast drops true-name percentile by 40.3910/31.5758/30.1786 points on the covered, native-wrong cohorts. The fixed OCR hypothesis is unsupported.",
+      "evidence_directory": "docs/results/typographic-role-v1",
+      "evidence_sha256": "d36b160e13292b4248c00b8b7745dd3935540d6ed7918435878cfffe3d4b5b5e"
+    },
+    {
+      "id": "text-support-ap-bound-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Bounds from text-coordinate dominance under reweighting of the same eight text vectors.",
+      "finding": "On 1024 queries per split with complete galleries, ordered weighting cannot bring a relevant image to rank one on 14.8438/15.9180/12.4023% of queries. Relaxed mAP upper bounds are 77.8493/87.5137/79.8506%. This does not rule out an approximate ten-point gain.",
+      "evidence_directory": "docs/results/text-support-ap-bound-v1",
+      "evidence_sha256": "341c67359f09d2a10452acbd266f6519ff1c6d401c739a25ff6a1318a5121672"
+    },
+    {
+      "id": "photo-text-competition-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Full-vocabulary compared with the beta30, k8 baseline and matched photo-side normalization controls.",
+      "finding": "Full-vocabulary overlap reaches 72.7503/71.0333/72.7772%, +6.0983/+2.5899/+4.7115 pt. All-word photo normalization with sketch top8 repairs 258/193/13 forced pairs versus 532/457/62 harms relative to the selected-word normalization. Retaining sketch evidence outside top8 improves on that full photo comparison. The score is established.",
+      "evidence_directory": "docs/results/photo-text-competition-v1",
+      "evidence_sha256": "c02c832c3e1f9f36b61e0e1135c5763a361baf2a2989739e14a6c8a3a01be1c1"
+    },
+    {
+      "id": "spatial-text-cooccurrence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Joint public-concept responses on neighboring original CLIP patches.",
+      "finding": "Class-balanced hard-pair accuracy is 46.5665/49.3385/50.0654% against text-only beta30 71.1122/69.4123/72.5732%. Spatial pairs beat the independent control slightly, but within-patch responses are stronger on two splits. No promotion.",
+      "evidence_directory": "docs/results/spatial-text-cooccurrence-v1",
+      "evidence_sha256": "70b1e7157fdcc706d9b8ac17ace0a04fea5c031901b6017e565b07ab43ed378f"
+    },
+    {
+      "id": "text-mismatch-likelihood-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Keep true concept tail probabilities versus preserving only their total mass; test a balanced CLIP text mismatch alternative.",
+      "finding": "Complete overlap exactly replays all per-query AP. The competing-word likelihood ratio falls to 45.3811/43.4820/44.8472% and is worse than the permuted-word alternative on every split. Keeping actual weights on the omitted 593 words, over uniform allocation of the same mass, yields 3.0545/2.6916/2.0910 points overall. For 2237/2430/235 sketches where the true public name was outside top8, the gains are 25.3853/13.0618/17.4296 points. With the name already inside top8 the corresponding effects are -0.4965/-0.2447/-0.7662, localizing the benefit. There is no evidence that semantically similar words are safe negative alternatives.",
+      "evidence_directory": "docs/results/text-mismatch-likelihood-v1",
+      "evidence_sha256": "057ca6daca5dabfb86646942f06546932d87d7d0afeb182b27db3e75882124d4"
+    },
+    {
+      "id": "native-text-calibration-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Native sketch-to-text scores at matched entropy, with exact rank-only transfer and checkpoint-scale controls.",
+      "finding": "The primary configuration scores 73.9061/72.2660/73.1253%, improving 1.1558/1.2326/0.3481 points over complete overlap. Assigning the same original weight multiset in native cosine order improves all three. Covered true-name top8 from native ranks is 81.0946/74.2199/80.3509% vs transformed 78.0987/71.2766/79.3860%. The loss is particularly concentrated on covered queries outside the transformed top8. Bisection was independently replayed with max scale error below 2e-12 and all original per-query reference metrics match.",
+      "evidence_directory": "docs/results/native-text-calibration-v1",
+      "evidence_sha256": "28e10ad119fd93e618fd252c83636e957d83b695f3c634a9b5d66c7da0936836"
     }
   ],
   "supplementary_analysis": [

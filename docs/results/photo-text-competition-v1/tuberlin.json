@@ -1,0 +1,107 @@
+{
+  "split": "tuberlin",
+  "queries": 2130,
+  "gallery": 27262,
+  "results": {
+    "baseline": {
+      "mAP": 0.680656909942627,
+      "precision": 0.7279953360557556
+    },
+    "native_text_mean": {
+      "mAP": 0.5084993839263916,
+      "precision": 0.6198732256889343,
+      "delta": -0.17215758562088013
+    },
+    "unnormalized_mixture": {
+      "mAP": 0.5480234026908875,
+      "precision": 0.641018807888031,
+      "delta": -0.1326335221529007
+    },
+    "selected_concept_normalization": {
+      "mAP": 0.4236471354961395,
+      "precision": 0.528938889503479,
+      "delta": -0.2570097744464874
+    },
+    "all_concept_normalization": {
+      "mAP": 0.7072897553443909,
+      "precision": 0.737671434879303,
+      "delta": 0.026632843539118767
+    },
+    "all_concepts_both_modalities": {
+      "mAP": 0.7277722358703613,
+      "precision": 0.7502206563949585,
+      "delta": 0.04711535573005676
+    }
+  },
+  "mechanism": {
+    "cohort": "Best baseline relevant photo versus highest ranked irrelevant photo strictly ahead under every monotone text mixture",
+    "pairs": 286,
+    "fraction": 0.13427230046948357,
+    "results": {
+      "native_text_mean": {
+        "corrected": 66,
+        "rate": 0.23076923076923078,
+        "tie_count": 0
+      },
+      "unnormalized_mixture": {
+        "corrected": 57,
+        "rate": 0.1993006993006993,
+        "tie_count": 0
+      },
+      "selected_concept_normalization": {
+        "corrected": 73,
+        "rate": 0.25524475524475526,
+        "tie_count": 0
+      },
+      "all_concept_normalization": {
+        "corrected": 24,
+        "rate": 0.08391608391608392,
+        "tie_count": 0
+      },
+      "all_concepts_both_modalities": {
+        "corrected": 38,
+        "rate": 0.13286713286713286,
+        "tie_count": 0
+      }
+    },
+    "mean_full_bank_support_mass_margin": -1.4993123787233429,
+    "outside_of_support_repairs": 13,
+    "outside_of_support_harms": 62,
+    "mechanism_delta_full_vs_within": 0.28364264965057373
+  },
+  "coverage": {
+    "sketch": {
+      "count": 2130,
+      "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+    },
+    "photo": {
+      "count": 27262,
+      "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "map_k": 0,
+  "p_k": 100,
+  "beta": 30,
+  "k": 8,
+  "photo_scale": 100.00000639508755,
+  "checks": {
+    "partition_identity": 0.0,
+    "probability_overlap": 1.1102230246251565e-15,
+    "singleton": 3.469446951953614e-18,
+    "order": 3.552713678800501e-15
+  },
+  "evidence_sha256": "a9d68b1068ed978a7a701b6a85a717f9b9f6b43ea7662067943bf6b16756d6ae",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "inductive_inference": true,
+  "full_benchmark": true,
+  "official_metric_body": true,
+  "selected_primary": "all_concept_normalization",
+  "parameter_sweep": false,
+  "seconds": 58.693350793997524
+}
