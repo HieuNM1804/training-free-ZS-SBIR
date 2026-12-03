@@ -1,0 +1,25 @@
+{
+  "id": "routing-information-cost-v1",
+  "kind": "privileged_diagnostic_only",
+  "question": "Does the true public concept require a smaller change from native attention than a non-target concept with the nearest original CLIP logit?",
+  "sample": "All native-wrong covered queries from fixed1024 sketches per split; the control excludes true name and native winner, using the same native-score matching as reachability-specificity-v1. Other queries are encoded for exact batch32 replay but do not enter this comparison.",
+  "objective": "Minimize sum over12 heads KL(p_h || alpha_h), subject to the frozen-readout true-versus-native-winner margin being nonnegative. The prior alpha is native conditional patch attention. A uniform-prior control uses the identical margin constraint.",
+  "solution": "Exponential tilting p_h proportional to alpha_h exp(lambda r_h); find the nonnegative scalar dual root by deterministic bracketing and60 bisections in float64. No learned parameters, gradients, optimizer state, neural training, sampled settings, or pseudo-token optimization.",
+  "outcomes": "Compare true and native-score-matched control costs, class-balanced win rate, and difference from uniform-prior win rate. Distinguish feasible, zero-cost, and unreachable constraints explicitly. No AP or new method score.",
+  "gate": "Native-prior true-versus-control class-macro win rate must exceed one half on each split and exceed the uniform-prior counterpart on each split. Otherwise reject native KL cost as a supported specificity mechanism without temperature or layer tuning.",
+  "checks": [
+    "Native feature batch32 replay",
+    "Affine margin and previous maximum certificate replay",
+    "Probability sums",
+    "Feasible residual and dual gap",
+    "Dual derivative nonnegative variance",
+    "Scale invariance of cost",
+    "Per-head constant-shift invariance",
+    "No changed model parameters or gradients"
+  ],
+  "limits": "Constraints freeze native MLP and final normalization scale and permit arbitrary patch distributions. Labels identify the true direction and comparison cohort only. Nearest native score is approximate matching. Non-target words can be semantic aliases. A positive diagnostic does not define a deployable selector; native winner has zero reversal cost by construction.",
+  "training": false,
+  "gradients": false,
+  "full_benchmark": false,
+  "deployable": false
+}
