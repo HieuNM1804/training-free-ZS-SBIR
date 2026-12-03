@@ -8,7 +8,10 @@ from torch.nn.functional import normalize
 @torch.inference_mode()
 def render_and_encode(model,words,output):
  from image_data import Images
+ import matplotlib
  fonts=list(Path('/usr/share/fonts').rglob('DejaVuSans.ttf'))
+ bundled=Path(matplotlib.get_data_path())/'fonts/ttf/DejaVuSans.ttf'
+ if not fonts and bundled.is_file():fonts=[bundled]
  assert fonts,'Required fixed public font unavailable'
  fontpath=sorted(fonts)[0];folder=output/'stimuli';folder.mkdir(exist_ok=True)
  paths=[];metadata=[]
