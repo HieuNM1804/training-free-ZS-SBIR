@@ -1,0 +1,17 @@
+{
+  "id": "decision-preservation-v1",
+  "kind": "diagnostic_only",
+  "question": "Does text synthesis reverse a correct native concept decision, and does that reversal correspond to lost RGB retrieval utility?",
+  "scope": "All official queries for the geometric audit; the previously fixed 1024-query samples and archived per-query AP for utility. Do not call the latter a full retrieval benchmark.",
+  "stages": ["Native source logits select the unchanged eight concepts and posterior.", "Synthesize a source-text barycenter and a raw photo-text barycenter to distinguish coefficient-to-vector interference from a source-to-target domain change.", "Inspect the inherited output-geometry text sum and the actual NativePosterior vector separately; use original public photo-text vectors as semantic probes."],
+  "readouts": "For every stage report winners over all 601 public words and within the same eight selected words, their agreement with native top1, and out-of-support winners. Only then use diagnostic labels to distinguish correct-to-wrong from wrong-to-correct transitions.",
+  "interference_identity": "For unit target anchors and original probabilities p, the unnormalized barycenter gap against selected competitor r equals (p0-pr)*(1-dot(t0,tr)) plus the contributions of the other six anchors. Verify this exact identity and whether third-anchor contributions overcome the positive two-anchor term. This identity is elementary linear algebra, not claimed novelty.",
+  "utility": "Replay archived concept-roles inputs and use its original native and top1-only AP. For each transition cohort report paired top1-only minus native AP, query- and class-balanced means, and the maximal average AP increase if only that cohort could be fixed perfectly. This is a conditional diagnostic and oracle bound, never a deployed class-aware rule.",
+  "decision": "Only pursue decision-preserving synthesis if reversals correspond to a consistently positive top1-only utility advantage on all three splits, including the class-balanced view. Frequency or text-text accuracy alone is insufficient. Report the restricted-cohort ceiling before claiming relevance to a ten-point objective. Do not run a local pseudoinverse or tune parameters until this evidence exists.",
+  "checks": ["All archived tensor hashes", "Exact native support and posterior replay up to declared floating-point controls", "Original query and fixed pilot indices/labels", "Probability and source-bank-normalization differences disclosed", "Gram-gap identity and two-anchor algebra control", "No labels read by representation construction", "No gradients, training, augmentation or new retrieval method"],
+  "limits": "An exact name mismatch can reflect taxonomy; retrieval AP associations provide an additional check. Correct text self-classification does not prove correct RGB alignment. Source and target banks are not interchangeable. The inspected unseen benchmarks remain exploratory; no independent-test significance claim.",
+  "training": false,
+  "gradients": false,
+  "inference_changed": false,
+  "full_benchmark_retrieval": false
+}

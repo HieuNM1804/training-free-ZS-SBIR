@@ -1,0 +1,14 @@
+{
+  "question": "Can a text bridge preserve the original concept decision while improving RGB alignment, and is decision reversal actually responsible for lost retrieval performance?",
+  "primary_source": {
+    "title": "DEFTS: Data-Efficient, Training-Free Few-Shot Learning for CLIP in the Text Subspace",
+    "url": "https://arxiv.org/html/2611.21993v1",
+    "status": "November 2026 preprint; not treated as a verified conference publication.",
+    "read": "Sections 2.2, 2.3 through empirical Bayes variance estimation, 3.2 ablations, limitations, and Appendix E.4 experiment details.",
+    "finding": "The paper distinguishes text-span sufficiency from the quality of individual text prototypes. Its supporting experiments estimate class image means from labeled samples. DEFTS uses a centered text PCA space and Bayesian prototype estimation; ablations separate subspace projection, prior weighting and pooled covariance.",
+    "applicability": "This distinction motivates auditing the bridge readout instead of assuming missing dimensions. Its supervised prototypes, covariance estimation, variance threshold and ensembles are not imported. It does not establish our zero-shot SBIR mechanism."
+  },
+  "local_overlap": "Canonical-dual inversion previously improved text self-discrimination but damaged oracle RGB retrieval. Local Procrustes transport also failed. Concept-roles already evaluated top1-only and dropping each word. Here their archived AP is reused to test a new stage-defined failure cohort; this is not another top1 method or renamed inversion.",
+  "hypothesis": "Posterior coefficients are probabilities, not dual-frame coordinates. Multiplying them by correlated text anchors can reorder concepts through contributions from other anchors. The algebra is established; whether such reversals matter for SBIR remains an empirical question.",
+  "novelty_limit": "No new method is claimed. A useful contribution would need task-specific causal evidence and an effective inductive intervention beyond generic inversion or residual fusion."
+}
