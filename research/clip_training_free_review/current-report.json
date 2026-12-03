@@ -1,5 +1,5 @@
 {
-  "best_baseline_derived_method": "conditional-catalog-scope-v1/balanced_branch_prior",
+  "best_baseline_derived_method": "marginal-catalog-evidence-v1/marginal_photo",
   "criterion": "Descriptive mean of three full metrics under one fixed configuration; no inference-time or per-split selection",
   "results": [
     {
@@ -23,12 +23,12 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7487726211547852,
-      "precision": 0.7703596353530884,
+      "mAP": 0.7713301777839661,
+      "precision": 0.7980308532714844,
       "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": 0.08225208520889282,
-      "previous_best_mAP": 0.7390612363815308,
-      "delta_previous_best": 0.009711365215480328,
+      "delta_mAP": 0.10480964183807373,
+      "previous_best_mAP": 0.7487726211547852,
+      "delta_previous_best": 0.022557498887181282,
       "inductive": true
     },
     {
@@ -52,12 +52,12 @@
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.733978271484375,
-      "precision": 0.7146182656288147,
+      "mAP": 0.7455300092697144,
+      "precision": 0.7297542095184326,
       "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": 0.04954397678375244,
-      "previous_best_mAP": 0.7226598858833313,
-      "delta_previous_best": 0.011318439617753029,
+      "delta_mAP": 0.0610957145690918,
+      "previous_best_mAP": 0.733978271484375,
+      "delta_previous_best": 0.011551648378372192,
       "inductive": true
     },
     {
@@ -81,17 +81,17 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7419184446334839,
-      "precision": 0.7730751037597656,
+      "mAP": 0.7416960597038269,
+      "precision": 0.777816891670227,
       "baseline_mAP": 0.680656909942627,
-      "delta_mAP": 0.061261534690856934,
-      "previous_best_mAP": 0.7312530279159546,
-      "delta_previous_best": 0.010665345005691051,
+      "delta_mAP": 0.06103914976119995,
+      "previous_best_mAP": 0.7419184446334839,
+      "delta_previous_best": -0.00022234550851862878,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "Per-image generic or detailed scope in a mass-preserving fixed catalog",
+    "name": "Generic and fine evidence marginalized in independent photo group probabilities",
     "words": 20000,
     "anchors": 601,
     "scope_prior": "equal generic and detailed branch prior",
@@ -106,7 +106,9 @@
       "OpenAI CLIP ViT-B/32"
     ],
     "gallery_population_statistics": false,
-    "test_selection_policy": "The three-split descriptive mean uses one fixed configuration. The unseen splits were previously examined during diagnostics."
+    "test_selection_policy": "Highest descriptive three-split mean among configurations fixed before scoring. These unseen splits informed the research diagnostics.",
+    "sketch_group_posterior": "native cosine over the 601 anchors at matched entropy",
+    "photo_group_posterior": "equal-weight likelihood marginal of generic and detailed branches"
   },
   "active_research": {
     "completed_since_goal": [
@@ -208,18 +210,19 @@
       "text-mismatch-likelihood-v1",
       "native-text-calibration-v1",
       "partitioned-text-catalog-v1",
-      "conditional-catalog-scope-v1"
+      "conditional-catalog-scope-v1",
+      "marginal-catalog-evidence-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
     "latest_diagnostic": "spatial-text-cooccurrence-v1",
-    "next": "Use retrospective diagnostics to distinguish uncertainty of anchor assignment from weak CLIP evidence within a group on the remaining errors.",
+    "next": "Quantify whether the nearest public anchor is stable under the fixed sketch and photo templates, and compare retrospective errors for exact names where the templates agree or disagree about the group.",
     "latest_verified_mechanism": {
-      "id": "conditional-catalog-scope-v1",
+      "id": "marginal-catalog-evidence-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "Preserve the coarse text posterior and condition fine concept agreement on independently inferred granularity in each view.",
-      "finding": "Balanced generic and detailed scope scores 74.8773/73.3978/74.1918%, +8.2252/+4.9544/+6.1262 points above the exact beta30 baseline. Relative to the 601 reference it gains 0.9711/1.1318/1.0665 points. It gains 4.4478/2.1992/4.3956 points where only the 20,000-word catalog has the exact name and reduces the generic-name loss to 0.2691/0.4055/0.1626 points. The balanced setting has the highest three-split mean. The word-count prior wins on TU-Berlin, so the preregistered requirement to beat that control on every split was partly met. The full 601 reference and numerical identities were verified.",
-      "evidence_directory": "docs/results/conditional-catalog-scope-v1",
-      "evidence_sha256": "647a3e10514674f5e4dc13cfe6fe27d4c0f81fb7ed05a271ad965ca2d737def6"
+      "description": "Marginalize generic and fine word evidence in the group posterior. The four fixed arms update neither side, the sketch, the photo, or both sides.",
+      "finding": "The photo-only update has the highest mean at 77.1330/74.5530/74.1696%, +10.4810/+6.1096/+6.1039 points above exact beta30 and +2.2558/+1.1552/-0.0222 against the previous common configuration. The joint update is 77.4706/74.1442/74.1522%, missing the consistent-gain gate on TU-Berlin. Within the cohort with exact names only in the expanded catalog, the photo-only update gains 9.7386/7.1263/3.2621 points. Photo group recovery for supported exact fine words outside the original group top8 is 501/703, 105/121, and 123/221. Query recoveries are 214/1072, 81/360, and 3/29. The earlier score, official coverage, numerical identities, and trace aggregates were verified.",
+      "evidence_directory": "docs/results/marginal-catalog-evidence-v1",
+      "evidence_sha256": "d56ce625dbe97d34571e5a1668609ca711db93e451959b984ea7f9797a253626"
     }
   },
   "published_sota_reproduction": null,
@@ -227,7 +230,7 @@
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
   "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
   "latest_completed_full_method": {
-    "name": "conditional-catalog-scope-v1/balanced_branch_prior",
+    "name": "marginal-catalog-evidence-v1/marginal_both",
     "results": [
       {
         "split": "sketchy_1",
@@ -250,12 +253,12 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7487726211547852,
-        "precision": 0.7703596353530884,
+        "mAP": 0.7747056484222412,
+        "precision": 0.8014543056488037,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.08225208520889282,
-        "previous_best_mAP": 0.7390612363815308,
-        "delta_previous_best": 0.009711365215480328,
+        "delta_mAP": 0.10818511247634888,
+        "previous_best_mAP": 0.7487726211547852,
+        "delta_previous_best": 0.025933044031262398,
         "inductive": true
       },
       {
@@ -279,12 +282,12 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.733978271484375,
-        "precision": 0.7146182656288147,
+        "mAP": 0.741441547870636,
+        "precision": 0.7291988730430603,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.04954397678375244,
-        "previous_best_mAP": 0.7226598858833313,
-        "delta_previous_best": 0.011318439617753029,
+        "delta_mAP": 0.05700725317001343,
+        "previous_best_mAP": 0.733978271484375,
+        "delta_previous_best": 0.007463282439857721,
         "inductive": true
       },
       {
@@ -308,31 +311,48 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7419184446334839,
-        "precision": 0.7730751037597656,
+        "mAP": 0.741522490978241,
+        "precision": 0.7749155759811401,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.061261534690856934,
-        "previous_best_mAP": 0.7312530279159546,
-        "delta_previous_best": 0.010665345005691051,
+        "delta_mAP": 0.060865581035614014,
+        "previous_best_mAP": 0.7419184446334839,
+        "delta_previous_best": -0.00039597353315912187,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
     "artifacts": {
-      "sketchy_1": "docs/results/conditional-catalog-scope-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/conditional-catalog-scope-v1/sketchy_2.json",
-      "tuberlin": "docs/results/conditional-catalog-scope-v1/tuberlin.json"
+      "sketchy_1": "docs/results/marginal-catalog-evidence-v1/sketchy_1.json",
+      "sketchy_2": "docs/results/marginal-catalog-evidence-v1/sketchy_2.json",
+      "tuberlin": "docs/results/marginal-catalog-evidence-v1/tuberlin.json"
     },
     "preregistered_gate": {
       "sketchy_1": true,
       "sketchy_2": true,
       "tuberlin": false
     },
-    "word_count_prior_mAP": {
-      "sketchy_1": 0.7426477670669556,
-      "sketchy_2": 0.7293334603309631,
-      "tuberlin": 0.7450655102729797
+    "ablation_mAP": {
+      "fixed": {
+        "sketchy_1": 0.7487726211547852,
+        "sketchy_2": 0.733978271484375,
+        "tuberlin": 0.7419184446334839
+      },
+      "marginal_sketch": {
+        "sketchy_1": 0.7495744824409485,
+        "sketchy_2": 0.7336577773094177,
+        "tuberlin": 0.7396445870399475
+      },
+      "marginal_photo": {
+        "sketchy_1": 0.7713301777839661,
+        "sketchy_2": 0.7455300092697144,
+        "tuberlin": 0.7416960597038269
+      },
+      "marginal_both": {
+        "sketchy_1": 0.7747056484222412,
+        "sketchy_2": 0.741441547870636,
+        "tuberlin": 0.741522490978241
+      }
     }
   },
   "latest_diagnostic_result": {
@@ -1112,6 +1132,118 @@
         "test_selection_policy": "Diagnostic-driven fixed configuration; previously inspected unseen splits are not an untouched holdout."
       },
       "evidence": "docs/results/native-text-calibration-v1"
+    },
+    "conditional-catalog-scope-v1/balanced_branch_prior": {
+      "results": [
+        {
+          "split": "sketchy_1",
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "map_k": 0,
+          "p_k": 100,
+          "mAP": 0.7487726211547852,
+          "precision": 0.7703596353530884,
+          "baseline_mAP": 0.6665205359458923,
+          "delta_mAP": 0.08225208520889282,
+          "previous_best_mAP": 0.7390612363815308,
+          "delta_previous_best": 0.009711365215480328,
+          "inductive": true
+        },
+        {
+          "split": "sketchy_2",
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "map_k": 200,
+          "p_k": 200,
+          "mAP": 0.733978271484375,
+          "precision": 0.7146182656288147,
+          "baseline_mAP": 0.6844342947006226,
+          "delta_mAP": 0.04954397678375244,
+          "previous_best_mAP": 0.7226598858833313,
+          "delta_previous_best": 0.011318439617753029,
+          "inductive": true
+        },
+        {
+          "split": "tuberlin",
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "full_benchmark": true,
+          "map_k": 0,
+          "p_k": 100,
+          "mAP": 0.7419184446334839,
+          "precision": 0.7730751037597656,
+          "baseline_mAP": 0.680656909942627,
+          "delta_mAP": 0.061261534690856934,
+          "previous_best_mAP": 0.7312530279159546,
+          "delta_previous_best": 0.010665345005691051,
+          "inductive": true
+        }
+      ],
+      "configuration": {
+        "name": "Generic and fine evidence marginalized in independent photo group probabilities",
+        "words": 20000,
+        "anchors": 601,
+        "scope_prior": "equal generic and detailed branch prior",
+        "sketch_calibration": "native cosine with per-query entropy matched to the original transformed 601-word posterior at beta 30",
+        "photo_scale": "frozen OpenAI CLIP ViT-B/32 logit scale",
+        "training": false,
+        "gradients": false,
+        "augmentation": false,
+        "ensemble": false,
+        "inductive_inference": true,
+        "models": [
+          "OpenAI CLIP ViT-B/32"
+        ],
+        "gallery_population_statistics": false,
+        "test_selection_policy": "Highest descriptive three-split mean among configurations fixed before scoring. These unseen splits informed the research diagnostics.",
+        "sketch_group_posterior": "native cosine over the 601 anchors at matched entropy",
+        "photo_group_posterior": "equal-weight likelihood marginal of generic and detailed branches"
+      },
+      "evidence": "docs/results/conditional-catalog-scope-v1"
     }
   },
   "latest_completed_diagnostic": {
@@ -1124,5 +1256,5 @@
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/conditional-catalog-scope-v1"
+  "evidence": "docs/results/marginal-catalog-evidence-v1"
 }

@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 99,
-  "full_benchmark_groups": 8,
+  "completed_groups": 100,
+  "full_benchmark_groups": 9,
   "diagnostic_groups": 91,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88613,6 +88613,14 @@
       "finding": "Balanced generic and detailed scope scores 74.8773/73.3978/74.1918%, +8.2252/+4.9544/+6.1262 points above the exact beta30 baseline. Relative to the 601 reference it gains 0.9711/1.1318/1.0665 points. It gains 4.4478/2.1992/4.3956 points where only the 20,000-word catalog has the exact name and reduces the generic-name loss to 0.2691/0.4055/0.1626 points. The balanced setting has the highest three-split mean. The word-count prior wins on TU-Berlin, so the preregistered requirement to beat that control on every split was partly met. The full 601 reference and numerical identities were verified.",
       "evidence_directory": "docs/results/conditional-catalog-scope-v1",
       "evidence_sha256": "647a3e10514674f5e4dc13cfe6fe27d4c0f81fb7ed05a271ad965ca2d737def6"
+    },
+    {
+      "id": "marginal-catalog-evidence-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Marginalize generic and fine word evidence in the group posterior. The four fixed arms update neither side, the sketch, the photo, or both sides.",
+      "finding": "The photo-only update has the highest mean at 77.1330/74.5530/74.1696%, +10.4810/+6.1096/+6.1039 points above exact beta30 and +2.2558/+1.1552/-0.0222 against the previous common configuration. The joint update is 77.4706/74.1442/74.1522%, missing the consistent-gain gate on TU-Berlin. Within the cohort with exact names only in the expanded catalog, the photo-only update gains 9.7386/7.1263/3.2621 points. Photo group recovery for supported exact fine words outside the original group top8 is 501/703, 105/121, and 123/221. Query recoveries are 214/1072, 81/360, and 3/29. The earlier score, official coverage, numerical identities, and trace aggregates were verified.",
+      "evidence_directory": "docs/results/marginal-catalog-evidence-v1",
+      "evidence_sha256": "d56ce625dbe97d34571e5a1668609ca711db93e451959b984ea7f9797a253626"
     }
   ],
   "supplementary_analysis": [
