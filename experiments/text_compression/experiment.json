@@ -1,0 +1,24 @@
+{
+  "id": "text-compression-audit-v1",
+  "kind": "full_query_diagnostic_only_not_retrieval_evaluation",
+  "question": "Where does the existing sketch-to-text bridge discard distinctions, and do exact repeated concept supports actually merge different benchmark categories?",
+  "scope": "All14179/12694/2130 original sketch queries from official splits. Existing frozen public601 text banks and both the selected k8-sum baseline and native-posterior reference. No new model encoding, new retrieval score or fitted classifier.",
+  "tests": [
+    "Measure numerical rank and conditioning of the fixed601x512 raw sketch-text bank. Reconstruct original unit visual embeddings from all601 raw cosine responses via its analytical pseudoinverse and report float64 errors. This tests injectivity of the complete linear response map, not semantic correctness.",
+    "Compute the exact baseline and native-posterior top8 sets and actual query outputs. Group by sorted word IDs only, then evaluate how often distinct benchmark labels share a repeated support. Singletons are reported separately and cannot establish semantic sufficiency.",
+    "Within repeated supports, compare native visual angular dispersion, the selected unweighted text-only query, the actual baseline including inherited transport, and the native-posterior weighted text query. Separate same-class and cross-class pairs. This measures retained distinctions, not whether they are aligned with RGB retrieval.",
+    "Report the empirical category ambiguity caused by exact support collisions as sum(bucket_size-max_class_count), with duplicate-query coverage. This is a diagnostic in-sample lookup ceiling, never an inference rule or generalization bound."
+  ],
+  "label_boundary": "The complete source response map, word supports and all query embeddings are computed without labels. Labels are used only after fixing these to count natural category collisions. No derived category map, prototype, gallery mean or query aggregate is used for retrieval.",
+  "checks": ["Official coverage/path hashes", "Existing asset hashes", "Exact replay of baseline and NativePosterior module outputs", "SVD left/right pseudoinverse identities", "All-query reconstruction error", "Grouped pair counts equal class-count combinatorics", "Within-support unweighted text direction equality within numerical roundoff"],
+  "interpretation": "A full-rank response bank does not make top8 compression lossless. Few exact collisions do not prove sufficiency because continuous or approximate collisions can remain, and unique codes can carry ungrounded distinctions. Nonzero discarded energy or reduced angular dispersion alone does not establish missing task-relevant information.",
+  "prior_overlap": "Earlier text-response inversion reconstructed invented sparse target responses and assessed RGB retrieval; local text transport proposed a query rotation; hypothesis geometry retained separate retrieval components. This audit instead examines injectivity of actual source responses and exact natural support collisions in the current baseline. No pseudoinverse is proposed as a new retrieval method.",
+  "decision": "Use the observed distinction between source-response loss, top8 support collision and RGB grounding to choose the next mechanism. No support-size sweep, residual fusion, label lookup or novel-method claim follows automatically.",
+  "training": false,
+  "gradients": false,
+  "extra_models": false,
+  "augmentation": false,
+  "ensemble": false,
+  "inference_changed": false,
+  "full_benchmark_retrieval": false
+}
