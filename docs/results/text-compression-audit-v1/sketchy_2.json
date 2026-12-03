@@ -1,0 +1,102 @@
+{
+  "id": "text-compression-audit-v1",
+  "split": "sketchy_2",
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "results": {
+    "baseline": {
+      "queries": 12694,
+      "distinct_supports": 10255,
+      "singleton_queries": 9494,
+      "repeated_supports": 761,
+      "duplicate_queries": 3200,
+      "duplicate_fraction": 0.2520876004411533,
+      "mixed_class_supports": 131,
+      "queries_in_mixed_class_supports": 834,
+      "support_lookup_min_errors": 201,
+      "support_lookup_accuracy": 0.98416574759729,
+      "duplicate_only_lookup_accuracy": 0.9371875000000001,
+      "pair_count": 17397,
+      "same_class_pairs": 16011,
+      "cross_class_pairs": 1386,
+      "cross_class_pair_fraction": 0.07966890843248836,
+      "mean_pair_cosine_distance": {
+        "native_visual": {
+          "all": 0.05583699101931072,
+          "same": 0.055110994060875385,
+          "cross": 0.06422367016903008
+        },
+        "unweighted_text": {
+          "all": 0.0,
+          "same": 0.0,
+          "cross": 0.0
+        },
+        "actual_query": {
+          "all": 1.2728913342918702e-05,
+          "same": 1.2565666368202777e-05,
+          "cross": 1.4614733932272195e-05
+        }
+      },
+      "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+    },
+    "native": {
+      "queries": 12694,
+      "distinct_supports": 10022,
+      "singleton_queries": 9199,
+      "repeated_supports": 823,
+      "duplicate_queries": 3495,
+      "duplicate_fraction": 0.27532692610682213,
+      "mixed_class_supports": 153,
+      "queries_in_mixed_class_supports": 831,
+      "support_lookup_min_errors": 238,
+      "support_lookup_accuracy": 0.9812509847171892,
+      "duplicate_only_lookup_accuracy": 0.9319027181688126,
+      "pair_count": 16606,
+      "same_class_pairs": 14450,
+      "cross_class_pairs": 2156,
+      "cross_class_pair_fraction": 0.1298325906298928,
+      "mean_pair_cosine_distance": {
+        "native_visual": {
+          "all": 0.05598403095792703,
+          "same": 0.05551187881063224,
+          "cross": 0.05914850151841
+        },
+        "unweighted_text": {
+          "all": 0.0,
+          "same": 0.0,
+          "cross": 0.0
+        },
+        "actual_query": {
+          "all": 0.08822656832562348,
+          "same": 0.08353013913892438,
+          "cross": 0.11970309974853399
+        },
+        "weighted_text": {
+          "all": 0.08853866271147104,
+          "same": 0.08381893686096054,
+          "cross": 0.12017133364833443
+        }
+      },
+      "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+    }
+  },
+  "all_response_reconstruction_max_error": 2.6403310093847665e-11,
+  "baseline_replay_error": 0.0,
+  "posterior_replay_error": 0.0,
+  "training": false,
+  "gradients": false,
+  "inference_changed": false,
+  "full_benchmark_retrieval": false,
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  }
+}

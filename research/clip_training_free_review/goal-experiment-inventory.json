@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 55,
+  "completed_groups": 56,
   "full_benchmark_groups": 3,
-  "diagnostic_groups": 52,
+  "diagnostic_groups": 53,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -62489,6 +62489,307 @@
             "sha256": "6d9b23d2ba20715e5c0e5a6670abef3168ff670d966068412c1e30f4fdf3d83b"
           }
         }
+      }
+    },
+    {
+      "id": "text-compression-audit-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "All-query source-response injectivity and natural top8 support collisions; distinguishes unweighted text collapse from inherited transport and native posterior weighting, with independent explicit pair verification.",
+      "finding": "The public601x512 source bank has numerical rank512, condition1.3648436e6, and reconstructs original visual directions from their complete double-precision cosine responses with max error about2.3e-11. The full response map is injective in tested arithmetic, but ill-conditioned and not a retrieval method. For the selected unweighted k8 baseline,26.384%/25.209%/21.315% of queries share an exact support with another query. Mixed-class support buckets contain829/834/95 queries and have137/201/37 empirical majority-label conflicts. Within-support cross-class original visual cosine distances0.07037/0.06422/0.07019 collapse to about1.76e-5/1.46e-5/1.32e-5 in actual baseline query vectors, including transport. NativePosterior retains much more within-support angular variation through weights. Natural exact collisions document a real unweighted compression defect, but cannot explain all errors or prove approximate sufficiency. In-sample support lookup values are not mAP or deployable zero-shot results.",
+      "evidence_directory": "docs/results/text-compression-audit-v1",
+      "evidence_sha256": "fb6fc4980fc1297b00b5e86fbbf0ec1e7c9439967567d3908567f8b41ed9ef79",
+      "results": {
+        "id": "text-compression-audit-v1",
+        "phase": "complete",
+        "pid": 860,
+        "process_state": "missing",
+        "validation_pid": 879,
+        "validation_process_state": "Z",
+        "geometry": {
+          "shape": [
+            601,
+            512
+          ],
+          "rank": 512,
+          "condition": 1364843.6008211642,
+          "singular_min": 1.5433142201615368e-05,
+          "singular_max": 21.063825374437787,
+          "left_identity_error": 3.8198777474462986e-11,
+          "reconstruction_identity_error": 3.5229097417044386e-11
+        },
+        "queries": {
+          "sketchy_1": 14179,
+          "sketchy_2": 12694,
+          "tuberlin": 2130
+        },
+        "results": {
+          "sketchy_1": {
+            "baseline": {
+              "queries": 14179,
+              "distinct_supports": 11287,
+              "singleton_queries": 10438,
+              "repeated_supports": 849,
+              "duplicate_queries": 3741,
+              "duplicate_fraction": 0.2638408914592002,
+              "mixed_class_supports": 83,
+              "queries_in_mixed_class_supports": 829,
+              "support_lookup_min_errors": 137,
+              "support_lookup_accuracy": 0.9903378235418577,
+              "duplicate_only_lookup_accuracy": 0.9633787757284149,
+              "pair_count": 30941,
+              "same_class_pairs": 28425,
+              "cross_class_pairs": 2516,
+              "cross_class_pair_fraction": 0.08131605313338289,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.053287741855007065,
+                  "same": 0.05177593514524814,
+                  "cross": 0.07036767258827892
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": -4.440892098500626e-16
+                },
+                "actual_query": {
+                  "all": 1.2248620999133486e-05,
+                  "same": 1.1775928147272907e-05,
+                  "cross": 1.758896054748771e-05
+                }
+              },
+              "max_unweighted_text_coordinate_error": 2.220446049250313e-16
+            },
+            "native": {
+              "queries": 14179,
+              "distinct_supports": 11037,
+              "singleton_queries": 10099,
+              "repeated_supports": 938,
+              "duplicate_queries": 4080,
+              "duplicate_fraction": 0.2877494886804429,
+              "mixed_class_supports": 101,
+              "queries_in_mixed_class_supports": 798,
+              "support_lookup_min_errors": 151,
+              "support_lookup_accuracy": 0.9893504478454052,
+              "duplicate_only_lookup_accuracy": 0.9629901960784314,
+              "pair_count": 29995,
+              "same_class_pairs": 27936,
+              "cross_class_pairs": 2059,
+              "cross_class_pair_fraction": 0.06864477412902151,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.0521001132146911,
+                  "same": 0.050734833222104925,
+                  "cross": 0.07062389265755731
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": -2.220446049250313e-16
+                },
+                "actual_query": {
+                  "all": 0.085453353179198,
+                  "same": 0.07326256085677851,
+                  "cross": 0.25085499199371486
+                },
+                "weighted_text": {
+                  "all": 0.08576181355918877,
+                  "same": 0.07353244509438084,
+                  "cross": 0.25168684388111584
+                }
+              },
+              "max_unweighted_text_coordinate_error": 1.6653345369377348e-16
+            }
+          },
+          "sketchy_2": {
+            "baseline": {
+              "queries": 12694,
+              "distinct_supports": 10255,
+              "singleton_queries": 9494,
+              "repeated_supports": 761,
+              "duplicate_queries": 3200,
+              "duplicate_fraction": 0.2520876004411533,
+              "mixed_class_supports": 131,
+              "queries_in_mixed_class_supports": 834,
+              "support_lookup_min_errors": 201,
+              "support_lookup_accuracy": 0.98416574759729,
+              "duplicate_only_lookup_accuracy": 0.9371875000000001,
+              "pair_count": 17397,
+              "same_class_pairs": 16011,
+              "cross_class_pairs": 1386,
+              "cross_class_pair_fraction": 0.07966890843248836,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.05583699101931072,
+                  "same": 0.055110994060875385,
+                  "cross": 0.06422367016903008
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": 0.0
+                },
+                "actual_query": {
+                  "all": 1.2728913342918702e-05,
+                  "same": 1.2565666368202777e-05,
+                  "cross": 1.4614733932272195e-05
+                }
+              },
+              "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+            },
+            "native": {
+              "queries": 12694,
+              "distinct_supports": 10022,
+              "singleton_queries": 9199,
+              "repeated_supports": 823,
+              "duplicate_queries": 3495,
+              "duplicate_fraction": 0.27532692610682213,
+              "mixed_class_supports": 153,
+              "queries_in_mixed_class_supports": 831,
+              "support_lookup_min_errors": 238,
+              "support_lookup_accuracy": 0.9812509847171892,
+              "duplicate_only_lookup_accuracy": 0.9319027181688126,
+              "pair_count": 16606,
+              "same_class_pairs": 14450,
+              "cross_class_pairs": 2156,
+              "cross_class_pair_fraction": 0.1298325906298928,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.05598403095792703,
+                  "same": 0.05551187881063224,
+                  "cross": 0.05914850151841
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": 0.0
+                },
+                "actual_query": {
+                  "all": 0.08822656832562348,
+                  "same": 0.08353013913892438,
+                  "cross": 0.11970309974853399
+                },
+                "weighted_text": {
+                  "all": 0.08853866271147104,
+                  "same": 0.08381893686096054,
+                  "cross": 0.12017133364833443
+                }
+              },
+              "max_unweighted_text_coordinate_error": 1.8041124150158794e-16
+            }
+          },
+          "tuberlin": {
+            "baseline": {
+              "queries": 2130,
+              "distinct_supports": 1823,
+              "singleton_queries": 1676,
+              "repeated_supports": 147,
+              "duplicate_queries": 454,
+              "duplicate_fraction": 0.2131455399061033,
+              "mixed_class_supports": 29,
+              "queries_in_mixed_class_supports": 95,
+              "support_lookup_min_errors": 37,
+              "support_lookup_accuracy": 0.9826291079812206,
+              "duplicate_only_lookup_accuracy": 0.9185022026431718,
+              "pair_count": 755,
+              "same_class_pairs": 658,
+              "cross_class_pairs": 97,
+              "cross_class_pair_fraction": 0.12847682119205298,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.054093573707513776,
+                  "same": 0.051721387204757274,
+                  "cross": 0.07018531307672538
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": 0.0
+                },
+                "actual_query": {
+                  "all": 1.1356332379808265e-05,
+                  "same": 1.1085364951646248e-05,
+                  "cross": 1.3194441325858897e-05
+                }
+              },
+              "max_unweighted_text_coordinate_error": 1.6653345369377348e-16
+            },
+            "native": {
+              "queries": 2130,
+              "distinct_supports": 1803,
+              "singleton_queries": 1664,
+              "repeated_supports": 139,
+              "duplicate_queries": 466,
+              "duplicate_fraction": 0.2187793427230047,
+              "mixed_class_supports": 27,
+              "queries_in_mixed_class_supports": 119,
+              "support_lookup_min_errors": 39,
+              "support_lookup_accuracy": 0.9816901408450704,
+              "duplicate_only_lookup_accuracy": 0.9163090128755365,
+              "pair_count": 861,
+              "same_class_pairs": 722,
+              "cross_class_pairs": 139,
+              "cross_class_pair_fraction": 0.16144018583042974,
+              "mean_pair_cosine_distance": {
+                "native_visual": {
+                  "all": 0.05459626571392173,
+                  "same": 0.052467925187101416,
+                  "cross": 0.06565138701150608
+                },
+                "unweighted_text": {
+                  "all": 0.0,
+                  "same": 0.0,
+                  "cross": 0.0
+                },
+                "actual_query": {
+                  "all": 0.061201105692119784,
+                  "same": 0.052766381442569954,
+                  "cross": 0.10501312661424211
+                },
+                "weighted_text": {
+                  "all": 0.06137710019151765,
+                  "same": 0.05291812102440674,
+                  "cross": 0.10531510708830727
+                }
+              },
+              "max_unweighted_text_coordinate_error": 1.5265566588595902e-16
+            }
+          }
+        },
+        "errors": {
+          "sketchy_1": {
+            "source_reconstruction": 2.49828213672032e-11,
+            "baseline": 0.0,
+            "posterior": 0.0
+          },
+          "sketchy_2": {
+            "source_reconstruction": 2.6403310093847665e-11,
+            "baseline": 0.0,
+            "posterior": 0.0
+          },
+          "tuberlin": {
+            "source_reconstruction": 2.2715149206042895e-11,
+            "baseline": 0.0,
+            "posterior": 0.0
+          }
+        },
+        "validated_pair_discrepancy": {
+          "sketchy_1": {
+            "baseline": 3.785741683041987e-10,
+            "native": 1.765538826248303e-10
+          },
+          "sketchy_2": {
+            "baseline": 1.984189220652371e-10,
+            "native": 3.1232266772818207e-10
+          },
+          "tuberlin": {
+            "baseline": 3.029592517424896e-10,
+            "native": 5.86583046024991e-10
+          }
+        },
+        "interpretation": "Complete601 raw responses are algebraically injective but very ill-conditioned. Unweighted top8 synthesis collapses within-support distinctions; posterior weighting largely restores visible angular variation. Exact mixed-class support collisions are measurable but account for only137/201/37 empirical majority-label conflicts in all14179/12694/2130 queries. This count is not a retrieval-mAP upper bound, nor proof that approximate compression or grounding errors are absent. No new retrieval method or fitted support-label map is introduced.",
+        "full_benchmark_retrieval": false,
+        "training": false,
+        "inference_changed": false
       }
     }
   ],

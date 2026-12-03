@@ -1,0 +1,197 @@
+{
+  "note": "Original reports use dot products of saved normalized vectors. This independent enumeration renormalizes in float64 and measures exact cosine; retain both and disclose the tiny FP32 unit-norm discrepancy.",
+  "checks": {
+    "sketchy_1": {
+      "baseline": {
+        "explicit_pair_counts": {
+          "all": 30941,
+          "same": 28425,
+          "cross": 2516
+        },
+        "aggregate_identity_max_error": 1.8189894035458565e-12,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.053287741855006704,
+            "same": 0.05177593514524715,
+            "cross": 0.07036767258827913
+          },
+          "unweighted_text": {
+            "all": -6.025294925666795e-17,
+            "same": -5.96415324046654e-17,
+            "cross": -6.71605502177857e-17
+          },
+          "actual_query": {
+            "all": 1.2248773253897203e-05,
+            "same": 1.1776060370052658e-05,
+            "cross": 1.7589339121656013e-05
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 3.785741683041987e-10
+      },
+      "native": {
+        "explicit_pair_counts": {
+          "all": 29995,
+          "same": 27936,
+          "cross": 2059
+        },
+        "aggregate_identity_max_error": 3.410605131648481e-13,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.05210011321469153,
+            "same": 0.05073483322210618,
+            "cross": 0.07062389265755922
+          },
+          "unweighted_text": {
+            "all": -8.574201155339807e-17,
+            "same": -8.463383996426594e-17,
+            "cross": -1.0077740811191926e-16
+          },
+          "actual_query": {
+            "all": 0.08545335335186052,
+            "same": 0.0732625610333324,
+            "cross": 0.2508549921135898
+          },
+          "weighted_text": {
+            "all": 0.08576181355918869,
+            "same": 0.07353244509438166,
+            "cross": 0.25168684388111584
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 1.765538826248303e-10
+      },
+      "raw_remote": {
+        "path": "/kaggle/working/clip-rank/text-compression-audit-v1/sketchy_1-raw.pt",
+        "bytes": 292318115,
+        "sha256": "33c9900677623748a8ce565f5361e7ed36e9e1a1f9eb13d52a825b9db32d458e"
+      }
+    },
+    "sketchy_2": {
+      "baseline": {
+        "explicit_pair_counts": {
+          "all": 17397,
+          "same": 16011,
+          "cross": 1386
+        },
+        "aggregate_identity_max_error": 3.410605131648481e-13,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.05583699101931097,
+            "same": 0.055110994060875544,
+            "cross": 0.06422367016902972
+          },
+          "unweighted_text": {
+            "all": -9.71676482896053e-17,
+            "same": -9.437346427548798e-17,
+            "cross": -1.294459168682722e-16
+          },
+          "actual_query": {
+            "all": 1.2728938567264744e-05,
+            "same": 1.256571095079642e-05,
+            "cross": 1.461453551335013e-05
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 1.984189220652371e-10
+      },
+      "native": {
+        "explicit_pair_counts": {
+          "all": 16606,
+          "same": 14450,
+          "cross": 2156
+        },
+        "aggregate_identity_max_error": 1.3642420526593924e-12,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.05598403095792676,
+            "same": 0.05551187881063251,
+            "cross": 0.059148501518410126
+          },
+          "unweighted_text": {
+            "all": -1.4013841273737146e-16,
+            "same": -1.1811390005233587e-16,
+            "cross": -2.877516818926426e-16
+          },
+          "actual_query": {
+            "all": 0.08822656833970324,
+            "same": 0.08353013920170518,
+            "cross": 0.11970309943621132
+          },
+          "weighted_text": {
+            "all": 0.08853866271147054,
+            "same": 0.08381893686096005,
+            "cross": 0.12017133364833398
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 3.1232266772818207e-10
+      },
+      "raw_remote": {
+        "path": "/kaggle/working/clip-rank/text-compression-audit-v1/sketchy_2-raw.pt",
+        "bytes": 261703331,
+        "sha256": "6cfa07596834306d43f1a76931f265a8934210993e9e301405060742c128506a"
+      }
+    },
+    "tuberlin": {
+      "baseline": {
+        "explicit_pair_counts": {
+          "all": 755,
+          "same": 658,
+          "cross": 97
+        },
+        "aggregate_identity_max_error": 1.4210854715202004e-14,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.05409357370751325,
+            "same": 0.05172138720475705,
+            "cross": 0.07018531307672529
+          },
+          "unweighted_text": {
+            "all": -9.249407715089052e-17,
+            "same": -9.870523851150708e-17,
+            "cross": -5.036063204485246e-17
+          },
+          "actual_query": {
+            "all": 1.1356626264566149e-05,
+            "same": 1.108566791089799e-05,
+            "cross": 1.3194673653366643e-05
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 3.029592517424896e-10
+      },
+      "native": {
+        "explicit_pair_counts": {
+          "all": 861,
+          "same": 722,
+          "cross": 139
+        },
+        "aggregate_identity_max_error": 2.842170943040401e-14,
+        "double_renormalized_mean_pair_cosine_distance": {
+          "native_visual": {
+            "all": 0.05459626571392137,
+            "same": 0.052467925187101055,
+            "cross": 0.06565138701150601
+          },
+          "unweighted_text": {
+            "all": -7.362803101753361e-17,
+            "same": -7.273344745813006e-17,
+            "cross": -7.827471684407578e-17
+          },
+          "actual_query": {
+            "all": 0.061201105861256794,
+            "same": 0.05276638153133992,
+            "cross": 0.10501312720082516
+          },
+          "weighted_text": {
+            "all": 0.06137710019151717,
+            "same": 0.05291812102440668,
+            "cross": 0.10531510708830705
+          }
+        },
+        "original_unit_dot_vs_exact_cosine_max_discrepancy": 5.86583046024991e-10
+      },
+      "raw_remote": {
+        "path": "/kaggle/working/clip-rank/text-compression-audit-v1/tuberlin-raw.pt",
+        "bytes": 43915924,
+        "sha256": "69ac28ce383c6ffb2b48ba0d3c610d73c0e9cfbed439ba7898d7a0c2ee43dc47"
+      }
+    }
+  }
+}
