@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 118,
+  "completed_groups": 119,
   "full_benchmark_groups": 16,
-  "diagnostic_groups": 102,
+  "diagnostic_groups": 103,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88765,6 +88765,15 @@
       "finding": "With the original weight spectrum, stroke-driven reordering yields 76.7060/74.4962/74.6574 percent mAP, or -0.9442/-0.1368/-0.2573 points versus conditional text. Holding the original word order and using the supported spectrum changes full mAP by -4.9116/-5.0937/-1.6633 points. The full product had a positive non-additive interaction of +2.6349/+1.7824/+1.0842 points. At identical confidence, using the stroke footprint beats uniform patch weighting by +0.8148/+0.3321/+1.1272 points, and spatial roll by +9.5443/+10.0333/+6.1832 points. The product decreases entropy on every official query. The means change from 5.1610/5.2553/4.9869 to 1.3141/1.3773/1.3185 nats. Reference AP and precision replay exactly for every query. The conditional score remains the working reference.",
       "evidence_directory": "docs/results/patch-support-factorial-v1",
       "evidence_sha256": "d01d43ea75af438bf320eab46b7306a9d2a0027751df7b7b75df28ee120dc379"
+    },
+    {
+      "id": "noun-role-contrast-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Isolate a sketch-side subject-versus-look-alike text direction with matched noun identity, original selection margin, same-word order controls, and direct text-query cosine with RGB. Only the assignment of the two largest fixed baseline weights can change.",
+      "finding": "On 1,024 queries per official split with complete RGB galleries, projected verb-role changes mAP by -2.7319/-1.1342/-1.6180 points and projected adjective-role by -3.2887/-1.2923/-3.3979, versus exact beta30. The projected treatments agree on 44.1406/45.7031/42.8711 percent of sketch decisions. Both lose balanced exact-name accuracy to the native single-noun margin on every split. Even label-assisted choice of whether to exchange the two largest weights improves by at most 1.1467/2.0734/1.2071 points on these samples. Token multisets match in each encoding pair, prompt directions remove the nuisance basis within 4.88e-16, text query replay is bit-exact and independent saved aggregate replay agrees within 8.41e-8. The prespecified gates fail.",
+      "evidence_directory": "docs/results/noun-role-contrast-v1",
+      "evidence_sha256": "abc69c27fd662d44e0e1515c9ea430dc3ed6ab28a3b22bc3ce9ceab2d1e68434",
+      "source_commit": "37c4b3b669e0433a7a130b24383a83877f4e0a9a"
     }
   ],
   "supplementary_analysis": [

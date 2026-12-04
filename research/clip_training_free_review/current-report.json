@@ -1,6 +1,6 @@
 {
-  "best_baseline_derived_method": "scope-conditioned-photo-v1/conditional",
-  "criterion": "Current verified reference after excluding detailed-mass reassignment at the user’s direction.",
+  "best_baseline_derived_method": null,
+  "criterion": "A research candidate must isolate a failure of frozen CLIP, repair it with a distinct training-free mechanism, and establish the gain with direct text-to-RGB retrieval and matched controls.",
   "results": [
     {
       "split": "sketchy_1",
@@ -229,25 +229,18 @@
       "duplicate-gallery-audit-v1",
       "sketch-ink-evidence-v1",
       "stroke-supported-scope-v1",
-      "patch-support-factorial-v1"
+      "patch-support-factorial-v1",
+      "noun-role-contrast-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "sketch-ink-evidence-v1",
-    "next": "Compare the direction of lexical rank changes from native and spatial sketch evidence on hard pairs with distinct candidate inputs. Use the fixed text scores to locate failures of fine-word discrimination separately from changes in query concentration.",
-    "latest_verified_mechanism": {
-      "id": "scope-conditioned-photo-v1",
-      "evaluation_scope": "full_benchmark",
-      "description": "Use the sketch scope probabilities to marginalize which photo group evidence contributes to the score at each level of detail.",
-      "finding": "The conditional score reaches 77.6502/74.6330/74.9147%, gaining 0.5172/0.0800/0.7451 points over the previous best common configuration and 10.9981/6.1896/6.8490 over exact beta30. Reversing the scope assignments loses 2.6566/1.0355/0.3804 points relative to the previous best. In TU-Berlin, conditioning recovers 1.2157 points on queries with exact anchor names and preserves a 3.0013-point gain over the anchor-only photo counterpart where the exact name requires the expanded catalog. Both previous per-query references, pair-score identities and cohorts replay exactly or within the numeric tolerance.",
-      "evidence_directory": "docs/results/scope-conditioned-photo-v1",
-      "evidence_sha256": "f0ff50e53ddee99f7af336a92f26ba9d5eec18871dc384b6df0d843b14ab35af"
-    },
-    "working_reference": "scope-conditioned-photo-v1/conditional",
+    "latest_diagnostic": "noun-role-contrast-v1",
+    "next": "Find a sketch feature that discriminates nouns discarded or assigned low weight by the exact beta30 query, and demonstrate a change of the native text-to-RGB ranking with fixed evidence controls. Archived role contrasts and two-way swaps have insufficient headroom.",
+    "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
       "id": "patch-support-factorial-v1",
       "evaluation_scope": "full_benchmark",
       "description": "Separate word ordering and the distribution of sketch word confidence with an exact rank-permutation factorial and matched-confidence spatial controls.",
-      "finding": "With the original weight spectrum, stroke-driven reordering yields 76.7060/74.4962/74.6574 percent mAP, or -0.9442/-0.1368/-0.2573 points versus conditional text. Holding the original word order and using the supported spectrum changes full mAP by -4.9116/-5.0937/-1.6633 points. The full product had a positive non-additive interaction of +2.6349/+1.7824/+1.0842 points. At identical confidence, using the stroke footprint beats uniform patch weighting by +0.8148/+0.3321/+1.1272 points, and spatial roll by +9.5443/+10.0333/+6.1832 points. The product decreases entropy on every official query. The means change from 5.1610/5.2553/4.9869 to 1.3141/1.3773/1.3185 nats. Reference AP and precision replay exactly for every query. The conditional score remains the working reference.",
+      "finding": "With the original weight spectrum, stroke-driven reordering yields 76.7060/74.4962/74.6574 percent mAP, or -0.9442/-0.1368/-0.2573 points versus conditional text. Holding the original word order and using the supported spectrum changes full mAP by -4.9116/-5.0937/-1.6633 points. The full product had a positive non-additive interaction of +2.6349/+1.7824/+1.0842 points. At identical confidence, using the stroke footprint beats uniform patch weighting by +0.8148/+0.3321/+1.1272 points, and spatial roll by +9.5443/+10.0333/+6.1832 points. The product decreases entropy on every official query. The means change from 5.1610/5.2553/4.9869 to 1.3141/1.3773/1.3185 nats. Reference AP and precision replay exactly for every query.",
       "evidence_directory": "docs/results/patch-support-factorial-v1",
       "evidence_sha256": "d01d43ea75af438bf320eab46b7306a9d2a0027751df7b7b75df28ee120dc379"
     },
@@ -256,12 +249,20 @@
       "description": "Exact descriptive upper bounds obtained by selecting the highest archived AP per sketch under two or four fixed treatments. The two-treatment upper bound reaches 80.4034/79.8888/78.2881 percent mAP. The four-treatment upper bound reaches 81.7758/81.4776/80.2778 percent mAP. These choices use query labels.",
       "evidence_directory": "docs/results/patch-support-factorial-v1",
       "sha256": "f530061a7e2cb8749b79b13aa3d360197433074bd36aa98713263d29f03f6c98"
+    },
+    "historical_distribution_comparison": {
+      "id": "scope-conditioned-photo-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Use the sketch scope probabilities to marginalize which photo group evidence contributes to the score at each level of detail.",
+      "finding": "The conditional score reaches 77.6502/74.6330/74.9147%, gaining 0.5172/0.0800/0.7451 points over the previous best common configuration and 10.9981/6.1896/6.8490 over exact beta30. Reversing the scope assignments loses 2.6566/1.0355/0.3804 points relative to the previous best. In TU-Berlin, conditioning recovers 1.2157 points on queries with exact anchor names and preserves a 3.0013-point gain over the anchor-only photo counterpart where the exact name requires the expanded catalog. Both previous per-query references, pair-score identities and cohorts replay exactly or within the numeric tolerance.",
+      "evidence_directory": "docs/results/scope-conditioned-photo-v1",
+      "evidence_sha256": "f0ff50e53ddee99f7af336a92f26ba9d5eec18871dc384b6df0d843b14ab35af"
     }
   },
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Methods developed from selected baseline; historical WordNet configurations are not best references for this goal",
+  "report_scope": "Candidate evaluation uses the beta30 k8 text-to-RGB baseline. The top-level numeric records are historical distribution-matching evidence.",
   "latest_completed_full_method": {
     "name": "patch-support-factorial-v1/rank_only",
     "results": [
@@ -385,12 +386,78 @@
     }
   },
   "latest_diagnostic_result": {
-    "id": "sketch-ink-evidence-v1",
-    "evaluation_scope": "diagnostic",
-    "description": "Condition the native sketch group posterior on absolute or relative word responses on drawn regions from unchanged patch-to-CLS contributions.",
-    "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
-    "evidence_directory": "docs/results/sketch-ink-evidence-v1",
-    "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
+    "name": "noun-role-contrast-v1",
+    "full_benchmark": false,
+    "reports": [
+      {
+        "split": "sketchy_1",
+        "sampled_queries": 1024,
+        "gallery": 17100,
+        "map_k": 0,
+        "p_k": 100,
+        "baseline_mAP": 0.6682155728340149,
+        "shape_verb_mAP": 0.6408966183662415,
+        "shape_adjective_mAP": 0.6353280544281006,
+        "swap_oracle_map": 0.6796825528144836,
+        "promotion_gate": false
+      },
+      {
+        "split": "sketchy_2",
+        "sampled_queries": 1024,
+        "gallery": 12552,
+        "map_k": 200,
+        "p_k": 200,
+        "baseline_mAP": 0.6737256050109863,
+        "shape_verb_mAP": 0.6623837947845459,
+        "shape_adjective_mAP": 0.6608030200004578,
+        "swap_oracle_map": 0.6944593191146851,
+        "promotion_gate": false
+      },
+      {
+        "split": "tuberlin",
+        "sampled_queries": 1024,
+        "gallery": 27262,
+        "map_k": 0,
+        "p_k": 100,
+        "baseline_mAP": 0.6773641705513,
+        "shape_verb_mAP": 0.6611846089363098,
+        "shape_adjective_mAP": 0.6433855891227722,
+        "swap_oracle_map": 0.6894348859786987,
+        "promotion_gate": false
+      }
+    ],
+    "independent_validation": {
+      "sketchy_1": {
+        "sample_indices_recomputed": true,
+        "decision_masks_recomputed": true,
+        "numerical_aggregate_max_error": 5.802576197311282e-08,
+        "gate_recomputed": true,
+        "gate": false,
+        "mean_baseline_map": 0.6682155590442562,
+        "swap_oracle_headroom": 0.011466991432826035
+      },
+      "sketchy_2": {
+        "sample_indices_recomputed": true,
+        "decision_masks_recomputed": true,
+        "numerical_aggregate_max_error": 8.407414497924037e-08,
+        "gate_recomputed": true,
+        "gate": false,
+        "mean_baseline_map": 0.6737256119254198,
+        "swap_oracle_headroom": 0.020733734783334512
+      },
+      "tuberlin": {
+        "sample_indices_recomputed": true,
+        "decision_masks_recomputed": true,
+        "numerical_aggregate_max_error": 6.30825525149703e-08,
+        "gate_recomputed": true,
+        "gate": false,
+        "mean_baseline_map": 0.6773642042412575,
+        "swap_oracle_headroom": 0.012070690858763555
+      }
+    },
+    "decision": "Reject the role-based top-two intervention.",
+    "goal_achieved": false,
+    "evidence_directory": "docs/results/noun-role-contrast-v1"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1500,14 +1567,17 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "sketch-ink-evidence-v1",
+    "id": "noun-role-contrast-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Condition the native sketch group posterior on absolute or relative word responses on drawn regions from unchanged patch-to-CLS contributions.",
-    "finding": "Among exact covered native mistakes, absolute stroke support improves the correct-name macro rank percentile by +1.4480/+0.6220/+0.4506 points. On the 601-way overlap the corresponding hard-pair changes are -0.1508/+3.1524/+1.3503 points. Relative enrichment changes percentile by +0.9459/-0.1600/-0.4883 and hard-pair accuracy by -0.3362/+2.1496/+0.1495, failing its all-split diagnostic gate. Rolling the spatial support worsens the relative correction on every split. The native predictions, exact word coverage, fixed pairs and class aggregates replay. The absolute-support result motivates a separate full benchmark with uniform and rolled absolute support controls.",
-    "evidence_directory": "docs/results/sketch-ink-evidence-v1",
-    "evidence_sha256": "0e1c8d316a1b391e2ffabd479c4d812264dbf034e5f218f3fa0aa7e429ef2a6e"
+    "description": "Isolate a sketch-side subject-versus-look-alike text direction with matched noun identity, original selection margin, same-word order controls, and direct text-query cosine with RGB. Only the assignment of the two largest fixed baseline weights can change.",
+    "finding": "On 1,024 queries per official split with complete RGB galleries, projected verb-role changes mAP by -2.7319/-1.1342/-1.6180 points and projected adjective-role by -3.2887/-1.2923/-3.3979, versus exact beta30. The projected treatments agree on 44.1406/45.7031/42.8711 percent of sketch decisions. Both lose balanced exact-name accuracy to the native single-noun margin on every split. Even label-assisted choice of whether to exchange the two largest weights improves by at most 1.1467/2.0734/1.2071 points on these samples. Token multisets match in each encoding pair, prompt directions remove the nuisance basis within 4.88e-16, text query replay is bit-exact and independent saved aggregate replay agrees within 8.41e-8. The prespecified gates fail.",
+    "evidence_directory": "docs/results/noun-role-contrast-v1",
+    "evidence_sha256": "abc69c27fd662d44e0e1515c9ea430dc3ed6ab28a3b22bc3ce9ceab2d1e68434",
+    "source_commit": "37c4b3b669e0433a7a130b24383a83877f4e0a9a"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/scope-conditioned-photo-v1"
+  "evidence": "docs/results/scope-conditioned-photo-v1",
+  "reported_reference": "scope-conditioned-photo-v1/conditional",
+  "result_role": "Historical distribution-matching control excluded from method selection by the current project rules."
 }
