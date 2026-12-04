@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 125,
+  "completed_groups": 126,
   "full_benchmark_groups": 19,
-  "diagnostic_groups": 106,
+  "diagnostic_groups": 107,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88824,6 +88824,14 @@
       "finding": "Official mAP changes by -10.774 / -14.446 / -6.101 points. The same-count unrestricted-identity control beats the proposed admission rule on every split. The rule loses many exact nouns already covered by the baseline.",
       "evidence_directory": "docs/results/residual-lexical-expansion-v1",
       "evidence_sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
+    },
+    {
+      "id": "visual-instance-evidence-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "On the same 512 sketches per split, exchange native sketch evidence at fixed original text-score comparisons using sibling, class-matched and wrong-class controls, with all reference donors excluded. On Sketchy additionally measure a same-category, two-sketch/two-source-photo instance assignment invariant to additive item or class biases.",
+      "finding": "Native cosine recovers the actual within-class pairing on 71.29 / 73.05% of Sketchy assignments against 62.50 / 67.58% for baseline text. On category-relevance triplets, the other same-class sketch has an advantage of 6.76 / 5.96 / 4.60 concordance points when the text used to construct the triplets is symmetrically crossed. Under independently selected wrong-class text the B-minus-A differences are +0.17 / -0.05 / -0.00 points. These are privileged diagnostics. They provide no eligible mAP.",
+      "evidence_directory": "docs/results/visual-instance-evidence-v1",
+      "evidence_sha256": "0f602e1c89daa2ab1f4d702c7ec66cfb91ae80612010490f6883f34363655bb7"
     }
   ],
   "supplementary_analysis": [
@@ -88873,6 +88881,12 @@
       "description": "Measured on the same 512 sketches per split after removing all donor rows and duplicates. With irrelevant photos bracketing each relevant item in baseline text cosine, residual visual concordance was 53.688 / 55.152 / 56.125%, native 54.700 / 56.046 / 56.300% and equal-energy scrambled 53.586 / 54.675 / 56.045%. Text concordance equals 50% by design. A lexical-orientation advantage over the null is only detectable on Ext2 in the full gallery.",
       "evidence_directory": "docs/results/residual-lexical-expansion-v1",
       "sha256": "70f33af96319a2283fff61b68645e2cb90a450c3dbd5e68c09d60854f995d800"
+    },
+    {
+      "id": "visual-instance-evidence-v1/reverse_condition",
+      "description": "Reverse the source of the conditioning text, then use independent incorrect-class text on exactly the same available gallery and same pair of category-matched sketches. Recompute the complete original-bracketing measurements before the crossed comparisons. Report the within-0.01 text-similarity overlap sensitivity.",
+      "evidence_directory": "docs/results/visual-instance-evidence-v1",
+      "sha256": "ce8df11f78db54bada89398952af0c32a99dcf1a90759d335676fe66ed005d7c"
     }
   ]
 }
