@@ -1,0 +1,7 @@
+# Liệu phần nằm ngoài tám từ có giúp phân biệt ảnh cùng lớp khi giữ điểm text gần bằng nhau?
+
+Phép thay thành phần embedding bằng ảnh tham chiếu có nhãn đã cho hiệu ứng lớn. Chẩn đoán này dùng chính sketch và từng ảnh gallery để kiểm tra xem tín hiệu thị giác còn lại có phân biệt được ảnh đúng lớp khi điểm text của baseline gần như bằng nhau hay không. Mẫu là đúng 512 sketch mỗi split và cùng các hàng gallery đã loại khỏi phép thử dùng ảnh có nhãn.
+
+Với mỗi ảnh đúng lớp, chọn hai ảnh sai lớp có cosine với query text gần nhất ở phía dưới và phía trên. Bỏ trường hợp không có đủ hai phía. Tính riêng trên toàn gallery và trong top 100 hoặc 200 theo cutoff precision chính thức. Một ảnh sai lớp có thể làm đối chứng cho nhiều ảnh đúng lớp. Chấm tỷ lệ thắng trên hai cặp, hòa tính nửa điểm, sau đó trung bình trong từng sketch. Với cách ghép này text luôn đạt 50%. Một thước đo phụ nội suy giữa hai cosine để khử chính xác mọi thành phần tuyến tính của điểm text. Các phép so sánh dùng cùng bộ ba. Khoảng tin cậy 95% lấy mẫu lại các lớp 5.000 lần.
+
+Các điểm thị giác gồm cosine CLIP gốc, cosine trong hệ tọa độ của baseline, cosine bên trong và bên ngoài không gian tám từ. Đối chứng xoay ngẫu nhiên không gian tám từ bằng hoán vị, đổi dấu và phản xạ Householder cố định vector sketch. Cách này bảo toàn số chiều lẫn độ dài phần sketch bị loại, cho phép kiểm tra tác dụng riêng của hướng do tám từ xác định. Nhãn chỉ dùng để chọn cặp và chấm concordance sau khi tính điểm. Concordance là tỷ lệ thắng có điều kiện và không phải mAP.
