@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 126,
-  "full_benchmark_groups": 19,
+  "completed_groups": 127,
+  "full_benchmark_groups": 20,
   "diagnostic_groups": 107,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88832,6 +88832,14 @@
       "finding": "Native cosine recovers the actual within-class pairing on 71.29 / 73.05% of Sketchy assignments against 62.50 / 67.58% for baseline text. On category-relevance triplets, the other same-class sketch has an advantage of 6.76 / 5.96 / 4.60 concordance points when the text used to construct the triplets is symmetrically crossed. Under independently selected wrong-class text the B-minus-A differences are +0.17 / -0.05 / -0.00 points. These are privileged diagnostics. They provide no eligible mAP.",
       "evidence_directory": "docs/results/visual-instance-evidence-v1",
       "evidence_sha256": "0f602e1c89daa2ab1f4d702c7ec66cfb91ae80612010490f6883f34363655bb7"
+    },
+    {
+      "id": "noun-modifier-invariance-v1",
+      "evaluation_scope": "full_benchmark",
+      "evidence_directory": "docs/results/noun-modifier-invariance-v1",
+      "evidence_sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270",
+      "description": "Discount public within-noun compound-name variation on the source side with a rank-calibrated quotient cosine for each noun. Preserve all 601 coarse output nouns, beta30, top8 and original RGB. Match the nuisance rank using foreign and rotated text directions.",
+      "finding": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
     }
   ],
   "supplementary_analysis": [
@@ -88887,6 +88895,12 @@
       "description": "Reverse the source of the conditioning text, then use independent incorrect-class text on exactly the same available gallery and same pair of category-matched sketches. Recompute the complete original-bracketing measurements before the crossed comparisons. Report the within-0.01 text-similarity overlap sensitivity.",
       "evidence_directory": "docs/results/visual-instance-evidence-v1",
       "sha256": "ce8df11f78db54bada89398952af0c32a99dcf1a90759d335676fe66ed005d7c"
+    },
+    {
+      "id": "noun-modifier-invariance-v1/paired_variation",
+      "description": "Measure true-name modifier-subspace leverage for matched within- and between-class sketch and RGB differences, and same-class reference-photo assignments on Sketchy. Keep independent rank-matched foreign and rotated planes.",
+      "evidence_directory": "docs/results/noun-modifier-invariance-v1",
+      "sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270"
     }
   ]
 }

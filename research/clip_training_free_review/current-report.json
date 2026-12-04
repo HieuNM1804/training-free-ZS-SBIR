@@ -20,14 +20,14 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.5587840676307678,
-      "precision": 0.6378884315490723,
-      "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": -0.1077364355703903,
-      "inductive": true
+      "full_benchmark": true,
+      "inductive": true,
+      "mAP": 0.666411817073822,
+      "precision": 0.7101001143455505,
+      "delta_mAP": -0.00010872223032269948,
+      "baseline_mAP": 0.6665205359458923
     },
     {
       "split": "sketchy_2",
@@ -47,14 +47,14 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.5399747490882874,
-      "precision": 0.5103702545166016,
-      "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": -0.14445949668866323,
-      "inductive": true
+      "full_benchmark": true,
+      "inductive": true,
+      "mAP": 0.6845002770423889,
+      "precision": 0.6678990721702576,
+      "delta_mAP": 6.613918095598197e-05,
+      "baseline_mAP": 0.6844342947006226
     },
     {
       "split": "tuberlin",
@@ -74,28 +74,26 @@
         "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
         "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
       },
-      "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.6196421384811401,
-      "precision": 0.6836853623390198,
-      "baseline_mAP": 0.680656909942627,
-      "delta_mAP": -0.061014785863428504,
-      "inductive": true
+      "full_benchmark": true,
+      "inductive": true,
+      "mAP": 0.6808629035949707,
+      "precision": 0.7280235290527344,
+      "delta_mAP": 0.0002060125947016086,
+      "baseline_mAP": 0.680656909942627
     }
   ],
   "configuration": {
-    "name": "residual-lexical-expansion-v1",
-    "backbone": "original frozen OpenAI CLIP ViT-B/32",
-    "coarse_words": 601,
-    "total_public_words": 20000,
+    "name": "noun-modifier-invariance-v1",
     "k": 8,
     "beta": 30,
+    "coarse_words": 601,
+    "compound_names": 1959,
+    "active_nouns": 209,
+    "scoring": "single text cosine with original RGB",
     "training": false,
-    "gradients": false,
-    "augmentation": false,
-    "inductive": true,
-    "scoring": "one text query cosine with unmodified RGB"
+    "inductive": true
   },
   "active_research": {
     "completed_since_goal": [
@@ -224,25 +222,25 @@
       "noun-pair-ambiguity-v1",
       "text-retrieval-utility-v1",
       "residual-lexical-expansion-v1",
-      "visual-instance-evidence-v1"
+      "visual-instance-evidence-v1",
+      "noun-modifier-invariance-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "visual-instance-evidence-v1",
-    "next": "Distinguish within-class appearance cues preserved by the sketch from category cues. Test whether naturally occurring public noun modifiers identify the directions responsible for same-class image variation with independently matched text and null controls, using one sketch at inference.",
+    "latest_diagnostic": "noun-modifier-invariance-v1/paired_variation",
+    "next": "Test a single, source-conditioned counterfactual text contrast for an RGB candidate and measure its effect beyond a standard static competing noun at identical contrast angle.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
-      "id": "residual-lexical-expansion-v1",
+      "id": "noun-modifier-invariance-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "Keep the baseline eight source noun similarities fixed. Admit public fine nouns only when the observed sketch component outside that eight-noun span is necessary for the fine noun to cross the baseline threshold. Score a single beta30 top-eight text query against native RGB. Compare unconstrained 20K expansion and exact replacement-position/weight controls.",
-      "finding": "Official mAP changes by -10.774 / -14.446 / -6.101 points. The same-count unrestricted-identity control beats the proposed admission rule on every split. The rule loses many exact nouns already covered by the baseline.",
-      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
-      "evidence_sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
+      "evidence_directory": "docs/results/noun-modifier-invariance-v1",
+      "evidence_sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270",
+      "description": "Discount public within-noun compound-name variation on the source side with a rank-calibrated quotient cosine for each noun. Preserve all 601 coarse output nouns, beta30, top8 and original RGB. Match the nuisance rank using foreign and rotated text directions.",
+      "finding": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
     },
     "latest_bound": {
-      "id": "visual-instance-evidence-v1/reverse_condition",
-      "description": "Reverse the source of the conditioning text, then use independent incorrect-class text on exactly the same available gallery and same pair of category-matched sketches. Recompute the complete original-bracketing measurements before the crossed comparisons. Report the within-0.01 text-similarity overlap sensitivity.",
-      "evidence_directory": "docs/results/visual-instance-evidence-v1",
-      "sha256": "ce8df11f78db54bada89398952af0c32a99dcf1a90759d335676fe66ed005d7c"
+      "name": "noun-modifier-invariance-v1/binary_ranking_upper_gain",
+      "percentage_points": "0.059 / 0.091 / 0.070",
+      "evidence_directory": "docs/results/noun-modifier-invariance-v1"
     },
     "historical_distribution_comparison": {
       "id": "scope-conditioned-photo-v1",
@@ -256,9 +254,9 @@
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Full inductive results for the fixed residual-dependent lexical expansion.",
+  "report_scope": "Official full test of one-sketch noun-invariant decoding.",
   "latest_completed_full_method": {
-    "name": "residual-lexical-expansion-v1",
+    "name": "noun-modifier-invariance-v1",
     "results": [
       {
         "split": "sketchy_1",
@@ -278,14 +276,14 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.5587840676307678,
-        "precision": 0.6378884315490723,
-        "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": -0.1077364355703903,
-        "inductive": true
+        "full_benchmark": true,
+        "inductive": true,
+        "mAP": 0.666411817073822,
+        "precision": 0.7101001143455505,
+        "delta_mAP": -0.00010872223032269948,
+        "baseline_mAP": 0.6665205359458923
       },
       {
         "split": "sketchy_2",
@@ -305,14 +303,14 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.5399747490882874,
-        "precision": 0.5103702545166016,
-        "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": -0.14445949668866323,
-        "inductive": true
+        "full_benchmark": true,
+        "inductive": true,
+        "mAP": 0.6845002770423889,
+        "precision": 0.6678990721702576,
+        "delta_mAP": 6.613918095598197e-05,
+        "baseline_mAP": 0.6844342947006226
       },
       {
         "split": "tuberlin",
@@ -332,27 +330,27 @@
           "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
           "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
         },
-        "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.6196421384811401,
-        "precision": 0.6836853623390198,
-        "baseline_mAP": 0.680656909942627,
-        "delta_mAP": -0.061014785863428504,
-        "inductive": true
+        "full_benchmark": true,
+        "inductive": true,
+        "mAP": 0.6808629035949707,
+        "precision": 0.7280235290527344,
+        "delta_mAP": 0.0002060125947016086,
+        "baseline_mAP": 0.680656909942627
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
-    "artifacts": "docs/results/residual-lexical-expansion-v1",
-    "disposition": "reject as a general improvement"
+    "artifacts": "docs/results/noun-modifier-invariance-v1",
+    "disposition": "reject as an improvement"
   },
   "latest_diagnostic_result": {
-    "name": "visual-instance-evidence-v1",
+    "name": "noun-modifier-invariance-v1/paired_variation",
     "diagnostic_only": true,
     "full_query_coverage": false,
-    "evidence_directory": "docs/results/visual-instance-evidence-v1",
-    "decision": "Native cosine recovers the actual within-class pairing on 71.29 / 73.05% of Sketchy assignments against 62.50 / 67.58% for baseline text. On category-relevance triplets, the other same-class sketch has an advantage of 6.76 / 5.96 / 4.60 concordance points when the text used to construct the triplets is symmetrically crossed. Under independently selected wrong-class text the B-minus-A differences are +0.17 / -0.05 / -0.00 points. These are privileged diagnostics. They provide no eligible mAP."
+    "evidence_directory": "docs/results/noun-modifier-invariance-v1",
+    "decision": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1462,16 +1460,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "visual-instance-evidence-v1",
-    "evaluation_scope": "diagnostic",
-    "description": "On the same 512 sketches per split, exchange native sketch evidence at fixed original text-score comparisons using sibling, class-matched and wrong-class controls, with all reference donors excluded. On Sketchy additionally measure a same-category, two-sketch/two-source-photo instance assignment invariant to additive item or class biases.",
-    "finding": "Native cosine recovers the actual within-class pairing on 71.29 / 73.05% of Sketchy assignments against 62.50 / 67.58% for baseline text. On category-relevance triplets, the other same-class sketch has an advantage of 6.76 / 5.96 / 4.60 concordance points when the text used to construct the triplets is symmetrically crossed. Under independently selected wrong-class text the B-minus-A differences are +0.17 / -0.05 / -0.00 points. These are privileged diagnostics. They provide no eligible mAP.",
-    "evidence_directory": "docs/results/visual-instance-evidence-v1",
-    "evidence_sha256": "0f602e1c89daa2ab1f4d702c7ec66cfb91ae80612010490f6883f34363655bb7"
+    "id": "noun-modifier-invariance-v1/paired_variation",
+    "description": "Measure true-name modifier-subspace leverage for matched within- and between-class sketch and RGB differences, and same-class reference-photo assignments on Sketchy. Keep independent rank-matched foreign and rotated planes.",
+    "evidence_directory": "docs/results/noun-modifier-invariance-v1",
+    "sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/residual-lexical-expansion-v1",
+  "evidence": "docs/results/noun-modifier-invariance-v1",
   "reported_reference": "beta30-text-baseline-v1",
   "result_role": "Completed full test of an inductive candidate."
 }
