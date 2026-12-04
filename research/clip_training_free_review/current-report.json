@@ -231,11 +231,12 @@
       "stroke-supported-scope-v1",
       "patch-support-factorial-v1",
       "noun-role-contrast-v1",
-      "stroke-continuity-text-v1"
+      "stroke-continuity-text-v1",
+      "prompt-direction-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "stroke-continuity-text-v1",
-    "next": "Hold baseline weights and word order fixed while isolating the effect of a prompt-domain component on RGB ranking. Preserve all pairwise lexical contrasts and require a matched angle control.",
+    "latest_diagnostic": "prompt-direction-v1",
+    "next": "Test whether one text query grounded in a recoverable sketch cue can alter the representation beyond noun-only synthesis. Physical continuity and contrasts-preserving prompt removal have been screened against explicit matched controls.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
       "id": "patch-support-factorial-v1",
@@ -387,7 +388,7 @@
     }
   },
   "latest_diagnostic_result": {
-    "name": "stroke-continuity-text-v1",
+    "name": "prompt-direction-v1",
     "full_benchmark": false,
     "reports": [
       {
@@ -395,7 +396,7 @@
         "sampled_queries": 1024,
         "gallery": 17100,
         "baseline_mAP": 0.6682155728340149,
-        "continuity_mAP": 0.6524180769920349,
+        "protected_mAP": 0.6673017144203186,
         "gate": false
       },
       {
@@ -403,7 +404,7 @@
         "sampled_queries": 1024,
         "gallery": 12552,
         "baseline_mAP": 0.6737256050109863,
-        "continuity_mAP": 0.6565476655960083,
+        "protected_mAP": 0.6736717224121094,
         "gate": false
       },
       {
@@ -411,47 +412,41 @@
         "sampled_queries": 1024,
         "gallery": 27262,
         "baseline_mAP": 0.6773641705513,
-        "continuity_mAP": 0.6629607081413269,
+        "protected_mAP": 0.6763033866882324,
         "gate": false
       }
     ],
     "independent_validation": {
       "sketchy_1": {
-        "error": 5.576112016569823e-08,
+        "max_aggregate_error": 5.576112016569823e-08,
+        "equal_angle_replay_error": 3.0808688933348094e-15,
         "exact_baseline": true,
-        "identical_orientation_control_exact": true,
-        "diagnostic_gate": false,
-        "queries_with_orientation_disagreement": 911,
-        "continuity_minus_density_AP_on_disagreement": 0.00041249269695234873,
-        "conditional_word_percentile_change": -0.07063599034980614,
-        "two_ranking_oracle_headroom": 0.020102086516999407,
-        "all_fixed_rankings_oracle_headroom": 0.04394127677733195
+        "covered_fixed_pair_counts_replayed": true,
+        "covered_AP_effect": -6.819491376395987e-05,
+        "two_ranking_diagnostic_ceiling": 0.001808999893910368,
+        "gate": false
       },
       "sketchy_2": {
-        "error": 7.271955837495625e-08,
+        "max_aggregate_error": 8.417691788054071e-08,
+        "equal_angle_replay_error": 2.1371793224034263e-15,
         "exact_baseline": true,
-        "identical_orientation_control_exact": true,
-        "diagnostic_gate": false,
-        "queries_with_orientation_disagreement": 886,
-        "continuity_minus_density_AP_on_disagreement": 0.00434506543949835,
-        "conditional_word_percentile_change": -0.046120837729031014,
-        "two_ranking_oracle_headroom": 0.030575060166484036,
-        "all_fixed_rankings_oracle_headroom": 0.06401061088899951
+        "covered_fixed_pair_counts_replayed": true,
+        "covered_AP_effect": -6.028586417757055e-05,
+        "two_ranking_diagnostic_ceiling": 0.0029848606923223997,
+        "gate": false
       },
       "tuberlin": {
-        "error": 7.742710295133293e-08,
+        "max_aggregate_error": 7.807716428942513e-08,
+        "equal_angle_replay_error": 2.5951463200613034e-15,
         "exact_baseline": true,
-        "identical_orientation_control_exact": true,
-        "diagnostic_gate": false,
-        "queries_with_orientation_disagreement": 865,
-        "continuity_minus_density_AP_on_disagreement": 0.0016715477037679597,
-        "conditional_word_percentile_change": -0.015110196856520382,
-        "two_ranking_oracle_headroom": 0.014587609120098932,
-        "all_fixed_rankings_oracle_headroom": 0.03479075845143598
+        "covered_fixed_pair_counts_replayed": true,
+        "covered_AP_effect": 2.340653608011645e-05,
+        "two_ranking_diagnostic_ceiling": 0.0021841696427600255,
+        "gate": false
       }
     },
-    "decision": "Reject physical continuity as a repair for top-eight omissions.",
-    "evidence_directory": "docs/results/stroke-continuity-text-v1",
+    "decision": "Reject the protected prompt direction as a repair for the text-to-RGB score.",
+    "evidence_directory": "docs/results/prompt-direction-v1",
     "goal_achieved": false
   },
   "reference_methods": {
@@ -1562,13 +1557,13 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "stroke-continuity-text-v1",
+    "id": "prompt-direction-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Hold the four CLIP patch endpoints and their pair distances fixed while changing the two pairings. Test physical ink continuity versus ink density and reverse orientation for selection of the eight words in the exact beta30 text-to-RGB query.",
-    "finding": "Connected pairing changes pilot mAP by -1.5798/-1.7178/-1.4403 points on 1,024 matched queries per split and the complete galleries. On queries with orientation disagreements it beats the ink-density control by 0.0412/0.4345/0.1672 points AP, but loses versus the original readout. Class-macro percentile for originally omitted exact-name words changes by -7.0636/-4.6121/-1.5110 points. The intervention recovers 12/22/13 exact names and newly drops 63/50/31. Holding the original top eight loses only 0.4859/0.8642/0.5592 points, implicating support changes in the additional loss. Labels chosen after inference give a two-ranking oracle ceiling of +2.0102/+3.0575/+1.4588 points. Baseline per-query AP and precision replay exactly, equal orientation assignments replay identically, and saved aggregate checks differ by at most 7.75e-8. Reject this use of physical continuity for noun selection.",
-    "evidence_directory": "docs/results/stroke-continuity-text-v1",
-    "evidence_sha256": "3561e6d93a3879997f2257c52547bf8c5d2e4a3fce98789da79b2229fb251819",
-    "source_commit": "33111956e38a1429b4dfac4d17b5ba2e61d56c75"
+    "description": "Retain the exact eight nouns and their weights. Remove their common sketch-to-photo prompt direction only in the orthogonal complement of both sets of noun contrasts. Compare unprotected removal, a bank-wide axis and exact equal-angle control with unchanged RGB cosine.",
+    "finding": "On 1,024 matched queries per split and the complete galleries, the protected removal changes mAP by -0.0914/-0.0054/-0.1061 points. With the exact noun already selected, mean AP changes by -0.0068/-0.0060/+0.0023 points. Even an oracle choosing per query between the baseline and protected ranking gains only 0.1809/0.2985/0.2184 points on these samples. The equal-angle control matches the primary rotation within 3.1e-15 in chord length. The gates fail, and every baseline AP/precision value and fixed-pair repair count replays. An import-order failure was corrected before any scores were produced; the failed logs and successful pinned source are archived.",
+    "evidence_directory": "docs/results/prompt-direction-v1",
+    "evidence_sha256": "b6c86fae086b1bd73128a397d47c5f7af9ed67588311511701703a7118c6156e",
+    "source_commit": "bfb13b313eff785b92f60764d3b68edd195ab74e"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",

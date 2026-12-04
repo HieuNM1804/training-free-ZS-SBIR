@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 120,
+  "completed_groups": 121,
   "full_benchmark_groups": 16,
-  "diagnostic_groups": 104,
+  "diagnostic_groups": 105,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88783,6 +88783,15 @@
       "evidence_directory": "docs/results/stroke-continuity-text-v1",
       "evidence_sha256": "3561e6d93a3879997f2257c52547bf8c5d2e4a3fce98789da79b2229fb251819",
       "source_commit": "33111956e38a1429b4dfac4d17b5ba2e61d56c75"
+    },
+    {
+      "id": "prompt-direction-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Retain the exact eight nouns and their weights. Remove their common sketch-to-photo prompt direction only in the orthogonal complement of both sets of noun contrasts. Compare unprotected removal, a bank-wide axis and exact equal-angle control with unchanged RGB cosine.",
+      "finding": "On 1,024 matched queries per split and the complete galleries, the protected removal changes mAP by -0.0914/-0.0054/-0.1061 points. With the exact noun already selected, mean AP changes by -0.0068/-0.0060/+0.0023 points. Even an oracle choosing per query between the baseline and protected ranking gains only 0.1809/0.2985/0.2184 points on these samples. The equal-angle control matches the primary rotation within 3.1e-15 in chord length. The gates fail, and every baseline AP/precision value and fixed-pair repair count replays. An import-order failure was corrected before any scores were produced; the failed logs and successful pinned source are archived.",
+      "evidence_directory": "docs/results/prompt-direction-v1",
+      "evidence_sha256": "b6c86fae086b1bd73128a397d47c5f7af9ed67588311511701703a7118c6156e",
+      "source_commit": "bfb13b313eff785b92f60764d3b68edd195ab74e"
     }
   ],
   "supplementary_analysis": [
