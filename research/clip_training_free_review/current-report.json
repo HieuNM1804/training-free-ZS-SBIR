@@ -23,10 +23,10 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.6660832166671753,
-      "precision": 0.7095662951469421,
-      "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": -0.0004373021937196838,
+      "mAP": 0.6651794286606364,
+      "precision": 0.7086931384690812,
+      "baseline_mAP": 0.6665205083328578,
+      "delta_mAP": -0.0013410796722214216,
       "inductive": true
     },
     {
@@ -50,10 +50,10 @@
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.684169352054596,
-      "precision": 0.6675807237625122,
-      "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": -0.0002648479533599661,
+      "mAP": 0.6821568904325941,
+      "precision": 0.6654907842172592,
+      "baseline_mAP": 0.6844342423855908,
+      "delta_mAP": -0.0022773519529967947,
       "inductive": true
     },
     {
@@ -77,29 +77,26 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.6805793642997742,
-      "precision": 0.7275398373603821,
-      "baseline_mAP": 0.680656909942627,
-      "delta_mAP": -7.759797859044981e-05,
+      "mAP": 0.6819270871938184,
+      "precision": 0.7301361514456535,
+      "baseline_mAP": 0.6806569383444675,
+      "delta_mAP": 0.0012701488493508857,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "sketch-shape-binding-v1",
-    "models": [
-      "frozen original OpenAI CLIP ViT-B/32"
-    ],
-    "words": 601,
-    "beta": 30,
+    "name": "text-retrieval-utility-v1",
+    "backbone": "frozen original OpenAI CLIP ViT-B/32",
+    "coarse_words": 601,
+    "fine_tasks": 2988,
+    "public_captions": 49401,
     "k": 8,
-    "cue": "signed second moments of grayscale ink in native pixel coordinates",
-    "score": "one adjusted text query, cosine with original RGB",
+    "beta": 30,
     "training": false,
     "gradients": false,
     "augmentation": false,
-    "ensemble": false,
-    "inductive_inference": true,
-    "gallery_population_statistics": false
+    "inductive": true,
+    "scoring": "one text query cosine with unmodified RGB"
   },
   "active_research": {
     "completed_since_goal": [
@@ -225,25 +222,26 @@
       "stroke-continuity-text-v1",
       "prompt-direction-v1",
       "sketch-shape-binding-v1",
-      "noun-pair-ambiguity-v1"
+      "noun-pair-ambiguity-v1",
+      "text-retrieval-utility-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "noun-pair-ambiguity-v1",
-    "next": "Test an inductive estimator of which selected noun can discriminate relevant RGB content for this sketch. Probe held-out public text witnesses conditioned on the other words in the sketch query, with self/word-frequency and shuffled-pair controls, against the existing methods and primary literature. Thresholds fitted to benchmark classes are diagnostic only.",
+    "latest_diagnostic": "text-retrieval-utility-v1/task_transfer",
+    "next": "Isolate the content discarded by the eight noun similarities. Preserve those similarities exactly while intervening on the residual and reading public fine nouns into a single CLIP text query. Compare an instance-matched photo donor to matched and mismatched controls only in diagnosis.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
-      "id": "sketch-shape-binding-v1",
+      "id": "text-retrieval-utility-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "Use the centered horizontal and vertical ink variances of one original sketch to sign a noun-specific wide-versus-tall text contrast outside the span of the eight baseline nouns. Score the resulting unit text query against original RGB. Include matched reversal, generic shape and a two-by-two ablation.",
-      "finding": "Changes to mAP over the exact beta30 text baseline in percentage points were -0.0437 / -0.0265 / -0.0078. The within-class and within-noun shape correlations were 0.527 / 0.571 / 0.486 in the native sketch and 0.245 / 0.293 / 0.276 in its text query. Even choosing the best of baseline and both fixed signs per sketch could gain only 0.102 / 0.143 / 0.161 points. The prescribed mechanism is rejected.",
-      "evidence_directory": "docs/results/sketch-shape-binding-v1",
-      "evidence_sha256": "89590dc6b2d4d708c8fe64dc199655b28fb9e6eba830b5b6702b3d12cb6f5676"
+      "description": "With a frozen public bank of literal-coarse-name-free captions, predict eight disjoint fine retrieval tasks from a sketch. Return the baseline text vector or a 601 singleton that weakly dominates it in AP on every predicted task. Test expected utility, matched task permutations, source-span reflection, within-eight selection and topical-similarity controls.",
+      "finding": "Official full mAP changes in percentage points were -0.134 / -0.228 / 0.127, with 78 / 128 / 35 switches. Proxy AP within-pair AUC was 0.653 / 0.620 / 0.692 versus 0.700 / 0.695 / 0.726 for the baseline sketch margin. The three-way improvement test fails. Public-task dominance does not guarantee a better RGB result for the query.",
+      "evidence_directory": "docs/results/text-retrieval-utility-v1",
+      "evidence_sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
     },
     "latest_bound": {
-      "id": "sketch-shape-binding-v1/noun_selection_diagnosis",
-      "description": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
-      "evidence_directory": "docs/results/sketch-shape-binding-v1",
-      "sha256": "daa4e40eefd4f3e51bedd930e2d966b447b1c73c4a8155c712fe0f0f75ed4bba"
+      "id": "text-retrieval-utility-v1/task_transfer",
+      "description": "Known fine-task transfer is measurable for 5 / 3 / 6 unseen classes. Includes the exact known-task diagnostic, within-eight nondominance upper bound, witness-action oracle and actual word utility agreement using fixed benchmark labels after selection.",
+      "evidence_directory": "docs/results/text-retrieval-utility-v1",
+      "sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
     },
     "historical_distribution_comparison": {
       "id": "scope-conditioned-photo-v1",
@@ -257,9 +255,9 @@
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Full inductive results of the current candidate against the fixed beta30 k8 reference.",
+  "report_scope": "Full inductive results for the fixed public-AP action rule.",
   "latest_completed_full_method": {
-    "name": "sketch-shape-binding-v1",
+    "name": "text-retrieval-utility-v1",
     "results": [
       {
         "split": "sketchy_1",
@@ -282,10 +280,10 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.6660832166671753,
-        "precision": 0.7095662951469421,
-        "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": -0.0004373021937196838,
+        "mAP": 0.6651794286606364,
+        "precision": 0.7086931384690812,
+        "baseline_mAP": 0.6665205083328578,
+        "delta_mAP": -0.0013410796722214216,
         "inductive": true
       },
       {
@@ -309,10 +307,10 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.684169352054596,
-        "precision": 0.6675807237625122,
-        "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": -0.0002648479533599661,
+        "mAP": 0.6821568904325941,
+        "precision": 0.6654907842172592,
+        "baseline_mAP": 0.6844342423855908,
+        "delta_mAP": -0.0022773519529967947,
         "inductive": true
       },
       {
@@ -336,24 +334,24 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.6805793642997742,
-        "precision": 0.7275398373603821,
-        "baseline_mAP": 0.680656909942627,
-        "delta_mAP": -7.759797859044981e-05,
+        "mAP": 0.6819270871938184,
+        "precision": 0.7301361514456535,
+        "baseline_mAP": 0.6806569383444675,
+        "delta_mAP": 0.0012701488493508857,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
-    "artifacts": "docs/results/sketch-shape-binding-v1",
-    "disposition": "reject grounded width/height correction"
+    "artifacts": "docs/results/text-retrieval-utility-v1",
+    "disposition": "reject as a general improvement"
   },
   "latest_diagnostic_result": {
-    "name": "noun-pair-ambiguity-v1",
+    "name": "text-retrieval-utility-v1/task_transfer",
     "diagnostic_only": true,
     "full_query_coverage": true,
-    "summary": "Conditioning on the same two recurring public nouns, the calibrated sketch margin has ambiguity-weighted AUC 69.99/69.53/72.58 percent. A label-informed static preference estimated solely from other categories falls to 40.67/19.69/49.40 percent agreement on eligible rows, versus 69.67/65.07/73.55 percent for the actual sketch on the same rows. A fixed preference learned from target classes fails to transfer. This is a pair diagnostic and yields no new retrieval mAP.",
-    "evidence_directory": "docs/results/noun-pair-ambiguity-v1"
+    "evidence_directory": "docs/results/text-retrieval-utility-v1",
+    "decision": "Official full mAP changes in percentage points were -0.134 / -0.228 / 0.127, with 78 / 128 / 35 switches. Proxy AP within-pair AUC was 0.653 / 0.620 / 0.692 versus 0.700 / 0.695 / 0.726 for the baseline sketch margin. The three-way improvement test fails. Public-task dominance does not guarantee a better RGB result for the query."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1463,16 +1461,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "noun-pair-ambiguity-v1",
-    "evaluation_scope": "diagnostic",
-    "description": "Measure opposing singleton RGB preferences for the same public word pair, native versus calibrated sketch margins, exact per-pair offset ceilings, and preference transfer withholding the entire query class.",
-    "finding": "Conditioning on the same two recurring public nouns, the calibrated sketch margin has ambiguity-weighted AUC 69.99/69.53/72.58 percent. A label-informed static preference estimated solely from other categories falls to 40.67/19.69/49.40 percent agreement on eligible rows, versus 69.67/65.07/73.55 percent for the actual sketch on the same rows. A fixed preference learned from target classes fails to transfer. This is a pair diagnostic and yields no new retrieval mAP.",
-    "evidence_directory": "docs/results/noun-pair-ambiguity-v1",
-    "evidence_sha256": "2ccbb2b9253f2903645bf231d8e58606d91a88ec51c3ba86a5303b438466bd50"
+    "id": "text-retrieval-utility-v1/task_transfer",
+    "description": "Known fine-task transfer is measurable for 5 / 3 / 6 unseen classes. Includes the exact known-task diagnostic, within-eight nondominance upper bound, witness-action oracle and actual word utility agreement using fixed benchmark labels after selection.",
+    "evidence_directory": "docs/results/text-retrieval-utility-v1",
+    "sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/sketch-shape-binding-v1",
+  "evidence": "docs/results/text-retrieval-utility-v1",
   "reported_reference": "beta30-text-baseline-v1",
-  "result_role": "Completed full test of a rejected research candidate."
+  "result_role": "Completed full test of an inductive candidate."
 }
