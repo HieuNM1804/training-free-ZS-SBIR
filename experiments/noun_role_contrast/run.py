@@ -23,9 +23,9 @@ CHECKPOINT = Path('/kaggle/input/datasets/nguynminhhiuu/clipvit32/ViT-B-32.pt')
 QUERY_HASH = 'ba204e4a4303d870e7a6e44e78fd69bf1a69ea303db8e6a5b4872e9470fc8b19'
 SPLITS = ('sketchy_1', 'sketchy_2', 'tuberlin')
 TEMPLATES = {
-    'noun_order': 'a sketch of a {} and a {}.',
-    'shape_verb': 'a sketch of a {} shaped like a {}.',
-    'shape_adjective': 'a sketch of a {1}-shaped {0}.',
+    'noun_order': 'a sketch of a {} and a {} .',
+    'shape_verb': 'a sketch of a {} shaped like a {} .',
+    'shape_adjective': 'a sketch of a {1} - shaped {0} .',
 }
 
 
