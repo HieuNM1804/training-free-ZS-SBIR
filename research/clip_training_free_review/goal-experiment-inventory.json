@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 121,
-  "full_benchmark_groups": 16,
+  "completed_groups": 122,
+  "full_benchmark_groups": 17,
   "diagnostic_groups": 105,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88792,6 +88792,14 @@
       "evidence_directory": "docs/results/prompt-direction-v1",
       "evidence_sha256": "b6c86fae086b1bd73128a397d47c5f7af9ed67588311511701703a7118c6156e",
       "source_commit": "bfb13b313eff785b92f60764d3b68edd195ab74e"
+    },
+    {
+      "id": "sketch-shape-binding-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Use the centered horizontal and vertical ink variances of one original sketch to sign a noun-specific wide-versus-tall text contrast outside the span of the eight baseline nouns. Score the resulting unit text query against original RGB. Include matched reversal, generic shape and a two-by-two ablation.",
+      "finding": "Changes to mAP over the exact beta30 text baseline in percentage points were -0.0437 / -0.0265 / -0.0078. The within-class and within-noun shape correlations were 0.527 / 0.571 / 0.486 in the native sketch and 0.245 / 0.293 / 0.276 in its text query. Even choosing the best of baseline and both fixed signs per sketch could gain only 0.102 / 0.143 / 0.161 points. The prescribed mechanism is rejected.",
+      "evidence_directory": "docs/results/sketch-shape-binding-v1",
+      "evidence_sha256": "89590dc6b2d4d708c8fe64dc199655b28fb9e6eba830b5b6702b3d12cb6f5676"
     }
   ],
   "supplementary_analysis": [
@@ -88817,6 +88825,12 @@
       "description": "Exact descriptive upper bounds obtained by selecting the highest archived AP per sketch under two or four fixed treatments. The two-treatment upper bound reaches 80.4034/79.8888/78.2881 percent mAP. The four-treatment upper bound reaches 81.7758/81.4776/80.2778 percent mAP. These choices use query labels.",
       "evidence_directory": "docs/results/patch-support-factorial-v1",
       "sha256": "f530061a7e2cb8749b79b13aa3d360197433074bd36aa98713263d29f03f6c98"
+    },
+    {
+      "id": "sketch-shape-binding-v1/noun_selection_diagnosis",
+      "description": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
+      "evidence_directory": "docs/results/sketch-shape-binding-v1",
+      "sha256": "daa4e40eefd4f3e51bedd930e2d966b447b1c73c4a8155c712fe0f0f75ed4bba"
     }
   ]
 }

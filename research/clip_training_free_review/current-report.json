@@ -23,12 +23,10 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7765017151832581,
-      "precision": 0.8022540211677551,
+      "mAP": 0.6660832166671753,
+      "precision": 0.7095662951469421,
       "baseline_mAP": 0.6665205359458923,
-      "delta_mAP": 0.10998117923736572,
-      "previous_best_mAP": 0.7713301777839661,
-      "delta_previous_best": 0.005171576049178839,
+      "delta_mAP": -0.0004373021937196838,
       "inductive": true
     },
     {
@@ -52,12 +50,10 @@
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.7463302612304688,
-      "precision": 0.7302379608154297,
+      "mAP": 0.684169352054596,
+      "precision": 0.6675807237625122,
       "baseline_mAP": 0.6844342947006226,
-      "delta_mAP": 0.06189596652984619,
-      "previous_best_mAP": 0.7455300092697144,
-      "delta_previous_best": 0.0008003328111954033,
+      "delta_mAP": -0.0002648479533599661,
       "inductive": true
     },
     {
@@ -81,34 +77,29 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.7491470575332642,
-      "precision": 0.7797276973724365,
+      "mAP": 0.6805793642997742,
+      "precision": 0.7275398373603821,
       "baseline_mAP": 0.680656909942627,
-      "delta_mAP": 0.06849014759063721,
-      "previous_best_mAP": 0.7416960597038269,
-      "delta_previous_best": 0.007450972683727741,
+      "delta_mAP": -7.759797859044981e-05,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "Photo group evidence selected by sketch scope under one conditional agreement score",
-    "words": 20000,
-    "anchors": 601,
-    "scope_prior": "equal branch priors and independent scope estimates per image and group",
-    "sketch_calibration": "native cosine with per-query entropy matched to the original transformed 601-word posterior at beta 30",
-    "photo_scale": "frozen OpenAI CLIP ViT-B/32 logit scale",
+    "name": "sketch-shape-binding-v1",
+    "models": [
+      "frozen original OpenAI CLIP ViT-B/32"
+    ],
+    "words": 601,
+    "beta": 30,
+    "k": 8,
+    "cue": "signed second moments of grayscale ink in native pixel coordinates",
+    "score": "one adjusted text query, cosine with original RGB",
     "training": false,
     "gradients": false,
     "augmentation": false,
     "ensemble": false,
     "inductive_inference": true,
-    "models": [
-      "OpenAI CLIP ViT-B/32"
-    ],
-    "gallery_population_statistics": false,
-    "test_selection_policy": "Highest descriptive three-split mean among configurations fixed before scoring. These unseen splits informed the research diagnostics.",
-    "sketch_group_posterior": "native cosine over the 601 anchors at matched entropy",
-    "photo_group_posterior": "anchor-only on generic sketch mass, generic/fine likelihood marginal on detailed sketch mass"
+    "gallery_population_statistics": false
   },
   "active_research": {
     "completed_since_goal": [
@@ -232,25 +223,26 @@
       "patch-support-factorial-v1",
       "noun-role-contrast-v1",
       "stroke-continuity-text-v1",
-      "prompt-direction-v1"
+      "prompt-direction-v1",
+      "sketch-shape-binding-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "prompt-direction-v1",
-    "next": "Test whether one text query grounded in a recoverable sketch cue can alter the representation beyond noun-only synthesis. Physical continuity and contrasts-preserving prompt removal have been screened against explicit matched controls.",
+    "latest_diagnostic": "sketch-shape-binding-v1/noun_selection_diagnosis",
+    "next": "Measure how often the same two candidate nouns reverse RGB retrieval utility across sketches, and whether frozen native sketch-to-noun margins carry the choice after controlling noun identity. Evaluate scope for recovering the measured top-eight singleton opportunity.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
-      "id": "patch-support-factorial-v1",
+      "id": "sketch-shape-binding-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "Separate word ordering and the distribution of sketch word confidence with an exact rank-permutation factorial and matched-confidence spatial controls.",
-      "finding": "With the original weight spectrum, stroke-driven reordering yields 76.7060/74.4962/74.6574 percent mAP, or -0.9442/-0.1368/-0.2573 points versus conditional text. Holding the original word order and using the supported spectrum changes full mAP by -4.9116/-5.0937/-1.6633 points. The full product had a positive non-additive interaction of +2.6349/+1.7824/+1.0842 points. At identical confidence, using the stroke footprint beats uniform patch weighting by +0.8148/+0.3321/+1.1272 points, and spatial roll by +9.5443/+10.0333/+6.1832 points. The product decreases entropy on every official query. The means change from 5.1610/5.2553/4.9869 to 1.3141/1.3773/1.3185 nats. Reference AP and precision replay exactly for every query.",
-      "evidence_directory": "docs/results/patch-support-factorial-v1",
-      "evidence_sha256": "d01d43ea75af438bf320eab46b7306a9d2a0027751df7b7b75df28ee120dc379"
+      "description": "Use the centered horizontal and vertical ink variances of one original sketch to sign a noun-specific wide-versus-tall text contrast outside the span of the eight baseline nouns. Score the resulting unit text query against original RGB. Include matched reversal, generic shape and a two-by-two ablation.",
+      "finding": "Changes to mAP over the exact beta30 text baseline in percentage points were -0.0437 / -0.0265 / -0.0078. The within-class and within-noun shape correlations were 0.527 / 0.571 / 0.486 in the native sketch and 0.245 / 0.293 / 0.276 in its text query. Even choosing the best of baseline and both fixed signs per sketch could gain only 0.102 / 0.143 / 0.161 points. The prescribed mechanism is rejected.",
+      "evidence_directory": "docs/results/sketch-shape-binding-v1",
+      "evidence_sha256": "89590dc6b2d4d708c8fe64dc199655b28fb9e6eba830b5b6702b3d12cb6f5676"
     },
     "latest_bound": {
-      "id": "patch-support-factorial-v1/selector_feasibility",
-      "description": "Exact descriptive upper bounds obtained by selecting the highest archived AP per sketch under two or four fixed treatments. The two-treatment upper bound reaches 80.4034/79.8888/78.2881 percent mAP. The four-treatment upper bound reaches 81.7758/81.4776/80.2778 percent mAP. These choices use query labels.",
-      "evidence_directory": "docs/results/patch-support-factorial-v1",
-      "sha256": "f530061a7e2cb8749b79b13aa3d360197433074bd36aa98713263d29f03f6c98"
+      "id": "sketch-shape-binding-v1/noun_selection_diagnosis",
+      "description": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
+      "evidence_directory": "docs/results/sketch-shape-binding-v1",
+      "sha256": "daa4e40eefd4f3e51bedd930e2d966b447b1c73c4a8155c712fe0f0f75ed4bba"
     },
     "historical_distribution_comparison": {
       "id": "scope-conditioned-photo-v1",
@@ -264,9 +256,9 @@
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Candidate evaluation uses the beta30 k8 text-to-RGB baseline. The top-level numeric records are historical distribution-matching evidence.",
+  "report_scope": "Full inductive results of the current candidate against the fixed beta30 k8 reference.",
   "latest_completed_full_method": {
-    "name": "patch-support-factorial-v1/rank_only",
+    "name": "sketch-shape-binding-v1",
     "results": [
       {
         "split": "sketchy_1",
@@ -289,12 +281,10 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7670601010322571,
-        "precision": 0.8125093579292297,
+        "mAP": 0.6660832166671753,
+        "precision": 0.7095662951469421,
         "baseline_mAP": 0.6665205359458923,
-        "delta_mAP": 0.10053956508636475,
-        "previous_best_mAP": 0.7765017151832581,
-        "delta_previous_best": -0.009441614151000977,
+        "delta_mAP": -0.0004373021937196838,
         "inductive": true
       },
       {
@@ -318,12 +308,10 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.7449623942375183,
-        "precision": 0.7209630608558655,
+        "mAP": 0.684169352054596,
+        "precision": 0.6675807237625122,
         "baseline_mAP": 0.6844342947006226,
-        "delta_mAP": 0.06052809953689575,
-        "previous_best_mAP": 0.7463302612304688,
-        "delta_previous_best": -0.0013678669929504395,
+        "delta_mAP": -0.0002648479533599661,
         "inductive": true
       },
       {
@@ -347,106 +335,24 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.7465741038322449,
-        "precision": 0.7901737689971924,
+        "mAP": 0.6805793642997742,
+        "precision": 0.7275398373603821,
         "baseline_mAP": 0.680656909942627,
-        "delta_mAP": 0.06591719388961792,
-        "previous_best_mAP": 0.7491470575332642,
-        "delta_previous_best": -0.002572953701019287,
+        "delta_mAP": -7.759797859044981e-05,
         "inductive": true
       }
     ],
     "full_benchmark": true,
-    "official_metric_body": "KD-SBIR original split and evaluator",
-    "artifacts": {
-      "sketchy_1": "docs/results/patch-support-factorial-v1/sketchy_1.json",
-      "sketchy_2": "docs/results/patch-support-factorial-v1/sketchy_2.json",
-      "tuberlin": "docs/results/patch-support-factorial-v1/tuberlin.json"
-    },
-    "contrast_ablation_mAP": {
-      "sketchy_1": {
-        "conditional": 0.7765017151832581,
-        "stroke_support": 0.7442926168441772,
-        "spectrum_only": 0.7273856997489929,
-        "uniform_rank": 0.7589126229286194,
-        "rolled_rank": 0.6716168522834778
-      },
-      "sketchy_2": {
-        "conditional": 0.7463302612304688,
-        "stroke_support": 0.7118498086929321,
-        "spectrum_only": 0.6953937411308289,
-        "uniform_rank": 0.7416418194770813,
-        "rolled_rank": 0.6446292400360107
-      },
-      "tuberlin": {
-        "conditional": 0.7491470575332642,
-        "stroke_support": 0.7407829165458679,
-        "spectrum_only": 0.7325142025947571,
-        "uniform_rank": 0.7353023886680603,
-        "rolled_rank": 0.6847418546676636
-      }
-    }
+    "official_metric_body": true,
+    "artifacts": "docs/results/sketch-shape-binding-v1",
+    "disposition": "reject grounded width/height correction"
   },
   "latest_diagnostic_result": {
-    "name": "prompt-direction-v1",
-    "full_benchmark": false,
-    "reports": [
-      {
-        "split": "sketchy_1",
-        "sampled_queries": 1024,
-        "gallery": 17100,
-        "baseline_mAP": 0.6682155728340149,
-        "protected_mAP": 0.6673017144203186,
-        "gate": false
-      },
-      {
-        "split": "sketchy_2",
-        "sampled_queries": 1024,
-        "gallery": 12552,
-        "baseline_mAP": 0.6737256050109863,
-        "protected_mAP": 0.6736717224121094,
-        "gate": false
-      },
-      {
-        "split": "tuberlin",
-        "sampled_queries": 1024,
-        "gallery": 27262,
-        "baseline_mAP": 0.6773641705513,
-        "protected_mAP": 0.6763033866882324,
-        "gate": false
-      }
-    ],
-    "independent_validation": {
-      "sketchy_1": {
-        "max_aggregate_error": 5.576112016569823e-08,
-        "equal_angle_replay_error": 3.0808688933348094e-15,
-        "exact_baseline": true,
-        "covered_fixed_pair_counts_replayed": true,
-        "covered_AP_effect": -6.819491376395987e-05,
-        "two_ranking_diagnostic_ceiling": 0.001808999893910368,
-        "gate": false
-      },
-      "sketchy_2": {
-        "max_aggregate_error": 8.417691788054071e-08,
-        "equal_angle_replay_error": 2.1371793224034263e-15,
-        "exact_baseline": true,
-        "covered_fixed_pair_counts_replayed": true,
-        "covered_AP_effect": -6.028586417757055e-05,
-        "two_ranking_diagnostic_ceiling": 0.0029848606923223997,
-        "gate": false
-      },
-      "tuberlin": {
-        "max_aggregate_error": 7.807716428942513e-08,
-        "equal_angle_replay_error": 2.5951463200613034e-15,
-        "exact_baseline": true,
-        "covered_fixed_pair_counts_replayed": true,
-        "covered_AP_effect": 2.340653608011645e-05,
-        "two_ranking_diagnostic_ceiling": 0.0021841696427600255,
-        "gate": false
-      }
-    },
-    "decision": "Reject the protected prompt direction as a repair for the text-to-RGB score.",
-    "evidence_directory": "docs/results/prompt-direction-v1",
+    "name": "sketch-shape-binding-v1/noun_selection_diagnosis",
+    "full_benchmark": true,
+    "diagnostic_only": true,
+    "summary": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
+    "evidence_directory": "docs/results/sketch-shape-binding-v1",
     "goal_achieved": false
   },
   "reference_methods": {
@@ -1557,17 +1463,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "prompt-direction-v1",
-    "evaluation_scope": "diagnostic",
-    "description": "Retain the exact eight nouns and their weights. Remove their common sketch-to-photo prompt direction only in the orthogonal complement of both sets of noun contrasts. Compare unprotected removal, a bank-wide axis and exact equal-angle control with unchanged RGB cosine.",
-    "finding": "On 1,024 matched queries per split and the complete galleries, the protected removal changes mAP by -0.0914/-0.0054/-0.1061 points. With the exact noun already selected, mean AP changes by -0.0068/-0.0060/+0.0023 points. Even an oracle choosing per query between the baseline and protected ranking gains only 0.1809/0.2985/0.2184 points on these samples. The equal-angle control matches the primary rotation within 3.1e-15 in chord length. The gates fail, and every baseline AP/precision value and fixed-pair repair count replays. An import-order failure was corrected before any scores were produced; the failed logs and successful pinned source are archived.",
-    "evidence_directory": "docs/results/prompt-direction-v1",
-    "evidence_sha256": "b6c86fae086b1bd73128a397d47c5f7af9ed67588311511701703a7118c6156e",
-    "source_commit": "bfb13b313eff785b92f60764d3b68edd195ab74e"
+    "id": "sketch-shape-binding-v1/noun_selection_diagnosis",
+    "description": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
+    "evidence_directory": "docs/results/sketch-shape-binding-v1",
+    "sha256": "daa4e40eefd4f3e51bedd930e2d966b447b1c73c4a8155c712fe0f0f75ed4bba"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/scope-conditioned-photo-v1",
-  "reported_reference": "scope-conditioned-photo-v1/conditional",
-  "result_role": "Historical distribution-matching control excluded from method selection by the current project rules."
+  "evidence": "docs/results/sketch-shape-binding-v1",
+  "reported_reference": "beta30-text-baseline-v1",
+  "result_role": "Completed full test of a rejected research candidate."
 }
