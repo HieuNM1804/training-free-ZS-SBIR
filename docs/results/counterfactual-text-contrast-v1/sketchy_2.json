@@ -1,0 +1,271 @@
+{
+  "split": "sketchy_2",
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "map_k": 200,
+  "p_k": 200,
+  "full_benchmark": true,
+  "inductive": true,
+  "training": false,
+  "primary": "reflected",
+  "unseen_splits_previously_inspected": true,
+  "score": "cosine between original RGB and a single source-conditioned contrast of actual baseline text embeddings",
+  "full": {
+    "baseline": {
+      "mAP": 0.6844342947006226,
+      "precision": 0.6678245663642883,
+      "delta": 0.0,
+      "class_CI95": [
+        0.0,
+        0.0
+      ],
+      "retained_queries": 6030,
+      "delta_name_retained": 0.0,
+      "delta_name_missing": 0.0
+    },
+    "reflected": {
+      "mAP": 0.6735607981681824,
+      "precision": 0.6469591856002808,
+      "delta": -0.01087345833808996,
+      "class_CI95": [
+        -0.04731188845435836,
+        0.036719262481708
+      ],
+      "retained_queries": 6030,
+      "delta_name_retained": -0.0221814170135355,
+      "delta_name_missing": -0.0006413168595580548
+    },
+    "static": {
+      "mAP": 0.6781392693519592,
+      "precision": 0.651957631111145,
+      "delta": -0.006294975376501445,
+      "class_CI95": [
+        -0.04074204393243132,
+        0.03857000636244592
+      ],
+      "retained_queries": 6030,
+      "delta_name_retained": -0.016202919399844574,
+      "delta_name_missing": 0.0026703461212114993
+    },
+    "angle_static": {
+      "mAP": 0.677023708820343,
+      "precision": 0.6507046818733215,
+      "delta": -0.007410451333367634,
+      "class_CI95": [
+        -0.04232769156285388,
+        0.03819170297930651
+      ],
+      "retained_queries": 6030,
+      "delta_name_retained": -0.01762035031645415,
+      "delta_name_missing": 0.0018280977164540498
+    }
+  },
+  "official_rank_equivalent_kd_every_query": true,
+  "original_baseline_AP_P_exact": true,
+  "pilot": {
+    "baseline": {
+      "mAP": 0.6737256050109863,
+      "precision": 0.6567870378494263
+    },
+    "reflected": {
+      "mAP": 0.667752206325531,
+      "precision": 0.6440136432647705
+    },
+    "static": {
+      "mAP": 0.6716378331184387,
+      "precision": 0.6477343440055847
+    },
+    "angle_static": {
+      "mAP": 0.6708369851112366,
+      "precision": 0.6469140648841858
+    },
+    "sham": {
+      "mAP": 0.6782805323600769,
+      "precision": 0.6544530987739563
+    },
+    "unprotected": {
+      "mAP": 0.608460545539856,
+      "precision": 0.5654296875
+    },
+    "negative_only": {
+      "mAP": 0.1658584326505661,
+      "precision": 0.16065919399261475
+    }
+  },
+  "delta_vs_static": {
+    "queries": 12694,
+    "classes": 21,
+    "mean": -0.0045784829615885154,
+    "class_macro": -0.00452715035897687,
+    "cluster_CI95": [
+      -0.00800381905485601,
+      -0.0008885419920755292
+    ]
+  },
+  "delta_vs_angle_static": {
+    "queries": 12694,
+    "classes": 21,
+    "mean": -0.003463007004722326,
+    "class_macro": -0.003445177118100979,
+    "cluster_CI95": [
+      -0.006206387951519361,
+      -0.0005560209665619173
+    ]
+  },
+  "conditional": {
+    "text_bracket": {
+      "qualified_queries": 512,
+      "matched_positives": 241043,
+      "concordance": {
+        "baseline": {
+          "queries": 512,
+          "classes": 21,
+          "mean": 0.5,
+          "class_macro": 0.5,
+          "cluster_CI95": [
+            0.5,
+            0.5
+          ]
+        },
+        "reflected": {
+          "queries": 512,
+          "classes": 21,
+          "mean": 0.6057200476090385,
+          "class_macro": 0.608646041575111,
+          "cluster_CI95": [
+            0.5443672551285315,
+            0.6707330836138665
+          ]
+        },
+        "static": {
+          "queries": 512,
+          "classes": 21,
+          "mean": 0.6055836324570457,
+          "class_macro": 0.6086511078309985,
+          "cluster_CI95": [
+            0.5466419961868981,
+            0.667769759738642
+          ]
+        },
+        "angle_static": {
+          "queries": 512,
+          "classes": 21,
+          "mean": 0.6037035833652848,
+          "class_macro": 0.6065360290251265,
+          "cluster_CI95": [
+            0.5432300227226377,
+            0.6665763444650751
+          ]
+        }
+      },
+      "reflected_minus_static": {
+        "queries": 512,
+        "classes": 21,
+        "mean": 0.00013641515199278004,
+        "class_macro": -5.066255887350231e-06,
+        "cluster_CI95": [
+          -0.007839076740604928,
+          0.00824124492329808
+        ]
+      },
+      "reflected_minus_angle_static": {
+        "queries": 512,
+        "classes": 21,
+        "mean": 0.0020164642437537294,
+        "class_macro": 0.0021100125499846517,
+        "cluster_CI95": [
+          -0.004455132752322478,
+          0.008606882879150714
+        ]
+      }
+    },
+    "same_foil_text_bracket": {
+      "qualified_queries": 496,
+      "matched_positives": 101996,
+      "concordance": {
+        "baseline": {
+          "queries": 496,
+          "classes": 21,
+          "mean": 0.5,
+          "class_macro": 0.5,
+          "cluster_CI95": [
+            0.5,
+            0.5
+          ]
+        },
+        "reflected": {
+          "queries": 496,
+          "classes": 21,
+          "mean": 0.5357737244301861,
+          "class_macro": 0.525963787920264,
+          "cluster_CI95": [
+            0.48454477656781964,
+            0.589992283194362
+          ]
+        },
+        "static": {
+          "queries": 496,
+          "classes": 21,
+          "mean": 0.535883859423035,
+          "class_macro": 0.5273201326371095,
+          "cluster_CI95": [
+            0.48610919644750294,
+            0.5903250640938275
+          ]
+        },
+        "angle_static": {
+          "queries": 496,
+          "classes": 21,
+          "mean": 0.5356461953217897,
+          "class_macro": 0.5270682407392447,
+          "cluster_CI95": [
+            0.48583607855266064,
+            0.5901427206616382
+          ]
+        }
+      },
+      "reflected_minus_static": {
+        "queries": 496,
+        "classes": 21,
+        "mean": -0.00011013499284892815,
+        "class_macro": -0.0013563447168454372,
+        "cluster_CI95": [
+          -0.0049974792802888945,
+          0.005038606294714077
+        ]
+      },
+      "reflected_minus_angle_static": {
+        "queries": 496,
+        "classes": 21,
+        "mean": 0.00012752910839633412,
+        "class_macro": -0.001104452818980793,
+        "cluster_CI95": [
+          -0.004773753533885916,
+          0.0053374669408880054
+        ]
+      }
+    }
+  },
+  "exposure": {
+    "negatives_per_query_mean": 11948.21191113912,
+    "protected_positive_rate": 0.5725843906402588,
+    "protected_negative_rate": 0.018174925819039345,
+    "true_noun_used_as_foil_on_relevant": 0.15853065252304077
+  },
+  "evidence_sha256": "b281d118d1319395d34b53cf54ae55f1e322aa76e50a2a63e020a60b803f906c",
+  "seconds": 205.22331973499968
+}

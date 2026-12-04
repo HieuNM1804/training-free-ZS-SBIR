@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 127,
-  "full_benchmark_groups": 20,
+  "completed_groups": 128,
+  "full_benchmark_groups": 21,
   "diagnostic_groups": 107,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88840,6 +88840,14 @@
       "evidence_sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270",
       "description": "Discount public within-noun compound-name variation on the source side with a rank-calibrated quotient cosine for each noun. Preserve all 601 coarse output nouns, beta30, top8 and original RGB. Match the nuisance rank using foreign and rotated text directions.",
       "finding": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
+    },
+    {
+      "id": "counterfactual-text-contrast-v1",
+      "evaluation_scope": "full_benchmark",
+      "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+      "evidence_sha256": "b15f9c9b71b6dae29efab4e5e66228af7c42537dd416c842d0cb080285984afc",
+      "description": "Reflect the original sketch across the bisector between its supported interpretation and a native photo-selected external noun, decode the alternate sketch under the original sparse baseline, and score one contrast text direction against original RGB. Compare static and equal-angle static contrasts.",
+      "finding": "Official mAP changes are -0.694 / -1.087 / -1.490 points. Both static controls outperform the source reflection in all three splits. Excluding the eight plausible competing names is informative, whereas the controlled reflection does not yield a specific gain."
     }
   ],
   "supplementary_analysis": [
@@ -88901,6 +88909,12 @@
       "description": "Measure true-name modifier-subspace leverage for matched within- and between-class sketch and RGB differences, and same-class reference-photo assignments on Sketchy. Keep independent rank-matched foreign and rotated planes.",
       "evidence_directory": "docs/results/noun-modifier-invariance-v1",
       "sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270"
+    },
+    {
+      "id": "counterfactual-text-contrast-v1/same_foil",
+      "description": "Check conditional relevance at matched baseline text score and matched foil noun. Independently replay 564 actual sketch/RGB pairs per split and every original-evaluator rank list. Archive representative gains and losses.",
+      "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+      "sha256": "b15f9c9b71b6dae29efab4e5e66228af7c42537dd416c842d0cb080285984afc"
     }
   ]
 }

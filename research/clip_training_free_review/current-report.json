@@ -24,9 +24,9 @@
       "p_k": 100,
       "full_benchmark": true,
       "inductive": true,
-      "mAP": 0.666411817073822,
-      "precision": 0.7101001143455505,
-      "delta_mAP": -0.00010872223032269948,
+      "mAP": 0.6595837473869324,
+      "precision": 0.716312825679779,
+      "delta_mAP": -0.006936738934422806,
       "baseline_mAP": 0.6665205359458923
     },
     {
@@ -51,9 +51,9 @@
       "p_k": 200,
       "full_benchmark": true,
       "inductive": true,
-      "mAP": 0.6845002770423889,
-      "precision": 0.6678990721702576,
-      "delta_mAP": 6.613918095598197e-05,
+      "mAP": 0.6735607981681824,
+      "precision": 0.6469591856002808,
+      "delta_mAP": -0.01087345833808996,
       "baseline_mAP": 0.6844342947006226
     },
     {
@@ -78,22 +78,20 @@
       "p_k": 100,
       "full_benchmark": true,
       "inductive": true,
-      "mAP": 0.6808629035949707,
-      "precision": 0.7280235290527344,
-      "delta_mAP": 0.0002060125947016086,
+      "mAP": 0.6657572984695435,
+      "precision": 0.7143568396568298,
+      "delta_mAP": -0.014899636281899093,
       "baseline_mAP": 0.680656909942627
     }
   ],
   "configuration": {
-    "name": "noun-modifier-invariance-v1",
+    "name": "counterfactual-text-contrast-v1",
+    "coarse_words": 601,
     "k": 8,
     "beta": 30,
-    "coarse_words": 601,
-    "compound_names": 1959,
-    "active_nouns": 209,
-    "scoring": "single text cosine with original RGB",
     "training": false,
-    "inductive": true
+    "inductive": true,
+    "scoring": "one counterfactual text contrast cosine with native RGB"
   },
   "active_research": {
     "completed_since_goal": [
@@ -223,24 +221,26 @@
       "text-retrieval-utility-v1",
       "residual-lexical-expansion-v1",
       "visual-instance-evidence-v1",
-      "noun-modifier-invariance-v1"
+      "noun-modifier-invariance-v1",
+      "counterfactual-text-contrast-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "noun-modifier-invariance-v1/paired_variation",
-    "next": "Test a single, source-conditioned counterfactual text contrast for an RGB candidate and measure its effect beyond a standard static competing noun at identical contrast angle.",
+    "latest_diagnostic": "counterfactual-text-contrast-v1/same_foil",
+    "next": "Test positive disambiguation among the already plausible eight actual text queries. Measure the nearest sketch that would make each noun win against all public alternatives and charge its angular distance when selecting the single text to score each RGB.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
-      "id": "noun-modifier-invariance-v1",
+      "id": "counterfactual-text-contrast-v1",
       "evaluation_scope": "full_benchmark",
-      "evidence_directory": "docs/results/noun-modifier-invariance-v1",
-      "evidence_sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270",
-      "description": "Discount public within-noun compound-name variation on the source side with a rank-calibrated quotient cosine for each noun. Preserve all 601 coarse output nouns, beta30, top8 and original RGB. Match the nuisance rank using foreign and rotated text directions.",
-      "finding": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
+      "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+      "evidence_sha256": "b15f9c9b71b6dae29efab4e5e66228af7c42537dd416c842d0cb080285984afc",
+      "description": "Reflect the original sketch across the bisector between its supported interpretation and a native photo-selected external noun, decode the alternate sketch under the original sparse baseline, and score one contrast text direction against original RGB. Compare static and equal-angle static contrasts.",
+      "finding": "Official mAP changes are -0.694 / -1.087 / -1.490 points. Both static controls outperform the source reflection in all three splits. Excluding the eight plausible competing names is informative, whereas the controlled reflection does not yield a specific gain."
     },
     "latest_bound": {
-      "name": "noun-modifier-invariance-v1/binary_ranking_upper_gain",
-      "percentage_points": "0.059 / 0.091 / 0.070",
-      "evidence_directory": "docs/results/noun-modifier-invariance-v1"
+      "id": "counterfactual-text-contrast-v1/same_foil",
+      "description": "Check conditional relevance at matched baseline text score and matched foil noun. Independently replay 564 actual sketch/RGB pairs per split and every original-evaluator rank list. Archive representative gains and losses.",
+      "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+      "sha256": "b15f9c9b71b6dae29efab4e5e66228af7c42537dd416c842d0cb080285984afc"
     },
     "historical_distribution_comparison": {
       "id": "scope-conditioned-photo-v1",
@@ -254,9 +254,9 @@
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Official full test of one-sketch noun-invariant decoding.",
+  "report_scope": "Fixed counterfactual text contrast versus original RGB",
   "latest_completed_full_method": {
-    "name": "noun-modifier-invariance-v1",
+    "name": "counterfactual-text-contrast-v1",
     "results": [
       {
         "split": "sketchy_1",
@@ -280,9 +280,9 @@
         "p_k": 100,
         "full_benchmark": true,
         "inductive": true,
-        "mAP": 0.666411817073822,
-        "precision": 0.7101001143455505,
-        "delta_mAP": -0.00010872223032269948,
+        "mAP": 0.6595837473869324,
+        "precision": 0.716312825679779,
+        "delta_mAP": -0.006936738934422806,
         "baseline_mAP": 0.6665205359458923
       },
       {
@@ -307,9 +307,9 @@
         "p_k": 200,
         "full_benchmark": true,
         "inductive": true,
-        "mAP": 0.6845002770423889,
-        "precision": 0.6678990721702576,
-        "delta_mAP": 6.613918095598197e-05,
+        "mAP": 0.6735607981681824,
+        "precision": 0.6469591856002808,
+        "delta_mAP": -0.01087345833808996,
         "baseline_mAP": 0.6844342947006226
       },
       {
@@ -334,23 +334,23 @@
         "p_k": 100,
         "full_benchmark": true,
         "inductive": true,
-        "mAP": 0.6808629035949707,
-        "precision": 0.7280235290527344,
-        "delta_mAP": 0.0002060125947016086,
+        "mAP": 0.6657572984695435,
+        "precision": 0.7143568396568298,
+        "delta_mAP": -0.014899636281899093,
         "baseline_mAP": 0.680656909942627
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
-    "artifacts": "docs/results/noun-modifier-invariance-v1",
+    "artifacts": "docs/results/counterfactual-text-contrast-v1",
     "disposition": "reject as an improvement"
   },
   "latest_diagnostic_result": {
-    "name": "noun-modifier-invariance-v1/paired_variation",
+    "name": "counterfactual-text-contrast-v1/same_foil",
     "diagnostic_only": true,
     "full_query_coverage": false,
-    "evidence_directory": "docs/results/noun-modifier-invariance-v1",
-    "decision": "Official mAP deltas are -0.011 / +0.007 / +0.021 points. Even the better of baseline and candidate per sketch using labels gains only 0.059 / 0.091 / 0.070 points. The specificity and three-split improvement requirements fail."
+    "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+    "decision": "Official mAP changes are -0.694 / -1.087 / -1.490 points. Both static controls outperform the source reflection in all three splits. Excluding the eight plausible competing names is informative, whereas the controlled reflection does not yield a specific gain."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1460,14 +1460,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "noun-modifier-invariance-v1/paired_variation",
-    "description": "Measure true-name modifier-subspace leverage for matched within- and between-class sketch and RGB differences, and same-class reference-photo assignments on Sketchy. Keep independent rank-matched foreign and rotated planes.",
-    "evidence_directory": "docs/results/noun-modifier-invariance-v1",
-    "sha256": "319eff7654fc713973f09e454ea49986a3d276af290447b7003e1a9be617a270"
+    "id": "counterfactual-text-contrast-v1/same_foil",
+    "description": "Check conditional relevance at matched baseline text score and matched foil noun. Independently replay 564 actual sketch/RGB pairs per split and every original-evaluator rank list. Archive representative gains and losses.",
+    "evidence_directory": "docs/results/counterfactual-text-contrast-v1",
+    "sha256": "b15f9c9b71b6dae29efab4e5e66228af7c42537dd416c842d0cb080285984afc"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/noun-modifier-invariance-v1",
+  "evidence": "docs/results/counterfactual-text-contrast-v1",
   "reported_reference": "beta30-text-baseline-v1",
   "result_role": "Completed full test of an inductive candidate."
 }
