@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 119,
+  "completed_groups": 120,
   "full_benchmark_groups": 16,
-  "diagnostic_groups": 103,
+  "diagnostic_groups": 104,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88774,6 +88774,15 @@
       "evidence_directory": "docs/results/noun-role-contrast-v1",
       "evidence_sha256": "abc69c27fd662d44e0e1515c9ea430dc3ed6ab28a3b22bc3ce9ceab2d1e68434",
       "source_commit": "37c4b3b669e0433a7a130b24383a83877f4e0a9a"
+    },
+    {
+      "id": "stroke-continuity-text-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Hold the four CLIP patch endpoints and their pair distances fixed while changing the two pairings. Test physical ink continuity versus ink density and reverse orientation for selection of the eight words in the exact beta30 text-to-RGB query.",
+      "finding": "Connected pairing changes pilot mAP by -1.5798/-1.7178/-1.4403 points on 1,024 matched queries per split and the complete galleries. On queries with orientation disagreements it beats the ink-density control by 0.0412/0.4345/0.1672 points AP, but loses versus the original readout. Class-macro percentile for originally omitted exact-name words changes by -7.0636/-4.6121/-1.5110 points. The intervention recovers 12/22/13 exact names and newly drops 63/50/31. Holding the original top eight loses only 0.4859/0.8642/0.5592 points, implicating support changes in the additional loss. Labels chosen after inference give a two-ranking oracle ceiling of +2.0102/+3.0575/+1.4588 points. Baseline per-query AP and precision replay exactly, equal orientation assignments replay identically, and saved aggregate checks differ by at most 7.75e-8. Reject this use of physical continuity for noun selection.",
+      "evidence_directory": "docs/results/stroke-continuity-text-v1",
+      "evidence_sha256": "3561e6d93a3879997f2257c52547bf8c5d2e4a3fce98789da79b2229fb251819",
+      "source_commit": "33111956e38a1429b4dfac4d17b5ba2e61d56c75"
     }
   ],
   "supplementary_analysis": [

@@ -230,11 +230,12 @@
       "sketch-ink-evidence-v1",
       "stroke-supported-scope-v1",
       "patch-support-factorial-v1",
-      "noun-role-contrast-v1"
+      "noun-role-contrast-v1",
+      "stroke-continuity-text-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "noun-role-contrast-v1",
-    "next": "Find a sketch feature that discriminates nouns discarded or assigned low weight by the exact beta30 query, and demonstrate a change of the native text-to-RGB ranking with fixed evidence controls. Archived role contrasts and two-way swaps have insufficient headroom.",
+    "latest_diagnostic": "stroke-continuity-text-v1",
+    "next": "Hold baseline weights and word order fixed while isolating the effect of a prompt-domain component on RGB ranking. Preserve all pairwise lexical contrasts and require a matched angle control.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
       "id": "patch-support-factorial-v1",
@@ -386,78 +387,72 @@
     }
   },
   "latest_diagnostic_result": {
-    "name": "noun-role-contrast-v1",
+    "name": "stroke-continuity-text-v1",
     "full_benchmark": false,
     "reports": [
       {
         "split": "sketchy_1",
         "sampled_queries": 1024,
         "gallery": 17100,
-        "map_k": 0,
-        "p_k": 100,
         "baseline_mAP": 0.6682155728340149,
-        "shape_verb_mAP": 0.6408966183662415,
-        "shape_adjective_mAP": 0.6353280544281006,
-        "swap_oracle_map": 0.6796825528144836,
-        "promotion_gate": false
+        "continuity_mAP": 0.6524180769920349,
+        "gate": false
       },
       {
         "split": "sketchy_2",
         "sampled_queries": 1024,
         "gallery": 12552,
-        "map_k": 200,
-        "p_k": 200,
         "baseline_mAP": 0.6737256050109863,
-        "shape_verb_mAP": 0.6623837947845459,
-        "shape_adjective_mAP": 0.6608030200004578,
-        "swap_oracle_map": 0.6944593191146851,
-        "promotion_gate": false
+        "continuity_mAP": 0.6565476655960083,
+        "gate": false
       },
       {
         "split": "tuberlin",
         "sampled_queries": 1024,
         "gallery": 27262,
-        "map_k": 0,
-        "p_k": 100,
         "baseline_mAP": 0.6773641705513,
-        "shape_verb_mAP": 0.6611846089363098,
-        "shape_adjective_mAP": 0.6433855891227722,
-        "swap_oracle_map": 0.6894348859786987,
-        "promotion_gate": false
+        "continuity_mAP": 0.6629607081413269,
+        "gate": false
       }
     ],
     "independent_validation": {
       "sketchy_1": {
-        "sample_indices_recomputed": true,
-        "decision_masks_recomputed": true,
-        "numerical_aggregate_max_error": 5.802576197311282e-08,
-        "gate_recomputed": true,
-        "gate": false,
-        "mean_baseline_map": 0.6682155590442562,
-        "swap_oracle_headroom": 0.011466991432826035
+        "error": 5.576112016569823e-08,
+        "exact_baseline": true,
+        "identical_orientation_control_exact": true,
+        "diagnostic_gate": false,
+        "queries_with_orientation_disagreement": 911,
+        "continuity_minus_density_AP_on_disagreement": 0.00041249269695234873,
+        "conditional_word_percentile_change": -0.07063599034980614,
+        "two_ranking_oracle_headroom": 0.020102086516999407,
+        "all_fixed_rankings_oracle_headroom": 0.04394127677733195
       },
       "sketchy_2": {
-        "sample_indices_recomputed": true,
-        "decision_masks_recomputed": true,
-        "numerical_aggregate_max_error": 8.407414497924037e-08,
-        "gate_recomputed": true,
-        "gate": false,
-        "mean_baseline_map": 0.6737256119254198,
-        "swap_oracle_headroom": 0.020733734783334512
+        "error": 7.271955837495625e-08,
+        "exact_baseline": true,
+        "identical_orientation_control_exact": true,
+        "diagnostic_gate": false,
+        "queries_with_orientation_disagreement": 886,
+        "continuity_minus_density_AP_on_disagreement": 0.00434506543949835,
+        "conditional_word_percentile_change": -0.046120837729031014,
+        "two_ranking_oracle_headroom": 0.030575060166484036,
+        "all_fixed_rankings_oracle_headroom": 0.06401061088899951
       },
       "tuberlin": {
-        "sample_indices_recomputed": true,
-        "decision_masks_recomputed": true,
-        "numerical_aggregate_max_error": 6.30825525149703e-08,
-        "gate_recomputed": true,
-        "gate": false,
-        "mean_baseline_map": 0.6773642042412575,
-        "swap_oracle_headroom": 0.012070690858763555
+        "error": 7.742710295133293e-08,
+        "exact_baseline": true,
+        "identical_orientation_control_exact": true,
+        "diagnostic_gate": false,
+        "queries_with_orientation_disagreement": 865,
+        "continuity_minus_density_AP_on_disagreement": 0.0016715477037679597,
+        "conditional_word_percentile_change": -0.015110196856520382,
+        "two_ranking_oracle_headroom": 0.014587609120098932,
+        "all_fixed_rankings_oracle_headroom": 0.03479075845143598
       }
     },
-    "decision": "Reject the role-based top-two intervention.",
-    "goal_achieved": false,
-    "evidence_directory": "docs/results/noun-role-contrast-v1"
+    "decision": "Reject physical continuity as a repair for top-eight omissions.",
+    "evidence_directory": "docs/results/stroke-continuity-text-v1",
+    "goal_achieved": false
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1567,13 +1562,13 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "noun-role-contrast-v1",
+    "id": "stroke-continuity-text-v1",
     "evaluation_scope": "diagnostic",
-    "description": "Isolate a sketch-side subject-versus-look-alike text direction with matched noun identity, original selection margin, same-word order controls, and direct text-query cosine with RGB. Only the assignment of the two largest fixed baseline weights can change.",
-    "finding": "On 1,024 queries per official split with complete RGB galleries, projected verb-role changes mAP by -2.7319/-1.1342/-1.6180 points and projected adjective-role by -3.2887/-1.2923/-3.3979, versus exact beta30. The projected treatments agree on 44.1406/45.7031/42.8711 percent of sketch decisions. Both lose balanced exact-name accuracy to the native single-noun margin on every split. Even label-assisted choice of whether to exchange the two largest weights improves by at most 1.1467/2.0734/1.2071 points on these samples. Token multisets match in each encoding pair, prompt directions remove the nuisance basis within 4.88e-16, text query replay is bit-exact and independent saved aggregate replay agrees within 8.41e-8. The prespecified gates fail.",
-    "evidence_directory": "docs/results/noun-role-contrast-v1",
-    "evidence_sha256": "abc69c27fd662d44e0e1515c9ea430dc3ed6ab28a3b22bc3ce9ceab2d1e68434",
-    "source_commit": "37c4b3b669e0433a7a130b24383a83877f4e0a9a"
+    "description": "Hold the four CLIP patch endpoints and their pair distances fixed while changing the two pairings. Test physical ink continuity versus ink density and reverse orientation for selection of the eight words in the exact beta30 text-to-RGB query.",
+    "finding": "Connected pairing changes pilot mAP by -1.5798/-1.7178/-1.4403 points on 1,024 matched queries per split and the complete galleries. On queries with orientation disagreements it beats the ink-density control by 0.0412/0.4345/0.1672 points AP, but loses versus the original readout. Class-macro percentile for originally omitted exact-name words changes by -7.0636/-4.6121/-1.5110 points. The intervention recovers 12/22/13 exact names and newly drops 63/50/31. Holding the original top eight loses only 0.4859/0.8642/0.5592 points, implicating support changes in the additional loss. Labels chosen after inference give a two-ranking oracle ceiling of +2.0102/+3.0575/+1.4588 points. Baseline per-query AP and precision replay exactly, equal orientation assignments replay identically, and saved aggregate checks differ by at most 7.75e-8. Reject this use of physical continuity for noun selection.",
+    "evidence_directory": "docs/results/stroke-continuity-text-v1",
+    "evidence_sha256": "3561e6d93a3879997f2257c52547bf8c5d2e4a3fce98789da79b2229fb251819",
+    "source_commit": "33111956e38a1429b4dfac4d17b5ba2e61d56c75"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",

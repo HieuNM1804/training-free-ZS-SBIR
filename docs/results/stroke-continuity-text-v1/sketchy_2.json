@@ -1,0 +1,102 @@
+{
+  "split": "sketchy_2",
+  "sampled_queries": 1024,
+  "full_query_count": 12694,
+  "gallery": 12552,
+  "full_benchmark": false,
+  "map_k": 200,
+  "p_k": 200,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "checkpoint_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "evidence_sha256": "1ae1f6942a6c735b9f32883db913713fbf669824248b0d0570138ea2927b62bd",
+  "matches_baseline_every_query": true,
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "gallery_text_scores": false,
+  "reference": "beta30-text-baseline-v1",
+  "score": "text_query_cosine_with_native_rgb",
+  "checks": {
+    "native_feature": 1.2516975402832031e-06,
+    "native_attention": 2.86102294921875e-06,
+    "opposite_likelihood": 7.771561172376096e-16,
+    "baseline_query_replay_error": 0.0
+  },
+  "eligible_queries": 993,
+  "total_paired_blocks": 6203,
+  "density_agreement_count": 3177,
+  "results": {
+    "continuity": {
+      "mAP": 0.6565476655960083,
+      "precision": 0.6393554210662842,
+      "delta": -0.017177961766719818,
+      "delta_on_eligible": -0.017714232206344604
+    },
+    "density": {
+      "mAP": 0.6527881622314453,
+      "precision": 0.6356494426727295,
+      "delta": -0.020937463268637657,
+      "delta_on_eligible": -0.021591100841760635
+    },
+    "reversed": {
+      "mAP": 0.6443736553192139,
+      "precision": 0.6277685165405273,
+      "delta": -0.029351968318223953,
+      "delta_on_eligible": -0.030268292874097824
+    },
+    "fixed_support": {
+      "mAP": 0.6650832891464233,
+      "precision": 0.6486181616783142,
+      "delta": -0.008642347529530525,
+      "delta_on_eligible": -0.008912147954106331
+    },
+    "baseline": {
+      "mAP": 0.6737256050109863,
+      "precision": 0.6567870378494263,
+      "delta": 0.0,
+      "delta_on_eligible": 0.0
+    }
+  },
+  "lexical": {
+    "baseline": {
+      "missing_percentile_macro": 0.9095241278329514,
+      "top8_recovered": 0,
+      "top8_newly_missing": 0
+    },
+    "continuity": {
+      "missing_percentile_macro": 0.8634032901039204,
+      "top8_recovered": 22,
+      "top8_newly_missing": 50
+    },
+    "density": {
+      "missing_percentile_macro": 0.8586197956455308,
+      "top8_recovered": 18,
+      "top8_newly_missing": 50
+    },
+    "reversed": {
+      "missing_percentile_macro": 0.8525883523864091,
+      "top8_recovered": 11,
+      "top8_newly_missing": 67
+    }
+  },
+  "lexical_cohorts": {
+    "covered": 658,
+    "exact_missing_from_baseline": 193,
+    "missing_classes": 14
+  },
+  "gate_passed": false,
+  "seconds": 15.857800256000019
+}
