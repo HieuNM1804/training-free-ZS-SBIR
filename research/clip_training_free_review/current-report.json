@@ -224,11 +224,12 @@
       "noun-role-contrast-v1",
       "stroke-continuity-text-v1",
       "prompt-direction-v1",
-      "sketch-shape-binding-v1"
+      "sketch-shape-binding-v1",
+      "noun-pair-ambiguity-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "sketch-shape-binding-v1/noun_selection_diagnosis",
-    "next": "Measure how often the same two candidate nouns reverse RGB retrieval utility across sketches, and whether frozen native sketch-to-noun margins carry the choice after controlling noun identity. Evaluate scope for recovering the measured top-eight singleton opportunity.",
+    "latest_diagnostic": "noun-pair-ambiguity-v1",
+    "next": "Test an inductive estimator of which selected noun can discriminate relevant RGB content for this sketch. Probe held-out public text witnesses conditioned on the other words in the sketch query, with self/word-frequency and shuffled-pair controls, against the existing methods and primary literature. Thresholds fitted to benchmark classes are diagnostic only.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
       "id": "sketch-shape-binding-v1",
@@ -348,12 +349,11 @@
     "disposition": "reject grounded width/height correction"
   },
   "latest_diagnostic_result": {
-    "name": "sketch-shape-binding-v1/noun_selection_diagnosis",
-    "full_benchmark": true,
+    "name": "noun-pair-ambiguity-v1",
     "diagnostic_only": true,
-    "summary": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
-    "evidence_directory": "docs/results/sketch-shape-binding-v1",
-    "goal_achieved": false
+    "full_query_coverage": true,
+    "summary": "Conditioning on the same two recurring public nouns, the calibrated sketch margin has ambiguity-weighted AUC 69.99/69.53/72.58 percent. A label-informed static preference estimated solely from other categories falls to 40.67/19.69/49.40 percent agreement on eligible rows, versus 69.67/65.07/73.55 percent for the actual sketch on the same rows. A fixed preference learned from target classes fails to transfer. This is a pair diagnostic and yields no new retrieval mAP.",
+    "evidence_directory": "docs/results/noun-pair-ambiguity-v1"
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1463,10 +1463,12 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "sketch-shape-binding-v1/noun_selection_diagnosis",
-    "description": "Full-split label-assisted feasibility. Best choice between baseline and any of its eight singleton RGB rankings has 10.98 / 16.57 / 10.50 points of headroom. Access to all 601 adds 17.00 / 14.37 / 12.60 points. Pixel-grounded shape alone has class-macro pair agreement 48.14 / 46.25 / 45.13 percent. All 304 audited prior singleton scores and precisions replay exactly.",
-    "evidence_directory": "docs/results/sketch-shape-binding-v1",
-    "sha256": "daa4e40eefd4f3e51bedd930e2d966b447b1c73c4a8155c712fe0f0f75ed4bba"
+    "id": "noun-pair-ambiguity-v1",
+    "evaluation_scope": "diagnostic",
+    "description": "Measure opposing singleton RGB preferences for the same public word pair, native versus calibrated sketch margins, exact per-pair offset ceilings, and preference transfer withholding the entire query class.",
+    "finding": "Conditioning on the same two recurring public nouns, the calibrated sketch margin has ambiguity-weighted AUC 69.99/69.53/72.58 percent. A label-informed static preference estimated solely from other categories falls to 40.67/19.69/49.40 percent agreement on eligible rows, versus 69.67/65.07/73.55 percent for the actual sketch on the same rows. A fixed preference learned from target classes fails to transfer. This is a pair diagnostic and yields no new retrieval mAP.",
+    "evidence_directory": "docs/results/noun-pair-ambiguity-v1",
+    "evidence_sha256": "2ccbb2b9253f2903645bf231d8e58606d91a88ec51c3ba86a5303b438466bd50"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",

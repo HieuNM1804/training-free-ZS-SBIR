@@ -1,9 +1,9 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 122,
+  "completed_groups": 123,
   "full_benchmark_groups": 17,
-  "diagnostic_groups": 105,
+  "diagnostic_groups": 106,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
   "published_sota_reproduction": null,
@@ -88800,6 +88800,14 @@
       "finding": "Changes to mAP over the exact beta30 text baseline in percentage points were -0.0437 / -0.0265 / -0.0078. The within-class and within-noun shape correlations were 0.527 / 0.571 / 0.486 in the native sketch and 0.245 / 0.293 / 0.276 in its text query. Even choosing the best of baseline and both fixed signs per sketch could gain only 0.102 / 0.143 / 0.161 points. The prescribed mechanism is rejected.",
       "evidence_directory": "docs/results/sketch-shape-binding-v1",
       "evidence_sha256": "89590dc6b2d4d708c8fe64dc199655b28fb9e6eba830b5b6702b3d12cb6f5676"
+    },
+    {
+      "id": "noun-pair-ambiguity-v1",
+      "evaluation_scope": "diagnostic",
+      "description": "Measure opposing singleton RGB preferences for the same public word pair, native versus calibrated sketch margins, exact per-pair offset ceilings, and preference transfer withholding the entire query class.",
+      "finding": "Conditioning on the same two recurring public nouns, the calibrated sketch margin has ambiguity-weighted AUC 69.99/69.53/72.58 percent. A label-informed static preference estimated solely from other categories falls to 40.67/19.69/49.40 percent agreement on eligible rows, versus 69.67/65.07/73.55 percent for the actual sketch on the same rows. A fixed preference learned from target classes fails to transfer. This is a pair diagnostic and yields no new retrieval mAP.",
+      "evidence_directory": "docs/results/noun-pair-ambiguity-v1",
+      "evidence_sha256": "2ccbb2b9253f2903645bf231d8e58606d91a88ec51c3ba86a5303b438466bd50"
     }
   ],
   "supplementary_analysis": [
