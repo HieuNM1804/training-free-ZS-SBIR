@@ -15,10 +15,10 @@ ROOT = Path('/kaggle/working/clip-rank')
 PRIOR = ROOT / 'noun-role-contrast-v1'
 sys.path.insert(0, str(PRIOR))
 
+import reference_query as reference
 from competition import sketch_logits
 from diagnostics import per_query_metrics
 from run import exact_names, load_assets, text_query
-import reference_query as reference
 
 
 SPLITS = ('sketchy_1', 'sketchy_2', 'tuberlin')
