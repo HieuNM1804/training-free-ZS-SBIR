@@ -1,0 +1,17 @@
+# Đối chứng bằng một thay đổi xác định trong embedding của sketch
+
+Hai ảnh có thể nhận cùng điểm từ query text trong khi một ảnh có lời giải thích khác phù hợp hơn. Nếu so sketch với một danh từ đối lập chung chung, ta cũng loại cả phần thông tin thị giác mà hai cách diễn giải cùng chia sẻ. Phép thử này tạo mô tả đối chứng từ chính sketch bằng một thay đổi giữ nguyên mọi thành phần trực giao với cặp diễn giải. Câu hỏi thực nghiệm là liệu ngữ cảnh được giữ lại có cải thiện thứ hạng vượt phép trừ một danh từ tĩnh.
+
+## Điểm cho một cặp
+
+1. Từ một sketch, lấy embedding đơn vị u trong hệ tọa độ đầu vào của baseline và tạo query text q bằng đúng 601 từ, top 8, β = 30. Gọi a là vector đơn vị thu được từ tám vector danh từ phía sketch với cùng trọng số. Với **một** ảnh RGB, tìm danh từ công khai h có cosine cao nhất với ảnh trong hệ CLIP photo gốc, sau khi loại tám từ sketch đang cho là khả dĩ. Đọc chín tên đầu là đủ để chọn h cho mọi sketch. Từng RGB độc lập.
+2. Trong hệ tọa độ sketch, phản xạ u qua mặt phẳng phân giác của a và vector đơn vị của h. Đặt d = (a − h)/‖a − h‖ và u' = u − 2(u·d)d. Hai cosine với a, h đổi chỗ chính xác. Chuẩn của u và tất cả thành phần vuông góc d giữ nguyên. Giải mã u' bằng **chính** baseline, bao gồm tìm lại cả tám danh từ, để có text q'. Do các từ khác cũng tham gia, h không nhất thiết trở thành từ đứng đầu của u'.
+3. Điểm cuối cùng là cosine giữa embedding RGB gốc và vector đơn vị theo hướng q − q'. Đây là khoảng cách có dấu đến mặt phẳng nơi hai mô tả cho cùng cosine. Nếu hai mô tả trùng nhau tới sai số số học, dùng q. Phép suy luận không lấy tích giữa hai vector logit hay hai posterior trên từ vựng. Chỉ h được chọn ở phía ảnh. Mọi vector đối chứng q' cho một sketch có thể tính trước khi có ảnh nào.
+
+## Kiểm tra đóng góp
+
+- Đối chứng tĩnh dùng cùng danh từ h, cùng phép loại tám từ, cùng hình học đầu ra và so RGB với hướng q − t(h), trong đó t(h) là text baseline nếu dùng một từ h. Kiểm tra thêm đối chứng tĩnh có góc với q giống chính xác đối chứng phản xạ, nhằm tách tác dụng của góc khỏi hướng thông tin riêng của sketch.
+- Trên 1.024 sketch cố định mỗi bộ, thay hướng của phần còn lại ngoài span(a,h) bằng hướng ngược lại sau khi đổi chỗ hai cosine. Chuẩn và hai cosine vẫn như phương pháp chính. Đo thêm việc bỏ bước bảo vệ tám từ và chỉ lấy cosine âm với danh từ mà ảnh đã chọn. Trên 512 sketch mỗi bộ, so ảnh đúng với hai ảnh sai kề trên/dưới ở điểm baseline, sau đó yêu cầu cả ba có **cùng h** để kiểm tra chênh lệch thứ hạng ngay khi tên đối chứng không đổi.
+- Chấm đủ mọi sketch và RGB theo KD-SBIR, hoàn toàn inductive lúc tính điểm. Phần lấy điểm theo cặp đưa trực tiếp cosine vào phần tính AP, precision của evaluator. Trước khi báo kết quả, tái lập từng metric của baseline và kiểm tra mọi AP, precision của phương pháp chính bằng chính evaluator nguyên bản trên các tọa độ hai chiều bảo toàn chính xác thứ tự và toàn bộ nhóm hòa điểm. Các nhãn và ảnh khác chỉ tham gia đánh giá và chẩn đoán. Những split này đã được phân tích trong các lượt trước.
+
+Biên phân cách giữa hai prototype cosine và khoảng cách tới biên đã được dùng để đo độ tin cậy của dự đoán. Đó là đối chứng bắt buộc ở đây. Khác biệt cần chứng minh cho SBIR nằm ở cách tạo *mô tả phản chứng từ một trạng thái sketch có kiểm soát*, và liệu nó còn có ích khi cố định danh từ đối lập lẫn góc trong không gian text. Việc dùng góc với biên tự thân đã có tiền lệ. [Out-of-Distribution Detection with Relative Angles, §3 và phụ lục về CLIP](https://openreview.net/pdf?id=ul5mlXrLZb)
