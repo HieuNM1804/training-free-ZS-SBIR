@@ -1,0 +1,22 @@
+# Bất biến với biến thể của cùng một danh từ khi chuyển sketch thành query text
+
+Lượt trước cho thấy CLIP có thể ghép đúng hai vật thể riêng trong cùng một lớp dù cả hai cùng phù hợp tên lớp. Mở rộng đồng thời danh từ thô và danh từ chi tiết thường thay mất tên lớp. Giả thuyết của lượt này là một phần sai lệch sketch–text đến từ các nét nhận diện biến thể. Nếu hướng CLIP thay đổi giữa những cụm text có chung danh từ cũng xuất hiện giữa các vật thể cùng lớp, có thể tính điểm cho danh từ sau khi loại ảnh hưởng này.
+
+## Phương pháp inductive
+
+1. Dùng nguyên 601 danh từ, phép chuẩn hóa và các embedding của baseline. Dùng 19.399 tên Open Images bổ sung chỉ để tìm các biến thể công khai. Tách thành token chữ và số, lấy hậu tố nguyên từ dài nhất trùng một trong 601 danh từ và phải còn ít nhất một token đứng trước. Đây là quan hệ theo chữ viết. Một cụm như “prairie dog” có thể thuộc loài khác với “dog”. Mọi tên được xét trước khi đọc dữ liệu benchmark.
+2. Với mỗi danh từ c có ít nhất hai cụm, lấy chênh lệch giữa embedding của các cụm trong cùng họ. Dùng cùng prompt sketch và hệ tọa độ đầu vào đã cố định của baseline. Chiếu các chênh lệch vuông góc với vector đơn vị của c, lấy toàn bộ không gian U bằng SVD với ngưỡng sai số số học. Phép chiếu bảo toàn hướng c. Không chọn số chiều bằng dữ liệu test. Có 209 danh từ có không gian khác rỗng.
+3. Gọi u là sketch đơn vị, x là cosine với c đơn vị, r là số chiều U, D là số chiều embedding, E là bình phương độ dài phần u nằm trong U. Thay điểm sketch–noun ban đầu bằng điểm đó nhân với sqrt((1 − r × (1 − x²)/(D − 1)) / (1 − E)). Mẫu số quy về cosine sau khi đã bỏ U. Tử số hiệu chỉnh phần năng lượng dự kiến mất khi bỏ một không gian ngẫu nhiên cùng số chiều trong mặt phẳng vuông góc c. Khi bỏ đúng mức ngẫu nhiên, hệ số bằng một. Danh từ thiếu cụm giữ nguyên điểm.
+4. Chọn top 8 trên đúng 601 danh từ, softmax β = 30, tổng hợp một embedding text theo baseline và so cosine với RGB gốc. Mỗi sketch độc lập. Phương pháp không dùng đặc trưng, nhãn, tên lớp hoặc thống kê của gallery ở bước tạo query.
+
+## Điều sẽ kiểm tra
+
+Khóa quy tắc trước khi chấm đủ ba split KD-SBIR. Chấm đủ baseline và hai đối chứng cùng số chiều, đều giữ nguyên hướng của mỗi danh từ. Đối chứng thứ nhất thay chênh lệch text của đúng họ bằng chênh lệch họ khác từ cùng kho ngôn ngữ. Đối chứng thứ hai quay ngẫu nhiên đúng không gian họ và đưa hướng danh từ về vị trí cũ bằng phản xạ Householder. Đo mAP, precision, tỷ lệ giữ đúng tên lớp, hiệu quả khi có và thiếu họ từ. Đo thêm trên 1.024 sketch mỗi bộ tác dụng của hiệu chỉnh số chiều, riêng thay thứ tự hoặc riêng thay phổ trọng số. Một đối chứng theo CHiLS dùng điểm cao nhất của tên chi tiết hoặc chính danh từ, kết hợp với điểm danh từ ở đầu vào. Các danh từ thô vẫn là những từ duy nhất để tạo query RGB.
+
+Mẫu chẩn đoán 512 sketch mỗi split kế thừa từ thí nghiệm gán vật thể. Chỉ các lớp có tên chính xác trong 601 danh từ và có họ đủ lớn mới dùng được cho phép kiểm tra không gian đúng lớp. Dùng nhãn sau khi đã đóng băng query. Đo phần năng lượng của chênh lệch hai sketch hoặc hai RGB cùng lớp nằm trong U sau khi loại hướng danh từ. So với cặp khác lớp và hai đối chứng cùng số chiều. Trên Sketchy dùng hai ảnh mẫu chính xác, phân rã điểm gán đúng hai vật thể thành phần trong U và phần còn lại. TU-Berlin dùng hai ảnh cùng lớp với hai sketch cho phép đo năng lượng, không có phép gán ảnh mẫu. Một cơ chế có căn cứ cần thắng các đối chứng về mAP và có bằng chứng các hướng bị loại thực sự mang biến thiên trong lớp. Mọi split đều đã được khảo sát ở các lượt trước.
+
+## Liên hệ prior art
+
+CHiLS ánh xạ dự đoán lớp con về lớp cha và hiệu chỉnh bằng xác suất lớp cha. Phụ lục F so sánh chọn lớp con với trung bình embedding. Việc khai thác tên chi tiết để nhận ra tên chung đã có tiền lệ. Câu hỏi riêng ở đây là liệu chênh lệch giữa các tên chi tiết đo được phần biến thiên thị giác của vật thể, và liệu lấy bất biến đối với nó có sửa được retrieval sketch–RGB. [Novack et al., ICML 2023](https://proceedings.mlr.press/v202/novack23a/novack23a.pdf)
+
+Chuang et al. dùng phép chiếu và các cặp prompt để giảm tác động của thuộc tính gây nhiễu. Trong Bảng 4, phối hợp phép chiếu với hiệu chỉnh cải thiện độ chính xác của nhóm kém nhất so với chỉ chiếu trên hai bộ họ khảo sát. Phép chiếu theo text tự thân đã có tiền lệ. Ở đây mỗi danh từ có một không gian từ các biến thể tự nhiên và được kiểm tra bằng cặp sketch–ảnh mẫu thật cùng lớp, với gallery giữ nguyên. [Chuang et al., §4–5](https://arxiv.org/pdf/2302.00070)
