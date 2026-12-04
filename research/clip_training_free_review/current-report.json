@@ -23,10 +23,10 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.6651794286606364,
-      "precision": 0.7086931384690812,
-      "baseline_mAP": 0.6665205083328578,
-      "delta_mAP": -0.0013410796722214216,
+      "mAP": 0.5587840676307678,
+      "precision": 0.6378884315490723,
+      "baseline_mAP": 0.6665205359458923,
+      "delta_mAP": -0.1077364355703903,
       "inductive": true
     },
     {
@@ -50,10 +50,10 @@
       "full_benchmark": true,
       "map_k": 200,
       "p_k": 200,
-      "mAP": 0.6821568904325941,
-      "precision": 0.6654907842172592,
-      "baseline_mAP": 0.6844342423855908,
-      "delta_mAP": -0.0022773519529967947,
+      "mAP": 0.5399747490882874,
+      "precision": 0.5103702545166016,
+      "baseline_mAP": 0.6844342947006226,
+      "delta_mAP": -0.14445949668866323,
       "inductive": true
     },
     {
@@ -77,19 +77,18 @@
       "full_benchmark": true,
       "map_k": 0,
       "p_k": 100,
-      "mAP": 0.6819270871938184,
-      "precision": 0.7301361514456535,
-      "baseline_mAP": 0.6806569383444675,
-      "delta_mAP": 0.0012701488493508857,
+      "mAP": 0.6196421384811401,
+      "precision": 0.6836853623390198,
+      "baseline_mAP": 0.680656909942627,
+      "delta_mAP": -0.061014785863428504,
       "inductive": true
     }
   ],
   "configuration": {
-    "name": "text-retrieval-utility-v1",
-    "backbone": "frozen original OpenAI CLIP ViT-B/32",
+    "name": "residual-lexical-expansion-v1",
+    "backbone": "original frozen OpenAI CLIP ViT-B/32",
     "coarse_words": 601,
-    "fine_tasks": 2988,
-    "public_captions": 49401,
+    "total_public_words": 20000,
     "k": 8,
     "beta": 30,
     "training": false,
@@ -223,25 +222,26 @@
       "prompt-direction-v1",
       "sketch-shape-binding-v1",
       "noun-pair-ambiguity-v1",
-      "text-retrieval-utility-v1"
+      "text-retrieval-utility-v1",
+      "residual-lexical-expansion-v1"
     ],
     "inventory": "research/clip_training_free_review/goal-experiment-inventory.json",
-    "latest_diagnostic": "text-retrieval-utility-v1/task_transfer",
-    "next": "Isolate the content discarded by the eight noun similarities. Preserve those similarities exactly while intervening on the residual and reading public fine nouns into a single CLIP text query. Compare an instance-matched photo donor to matched and mismatched controls only in diagnosis.",
+    "latest_diagnostic": "residual-lexical-expansion-v1/matched_visual",
+    "next": "Test whether the sketch-specific native visual advantage at fixed text score survives class/instance and candidate-side controls. Identify the class-discriminating source before constructing a visual correction.",
     "working_reference": "beta30-text-baseline-v1",
     "latest_full_ablation": {
-      "id": "text-retrieval-utility-v1",
+      "id": "residual-lexical-expansion-v1",
       "evaluation_scope": "full_benchmark",
-      "description": "With a frozen public bank of literal-coarse-name-free captions, predict eight disjoint fine retrieval tasks from a sketch. Return the baseline text vector or a 601 singleton that weakly dominates it in AP on every predicted task. Test expected utility, matched task permutations, source-span reflection, within-eight selection and topical-similarity controls.",
-      "finding": "Official full mAP changes in percentage points were -0.134 / -0.228 / 0.127, with 78 / 128 / 35 switches. Proxy AP within-pair AUC was 0.653 / 0.620 / 0.692 versus 0.700 / 0.695 / 0.726 for the baseline sketch margin. The three-way improvement test fails. Public-task dominance does not guarantee a better RGB result for the query.",
-      "evidence_directory": "docs/results/text-retrieval-utility-v1",
-      "evidence_sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
+      "description": "Keep the baseline eight source noun similarities fixed. Admit public fine nouns only when the observed sketch component outside that eight-noun span is necessary for the fine noun to cross the baseline threshold. Score a single beta30 top-eight text query against native RGB. Compare unconstrained 20K expansion and exact replacement-position/weight controls.",
+      "finding": "Official mAP changes by -10.774 / -14.446 / -6.101 points. The same-count unrestricted-identity control beats the proposed admission rule on every split. The rule loses many exact nouns already covered by the baseline.",
+      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+      "evidence_sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
     },
     "latest_bound": {
-      "id": "text-retrieval-utility-v1/task_transfer",
-      "description": "Known fine-task transfer is measurable for 5 / 3 / 6 unseen classes. Includes the exact known-task diagnostic, within-eight nondominance upper bound, witness-action oracle and actual word utility agreement using fixed benchmark labels after selection.",
-      "evidence_directory": "docs/results/text-retrieval-utility-v1",
-      "sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
+      "id": "residual-lexical-expansion-v1/donor_factorial",
+      "description": "At original component energies, change the parallel and/or orthogonal direction using a unique reference photograph on Sketchy or a class-selected donor. Exclude donors and RGB duplicates. Holding eight cosine scores fixed, reference-photo residual substitution changes the flat-readout AP by +18.062/+30.341 points on Sketchy. Same-class effects replicate across three splits and wrong-class effects reverse sign. Diagnosis uses labels.",
+      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+      "sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
     },
     "historical_distribution_comparison": {
       "id": "scope-conditioned-photo-v1",
@@ -255,9 +255,9 @@
   "published_sota_reproduction": null,
   "goal_achieved": false,
   "benchmark_history": "Repeatedly examined unseen benchmarks; no untouched-test generalization claim",
-  "report_scope": "Full inductive results for the fixed public-AP action rule.",
+  "report_scope": "Full inductive results for the fixed residual-dependent lexical expansion.",
   "latest_completed_full_method": {
-    "name": "text-retrieval-utility-v1",
+    "name": "residual-lexical-expansion-v1",
     "results": [
       {
         "split": "sketchy_1",
@@ -280,10 +280,10 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.6651794286606364,
-        "precision": 0.7086931384690812,
-        "baseline_mAP": 0.6665205083328578,
-        "delta_mAP": -0.0013410796722214216,
+        "mAP": 0.5587840676307678,
+        "precision": 0.6378884315490723,
+        "baseline_mAP": 0.6665205359458923,
+        "delta_mAP": -0.1077364355703903,
         "inductive": true
       },
       {
@@ -307,10 +307,10 @@
         "full_benchmark": true,
         "map_k": 200,
         "p_k": 200,
-        "mAP": 0.6821568904325941,
-        "precision": 0.6654907842172592,
-        "baseline_mAP": 0.6844342423855908,
-        "delta_mAP": -0.0022773519529967947,
+        "mAP": 0.5399747490882874,
+        "precision": 0.5103702545166016,
+        "baseline_mAP": 0.6844342947006226,
+        "delta_mAP": -0.14445949668866323,
         "inductive": true
       },
       {
@@ -334,24 +334,24 @@
         "full_benchmark": true,
         "map_k": 0,
         "p_k": 100,
-        "mAP": 0.6819270871938184,
-        "precision": 0.7301361514456535,
-        "baseline_mAP": 0.6806569383444675,
-        "delta_mAP": 0.0012701488493508857,
+        "mAP": 0.6196421384811401,
+        "precision": 0.6836853623390198,
+        "baseline_mAP": 0.680656909942627,
+        "delta_mAP": -0.061014785863428504,
         "inductive": true
       }
     ],
     "full_benchmark": true,
     "official_metric_body": true,
-    "artifacts": "docs/results/text-retrieval-utility-v1",
+    "artifacts": "docs/results/residual-lexical-expansion-v1",
     "disposition": "reject as a general improvement"
   },
   "latest_diagnostic_result": {
-    "name": "text-retrieval-utility-v1/task_transfer",
+    "name": "residual-lexical-expansion-v1/matched_visual",
     "diagnostic_only": true,
-    "full_query_coverage": true,
-    "evidence_directory": "docs/results/text-retrieval-utility-v1",
-    "decision": "Official full mAP changes in percentage points were -0.134 / -0.228 / 0.127, with 78 / 128 / 35 switches. Proxy AP within-pair AUC was 0.653 / 0.620 / 0.692 versus 0.700 / 0.695 / 0.726 for the baseline sketch margin. The three-way improvement test fails. Public-task dominance does not guarantee a better RGB result for the query."
+    "full_query_coverage": false,
+    "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+    "decision": "Measured on the same 512 sketches per split after removing all donor rows and duplicates. With irrelevant photos bracketing each relevant item in baseline text cosine, residual visual concordance was 53.688 / 55.152 / 56.125%, native 54.700 / 56.046 / 56.300% and equal-energy scrambled 53.586 / 54.675 / 56.045%. Text concordance equals 50% by design. A lexical-orientation advantage over the null is only detectable on Ext2 in the full gallery."
   },
   "reference_methods": {
     "native-posterior-v1": {
@@ -1461,14 +1461,14 @@
     }
   },
   "latest_completed_diagnostic": {
-    "id": "text-retrieval-utility-v1/task_transfer",
-    "description": "Known fine-task transfer is measurable for 5 / 3 / 6 unseen classes. Includes the exact known-task diagnostic, within-eight nondominance upper bound, witness-action oracle and actual word utility agreement using fixed benchmark labels after selection.",
-    "evidence_directory": "docs/results/text-retrieval-utility-v1",
-    "sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
+    "id": "residual-lexical-expansion-v1/matched_visual",
+    "description": "Measured on the same 512 sketches per split after removing all donor rows and duplicates. With irrelevant photos bracketing each relevant item in baseline text cosine, residual visual concordance was 53.688 / 55.152 / 56.125%, native 54.700 / 56.046 / 56.300% and equal-energy scrambled 53.586 / 54.675 / 56.045%. Text concordance equals 50% by design. A lexical-orientation advantage over the null is only detectable on Ext2 in the full gallery.",
+    "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+    "sha256": "70f33af96319a2283fff61b68645e2cb90a450c3dbd5e68c09d60854f995d800"
   },
   "previous_selected_baseline_commit": "de6f089f3ec4675ea9fd22b7120501024bdf587a",
   "selected_baseline": "beta30-text-baseline-v1",
-  "evidence": "docs/results/text-retrieval-utility-v1",
+  "evidence": "docs/results/residual-lexical-expansion-v1",
   "reported_reference": "beta30-text-baseline-v1",
   "result_role": "Completed full test of an inductive candidate."
 }

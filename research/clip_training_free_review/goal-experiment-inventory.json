@@ -1,8 +1,8 @@
 {
   "goal_created_at_local": "2026-12-02T19:56:19+07:00",
   "counting_unit": "Completed research groups; controls, repeats, reconstruction checks and benchmark splits are not separate methods.",
-  "completed_groups": 124,
-  "full_benchmark_groups": 18,
+  "completed_groups": 125,
+  "full_benchmark_groups": 19,
   "diagnostic_groups": 106,
   "pre_goal_reference": "native-posterior-v1; not counted as a new method developed since this goal was created",
   "goal_achieved": false,
@@ -88816,6 +88816,14 @@
       "finding": "Official full mAP changes in percentage points were -0.134 / -0.228 / 0.127, with 78 / 128 / 35 switches. Proxy AP within-pair AUC was 0.653 / 0.620 / 0.692 versus 0.700 / 0.695 / 0.726 for the baseline sketch margin. The three-way improvement test fails. Public-task dominance does not guarantee a better RGB result for the query.",
       "evidence_directory": "docs/results/text-retrieval-utility-v1",
       "evidence_sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
+    },
+    {
+      "id": "residual-lexical-expansion-v1",
+      "evaluation_scope": "full_benchmark",
+      "description": "Keep the baseline eight source noun similarities fixed. Admit public fine nouns only when the observed sketch component outside that eight-noun span is necessary for the fine noun to cross the baseline threshold. Score a single beta30 top-eight text query against native RGB. Compare unconstrained 20K expansion and exact replacement-position/weight controls.",
+      "finding": "Official mAP changes by -10.774 / -14.446 / -6.101 points. The same-count unrestricted-identity control beats the proposed admission rule on every split. The rule loses many exact nouns already covered by the baseline.",
+      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+      "evidence_sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
     }
   ],
   "supplementary_analysis": [
@@ -88853,6 +88861,18 @@
       "description": "Known fine-task transfer is measurable for 5 / 3 / 6 unseen classes. Includes the exact known-task diagnostic, within-eight nondominance upper bound, witness-action oracle and actual word utility agreement using fixed benchmark labels after selection.",
       "evidence_directory": "docs/results/text-retrieval-utility-v1",
       "sha256": "dce7a2d5ac245a4266359ce4b40733e0002a2e24c2630eda2c6895e00f24c485"
+    },
+    {
+      "id": "residual-lexical-expansion-v1/donor_factorial",
+      "description": "At original component energies, change the parallel and/or orthogonal direction using a unique reference photograph on Sketchy or a class-selected donor. Exclude donors and RGB duplicates. Holding eight cosine scores fixed, reference-photo residual substitution changes the flat-readout AP by +18.062/+30.341 points on Sketchy. Same-class effects replicate across three splits and wrong-class effects reverse sign. Diagnosis uses labels.",
+      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+      "sha256": "e6d9ac7425266189fc6db5d612593735fa3e6cbc05f66ad189073c26d1269673"
+    },
+    {
+      "id": "residual-lexical-expansion-v1/matched_visual",
+      "description": "Measured on the same 512 sketches per split after removing all donor rows and duplicates. With irrelevant photos bracketing each relevant item in baseline text cosine, residual visual concordance was 53.688 / 55.152 / 56.125%, native 54.700 / 56.046 / 56.300% and equal-energy scrambled 53.586 / 54.675 / 56.045%. Text concordance equals 50% by design. A lexical-orientation advantage over the null is only detectable on Ext2 in the full gallery.",
+      "evidence_directory": "docs/results/residual-lexical-expansion-v1",
+      "sha256": "70f33af96319a2283fff61b68645e2cb90a450c3dbd5e68c09d60854f995d800"
     }
   ]
 }
