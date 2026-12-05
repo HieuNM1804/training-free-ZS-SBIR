@@ -70,4 +70,4 @@ Mỗi cặp kết quả trong bảng CSV được đối chiếu số dòng, th�
 
 Mọi họ thí nghiệm dùng mã nguồn trong cùng nhánh Git. Khi tái lập, đặt các checkout riêng của commit này dưới `/kaggle/working/<tên dự án>` theo tiền tố của từng mục trong `sources` ở `audit.json`. Mỗi checkout có thư mục kết quả riêng. Cache ảnh và đặc trưng gốc dùng đường dẫn `/kaggle/working/text-query-visual-fusion/run`. Các lệnh dựng ngân hàng mốc và chạy sweep B1 thuộc checkout `fixed-photo-reference-sbir`. [Chương trình tạo cache gốc](../../../experiments/text_visual_fusion/run_kaggle.py) · [Dựng 4.096 mốc](../../../experiments/fixed_photo_reference/bank.py) · [Sweep B1](../../../experiments/fixed_photo_reference/b1_sweep.py)
 
-Bản thảo khảo sát các hướng trong không gian đặc trưng cho cùng đầu ra B1 mới có mã tính toán và còn chờ kiểm chứng thực nghiệm. [Mã bản thảo](../../../tf_sbir/text_bottleneck.py)
+Thí nghiệm tiếp theo đã đo những hướng mà B1 cho cùng đầu ra và ảnh hưởng của chúng đến truy hồi. [Kết quả trên cả hai split Sketchy](../query-cue-dependence/README.md)

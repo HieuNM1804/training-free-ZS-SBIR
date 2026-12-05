@@ -27,6 +27,8 @@ class Bottleneck:
         self.m=model
         eye=torch.eye(512,dtype=torch.float64,device=model.domain.device)
         self.linear=(eye-model.domain@model.domain.T)@(eye-model.common@model.common.T)@(model.input_basis*model.input_scale)
+        self.inverse=torch.linalg.pinv(self.linear.cpu(),rtol=1e-10).to(self.linear)
+        self.lost=eye-self.linear@self.inverse
         x=patch.double().cpu()
         mu=x.mean(0)
         centered=x-mu
@@ -75,7 +77,9 @@ class Bottleneck:
                 minus=self.code(u-eps*direction)
                 diff=((plus-minus)[:,None,:]*contrasts).sum(2)/(2*eps)
                 out["derivative_"+key]=diff.square().sum(1).sqrt().float()
-            s=z.roll(137,1)
+            # Stay inside the attainable linear image of B1's preprocessing map.
+            # The input is a feature-space intervention, with an explicit native preimage.
+            s=self.code(u.roll(137,1))
             s=s-component(s,word_basis)
             s=F.normalize(s-(s*r).sum(1,keepdim=True)*r,dim=1)
             for degrees in (1,10):
@@ -83,12 +87,17 @@ class Bottleneck:
                 zz=fixed+angle.cos()*rem+angle.sin()*rem.norm(dim=1,keepdim=True)*s
                 assert (zz.norm(dim=1)-1).abs().max()<1e-8
                 assert ((zz-z)[:,None,:]*words).sum(2).abs().max()<1e-8
-                newtext,newids=self.state(zz,k,beta)
+                perturbed=F.normalize((u@self.linear).norm(dim=1,keepdim=True)*(zz@self.inverse)+u@self.lost,dim=1)
+                replay=self.code(perturbed)
+                assert (zz-replay).abs().max()<1e-7
+                newtext,newids=self.state(replay,k,beta)
                 same=(ids.sort(1).values==newids.sort(1).values).all(1)
                 err=(newtext-t).abs().amax(1)
                 assert not same.any() or err[same].max()<1e-7
                 out[f"same_support_{degrees}"]=same
                 out[f"same_error_{degrees}"]=torch.where(same,err,0.).float()
+                out[f"native_angle_{degrees}"]=torch.rad2deg(torch.acos(
+                    (F.normalize(u,dim=1)*perturbed).sum(1).clamp(-1,1))).float()
         return out
 
 

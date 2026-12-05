@@ -2,6 +2,8 @@
 
 The Baseline 1 study combines text queries with sketch–photo visual evidence on the original galleries. The report includes the full Sketchy ablations, the `k` and `β` sweep, and checks of duplicate photo counts. [Study report and evidence](docs/results/baseline1-image-image-75/README.md)
 
+The follow-up measures how B1 and the visual score depend on the particular drawing. It includes single-sketch retrieval results and a controlled comparison across different human drawings of the same source photo. [Follow-up report, ablations and per-query results](docs/results/query-cue-dependence/README.md)
+
 Frozen OpenAI CLIP ViT-B/32 for category-level sketch-to-photo retrieval. The methods estimate gallery statistics or similarity scores without fitting a model. The two Sketchy unseen splits are the defaults. TU-Berlin and QuickDraw can be selected explicitly.
 
 ## Setup
