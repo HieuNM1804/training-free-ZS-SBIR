@@ -81,6 +81,24 @@ Trên TU-Berlin có 128 truy vấn hòa giữa photo đúng và sai tốt nhất
 
 Bằng chứng xác định một can thiệp đủ để cải thiện cosine retrieval theo lớp ở block 12. Nó cũng cho thấy việc ưu tiên vị trí chỉ giải thích một phần hiệu quả. Một checkpoint đóng băng chưa cho phép quy riêng hiện tượng cho loss tiền huấn luyện image–text, xác định tầng đầu tiên sinh ra thiên lệch, hay suy rộng sang truy hồi đúng cá thể.
 
+## Độ mới của phương pháp và đối chứng bổ sung trên seen
+
+Ba công trình thu hẹp phạm vi có thể tuyên bố. Mohebbi và cộng sự đã triệt value của token trong khi giữ query, key và trọng số attention, rồi đo khoảng cách cosine giữa hai đầu ra để giải thích việc trộn ngữ cảnh. DOLG đã dùng thành phần của đặc trưng cục bộ vuông góc với đặc trưng toàn cục của chính ảnh trong một hệ retrieval có huấn luyện. TraceCLIP đã viết tường minh đóng góp của từng patch vào CLS của CLIP đóng băng, rồi dùng các đóng góp để định vị và phân đoạn. Nét riêng của thí nghiệm này là dùng lần đọc triệt **cả nhóm patch** để tạo hướng tham chiếu ở **sau MLP, LayerNorm và visual projection**, rồi dùng phần vuông góc của embedding gốc làm descriptor toàn ảnh cho sketch–photo retrieval. [Value Zeroing, §3.2](https://aclanthology.org/2023.eacl-main.245/) · [DOLG, hình 4](https://openaccess.thecvf.com/content/ICCV2021/papers/Yang_DOLG_Single-Stage_Image_Retrieval_With_Deep_Orthogonal_Fusion_of_Local_ICCV_2021_paper.pdf) · [TraceCLIP, phương trình 1–2](https://arxiv.org/html/2607.26107v1)
+
+Lượt hậu kiểm ngày 05/12/2026 dùng đúng 2.048 sketch và 4.096 photo thuộc 32 lớp seen của lần chọn cấu hình, seed 42, hai T4, cùng checkpoint và evaluator. Mỗi cách đọc được áp dụng cho cả hai miền. Với đối chứng lấy từ TraceCLIP, cộng 49 đóng góp tuyến tính theo phương trình 1–2 ở block cuối, chuẩn hóa thành một vector cho mỗi ảnh và so cosine. Đây là phần đọc thị giác được chuyển sang SBIR. Bản phân đoạn gốc còn dùng embedding văn bản và hiệu chỉnh quan hệ không gian.
+
+| Cách đọc trên cùng tập seen | mAP@all (%) | P@100 (%) |
+|---|---:|---:|
+| Embedding CLIP gốc | 24,49 | 27,65 |
+| Chỉ dùng hướng tham chiếu r | 6,39 | 6,74 |
+| Chiếu bỏ hướng CLS đọc ngay trước block 12 | 30,18 | 33,74 |
+| Chiếu bỏ tham chiếu triệt cả value của CLS và patch, giữ bias, residual và MLP | 31,52 | 35,82 |
+| Lấy hiệu hai embedding đơn vị u − r, rồi chuẩn hóa | 45,65 | 49,25 |
+| Phương pháp đã khóa | 47,36 | 50,54 |
+| Gộp trực tiếp các đóng góp patch→CLS theo phương trình 1–2 của TraceCLIP | **50,38** | **52,23** |
+
+Giữ phần self-value của CLS khi tạo tham chiếu đem lại **15,84 điểm mAP** so với triệt cả self-value lẫn patch value. Trên cùng hai embedding, lợi ích của phép chiếu so với phép trừ là **1,71 điểm** (khoảng 95% theo lớp từ 1,16 đến 2,33). Cách gộp trực tiếp lấy từ prior art lại cao hơn phương pháp đã khóa **3,02 điểm** (từ 1,49 đến 4,65). Kết quả này ủng hộ giá trị nghiên cứu của phép phân tích đường patch→CLS, đồng thời làm yếu lập luận rằng cần công thức chiếu hiện tại để khai thác đường truyền đó. So sánh trực tiếp mới chỉ đo trên seen. Thứ tự giữa hai phương pháp trên unseen còn chưa xác định. [Mã đối chứng](../../../experiments/cls_patch_selectivity/novelty_seen.py) · [Số liệu và khoảng tin cậy](novelty-summary.json) · [Kết quả từng truy vấn](novelty-queries.npz)
+
 ## Dữ liệu, lựa chọn và tái lập
 
 1. Dùng tập phát triển đã có gồm 32 lớp Sketchy seen, 2.048 sketch và 4.096 photo. Bốn cách đọc đã nêu trước cho 24,49% mAP@all với baseline, 34,11% với ưu tiên vị trí, 10,70% với attention đều và **47,36%** với tham chiếu triệt thông điệp patch. Khóa cấu hình hai phía cùng hash mã trước khi chấm bất kỳ metric unseen nào. Bảng kết quả độc lập với lựa chọn này. Các benchmark từng được dùng để thăm dò trong lịch sử dự án. [Giao thức trước khi chấm](../../../experiments/cls_patch_selectivity/protocol.md)

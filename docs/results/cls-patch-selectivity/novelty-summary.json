@@ -1,0 +1,83 @@
+{
+  "protocol": "post-lock mechanistic controls, 32 Sketchy seen classes only",
+  "base_commit": "7520dc9",
+  "seed": 42,
+  "queries": 2048,
+  "gallery": 4096,
+  "rows_sha256": "e15de7567f30821aa5fccc257976fa6cb82048d790085da08e898902b89cc2b4",
+  "script_sha256": "3370c0012fd5518b33044182ca0c10dfa458a22a9d83087fa788d94fbdb3007c",
+  "checkpoint_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "original_method_sha256": "61942e668397b7bdf9e68b29f4588c01e70f7a65a4bb2f7a0a38db115da7c4d8",
+  "torch": "2.11.0+cu130",
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "min_native_replay": 0.9999995827674866,
+  "metrics": {
+    "native": {
+      "mAP_pct": 24.493074417114258,
+      "P100_pct": 27.648437023162842,
+      "locked_minus_arm_pp": 22.86573052406311,
+      "class_paired_95_pp": [
+        19.01678013922492,
+        27.154518590057247
+      ]
+    },
+    "reference_alone": {
+      "mAP_pct": 6.386429816484451,
+      "P100_pct": 6.739746034145355,
+      "locked_minus_arm_pp": 40.97237586975098,
+      "class_paired_95_pp": [
+        34.75329612272844,
+        47.07052404858586
+      ]
+    },
+    "locked": {
+      "mAP_pct": 47.35880494117737,
+      "P100_pct": 50.544923543930054,
+      "locked_minus_arm_pp": 0.0,
+      "class_paired_95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "unit_difference": {
+      "mAP_pct": 45.651593804359436,
+      "P100_pct": 49.25488233566284,
+      "locked_minus_arm_pp": 1.7072098329663277,
+      "class_paired_95_pp": [
+        1.1594054608440274,
+        2.3264319629424786
+      ]
+    },
+    "reject_zero_attention": {
+      "mAP_pct": 31.522458791732788,
+      "P100_pct": 35.820311307907104,
+      "locked_minus_arm_pp": 15.836349129676819,
+      "class_paired_95_pp": [
+        11.847239517851449,
+        20.47563978187327
+      ]
+    },
+    "reject_previous_cls": {
+      "mAP_pct": 30.183228850364685,
+      "P100_pct": 33.73974561691284,
+      "locked_minus_arm_pp": 17.175576090812683,
+      "class_paired_95_pp": [
+        13.852965125586254,
+        21.0174067047501
+      ]
+    },
+    "pooled_patch_contributions": {
+      "mAP_pct": 50.37747621536255,
+      "P100_pct": 52.22510099411011,
+      "locked_minus_arm_pp": -3.018668293952942,
+      "class_paired_95_pp": [
+        -4.647504244317133,
+        -1.486466674327859
+      ]
+    }
+  },
+  "npz_sha256": "da657a090f3c7c50a9b73a4273d5361474e7bae2cda37348916b8769b477f920"
+}
