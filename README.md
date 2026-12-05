@@ -1,5 +1,7 @@
 # Training-free zero-shot sketch-based image retrieval
 
+The Baseline 1 study combines text queries with sketch–photo visual evidence on the original galleries. The report includes the full Sketchy ablations, the `k` and `β` sweep, and checks of duplicate photo counts. [Study report and evidence](docs/results/baseline1-image-image-75/README.md)
+
 Frozen OpenAI CLIP ViT-B/32 for category-level sketch-to-photo retrieval. The methods estimate gallery statistics or similarity scores without fitting a model. The two Sketchy unseen splits are the defaults. TU-Berlin and QuickDraw can be selected explicitly.
 
 ## Setup
