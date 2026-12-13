@@ -1,12 +1,33 @@
 # Training-free zero-shot sketch-based image retrieval
 
+## Current B1 study on the original galleries
+
+The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Results, full inference example and limitations in Vietnamese](docs/results/local-lexical-agreement/README.md)
+
+| mAP (%) | Sketchy Ext-1, all | Sketchy Ext-2, top 200 | TU-Berlin, all |
+|---|---:|---:|---:|
+| Historical B1, k = 8 | 66.652 | 68.443 | 68.066 |
+| B1 selected on Sketchy, k = 601 | 68.460 | 69.887 | 69.852 |
+| B1 multiplied by native lexical agreement | 74.322 | 71.549 | 74.154 |
+| Local lexical agreement with B1 and visual evidence | 76.348 | 75.121 | 74.689 |
+
+The mean gain over the selected B1 is 5.986 points. The gap over the simpler agreement control is smaller, especially on TU-Berlin. All three datasets have appeared in exploratory work. TU-Berlin measures repeated transfer after locking each configuration. It is below 75 mAP. The reported means come from fixed configurations across splits.
+
+- [How a hidden change reaches the final MLP, with 35 ablations and a pixel replay](docs/results/layernorm-fiber/README.md)
+- [Separating gallery changes from different AP cutoffs](docs/results/shared-query-distractors/README.md)
+- [Testing word support for saturation](docs/results/word-support-saturation/README.md) and [checking apparent factor interactions under sign reversal](docs/results/patch-competition-attribution/README.md)
+- [Predicting a held-out attention head](docs/results/held-head-prediction/README.md) and [testing how much support survives head assignment](docs/results/conditional-head-support/README.md)
+- [Uniform and selective attention](docs/results/attention-specific-reflection/README.md), [penultimate block controls](docs/results/penultimate-cls-mediation/README.md) and [mean shifts against per-image responses](docs/results/centered-mlp-response/README.md)
+
+## Earlier experiments
+
 The Baseline 1 study combines text queries with sketch–photo visual evidence on the original galleries. The report includes the full Sketchy ablations, the `k` and `β` sweep, and checks of duplicate photo counts. [Study report and evidence](docs/results/baseline1-image-image-75/README.md)
 
 The follow-up measures how B1 and the visual score depend on the particular drawing. It includes single-sketch retrieval results and a controlled comparison across different human drawings of the same source photo. [Follow-up report, ablations and per-query results](docs/results/query-cue-dependence/README.md)
 
 Two studies trace that dependence inside CLIP. The first estimates which word pairs will change when an object is redrawn. The second holds word confidence and retrieval geometry fixed while exchanging the last block's carrier, attention weights and patch values. Both reports include official full-gallery results and distinguish interventions requiring the source photo from deployable retrieval. [Redraw and covariance results](docs/results/depiction-uncertainty/README.md) · [Word order and last-block interventions](docs/results/lexical-rank-calibration/README.md)
 
-Frozen OpenAI CLIP ViT-B/32 for category-level sketch-to-photo retrieval. The methods estimate gallery statistics or similarity scores without fitting a model. The two Sketchy unseen splits are the defaults. TU-Berlin and QuickDraw can be selected explicitly.
+Some earlier protocols below estimate gallery statistics. The current B1 study uses fixed reference photos and excludes gallery adaptation. The two Sketchy unseen splits are the defaults for the earlier scripts. TU-Berlin and QuickDraw can be selected explicitly.
 
 ## Setup
 
