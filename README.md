@@ -13,6 +13,8 @@ The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independ
 
 The mean gain over the selected B1 is 5.986 points. The gap over the simpler agreement control is smaller, especially on TU-Berlin. All three datasets have appeared in exploratory work. TU-Berlin measures repeated transfer after locking each configuration. It is below 75 mAP. The reported means come from fixed configurations across splits.
 
+The simpler lexical multiplier raises mAP on all three datasets but also [increases the number of queries with no correct photo in the top K](docs/results/lexical-miss-channel/README.md). [Within-class assignment tests on Sketchy](docs/results/photo-error-coupling/README.md) isolate a tradeoff. Breaking the association between the two scores on wrong-class photos improves the hit rate by 0.77 and 0.48 percentage points. Doing so on correct-class photos costs 1.85 and 2.62 points. These diagnostics use labels only after scoring.
+
 - [How a hidden change reaches the final MLP, with 35 ablations and a pixel replay](docs/results/layernorm-fiber/README.md)
 - [Separating gallery changes from different AP cutoffs](docs/results/shared-query-distractors/README.md)
 - [Testing word support for saturation](docs/results/word-support-saturation/README.md) and [checking apparent factor interactions under sign reversal](docs/results/patch-competition-attribution/README.md)
