@@ -31,6 +31,38 @@ def paired(change, labels):
     return {"mean": float(change.mean()), "class_ci": ci.tolist(), "positive_classes": int((gains > 0).sum())}
 
 
+def independent(anchors):
+    directory = STUDY / "independent"
+    workers = [read(directory / f"worker-{j}.json") for j in (0, 1)]
+    assert sum(w["rows"] for w in workers) == anchors["official_individual_files"]
+    tests = {ds + "/" + side for ds in ("sketchy", "tuberlin") for side in ("sketch", "photo")}
+    for worker in workers:
+        assert set(worker["tests"]) == tests and max(worker["tests"].values()) < 5e-4
+    for split in SPLITS:
+        source = RESULTS / f"reflection-{split}.json"
+        target = directory / f"replay-{split}.json"
+        rec = read(target)
+        original = read(source)
+        assert rec["split"] == split and rec["reference"] == sha(source)
+        assert (rec["queries"], rec["gallery"]) == PROTOCOL[split]
+        assert rec["coverage"] == original["coverage"] and rec["bank"] == anchors["bank_sha256"]
+        assert rec["sources"] == workers[0]["sources"] == workers[1]["sources"]
+        for rel, value in rec["sources"].items():
+            assert sha(ROOT / rel) == value, rel
+        assert rec["npz_sha256"] == sha(target.with_suffix(".npz"))
+        with np.load(source.with_suffix(".npz")) as x, np.load(target.with_suffix(".npz")) as y:
+            np.testing.assert_array_equal(x["query_index"], y["query_index"])
+            v = y["scores"].astype(float)
+            assert v.shape == (rec["queries"], 2) and np.isfinite(v).all()
+            change = v - x["exchange/full"]
+            for key, val in (("scores", 100 * v.mean(0)), ("delta_pp", 100 * change.mean(0)),
+                             ("mean_absolute_delta", np.abs(change).mean(0)),
+                             ("maximum_absolute_delta", np.abs(change).max(0))):
+                np.testing.assert_allclose(rec[key], val, rtol=0, atol=1e-10)
+            print("Pixel replay", split, rec["scores"], rec["delta_pp"],
+                  "changed precision", np.count_nonzero(change[:, 1]))
+
+
 def check():
     audit = STUDY / "results-standard-rows"
     anchors = read(audit / "input-audit.json")["anchors"]
@@ -48,7 +80,7 @@ def check():
     for entry, field, stem in ((lock, "inputs", "fiber-full"), (reflect, "full", "reflection"),
                                (reflect, "pilot", "routes-pilot"), (RESULTS / "plan.json", "inputs", "fiber-pilot")):
         assert read(entry)[field] == [sha(RESULTS / f"{stem}-{s}.json") for s in SPLITS[:2]]
-    studies = ("angular-pilot", "angles", "fiber-full", "fiber-pilot", "matched-sphere",
+    studies = ("angular-pilot", "angles", "factorial", "fiber-full", "fiber-pilot", "matched-sphere",
                "retune-full", "retune-pilot", "routes-pilot", "radial")
     required = {f"{name}-{s}" for name in studies for s in SPLITS[:2]}
     required.update(f"{name}-{s}" for name in ("canonical", "reflection") for s in SPLITS)
@@ -104,8 +136,20 @@ def check():
             summary = paired(diff, a["class_id"])
             if split != "tuberlin":
                 summary["without_windmill"] = float(diff[a["class_id"] != base["classes"].index("windmill")].mean())
+                with np.load(RESULTS / f"factorial-{split}.npz") as blocks:
+                    assert len(blocks.files) == 35 + 2
+                    np.testing.assert_array_equal(blocks["class_id"], a["class_id"])
+                    np.testing.assert_allclose(blocks["native/full"], a["base"], atol=1e-6, rtol=0)
+                    np.testing.assert_allclose(blocks["both/full"], b["exchange/full"], atol=1e-6, rtol=0)
+                    for test, original in (("sketch/B2", "native/B2"), ("photo/B2", "native/B2"),
+                                           ("photo/full", "native/full"), ("both/full", "photo/full"),
+                                           ("both/full", "both/point-kl"), ("both/full", "both/word-dual-kl"),
+                                           ("both/full", "both/word-visual-kl"), ("both/full", "both/word-point")):
+                        delta = 100 * (blocks[test][:, 0].astype(float) - blocks[original][:, 0])
+                        print(split, test, original, paired(delta, a["class_id"]))
             print(split, new["scores"]["exchange/full"], summary)
-    print("Verified archives", len(checked))
+    independent(anchors)
+    print("Verified archives", len(checked), "and 3 pixel replays")
 
 
 if __name__ == "__main__":
