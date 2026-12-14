@@ -1,0 +1,747 @@
+{
+  "split": "sketchy_1",
+  "classes": [
+    "airplane",
+    "bell",
+    "butterfly",
+    "camel",
+    "chicken",
+    "cup",
+    "deer",
+    "harp",
+    "horse",
+    "parrot",
+    "pineapple",
+    "ray",
+    "rifle",
+    "scissors",
+    "snail",
+    "squirrel",
+    "swan",
+    "tank",
+    "teddy_bear",
+    "tree",
+    "umbrella",
+    "volcano",
+    "wheelchair",
+    "windmill",
+    "wine_bottle"
+  ],
+  "queries": 14179,
+  "photos": 17100,
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "device": "Tesla T4",
+  "seed": 42,
+  "anchors": 4096,
+  "bank_sha256": "97bc0d4bc1b79c2783c03ff8cb3fa078eacce0954a5c4029b43245a7a587762b",
+  "commit": "31ee6258d36f961973ad2eac51d6f82e38c8726a",
+  "branch": "research/photo-context-origin",
+  "sources": {
+    "experiments/query_cue_dependence/study.py": "ee39f3561662846edd3c59f541dc6d6952d7fd0d3e079cd397651c95a951aaf4",
+    "tf_sbir/single_noun.py": "801757ec98d11c6e7912be3359e09e7b13888243fb2b9f75cd4d62dcb7d395bd",
+    "tf_sbir/text_visual_fusion.py": "f333eb02e313fbb74c09d6800752a0b560c25ba9a02333fe0f78130c49773416",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "docs/results/beta30-text-baseline-v1/reference_query.py": "ba204e4a4303d870e7a6e44e78fd69bf1a69ea303db8e6a5b4872e9470fc8b19",
+    "experiments/lexical_rank_calibration/common.py": "35b8d3dcd8a99c22db004b882243203240d316a60a7d0a7e708d8639643f22f3",
+    "experiments/patch_evidence_cancellation/capture.py": "8de66dcac1014fb16d070ab325e96ad59771c9e8b06b893a8dcfc388fe6d4579",
+    "tf_sbir/patch_logit_evidence.py": "6879e0094d355f276907f540ddd1c1e740f43d431f6b9df6e7ff69df51215a70",
+    "experiments/text_visual_fusion/encode.py": "359228ec6ef7e2d8c8f7a2fb8fdc5870cfc2614c5970a824958224427bff32ea",
+    "experiments/layernorm_fiber/common.py": "c9cb090d8621859a04663fa9641e11afcca728d324ed4358e2b15b860780151a",
+    "experiments/layernorm_fiber/capture.py": "411bb1b979c8738580b9e7e26e709c4707297a8387a6bdc335cfc405b69804b4",
+    "experiments/depiction_cross_moments/gaussian.py": "85b2ce0a900846b5b9717adb334f577dac9add43a9cddab954f4cdb4fb325c2e",
+    "tf_sbir/depiction_cross_moments.py": "d84be1f34276935e9e463c684dfd59358c01c30124918b0602c1c2543a265a5a",
+    "experiments/paired_domain_geometry/capture.py": "4257ac14e8aecb57c8a4c81356ae7298bda0f8db235eacb91102148d79909a38",
+    "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "experiments/paired_domain_geometry/study.py": "b839fe3adf4946c40e7faaedea0422f1d2b8b070e7a0fe9fc5e80955a7fd173e",
+    "tf_sbir/paired_domain_geometry.py": "0190bedc1bf856ee1b4cb09d3f4171e8495c6bcc36734bc1de28652548b64afa",
+    "experiments/patch_relation_geometry/capture.py": "1e7f412a3d52e8b3311d45b7aab6fbd0305766c25436a81f2ce65c59a4c86390",
+    "tf_sbir/patch_relation_geometry.py": "f74bc9cb2ad9a180b73ae924894b261bbe5c3e8ae5712d0de79c0a06007e1ee9",
+    "experiments/patch_relation_geometry/study.py": "9a0d3b33992313f2f79162f8adb6acbfeead4619963c55878b8a499f0dca75cb",
+    "tf_sbir/ranking_anova.py": "a7b30b702a0f951be4471c2d2a9f29d60c382db55ab560a5acf01f5b6d27e71c",
+    "experiments/layernorm_fiber/study.py": "8f93c2af56ec88a9709e4695ef67389f87080451598de02d6bcf888bfdabb46f",
+    "tf_sbir/layernorm_fiber.py": "590f8c44d7e3c1ce3d5032d2ded5ae200fe57a42bb7026b32983db775a398f8f",
+    "tf_sbir/visual_patch_nullspace.py": "11feee3b9ef83999ab16c82df0420056cce1b860e88115e367b1afa3d0c17033",
+    "experiments/layernorm_fiber/confirm.py": "97b646748652e62f153485ec0b5e7ccabc5291498784cfd8c3cd4102b18e134b",
+    "experiments/layernorm_fiber/reflection.py": "a1aa69cf76cbfedff044bfa736a8ddb7291f116edbab4edc2c89b48fea054cae",
+    "experiments/layernorm_fiber/routes.py": "17ee8f0d0d44688c24cd4788db0ccde3d90ff4b8a50d77db45ae78bfc20587a7",
+    "experiments/local_lexical_agreement/study.py": "b99685f2193dfaec6e3cc12b462b72d3e4c26cc02062efd8af619a098a766295",
+    "tf_sbir/local_lexical_agreement.py": "b71a60ac1e8ed9297c61b995e62e77e8f186eb504e8abdc02bb33c3c611ce30d",
+    "experiments/local_lexical_agreement/full.py": "f744169e723b956f5d7c50262a3276b149782dee15551eed82b2543d46fdcf23",
+    "experiments/patch_relation_geometry/cross.py": "1489b69c3149e22f3610ba7644e087013e2b2fa561dd10e7f7abf825b19ee866",
+    "experiments/paired_domain_geometry/reference.py": "79df1f950a81ff50381cc0d1bb968860eb467d796d41edab39bbb3427d7dcd4c",
+    "experiments/fixed_photo_reference/bank.py": "78681e6e9d1d6416c2671a9642e88389ad0c28ef7b6055711ad6fa3199bb907a",
+    "experiments/relation_origin/capture.py": "95369df0b5b5f46e5663a5119d287d5d6808a61773f9990345720920f9d3d9f2",
+    "tf_sbir/relation_origin.py": "856202a052875b040773cc68296bec95b0f643e6ad812f2ea518ea98967fbb10",
+    "tf_sbir/patch_input_domain.py": "3f6226f93efaaf20de016355d765a57adeab71702679e510f5d084c1f948078a",
+    "experiments/relation_origin/study.py": "962d8bbe7a3500ef6f1cc79514510e0f4c3dff43d0a0a6b315d41b9883e4e262",
+    "experiments/conditional_patch_response/study.py": "cb5ab48c3f5b38235421d37b254e66927b36a72e441d0ec1825c007ae42a7edb",
+    "tf_sbir/conditional_patch_response.py": "3dd0143d8bcb2ad8227939585174790d5f652696d213381296b744f8f4a1bcce",
+    "tf_sbir/successive_patch_writes.py": "0e879c6868049ebaf7e5de9dcae5928c6acc243fd965e069332c064c33940567",
+    "experiments/paired_domain_geometry/intervene.py": "bd78b1bfa63bf3c1b99da796155941f3fd01136309c24fd47bf02e630d2b1644",
+    "tf_sbir/centered_mlp_response.py": "881d02dd921f750113c99381fd040341c2b25b90d87b917ee6ba8ac9ccdbad0d",
+    "experiments/paired_domain_geometry/probe.py": "32acf23343232cedd254497cc1e52e2b9e85452083bc27e667bb09d060bae3a2",
+    "experiments/last_query_specificity/study.py": "95dba111f814704b2284de623f70b43a7d9d3a4cfb33bc1d762988c45b32c1a5",
+    "tf_sbir/last_query_specificity.py": "9666d9af01f8cf53c77e0aa77818a8d2327afe4d5e12c2ad045bfb73ac2e8425",
+    "experiments/static_patch_read/study.py": "038719fc25ca50cddb565ca35818b0e56ab7816218504893aa4204f2a8a176b0",
+    "tf_sbir/static_patch_read.py": "caa7f762f987036e8841fcb4ee332661bf3bc4f84018f68a6bb4524c9afb6b3c",
+    "experiments/cls_redistribution_control/study.py": "db49cf7341f8c3b8728e1bff20d67b3c1901c15b668d8b1bc708c3a157da93f4",
+    "tf_sbir/cls_redistribution_control.py": "18bb54d3b93ef9e2a24b5d1b767e128c2386319c41d53b7a438ddeb7b738bf3c",
+    "experiments/photo_context_origin/study.py": "482afbea9673f96f726769705f9e65cb52c7d8f6ff2efa6665485bf95142f2c3",
+    "tf_sbir/photo_context_origin.py": "afc279d68d42266dace40c88b481ae30006ca7788b4e46085126c67bba9d8bb4",
+    "tf_sbir/patch_relation_retrieval.py": "9f11cdc49a174f0d7bb1242049e3a7ef4a7d44606a68a265264d083a21ed85e0",
+    "experiments/photo_context_origin/broadcast.py": "f0db76f4288e874d54b1a18c9cd7bac5fcacf82d49aa2ba921cdebfc47a2626c",
+    "tf_sbir/photo_mlp_broadcast.py": "d5bd52d4801c41c52a64ebd5b709ee5e9ed2512453a5d4d1e5e250b1fee24205"
+  },
+  "plan": "On original photo prefixes compare the per-image mean of attention writes at the MLP input against no message and a frozen mean from the approved seen bank. Expect a positive aggregate within-class effect of the image-specific part. Split the per-image effect into numerator and denominator, reporting both orders averaged. Use a uniform shift just before the MLP to test nonlinear sufficiency. Report all blocks, no selection.",
+  "results": {
+    "parallel1": {
+      "means": [
+        0.10797519206631281,
+        0.04924748778323874,
+        0.04565062193367528,
+        0.6335146141553331,
+        252.27516044855068,
+        6131.412088299598,
+        0.10614288736864377
+      ],
+      "source": 337,
+      "within": 1485
+    },
+    "mean1": {
+      "means": [
+        0.10873614249441997,
+        0.04829424961472238,
+        0.04436621055638113,
+        0.6412002679087462,
+        246.33006558995697,
+        5981.749664997532,
+        0.10988080964807109
+      ],
+      "source": 352,
+      "within": 1523
+    },
+    "fixed1": {
+      "means": [
+        0.10652929763920617,
+        0.04915159589289845,
+        0.045449209411514445,
+        0.6346694487544745,
+        251.0041610832922,
+        6103.842830947176,
+        0.10691868255871359
+      ],
+      "source": 334,
+      "within": 1462
+    },
+    "numerator1": {
+      "means": [
+        0.10842285893823932,
+        0.04790316007113485,
+        0.0440055940026592,
+        0.6405761545758227,
+        246.75026447563297,
+        5994.545666125961,
+        0.10536709217857394
+      ],
+      "source": 346,
+      "within": 1460
+    },
+    "denominator1": {
+      "means": [
+        0.10947933067114624,
+        0.050511727634216144,
+        0.046896378142604334,
+        0.6321474157609542,
+        253.2600324423443,
+        6156.66594964384,
+        0.10522603850765216
+      ],
+      "source": 343,
+      "within": 1566
+    },
+    "uniform1": {
+      "means": [
+        0.10839210329311154,
+        0.048560559938761495,
+        0.044645343771798116,
+        0.6386554715150636,
+        248.11495874180125,
+        6027.171027575992,
+        0.10445024331758233
+      ],
+      "source": 338,
+      "within": 1470
+    },
+    "parallel2": {
+      "means": [
+        0.11374981017771107,
+        0.05375725858884928,
+        0.04784045492027488,
+        0.6480657382091789,
+        240.99798998518938,
+        5770.811552295649,
+        0.1077650045842443
+      ],
+      "source": 324,
+      "within": 1408
+    },
+    "mean2": {
+      "means": [
+        0.11298876659890611,
+        0.0568452515254374,
+        0.050849169162194674,
+        0.6393046799882426,
+        247.00007052683546,
+        5908.662634882573,
+        0.10677762888779181
+      ],
+      "source": 323,
+      "within": 1390
+    },
+    "fixed2": {
+      "means": [
+        0.11191639712688606,
+        0.0559599978982737,
+        0.05008448099271993,
+        0.6386029252305473,
+        247.57267790394246,
+        5929.018936455322,
+        0.10875238028069681
+      ],
+      "source": 312,
+      "within": 1403
+    },
+    "numerator2": {
+      "means": [
+        0.11159264876600417,
+        0.0544019930344733,
+        0.04817467680620684,
+        0.6439552514078385,
+        243.66542069257352,
+        5823.477678256577,
+        0.10720078990055716
+      ],
+      "source": 304,
+      "within": 1343
+    },
+    "denominator2": {
+      "means": [
+        0.11653674170543499,
+        0.059509497642230555,
+        0.05414737797808698,
+        0.6354010480525876,
+        250.118132449397,
+        6014.1439805345935,
+        0.10247549192467734
+      ],
+      "source": 352,
+      "within": 1545
+    },
+    "uniform2": {
+      "means": [
+        0.11109894948497218,
+        0.05360568411946076,
+        0.04759189155745294,
+        0.6454108014951868,
+        242.6972282953664,
+        5804.9373016432755,
+        0.10698920939417449
+      ],
+      "source": 321,
+      "within": 1354
+    },
+    "parallel3": {
+      "means": [
+        0.116460246411757,
+        0.06331009393271356,
+        0.05610225624921855,
+        0.6258876327819604,
+        256.0678820791311,
+        6128.893821849214,
+        0.10811763876154877
+      ],
+      "source": 254,
+      "within": 1135
+    },
+    "mean3": {
+      "means": [
+        0.13280057792745165,
+        0.0645047260029729,
+        0.05779826292860379,
+        0.662898014051486,
+        230.7432117920869,
+        5491.323894491854,
+        0.11115029268636717
+      ],
+      "source": 406,
+      "within": 1665
+    },
+    "fixed3": {
+      "means": [
+        0.13252663699336584,
+        0.06477123658848963,
+        0.05806368465768478,
+        0.6617645089360132,
+        231.54129346216234,
+        5513.027399675577,
+        0.10995133648353199
+      ],
+      "source": 396,
+      "within": 1636
+    },
+    "numerator3": {
+      "means": [
+        0.13556218326722605,
+        0.06648822582636234,
+        0.05919843238713191,
+        0.6626696840093623,
+        230.8342619366669,
+        5476.472776641512,
+        0.11312504407927217
+      ],
+      "source": 403,
+      "within": 1589
+    },
+    "denominator3": {
+      "means": [
+        0.11251443767547564,
+        0.06253895834683432,
+        0.05592360246594497,
+        0.6175535223667153,
+        261.85725368502716,
+        6293.101664433317,
+        0.1068481557232527
+      ],
+      "source": 260,
+      "within": 1160
+    },
+    "uniform3": {
+      "means": [
+        0.13482964927318516,
+        0.06593900549718862,
+        0.0587142343379513,
+        0.6625524122890376,
+        230.89068340503562,
+        5482.635693631427,
+        0.11192608787643699
+      ],
+      "source": 395,
+      "within": 1590
+    },
+    "parallel4": {
+      "means": [
+        0.1375353538944814,
+        0.0649070688678287,
+        0.05835140228499677,
+        0.6853181224370745,
+        215.1792792157416,
+        5117.158861696876,
+        0.10825869243247055
+      ],
+      "source": 388,
+      "within": 1729
+    },
+    "mean4": {
+      "means": [
+        0.14846949984247193,
+        0.06857608958742031,
+        0.061687792885271736,
+        0.6973868035212484,
+        206.97101347062556,
+        4890.333062980464,
+        0.11220819521828056
+      ],
+      "source": 483,
+      "within": 1958
+    },
+    "fixed4": {
+      "means": [
+        0.14769755726006292,
+        0.0676581689079049,
+        0.06090302926387733,
+        0.6972967801405804,
+        206.99788419493618,
+        4896.965865011637,
+        0.11030397066083644
+      ],
+      "source": 469,
+      "within": 1935
+    },
+    "numerator4": {
+      "means": [
+        0.15027710874682818,
+        0.06942202488447906,
+        0.062224218101063176,
+        0.6977879764944771,
+        206.64588475915085,
+        4873.081599548628,
+        0.11368925876295931
+      ],
+      "source": 483,
+      "within": 1925
+    },
+    "denominator4": {
+      "means": [
+        0.1353810031636002,
+        0.0649593197836471,
+        0.05858666784674524,
+        0.6807197755781583,
+        218.36966640806827,
+        5206.65988433599,
+        0.10550814584949574
+      ],
+      "source": 366,
+      "within": 1701
+    },
+    "uniform4": {
+      "means": [
+        0.15013642969561963,
+        0.06906152907696858,
+        0.061855636064579944,
+        0.6984312039553611,
+        206.20512730093802,
+        4862.861026870724,
+        0.11354820509203752
+      ],
+      "source": 480,
+      "within": 1943
+    },
+    "parallel5": {
+      "means": [
+        0.16234214286544835,
+        0.07873018922985106,
+        0.07151093142775006,
+        0.7137350109822576,
+        195.2654630086748,
+        4598.9348332040345,
+        0.11368925876295931
+      ],
+      "source": 477,
+      "within": 2017
+    },
+    "mean5": {
+      "means": [
+        0.16786384830404566,
+        0.07990606494153969,
+        0.07189211099905621,
+        0.7160630346109622,
+        193.75601241272304,
+        4528.611785034205,
+        0.11432400028210735
+      ],
+      "source": 528,
+      "within": 2100
+    },
+    "fixed5": {
+      "means": [
+        0.16592106860991376,
+        0.07909844632099956,
+        0.07115300018924743,
+        0.714961538404611,
+        194.53790817406022,
+        4549.354679455533,
+        0.11383031243388109
+      ],
+      "source": 522,
+      "within": 2067
+    },
+    "numerator5": {
+      "means": [
+        0.16819074752858607,
+        0.07993052793718314,
+        0.07178240317873161,
+        0.7161343601335296,
+        193.65096269130404,
+        4523.950913322519,
+        0.11545242964948163
+      ],
+      "source": 527,
+      "within": 2077
+    },
+    "denominator5": {
+      "means": [
+        0.16151507625854228,
+        0.07848419258290741,
+        0.07139914602346326,
+        0.7125134058173196,
+        196.1410536709218,
+        4626.956414415685,
+        0.11185556104097609
+      ],
+      "source": 481,
+      "within": 2036
+    },
+    "uniform5": {
+      "means": [
+        0.16805533641682316,
+        0.07953204176974911,
+        0.07139266896608658,
+        0.7169573091007825,
+        193.0839621976162,
+        4510.515656957472,
+        0.11439452711756823
+      ],
+      "source": 527,
+      "within": 2085
+    },
+    "parallel6": {
+      "means": [
+        0.17415942001713214,
+        0.0814594575570965,
+        0.0740494482880497,
+        0.7297032503047945,
+        184.67469497143662,
+        4339.641829466112,
+        0.1092813315466535
+      ],
+      "source": 575,
+      "within": 2369
+    },
+    "mean6": {
+      "means": [
+        0.1816570307367727,
+        0.08226181353165359,
+        0.07402922204059625,
+        0.728014458792949,
+        185.86896113971366,
+        4351.133895197123,
+        0.11735665420692573
+      ],
+      "source": 628,
+      "within": 2356
+    },
+    "fixed6": {
+      "means": [
+        0.18176891404988152,
+        0.08251107287969046,
+        0.0743927360193355,
+        0.7298927100011279,
+        184.50779321531843,
+        4318.700966217646,
+        0.1158050638267861
+      ],
+      "source": 613,
+      "within": 2381
+    },
+    "numerator6": {
+      "means": [
+        0.1789297348167673,
+        0.08113126324480882,
+        0.0729194791341592,
+        0.7261446625072047,
+        187.13400098737569,
+        4379.097327032936,
+        0.1196840397771352
+      ],
+      "source": 607,
+      "within": 2330
+    },
+    "denominator6": {
+      "means": [
+        0.17797571020006422,
+        0.08303219151976078,
+        0.07560147727229811,
+        0.7320721080839756,
+        183.06551943014318,
+        4303.0690457719165,
+        0.10945764863530573
+      ],
+      "source": 578,
+      "within": 2424
+    },
+    "uniform6": {
+      "means": [
+        0.17915476838837577,
+        0.0811474431775591,
+        0.07291778225184446,
+        0.7262205065318228,
+        187.0815290217928,
+        4378.727872205374,
+        0.11890824458706538
+      ],
+      "source": 608,
+      "within": 2323
+    },
+    "parallel7": {
+      "means": [
+        0.1784375209705215,
+        0.0807893332159876,
+        0.07364232494783443,
+        0.7357397613425174,
+        180.36941956414415,
+        4253.728224839551,
+        0.11862613724522181
+      ],
+      "source": 640,
+      "within": 2592
+    },
+    "mean7": {
+      "means": [
+        0.18857481857602232,
+        0.08414195150932048,
+        0.07587714359540808,
+        0.7371113040743346,
+        179.45574441074828,
+        4199.4099724945345,
+        0.12504407927216304
+      ],
+      "source": 693,
+      "within": 2544
+    },
+    "fixed7": {
+      "means": [
+        0.18883414476870697,
+        0.08527559386080166,
+        0.0770769164926294,
+        0.7372808947878619,
+        179.3955144932647,
+        4200.175541293462,
+        0.12243458636011002
+      ],
+      "source": 684,
+      "within": 2549
+    },
+    "numerator7": {
+      "means": [
+        0.18264458790750035,
+        0.08179942512711841,
+        0.07366760376263516,
+        0.7328220241218942,
+        182.33577826362932,
+        4266.812962832358,
+        0.12680725015868538
+      ],
+      "source": 673,
+      "within": 2471
+    },
+    "denominator7": {
+      "means": [
+        0.18551462851449588,
+        0.08324850443105067,
+        0.07581408735170922,
+        0.7403661648673427,
+        177.27265674589182,
+        4171.735030679173,
+        0.12024825446082234
+      ],
+      "source": 680,
+      "within": 2666
+    },
+    "uniform7": {
+      "means": [
+        0.18372958044823456,
+        0.08227102348312937,
+        0.07412797641979282,
+        0.7333562360116579,
+        181.9741871782213,
+        4259.989068340504,
+        0.12751251851329432
+      ],
+      "source": 674,
+      "within": 2473
+    },
+    "parallel8": {
+      "means": [
+        0.18285117443332194,
+        0.07881676285719205,
+        0.07047640782105812,
+        0.7404420887585696,
+        177.08054164609635,
+        4137.677692361944,
+        0.12624303547499824
+      ],
+      "source": 652,
+      "within": 2567
+    },
+    "mean8": {
+      "means": [
+        0.19575452087562975,
+        0.08353234728092905,
+        0.07416474869424834,
+        0.7454534667580258,
+        173.5872064320474,
+        4031.6532900768743,
+        0.12842936737428592
+      ],
+      "source": 679,
+      "within": 2525
+    },
+    "fixed8": {
+      "means": [
+        0.19619197182882872,
+        0.08449363156118676,
+        0.07518452841745395,
+        0.7463945509163463,
+        172.9745398123986,
+        4016.583080612173,
+        0.12998095775442556
+      ],
+      "source": 704,
+      "within": 2556
+    },
+    "numerator8": {
+      "means": [
+        0.19267900114514494,
+        0.08218116731759052,
+        0.07245323629946684,
+        0.742549972445397,
+        175.49425206290994,
+        4060.659073277382,
+        0.1276535721842161
+      ],
+      "source": 644,
+      "within": 2417
+    },
+    "denominator8": {
+      "means": [
+        0.18806711236968968,
+        0.08068230811676642,
+        0.07241589740920668,
+        0.744633092422211,
+        174.2625714084209,
+        4076.990725721137,
+        0.12730093800691164
+      ],
+      "source": 689,
+      "within": 2658
+    },
+    "uniform8": {
+      "means": [
+        0.1931647975169012,
+        0.08221082111448841,
+        0.07251228796245947,
+        0.7427937259912172,
+        175.3172297059031,
+        4060.483919881515,
+        0.12715988433598985
+      ],
+      "source": 647,
+      "within": 2404
+    }
+  },
+  "errors": [
+    2.9802322387695312e-08,
+    2.9802322387695312e-08,
+    7.62939453125e-06
+  ],
+  "columns": [
+    "source",
+    "same",
+    "other",
+    "win",
+    "within_rank",
+    "full_rank",
+    "class_top"
+  ],
+  "npz_sha256": "c9489b0491afe9ab435d34bc5b7ddf07d79018484ba68e737b27a92369601e6e"
+}
