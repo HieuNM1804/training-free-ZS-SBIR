@@ -18,11 +18,11 @@ BRANCH="research/directional-sketch-law"
 
 
 def sources():
-    return {**denominator.sources(), **previous.original.capture.common.sources(Path(__file__),Path(model.__file__))}
+    return {**denominator.sources(), **previous.previous.original.capture.common.sources(Path(__file__),Path(model.__file__))}
 
 
 def fields(paths):
-    v=previous.original.capture.capture.reader().visual
+    v=previous.previous.original.capture.capture.reader().visual
     mu=torch.tensor(CLIP_MEAN,device="cuda")[:,None,None]
     sd=torch.tensor(CLIP_STD,device="cuda")[:,None,None]
     out=[]
@@ -45,7 +45,7 @@ def run(split,commit):
     _,_,ql,gl,paths,classes,coverage=data.evaluate.load_split(previous.CACHE,split)
     n=len(ql)
     labels,gallery=ql.cuda(), gl.cuda()
-    src=previous.original.match(paths,ql,gl)
+    src=previous.previous.original.match(paths,ql,gl)
     grid=previous.capture.prior.method.PatchRelations(device="cuda")
     phi=fields(paths["sketch"])
     b=model.helmert(49,"cuda")
