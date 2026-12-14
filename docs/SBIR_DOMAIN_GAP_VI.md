@@ -113,6 +113,18 @@ Hai cách giải thích cần kiểm tra. [Giữ tập trọng số và thay th�
 
 [Bỏ mốc và dùng độ trùng từ CLS gốc](results/reference-free-read/README.md) cho 76,069 / 72,426 trên toàn bộ Sketchy. [Đo đủ 16 tổ hợp trên pilot](results/static-score-attribution/README.md) cho thấy thay bằng chứng từ đóng góp +0,990 / +1,781 điểm. Riêng chuẩn hóa thị giác bằng mốc đóng góp +0,353 / +0,562 điểm với hai khoảng 95% chứa 0.
 
+Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-without-anchors/README.md), trung bình hai split đạt 75,617 nhưng điểm từng split là 76,755 / 74,479. Ext-2 không đạt điều kiện chuyển bộ. [Kiểm tra tính ổn định số học](results/lexical-numerics/README.md) cho thấy cả 29.003 sketch đều giữ đủ 601 xác suất dương và cùng từ đứng đầu khi chuyển phép tính sang log.
+
+### Bản đồ cuối phản ánh nét vẽ hay ưu tiên vị trí chung?
+
+[So với từng ảnh mẫu trên toàn bộ Sketchy](results/paired-patch-support/README.md), tương quan giữa tương phản cục bộ của sketch và logit photo tăng 0,048 / 0,066 khi đổi query. Tuy vậy tương quan với ảnh khác cùng lớp tăng 0,070 / 0,081. Khi so logit ở cả hai ảnh, khả năng phân biệt nguồn lại tăng. Phải đo cả độ khớp với ảnh nguồn và phần tăng ở các ảnh cạnh tranh.
+
+![Đóng góp của ưu tiên vị trí theo bán kính vào mAP ảnh–ảnh](results/spatial-prior-test/radius.png)
+
+[Tách trọng số theo 10 bán kính](results/static-spatial-bias/README.md) cho phép thay phần phân bổ giữa các bán kính, hoặc thay tỷ lệ tại các vị trí cùng bán kính. Với [đối chứng cố định từ 4.096 photo seen](results/spatial-prior-test/README.md), phần ưu tiên chung theo bán kính đóng góp +1,366 / +1,691 điểm trong mức tăng +2,884 / +2,375 mAP ảnh–ảnh trên pilot. Mức này tương ứng khoảng 47% / 71% chênh lệch khi thay query và giữ softmax trên 49 patch. Đầu đọc chính không cộng bản đồ tọa độ này.
+
+[Đo độ lệch và độ trải trong các bản vẽ của cùng vật thể](results/sketch-centering/README.md) không tìm thấy xu hướng giảm lợi ích ổn định khi nét vẽ lệch tâm. Độ trải tăng một đơn vị patch liên hệ với mức giảm 1,024 / 1,791 điểm trong lợi ích AP ảnh–ảnh. Phép đo này vẫn thay đồng thời cả hai miền và cách tính mốc, chỉ cho thấy mối liên hệ.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
@@ -124,6 +136,7 @@ Hai cách giải thích cần kiểm tra. [Giữ tập trọng số và thay th�
 | [I-JEPA](https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf) học predictor biểu diễn đích | Các phép phản chiếu và các đầu đọc trên không huấn luyện predictor. Đối chiếu JEPA chủ yếu ở [kiểm tra dự đoán tín hiệu bị giữ lại](results/held-head-prediction/README.md). |
 | [Hydra Effect](https://arxiv.org/abs/2307.15771) và [Explorations of Self-Repair](https://proceedings.mlr.press/v235/rushing24a.html) đo bù trừ trong mô hình ngôn ngữ | Ở đây dùng hai thông điệp từ patch tới CLS, tách riêng chuẩn hóa L2 và LayerNorm, rồi kiểm tra hiệu ứng trên truy vấn cùng mức xác suất nhưng tác động thứ hạng trái dấu. |
 | [CaiT](https://arxiv.org/pdf/2103.17239) và [Scaling Vision Transformers](https://arxiv.org/pdf/2106.04560) nghiên cứu cách gom thông tin từ patch vào một vector | Dùng query cố định đã có tiền lệ. Phần kiểm chứng ở đây giữ nguyên bảng patch của CLIP, lần lượt đưa vào 23 trạng thái CLS và thay chéo bản đồ chung, riêng giữa các head. |
+| [Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) phân tích ưu tiên vùng trung tâm và đã đề xuất triệt cạnh tự chú ý của CLS | Softmax trên patch đã có tiền lệ trực tiếp ở mục 5.2. Câu hỏi riêng ở đây là thay query khi đã giữ softmax trên patch tác động thế nào lên khả năng phân biệt lớp và vị trí của vật thể. |
 
 Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
 

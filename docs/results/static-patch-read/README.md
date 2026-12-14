@@ -76,6 +76,10 @@ Cấu hình mới hơn B1 mạnh ở 24/25, 18/21, 23/30 lớp. Mức tăng 6,49
 
 [TraceCLIP](https://arxiv.org/html/2607.26107v1) đã tách thông điệp patch vào CLS cho bài toán định vị. [CaiT](https://arxiv.org/pdf/2103.17239) kiểm tra việc đặt CLS muộn và bỏ key CLS. [Scaling Vision Transformers](https://arxiv.org/pdf/2106.04560) đã so sánh nhiều cách gom patch. Vì vậy đóng góp có thể bảo vệ là phép can thiệp lên một CLIP có sẵn, giữ nguyên mọi patch cuối, xác định thời điểm CLS gây bất lợi và kiểm tra hiệu ứng ở cả hai miền. [Thay chéo bản đồ chung và riêng của từng head](../head-map-sharing/README.md) cho thấy phần lớn mức tăng ảnh–ảnh sau chuẩn hóa theo mốc gắn với phần chung. Chưa thể khẳng định đây là phương pháp đầu tiên dùng một query cố định hay cải thiện đáng kể so với mọi đối chứng.
 
+### Tiền lệ trực tiếp và kiểm tra thiên lệch vị trí
+
+Mục 5.2 của [Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) đã đặt trọng số CLS tự chú ý ở block cuối về 0 rồi chuẩn hóa lại trọng số patch. Về mặt đại số đây chính là softmax trên 49 patch dùng ở hai hàng trong bảng bốn điều kiện. Không tính bước này là phát minh mới. Khi giữ phép chuẩn hóa đó, thay riêng query làm mAP ảnh–ảnh tăng 3,057 / 2,503 điểm và mAP đầy đủ tăng 0,480 / 0,279 điểm trên toàn bộ Sketchy. [Đối chứng vị trí](../spatial-prior-test/README.md) cho thấy một phần đáng kể mức tăng trên pilot có thể được tái hiện bằng ưu tiên gần tâm chung cho mọi ảnh. Cách giải thích đơn thuần bằng khớp hình dạng riêng từng vật thể chưa đủ.
+
 ## Sử dụng
 
 [API](../../../tf_sbir/static_patch_retrieval.py) dùng tệp anchors.pt gốc và các batch mốc theo đúng thứ tự ID để tính thống kê một lần. Mỗi batch mốc là cặp gồm danh sách ID và tensor ảnh đã chuẩn hóa. Không đưa pixel ảnh kiểm định vào bước tạo mốc. Ví dụ chuẩn bị đầu vào có trong hàm fixed_bank của mã chấm.
