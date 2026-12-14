@@ -54,3 +54,29 @@ def test_permutation_null_exact_with_ties_and_lexical_identity():
     assert err.max() < 1e-10 and (distance >= 0).all() and (distance <= 1.).all()
     torch.testing.assert_close(stats[:, 1, 0]+stats[:, 2, 0], stats[:, 3, 0])
     torch.testing.assert_close(stats[:, :, 0], stats[:, :, 3]+stats[:, :, 4])
+
+
+def test_ap_decomposition_ties_empty_hits_and_moving_prefix():
+    from tf_sbir.word_rank_effect import positions, split
+
+    gallery = torch.tensor([0, 0, 0, 1, 1, 1])
+    labels = torch.tensor([0, 0, 1, 1])
+    before = torch.tensor([[.9,.8,.5,.7,.3,.2], [.3,.2,.1,.9,.8,.7],
+                           [.9,.8,.5,.7,.6,.3], [.1,.2,.3,.4,.5,.6]])
+    after = before.flip(1)
+    for k in (0, 3):
+        left, right = [positions(x, labels, gallery, k, 3) for x in (before, after)]
+        factors, endpoints = split(left, right, torch.full((4,), 3), k)
+        torch.testing.assert_close(sum(factors[:3]), endpoints[1]-endpoints[0])
+        backward = split(right, left, torch.full((4,), 3), k)[0]
+        for n in range(5):
+            torch.testing.assert_close(factors[n], -backward[n])
+        if k:
+            assert endpoints[0][1] == 0 and endpoints[1][1] == 1.
+            assert (factors[2].abs()>0).any()
+            assert (factors[4]-factors[3]).abs().max() > .05
+        else:
+            assert (factors[1]==0).all() and (factors[2]==0).all()
+            torch.testing.assert_close(factors[4], factors[3])
+    tied = positions(torch.ones_like(before), labels, gallery, 3, 3)
+    assert split(tied, tied, torch.full((4,), 3), 3)[0][3].abs().max() == 0.
