@@ -115,6 +115,12 @@ Hai cách giải thích cần kiểm tra. [Giữ tập trọng số và thay th�
 
 Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-without-anchors/README.md), trung bình hai split đạt 75,617 nhưng điểm từng split là 76,755 / 74,479. Ext-2 không đạt điều kiện chuyển bộ. [Kiểm tra tính ổn định số học](results/lexical-numerics/README.md) cho thấy cả 29.003 sketch đều giữ đủ 601 xác suất dương và cùng từ đứng đầu khi chuyển phép tính sang log.
 
+### Tách đóng góp của cơ chế đã có trong tài liệu
+
+[Mục 5.2 của Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) đã bỏ cạnh tự chú ý của CLS rồi phân bổ lại toàn bộ trọng số cho các patch (AR). [Chạy cùng phép can thiệp trên toàn bộ Sketchy](results/cls-redistribution-control/README.md) cho thấy AR tăng riêng 17,924 / 19,846 điểm khi truy hồi ảnh–ảnh bằng CLS cuối. Sau AR, đổi riêng query sang hằng số từ CLS đầu vào tăng thêm 11,101 / 7,023 điểm. Với đầu ra chỉ chứa thông điệp patch, đổi query sau AR tăng 5,420 / 2,539 điểm. Các số này đo cosine trực tiếp, không dùng mốc hay text.
+
+[Tách hai phần của AR](results/redistribution-paths/README.md) cho thấy bỏ riêng thông điệp CLS gửi cho chính nó, không tăng trọng số patch, khiến hai tâm miền xa hơn trên cả hai split. mAP ảnh–ảnh pilot vẫn tăng 11,919 / 12,596 điểm. Khi [đưa CLS mới sang đường từ](results/redistribution-text-transfer/README.md), mAP của B1 nhân đồng thuận từ thay đổi +0,399 / −3,365 điểm so với dùng CLS gốc ở pilot. Không thể suy ra hiệu quả của đường từ chỉ từ thay đổi trên cosine ảnh–ảnh.
+
 ### Bản đồ cuối phản ánh nét vẽ hay ưu tiên vị trí chung?
 
 [So với từng ảnh mẫu trên toàn bộ Sketchy](results/paired-patch-support/README.md), tương quan giữa tương phản cục bộ của sketch và logit photo tăng 0,048 / 0,066 khi đổi query. Tuy vậy tương quan với ảnh khác cùng lớp tăng 0,070 / 0,081. Khi so logit ở cả hai ảnh, khả năng phân biệt nguồn lại tăng. Phải đo cả độ khớp với ảnh nguồn và phần tăng ở các ảnh cạnh tranh.
@@ -124,6 +130,8 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 [Tách trọng số theo 10 bán kính](results/static-spatial-bias/README.md) cho phép thay phần phân bổ giữa các bán kính, hoặc thay tỷ lệ tại các vị trí cùng bán kính. Với [đối chứng cố định từ 4.096 photo seen](results/spatial-prior-test/README.md), phần ưu tiên chung theo bán kính đóng góp +1,366 / +1,691 điểm trong mức tăng +2,884 / +2,375 mAP ảnh–ảnh trên pilot. Mức này tương ứng khoảng 47% / 71% chênh lệch khi thay query và giữ softmax trên 49 patch. Đầu đọc chính không cộng bản đồ tọa độ này.
 
 [Đo độ lệch và độ trải trong các bản vẽ của cùng vật thể](results/sketch-centering/README.md) không tìm thấy xu hướng giảm lợi ích ổn định khi nét vẽ lệch tâm. Độ trải tăng một đơn vị patch liên hệ với mức giảm 1,024 / 1,791 điểm trong lợi ích AP ảnh–ảnh. Phép đo này vẫn thay đồng thời cả hai miền và cách tính mốc, chỉ cho thấy mối liên hệ.
+
+[Chỉ can thiệp trên sketch](results/sketch-only-spatial/README.md), giữ nguyên photo, mốc và hai đường text, cho thấy ưu tiên bán kính chung đóng góp +0,983 / +1,313 điểm mAP ảnh–ảnh. Tuy nhiên độ dốc âm theo độ trải chủ yếu nằm ở phần dư sau khi tách bản đồ chung, −0,792 / −1,166 điểm AP mỗi đơn vị patch. Mức tăng trung bình và sự khác nhau giữa các bản vẽ của cùng vật thể có thể đến từ hai phần khác nhau.
 
 ## 5. Đánh giá tính mới và giới hạn công bố
 
