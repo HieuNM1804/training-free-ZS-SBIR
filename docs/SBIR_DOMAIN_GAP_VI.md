@@ -153,6 +153,10 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 
 [Chỉ can thiệp trên sketch](results/sketch-only-spatial/README.md), giữ nguyên photo, mốc và hai đường text, cho thấy ưu tiên bán kính chung đóng góp +0,983 / +1,313 điểm mAP ảnh–ảnh. Tuy nhiên độ dốc âm theo độ trải chủ yếu nằm ở phần dư sau khi tách bản đồ chung, −0,792 / −1,166 điểm AP mỗi đơn vị patch. Mức tăng trung bình và sự khác nhau giữa các bản vẽ của cùng vật thể có thể đến từ hai phần khác nhau.
 
+### Khi photo gần hình ảnh điển hình của một từ
+
+[Thử trừ ưu tiên photo theo từ](results/conditional-photo-offset/README.md) ước lượng riêng từng tâm thị giác từ 4.096 mốc seen và đo sai số giữa hai nửa mốc. Dùng hai chỉ số mốc khác nhau hạ độ lệch tuyệt đối trung bình từ 0,0654 xuống 0,0162. Tỷ lệ thắng ảnh cùng lớp tăng 0,809 / 0,448 điểm phần trăm trên pilot, nhưng mAP thay đổi +0,251 / −0,423. Phép kiểm tra dựa vào photo seen chưa đủ để quyết định hiệu chỉnh cho sketch unseen. Cả hai thử nghiệm dừng ở pilot.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
