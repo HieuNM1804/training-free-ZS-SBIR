@@ -15,6 +15,7 @@ The mean gain over the selected B1 is 5.986 points. The gap over the simpler agr
 
 The simpler lexical multiplier raises mAP on all three datasets but also [increases the number of queries with no correct photo in the top K](docs/results/lexical-miss-channel/README.md). [Within-class assignment tests on Sketchy](docs/results/photo-error-coupling/README.md) isolate a tradeoff. Breaking the association between the two scores on wrong-class photos improves the hit rate by 0.77 and 0.48 percentage points. Doing so on correct-class photos costs 1.85 and 2.62 points. These diagnostics use labels only after scoring.
 
+- [How the sketch–photo gap affects rankings through all 12 blocks](docs/results/paired-domain-geometry/README.md). A query-independent preference accounts for 77.89% and 73.87% of squared pairwise photo margins under native CLIP, falling to 6.44% and 4.78% with B1. Replacing the direct photo MLP contributions improves visual retrieval while reducing pilot B1 mAP.
 - [How a hidden change reaches the final MLP, with 35 ablations and a pixel replay](docs/results/layernorm-fiber/README.md)
 - [Separating gallery changes from different AP cutoffs](docs/results/shared-query-distractors/README.md)
 - [Testing word support for saturation](docs/results/word-support-saturation/README.md) and [checking apparent factor interactions under sign reversal](docs/results/patch-competition-attribution/README.md)
