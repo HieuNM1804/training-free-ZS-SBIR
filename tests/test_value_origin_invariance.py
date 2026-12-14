@@ -31,3 +31,25 @@ def test_anchor_geometry_before_unit_norm_is_translation_invariant():
     torch.testing.assert_close(table["quotient"], table["quotient_mirror"])
     torch.testing.assert_close(table["quotient"], table["quotient_folded"])
     assert (table["folded"]-table["original"]).abs().max() > 1e-3
+
+
+def test_three_factors_close_for_each_origin_and_each_row(monkeypatch):
+    from tf_sbir import value_origin_factors as factors
+
+    def geometry(v):
+        mu = v.mean(0, keepdim=True)
+        d, u = torch.linalg.eigh((v-mu).T @ (v-mu)/len(v))
+        return mu, (u/(d+d.mean()).sqrt()) @ u.T, None
+    monkeypatch.setattr(factors, "geometry", geometry)
+    torch.manual_seed(42)
+    x = torch.randn(33, 9, dtype=torch.double)
+    shift = torch.randn(9, dtype=torch.double)
+    params = factors.split_reference(x[:20], shift)
+    y, z, e = factors.factor(x[20:], params)
+    assert e.max() < 1e-11 and len(y) == 22 and z.shape == (13, 3, 4)
+    single = factors.factor(x[20:21], params)[0]
+    for name, v in y.items():
+        torch.testing.assert_close(single[name], v[:1])
+    for name in ("native", "folded", "mirror"):
+        torch.testing.assert_close(z[:, 0, 3], z[:, 1, 3])
+        torch.testing.assert_close(y[name+"111"].norm(dim=1), torch.ones_like(x[20:, 0]))
