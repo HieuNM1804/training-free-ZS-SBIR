@@ -37,6 +37,20 @@ Xét hai sketch q₁, q₂ và hai photo mẫu p₁, p₂. Một sketch ưu tiê
 - [Can thiệp ở attention đầu tiên](results/patch-input-domain/README.md) bỏ riêng đóng góp từ phần hằng của bộ lọc conv1. Khoảng cách hai tâm giảm nhưng mAP ảnh–ảnh giảm 4,17 / 3,62 điểm ở pilot. Can thiệp vào token nhận là patch gây ảnh hưởng lớn hơn can thiệp vào CLS.
 - [Điểm cấu trúc chung theo bán kính](results/radial-structure-bias/README.md) có thể bị triệt mạnh. Tỷ trọng bình phương biên chung giảm từ 21,05% / 22,39% xuống 3,07% / 3,69%, nhưng số lượt trúng top 10 chỉ tăng 28 / 6 và mAP pilot kết hợp thấp hơn mốc gốc. Cần kiểm tra cả phần phân biệt bị mất.
 
+### Thay query có khôi phục khả năng phân biệt từng vật thể?
+
+[Đối chiếu từng cặp trước và sau can thiệp](results/cls-ranking-mechanism/README.md) cho kết quả phụ thuộc tiêu chí. Dùng cosine của CLS, cùng chuẩn hóa attention trên 49 patch (AR), chỉ thay query cuối bằng query cố định. Xét hai sketch vẽ hai vật thể cùng lớp và đúng hai ảnh mẫu của chúng.
+
+| Thay đổi theo điểm phần trăm | Ext-1 | Ext-2 |
+|---|---:|---:|
+| Cả hai tự chọn đúng ảnh | +2,734 [2,063, 3,423] | +3,040 [2,022, 4,252] |
+| Cả hai cùng chọn sai | +0,768 | +0,686 |
+| Ghép đúng khi mỗi ảnh buộc được dùng một lần | −0,879 [−1,242, −0,496] | −0,379 [−0,754, −0,010] |
+
+Trong số cặp vừa chuyển sang cùng đúng, 95,73% / 96,07% đã ghép đúng được trước đó nhưng cả hai sketch cùng ưu tiên một photo khi tự chọn. Điều này xảy ra ở 65,82% / 67,01% số cặp thất bại ban đầu. Tỷ lệ được cứu ở nhóm này là 12,63% / 13,23% so với 1,09% / 1,10% trong các ca thất bại còn lại.
+
+[Giữ nguyên hai hướng tổng, hiệu rồi chỉ thay góc giữa hai sketch](results/paired-angle-factors/README.md) cho thấy góc mở lớn hơn có thể giúp hai sketch chọn khác ảnh ngay cả khi dấu của biên ghép không đổi. [Lặp lại trong không gian điểm và hạng](results/ordinal-pair-geometry/README.md) giữ nguyên các quyết định từng sketch. Tác động góc dương trên cả bốn cách đo cho phép thay query ở CLS. Khi chỉ xét thông điệp patch, dấu tác động thay đổi theo hệ tọa độ. Phép dựng cặp chỉ phục vụ giải thích, mọi truy vấn thật vẫn độc lập.
+
 ## 3. Một hệ số trên mỗi patch giải thích điều gì?
 
 ![Ba cách ghép độ sâu cho cùng phép đo cấu trúc](results/relation-origin/depth.png)
@@ -124,6 +138,8 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 [Mục 5.2 của Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) đã bỏ cạnh tự chú ý của CLS rồi phân bổ lại toàn bộ trọng số cho các patch (AR). [Chạy cùng phép can thiệp trên toàn bộ Sketchy](results/cls-redistribution-control/README.md) cho thấy AR tăng riêng 17,924 / 19,846 điểm khi truy hồi ảnh–ảnh bằng CLS cuối. Sau AR, đổi riêng query sang hằng số từ CLS đầu vào tăng thêm 11,101 / 7,023 điểm. Với đầu ra chỉ chứa thông điệp patch, đổi query sau AR tăng 5,420 / 2,539 điểm. Các số này đo cosine trực tiếp, không dùng mốc hay text.
 
 [Tách hai phần của AR](results/redistribution-paths/README.md) cho thấy bỏ riêng thông điệp CLS gửi cho chính nó, không tăng trọng số patch, khiến hai tâm miền xa hơn trên cả hai split. mAP ảnh–ảnh pilot vẫn tăng 11,919 / 12,596 điểm. Khi [đưa CLS mới sang đường từ](results/redistribution-text-transfer/README.md), mAP của B1 nhân đồng thuận từ thay đổi +0,399 / −3,365 điểm so với dùng CLS gốc ở pilot. Không thể suy ra hiệu quả của đường từ chỉ từ thay đổi trên cosine ảnh–ảnh.
+
+[Thay riêng từ đầu, thứ tự phần còn lại và dãy xác suất trên mỗi phía](results/word-order-transfer/README.md) cho thấy ngay cả khi giữ thứ tự 601 từ gốc, riêng dãy xác suất mới làm mAP của W giảm 2,184 điểm trên pilot Ext-2. Đổi thứ tự nhưng giữ dãy xác suất gốc làm mất 3,009 điểm. Dùng [đối chứng phục hồi entropy](https://arxiv.org/html/2608.05945v1) vẫn kém mốc gốc 2,844 điểm. Can thiệp chỉ nằm ở nhánh thị giác trong bản khóa.
 
 ### Bản đồ cuối phản ánh nét vẽ hay ưu tiên vị trí chung?
 
