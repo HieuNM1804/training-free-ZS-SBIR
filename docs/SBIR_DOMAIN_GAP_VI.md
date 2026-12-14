@@ -67,6 +67,20 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 - [Đổi bằng chứng theo bố cục từng từ](results/word-layout-evidence/README.md) tăng chênh lệch điểm từ giữa photo đúng và sai lớp khoảng 23%. Khoảng 86% mức tăng là do độ lớn của vector truy vấn, một thừa số không thể đổi thứ tự trong số học chính xác.
 - [Giảm điểm theo lượng thay đổi vùng ủng hộ từ](results/location-change-evidence/README.md) giảm số trượt pilot nhưng mAP giảm 0,77 / 0,99 điểm. Cả ứng viên đúng cũng cần thay đổi vị trí ủng hộ. Chưa có quy tắc đạt đồng thời ba mục tiêu về mAP, tìm ảnh mẫu và giảm trượt.
 
+### Vì sao cùng một từ lúc cần giữ, lúc lại gây trượt?
+
+[Dự báo từ qua các lần đảo hạng của 4.096 ảnh seen](results/word-competition-reference/README.md) không tốt hơn đối chứng tráo liên hệ giữa ảnh và điểm hình học. Trong 494 / 384 ca chỉ có duy nhất một từ giúp cứu truy vấn, có 481 / 366 ca mà chính từ đó lại cần giữ ở sketch khác. [Ghép hai vai trò theo cùng từ và cùng log odds trên sketch](results/word-role-trajectory/README.md) cho phép xem bằng chứng khác nhau ở đâu. Dùng cùng prompt drawing ở mọi ảnh, lấy logit của từ trừ trung bình 601 logit. Hiệu giữa nhóm cần giữ và nhóm gây trượt là 0,057 / 0,054 ở sketch được ghép, tăng lên 4,135 / 4,523 ở bản vẽ khác cùng nguồn và 8,403 / 10,929 ở photo khác cùng lớp. Ghép theo độ tin cậy làm giảm khác biệt đầu vào. Vai trò ban đầu dùng nhãn của gallery nên kết quả ở photo có thể phản ánh chính cách chọn nhóm.
+
+Đặt D bằng chênh lệch hai vai trò trên photo khác cùng lớp trừ chênh lệch trên sketch khác vật thể cùng lớp. Khi phân rã embedding cuối, block 11 đóng góp 2,472 / 2,301 logit vào D. [Tắt thông điệp patch vào CLS và chạy lại phần còn lại](results/successive-patch-writes/README.md) cho kết quả phụ thuộc vào block 12.
+
+| Khi bật lại thông điệp ở block 11 | Ext-1 | Ext-2 |
+|---|---:|---:|
+| Block 12 vẫn đọc patch | 0,079 | 0,122 |
+| Block 12 không đọc patch vào CLS | 2,149 | 2,178 |
+| Hiệu hai điều kiện, tính trước khi làm tròn | 2,071 | 2,055 |
+
+[Phân rã chính xác hiệu hai điều kiện](results/patch-write-compensation/README.md) cho thấy riêng hai mẫu số chuẩn hóa cuối đóng góp 0,699 / 1,013 logit. Sự thay đổi cách CLS đọc các patch cuối đóng góp 1,241 / 0,994. Dùng mọi lớp và 601 từ, phần attention này có tương quan giữa hai miền 0,820 / 0,811, cao hơn 0,780 / 0,761 của CLS gốc. Tuy vậy, [thay vector ảnh–ảnh bằng hướng thay đổi attention](results/conditional-patch-response/README.md) làm mAP kết hợp giảm 2,724 / 0,550 điểm trên pilot. Trung bình theo lớp che khuất độ biến thiên giữa các ảnh.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
@@ -76,6 +90,7 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 | [SENet](https://openaccess.thecvf.com/content/CVPR2023/html/Lee_Revisiting_Self-Similarity_Structural_Embedding_for_Image_Retrieval_CVPR_2023_paper.html) và [Splice](https://arxiv.org/pdf/2311.12193) dùng tự tương đồng nội ảnh | Tự tương đồng đã có tiền lệ. Phần đáng kiểm tra là sự hình thành quan hệ từ hệ số chuẩn hóa và tính bất đối xứng giữa hai miền. |
 | [Sketch2Inspire](https://arxiv.org/html/2608.29364v1) phân biệt độ phù hợp theo lớp và cấu trúc | Sự khác biệt giữa hai tiêu chí đã được mô tả. Tại đây phép đo giữ nguyên thứ tự ứng viên và tách chính xác ảnh hưởng của việc dời một ảnh mẫu tới AP. |
 | [I-JEPA](https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf) học predictor biểu diễn đích | Các phép phản chiếu và các đầu đọc trên không huấn luyện predictor. Đối chiếu JEPA chủ yếu ở [kiểm tra dự đoán tín hiệu bị giữ lại](results/held-head-prediction/README.md). |
+| [Hydra Effect](https://arxiv.org/abs/2307.15771) và [Explorations of Self-Repair](https://proceedings.mlr.press/v235/rushing24a.html) đo bù trừ trong mô hình ngôn ngữ | Ở đây dùng hai thông điệp từ patch tới CLS, tách riêng chuẩn hóa L2 và LayerNorm, rồi kiểm tra hiệu ứng trên truy vấn cùng mức xác suất nhưng tác động thứ hạng trái dấu. |
 
 Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
 
