@@ -77,6 +77,32 @@ Có 633 / 714 lượt trúng chung giữa 49 số và vector đầy đủ. RGB c
 
 **Nếu vật thể lệch vị trí thì sao?** [Thử nghiệm bỏ liên hệ tọa độ giữa hai ảnh](results/patch-contrast-subspace/README.md) dùng tương phản nét vẽ để chọn một hướng ở block 8 rồi đo phương sai các patch photo theo hướng đó. Cách này tìm lại ảnh mẫu trong top 10 ở 26 / 7 truy vấn. Tráo vị trí tương phản trước khi chọn hướng lại đạt 73 / 54. [Trừ phần chiếu lên ma trận tán xạ của chính sketch](results/conditional-contrast-geometry/README.md) làm giảm thiên lệch chung nhưng độ chính xác lớp hạng đầu giảm 1,62 / 9,71 điểm phần trăm. Cả hai thử nghiệm đều chưa tách được thông tin về vật thể khỏi phần ưu tiên chung.
 
+### Hai miền dùng thông tin vị trí khác nhau ở đâu?
+
+[Can thiệp vào tám block](results/photo-context-origin/README.md) giữ thông điệp trung bình của chính ảnh và khôi phục riêng phần thay đổi theo vị trí. Khi miền kia ở block 8 gốc, khôi phục phần này trên photo tăng xác suất ảnh mẫu thắng một photo khác cùng lớp 11,581 / 10,581 điểm phần trăm. Khôi phục trên sketch cho −0,059 / −0,577 điểm. Hiệu giữa hai miền dương ở 25/25 và 21/21 lớp. Với sketch, số lượt trúng mẫu top 10 còn giảm 153 trên từng split dù biên cosine trung bình tăng.
+
+Hai đường của attention ảnh hưởng lẫn nhau. Ở photo, thông điệp vừa được cộng thẳng vào trạng thái vừa thay đổi đầu vào MLP. Khi bỏ một trong hai đường ở mọi block, phần lớn lợi ích về thứ hạng ảnh mẫu mất đi. Khi chỉ thay đầu vào MLP ở một block, thêm một vector giống nhau trên 49 patch thường giữ được phần lớn lợi ích. Tác động xuất hiện qua phi tuyến dù phép đo bố cục bất biến khi cộng cùng vector sau block.
+
+### Khi nào sửa tương phản có ích cho thứ hạng?
+
+[Theo dõi 49 hệ số chuẩn hóa từ đầu vào](results/sketch-contrast-transport/README.md) cho thấy một hướng chiếm 43,27 / 43,46% năng lượng thay đổi theo vị trí trong thông điệp attention của sketch ở tám block đầu. Trên photo mẫu chỉ có 14,65 / 15,80%. Chặn thành phần này giúp nhận đúng bố cục hơn nhưng làm mAP thị giác trên pilot giảm 56,90 / 54,07 điểm. Ngay cả khi giữ mọi tích vô hướng giữa token tại block 8, thay hướng kênh cũng có thể làm suy giảm khả năng phân biệt lớp ở đầu ra.
+
+Ở lần đọc cuối, khi thay query của CLS bằng query cố định, cùng hướng trên chiếm 47,91 / 47,21% thay đổi logit của sketch, so với 14,21 / 15,52% trên photo mẫu. [Đặt 12 ràng buộc lên CLS](results/contrast-query-constraint/README.md) khôi phục 84,2 / 92,8% mức tăng mAP thị giác trên pilot chỉ với khoảng 1% bình phương dịch chuyển. Hướng chính của patch cuối đã tái tạo phần lớn hiệu ứng. Khi ghép B1, bản 12 ràng buộc kém thay toàn bộ query 0,047 / 0,064 điểm.
+
+[Đối chứng hướng ngẫu nhiên và hướng từ 4.096 photo seen](results/contrast-query-constraint/README.md) giúp tách chênh lệch năng lượng ở lần đọc cuối. Trên Ext-1, 18,248 điểm phần trăm đã có khi chọn hướng đẳng hướng trước gain LayerNorm. Dùng lần lượt hướng thật từ các mốc bổ sung 12,446 điểm. Dùng hướng của chính ảnh bổ sung 3,011 điểm, tổng là 33,705. Ba phần trên Ext-2 là 17,513, 12,137 và 2,040. Các số này đo chênh lệch năng lượng giữa hai miền. Tác dụng lên AP cần được chấm riêng.
+
+**Phần nào giúp tăng mAP?** Giữ nguyên photo và thay query của sketch. Tách hiệu giữa query cố định và query cuối thành một vector chung m đo từ mốc seen và phần dư khác nhau theo ảnh. Trên pilot 800 / 672 sketch, trung bình theo cả hai thứ tự can thiệp, m đóng góp +1,643 / +2,490 trong tổng +1,708 / +2,502 điểm mAP thị giác. Phần dư đóng góp +0,064 / +0,012, với hai khoảng 95% chứa 0. Chỉ thay mọi query bằng trung bình query cuối của các mốc hầu như không giúp tăng điểm. Điều quan trọng là hướng của vector chung. Vector này vẫn nhân với key riêng của từng ảnh.
+
+![Chênh lệch năng lượng trên toàn tập và tác dụng khi sửa query trên pilot](results/contrast-query-constraint/directions.png)
+
+Trong 35.852 / 34.488 cặp sketch vẽ cùng một photo, bản vẽ có tỉ lệ thay đổi logit dọc hướng này cao hơn được lợi thêm trung bình 0,199 / 0,263 điểm AP thị giác khi sửa thành phần đó, sau khi trừ đối chứng hoán vị. Tác dụng đo trên cả hệ thống là 0,049 / 0,033 điểm. [Dùng cùng tín hiệu để giải thích sự phân bố từng từ trên các patch](results/contrast-lexical-support/README.md) cũng không tăng mAP kết hợp. Hai phương án thay cách đọc CLS và thay hỗ trợ từ dừng ở pilot. Mỗi sketch được chấm độc lập trước khi ghép các bản vẽ để phân tích.
+
+### Ưu thế của query cố định phụ thuộc cách tách thông điệp đến đâu?
+
+[Viết lại LayerNorm và phép chiếu mà vẫn giữ nguyên Q, K, V](results/value-origin-invariance/README.md) làm lộ sự phụ thuộc của đầu đọc phụ vào gốc tọa độ. Một độ lệch chung cho mọi ảnh trở thành hiệu ứng phụ thuộc từng ảnh khi chuẩn hóa độ dài trước khi trừ trung bình seen. Trên Ext-2, hai cách viết tương đương của CLIP làm mAP thị giác chênh 0,749 điểm. Số hạng phụ thuộc độ dài đóng góp +1,300 điểm, phần thay ma trận làm trắng đóng góp −0,518 điểm và phần hằng −0,034 điểm. Chênh mAP kết hợp chỉ còn 0,050 điểm.
+
+Khi so sánh riêng query cố định và query cuối của sketch, cả năm cách đọc đều cho mAP thị giác cao hơn với query cố định, từ +1,325 tới +2,023 trên Ext-1 và từ +1,831 tới +3,271 trên Ext-2. Hai cách đọc có bất biến đại số đều không vượt cấu hình gốc về mAP kết hợp trung bình. Không dùng đối chứng có điểm cao để chọn lại gốc tọa độ.
+
 ## 4. Vì sao trùng từ tăng mAP mà làm nhiều sketch trượt?
 
 Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của từng từ trong W là r(w) = p(w)y(w)/W. Hiệu giữa log W và trung bình log y theo p bằng KL(p || r). Phần này cho phép một từ chỉ có xác suất vừa phải ở sketch vẫn giải thích photo. Nó có thể giúp xếp nhiều ảnh đúng cùng lớp lên cao, đồng thời nâng ảnh sai có cùng liên tưởng.
@@ -176,6 +202,9 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 | [Hydra Effect](https://arxiv.org/abs/2307.15771) và [Explorations of Self-Repair](https://proceedings.mlr.press/v235/rushing24a.html) đo bù trừ trong mô hình ngôn ngữ | Ở đây dùng hai thông điệp từ patch tới CLS, tách riêng chuẩn hóa L2 và LayerNorm, rồi kiểm tra hiệu ứng trên truy vấn cùng mức xác suất nhưng tác động thứ hạng trái dấu. |
 | [CaiT](https://arxiv.org/pdf/2103.17239) và [Scaling Vision Transformers](https://arxiv.org/pdf/2106.04560) nghiên cứu cách gom thông tin từ patch vào một vector | Dùng query cố định đã có tiền lệ. Phần kiểm chứng ở đây giữ nguyên bảng patch của CLIP, lần lượt đưa vào 23 trạng thái CLS và thay chéo bản đồ chung, riêng giữa các head. |
 | [Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) phân tích ưu tiên vùng trung tâm và đã đề xuất triệt cạnh tự chú ý của CLS | Softmax trên patch đã có tiền lệ trực tiếp ở mục 5.2. Câu hỏi riêng ở đây là thay query khi đã giữ softmax trên patch tác động thế nào lên khả năng phân biệt lớp và vị trí của vật thể. |
+| [DisAmb](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Modeling_the_Visual_Ambiguity_of_Human_Sketches_CVPR_2026_paper.pdf) kiểm tra sự mơ hồ do nền và vật thể đồng xuất hiện, dùng nhãn và mặt nạ để huấn luyện | Đối chiếu bản vẽ chung nguồn kiểm soát photo và lớp. Hệ số chuẩn hóa của patch không cần nhãn để tính, nhưng cũng chưa được xác nhận là mặt nạ vật thể. |
+| [When Lines Meet Textures](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhu_When_Lines_Meet_Textures_Spatial-Frequency_Aligned_Diffusion_Features_for_Cross-Sparsity_CVPR_2026_paper.pdf) khảo sát chênh lệch tần số và căn chỉnh đặc trưng khuếch tán | Phép đo trên CLIP bám theo một tương phản của từng ảnh và dùng vị trí tráo làm đối chứng. Chưa tách được đầy đủ ảnh hưởng của phổ không gian khỏi nội dung. |
+| [Phân tích ma trận query và key](https://arxiv.org/abs/2405.14880) và [hình học của các hướng chuẩn hóa](https://arxiv.org/pdf/1512.02863) đã cung cấp công cụ phân tích phổ | Kiểm tra lần lượt hướng đẳng hướng, hướng của photo seen và hướng thật của từng ảnh trên cùng bảng patch rồi nối kết với thay đổi AP. |
 
 Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
 
