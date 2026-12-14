@@ -51,10 +51,11 @@ def run(split, commit):
     fields = dict(class_id=ql.numpy(), source_id=src.cpu().numpy(), query_index=idx)
     extra = []
     for i in range(0, n, 64):
-        sl = slice(i, i+64)
+        sl = slice(i, min(n, i+64))
         baseline = study.cross.similarities(q, g, cov, sl)["local"]
         for name, role in keys.items():
-            ranks = study.diagnose.model.rank(x[role][sl], x[role][n:], ref[role])
+            ranks = study.diagnose.model.rank(x[role][:n][sl], x[role][n:], ref[role])
+            assert ranks.shape == baseline.shape
             updated = baseline*weight[ranks]
             row = study.measures(updated, src[sl], ql[sl], gl, qgpu[sl], ggpu, split, i%4096 == 0)
             fields.setdefault(name, np.empty((n, 5), dtype=np.float32))[sl] = row
