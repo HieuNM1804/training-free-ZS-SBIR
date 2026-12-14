@@ -10,14 +10,17 @@
 | B1 mạnh, k = 601 | 68,460 | 69,887 | 69,852 | 69,400 |
 | B1 mạnh × đồng thuận từ của CLS | 74,322 | 71,549 | 74,154 | 73,342 |
 | Gộp bằng chứng patch trước khi đối chiếu B1 | 76,104 | 75,256 | 74,437 | 75,266 |
-| Đối chiếu B1 tại từng patch rồi gộp | **76,348** | 75,121 | **74,689** | **75,386** |
-| Chênh lệch hàng cuối so với B1 mạnh | +7,888 | +5,234 | +4,837 | +5,986 |
+| Đối chiếu B1 tại từng patch rồi gộp | 76,348 | 75,121 | 74,689 | 75,386 |
+| Thêm chặn lần đọc trước trên đường thị giác | **76,455** | **75,184** | **75,218** | **75,619** |
+| Chênh lệch của cấu hình mới so với B1 mạnh | +7,994 | +5,297 | +5,366 | +6,219 |
 
-Trung bình trộn các ngưỡng AP khác nhau. Hai split Sketchy có bốn lớp chung. TU còn thiếu 0,311 điểm nếu yêu cầu từng bộ đều đạt 75. Nghiên cứu đã quan sát TU trong các đợt trước. Các lần khóa trước TU kiểm tra khả năng chuyển cấu hình, chưa tạo ra một tập kiểm định độc lập.
+Một cấu hình vượt 75 trên từng bộ. Trung bình trộn các ngưỡng AP khác nhau. Hai split Sketchy có bốn lớp chung. [Cấu hình và mã nguồn đã khóa trước TU](results/early-write-ablation/results/transfer-lock.json). Nghiên cứu đã quan sát TU trong các đợt trước, nên phép đo này kiểm tra chuyển giao lặp lại. Chưa có tập kiểm định độc lập.
 
-[Phương pháp chính, cách chạy từ pixel và độ bất định](results/local-lexical-agreement/README.md) dùng một CLIP cố định, một ảnh gốc, 601 danh từ Open Images với một prompt cho mỗi miền và 4.096 mốc photo seen không nhãn. B1 mạnh dùng β = 30, cùng checkpoint và toàn bộ dữ liệu. Cấu hình kết hợp dùng β = 10 cho phân bố nguồn và β = 30 cho vector text, theo lựa chọn trước trên Sketchy. Không dò k hoặc β trong đợt nghiên cứu này.
+[Phương pháp mới, cách chạy từ pixel và độ bất định](results/early-write-ablation/README.md) dùng một CLIP cố định, một ảnh gốc, 601 danh từ Open Images với một prompt cho mỗi miền và 4.096 mốc photo seen không nhãn. B1 mạnh dùng β = 30, cùng checkpoint và toàn bộ dữ liệu. Cấu hình kết hợp dùng β = 10 cho phân bố nguồn và β = 30 cho vector text, theo lựa chọn trước trên Sketchy. Không dò k hoặc β trong đợt nghiên cứu này.
 
-**Mức tăng nào thuộc về phần mới?** Chỉ nhân B1 với trùng từ đã tăng trung bình 3,942 điểm. Phương pháp đầy đủ hơn đối chứng đó 2,044 điểm. Riêng việc đổi thứ tự gộp tăng 0,120 điểm trung bình và giảm 0,136 ở Ext-2. [Phép phản chiếu](results/layernorm-fiber/README.md) có hai bất biến kiểm tra được, nhưng khoảng tin cậy của mức tăng riêng chứa 0 trên cả ba bộ. Mức tăng 5,986 điểm là của toàn cấu hình. Không nên gán mức tăng đó cho một thành phần mới.
+**Mức tăng nào thuộc về phần mới?** Nhân B1 với trùng từ tăng trung bình 3,942 điểm. Cấu hình đầy đủ hơn đối chứng đó 2,278 điểm. Riêng việc đổi thứ tự gộp ở [phương pháp cục bộ](results/local-lexical-agreement/README.md) tăng 0,120 điểm trung bình. [Phép phản chiếu](results/layernorm-fiber/README.md) có hai bất biến kiểm tra được, nhưng khoảng tin cậy của mức tăng riêng chứa 0 trên cả ba bộ. Thay đường thị giác tăng trung bình 0,233 điểm so với đối chứng cục bộ khi chạy lại từ pixel. Chỉ ở TU, khoảng 95% của thay đổi này nằm trọn phía dương, +0,530 [0,148, 0,943]. [Mức tăng 6,219 điểm so với B1 mạnh](results/early-write-ablation/comparison.csv) là của toàn cấu hình.
+
+Các phép chẩn đoán trong mục 2–4 dùng cấu hình cục bộ cũ làm đối chứng trừ khi ghi rõ cấu hình mới. Có sai khác dưới 0,0005 điểm mAP giữa hai lần chạy đối chứng, có thể làm thay đổi chữ số làm tròn cuối.
 
 ## 2. Khoảng cách hai miền và biên xếp hạng
 
@@ -58,7 +61,8 @@ Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của 
 |---|---:|---:|---:|
 | B1 mạnh | 1.075 | 691 | 88 |
 | B1 mạnh × trùng từ CLS | 1.351 | 986 | 189 |
-| Phương pháp chính | 1.151 | 726 | 106 |
+| Phương pháp cục bộ | 1.151 | 726 | 106 |
+| Thêm chặn lần đọc trước trên đường thị giác | 1.177 | 723 | 111 |
 
 Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, hoặc top 200 trên Ext-2. [Bảng chấm gốc](results/lexical-miss-channel/README.md)
 
@@ -76,6 +80,12 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 ![Khi chặn tín hiệu patch ở block 12, tác động của việc bật lại ở block 11 tăng từ 0,079 lên 2,149 logit trên Ext-1 và từ 0,122 lên 2,178 trên Ext-2](results/patch-write-compensation/transmission.png)
 
 [Phân rã chính xác hiệu hai điều kiện](results/patch-write-compensation/README.md) cho thấy riêng hai mẫu số chuẩn hóa cuối đóng góp 0,699 / 1,013 logit. Sự thay đổi cách CLS đọc các patch cuối đóng góp 1,241 / 0,994. Dùng mọi lớp và 601 từ, phần attention này có tương quan giữa hai miền 0,820 / 0,811, cao hơn 0,780 / 0,761 của CLS gốc. Tuy vậy, [thay vector ảnh–ảnh bằng hướng thay đổi attention](results/conditional-patch-response/README.md) làm mAP kết hợp giảm 2,724 / 0,550 điểm trên pilot. Trung bình theo lớp che khuất độ biến thiên giữa các ảnh.
+
+### Từ phép chẩn đoán đến đầu đọc thị giác
+
+Giữ đường CLIP gốc cho B1 và các từ. Tạo một bản CLS phụ sau block 11, chỉ bỏ thông điệp từ 49 patch tới CLS ở lần đọc này. Đưa bản CLS đó qua MLP 11 rồi dùng nó để đọc lại 49 patch gốc ở block 12. **Giữ toàn bộ thông điệp cuối** cho phép so ảnh–ảnh. Mỗi ảnh dùng một lần mã hóa, không thay pixel. So với cùng phép chiếu trên đầu đọc gốc, thay đổi này nâng mAP ảnh–ảnh trên phần ngoài pilot thêm 2,425 / 1,249 điểm. Khi kết hợp, mức tăng giảm mạnh.
+
+[Giữ mọi key và value rồi thay riêng query](results/last-query-geometry/README.md) làm patch đứng đầu đổi ở khoảng 21% số head của sketch và 33% ở photo. Khoảng 81–83% bình phương thay đổi của logit đã trừ trung bình đến từ hướng trên 49 vị trí. Đây là phép đo tín hiệu bên trong, không thể diễn giải như phần trăm tăng mAP.
 
 ## 5. Đánh giá tính mới và giới hạn công bố
 

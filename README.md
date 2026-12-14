@@ -4,7 +4,7 @@
 
 [Research report in Vietnamese](docs/SBIR_DOMAIN_GAP_VI.md) covers the measured domain gaps, the role of LayerNorm in asymmetric structural retrieval, failure cases of lexical agreement, comparisons with prior work, and the limits of the present validation.
 
-The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Results, full inference example and limitations in Vietnamese](docs/results/local-lexical-agreement/README.md)
+The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Locked method, pixel API and limitations in Vietnamese](docs/results/early-write-ablation/README.md) · [Paired comparisons](docs/results/early-write-ablation/comparison.csv)
 
 | mAP (%) | Sketchy Ext-1, all | Sketchy Ext-2, top 200 | TU-Berlin, all |
 |---|---:|---:|---:|
@@ -12,8 +12,9 @@ The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independ
 | B1 selected on Sketchy, k = 601 | 68.460 | 69.887 | 69.852 |
 | B1 multiplied by native lexical agreement | 74.322 | 71.549 | 74.154 |
 | Local lexical agreement with B1 and visual evidence | 76.348 | 75.121 | 74.689 |
+| Same method, withholding the preceding patch read on the visual path | **76.455** | **75.184** | **75.218** |
 
-The mean gain over the selected B1 is 5.986 points. The gap over the simpler agreement control is smaller, especially on TU-Berlin. All three datasets have appeared in exploratory work. TU-Berlin measures repeated transfer after locking each configuration. It is below 75 mAP. The reported means come from fixed configurations across splits.
+The last row uses one configuration across all three protocols. Its unweighted mean is **75.619**, up 6.219 points over the selected B1 and 2.278 over B1 times native word agreement. The isolated visual change adds 0.233 points over the [local control](docs/results/local-lexical-agreement/README.md) in a paired pixel replay. Its interval includes zero on both Sketchy splits. Each dataset has appeared in exploratory work. The configuration was [locked on Sketchy](docs/results/early-write-ablation/results/transfer-lock.json) before repeated transfer to TU-Berlin.
 
 The simpler lexical multiplier raises mAP on all three datasets but also [increases the number of queries with no correct photo in the top K](docs/results/lexical-miss-channel/README.md). [Within-class assignment tests on Sketchy](docs/results/photo-error-coupling/README.md) isolate a tradeoff. Breaking the association between the two scores on wrong-class photos improves the hit rate by 0.77 and 0.48 percentage points. Doing so on correct-class photos costs 1.85 and 2.62 points. These diagnostics use labels only after scoring.
 
@@ -27,6 +28,7 @@ The simpler lexical multiplier raises mAP on all three datasets but also [increa
 - [Removing one word across all candidates](docs/results/single-word-fragility/README.md). Among 551 and 461 recoverable misses of the local method, 494 and 384 have just one effective deletion. Removing the top sketch word loses more hits than it recovers. The upper bound uses relevance labels.
 - [Can fixed photo pairs predict harmful words?](docs/results/word-competition-reference/README.md) The pilot finds no improvement over shuffled geometry. [Matching opposite word roles at the same sketch log odds](docs/results/word-role-trajectory/README.md) distinguishes variation between drawings from the class-dependent gap in the original photos.
 - [Two successive patch transmissions into CLS](docs/results/successive-patch-writes/README.md). Block 11 has a large additive contribution but a small effect when withheld in isolation. [Decomposing the interaction](docs/results/patch-write-compensation/README.md) separates recalculation of attention, MLP and both final normalization factors. [The attention response alone](docs/results/conditional-patch-response/README.md) has high class-level correlation but weak individual retrieval.
+- [Withholding the preceding patch message only in the visual path](docs/results/early-write-ablation/README.md) improves image-only mAP outside the pilot by 2.425 and 1.249 points over the matched projection. [Separating patch mass, logit scale and direction](docs/results/last-query-geometry/README.md) shows that the top patch changes more often in photos than in sketches.
 - [Why a 23% larger lexical margin barely changes mAP](docs/results/word-layout-evidence/README.md). A four-factor decomposition attributes about 86% of the increase to a positive scale shared by all candidates for a query. This alone leaves exact ranks unchanged.
 - [How much a rare structural match counts](docs/results/structural-rank-evidence/README.md). Using the rank of structural evidence against a fixed seen reference bank reduces the category mAP loss. Fewer queries retain the exact source photo in the top ten than with the Gaussian score.
 - [How a hidden change reaches the final MLP, with 35 ablations and a pixel replay](docs/results/layernorm-fiber/README.md)
