@@ -152,3 +152,19 @@ def test_reference_averages_per_direction_preserving_head_units():
     torch.testing.assert_close(full[:, 1], expected.mean(0))
     torch.testing.assert_close(full[:, 2], direct(bank.mean(0).expand_as(c)))
     torch.testing.assert_close(full[:, 7], (expected < full[:, 0]).double().mean(0))
+
+
+def test_reference_and_spatial_logit_factors_are_exact_and_independent():
+    from tf_sbir.contrast_query_factors import factor
+
+    k, w, b, start, end, u, _ = fixture()
+    project = lambda c: torch.einsum("hrd,nd->nhr", w, c)+b
+    initial, current = project(start), project(end)
+    shift = (initial-current).mean(0)
+    out, power, err = factor(k, u, current, initial, shift)
+    assert err.max() < 1e-10 and out.shape == (16, 5, 3, 11)
+    torch.testing.assert_close(power.sum(1), torch.ones_like(power[:, 0]))
+    null, _, _ = factor(k, -u, current, initial, shift*0)
+    torch.testing.assert_close(null[[0, 10, 5, 15]], out[[0, 10, 5, 15]])
+    torch.testing.assert_close(null[12], out[0])
+    torch.testing.assert_close(out[:, :1], factor(k[:1], u[:1], current[:1], initial[:1], shift)[0])
