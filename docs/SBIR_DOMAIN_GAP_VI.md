@@ -67,7 +67,7 @@ Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của 
 Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, hoặc top 200 trên Ext-2. [Bảng chấm gốc](results/lexical-miss-channel/README.md)
 
 - [Tách ba thành phần của trùng từ](results/lexical-rank-decomposition/README.md) cho thấy nếu bỏ phần KL, 378/496 và 397/460 ca trượt mới của B1 sẽ có ảnh đúng trở lại. Nhưng số ảnh đúng trung bình trong top K giảm từ 75,76 xuống 69,60 và từ 140,60 xuống 120,88. Lỗi mới lặp trên bản vẽ khác của cùng vật thể khoảng 10,5%, cao hơn đối chứng cùng lớp khác vật thể.
-- [Bỏ lần lượt từng từ trong 601 từ](results/single-word-fragility/README.md) giữ nguyên B1 và bỏ cùng một đóng góp khỏi mọi photo. Ở phương pháp chính, có thể cứu 551/1.151 và 461/726 ca trượt. Trong số này 494 và 384 ca chỉ có duy nhất một từ giúp đảo kết quả. Từ giải thích cho photo sai thứ K cứu được 505 và 411 ca nhưng cần nhãn. Nếu luôn bỏ từ mạnh nhất của sketch thì số trượt lại tăng 351 và 129. Đây là cận trên hậu kiểm và đối chứng, chưa phải cách sửa lỗi.
+- [Bỏ lần lượt từng từ trong 601 từ](results/single-word-fragility/README.md) giữ nguyên B1 và bỏ cùng một đóng góp khỏi mọi photo. Ở phương pháp cục bộ, có thể cứu 551/1.151 và 461/726 ca trượt. Trong số này 494 và 384 ca chỉ có duy nhất một từ giúp đảo kết quả. Từ giải thích cho photo sai thứ K cứu được 505 và 411 ca nhưng cần nhãn. Nếu luôn bỏ từ mạnh nhất của sketch thì số trượt lại tăng 351 và 129. Đây là cận trên hậu kiểm và đối chứng, chưa phải cách sửa lỗi.
 - [Đổi bằng chứng theo bố cục từng từ](results/word-layout-evidence/README.md) tăng chênh lệch điểm từ giữa photo đúng và sai lớp khoảng 23%. Khoảng 86% mức tăng là do độ lớn của vector truy vấn, một thừa số không thể đổi thứ tự trong số học chính xác.
 - [Giảm điểm theo lượng thay đổi vùng ủng hộ từ](results/location-change-evidence/README.md) giảm số trượt pilot nhưng mAP giảm 0,77 / 0,99 điểm. Cả ứng viên đúng cũng cần thay đổi vị trí ủng hộ. Chưa có quy tắc đạt đồng thời ba mục tiêu về mAP, tìm ảnh mẫu và giảm trượt.
 
@@ -87,6 +87,8 @@ Giữ đường CLIP gốc cho B1 và các từ. Tạo một bản CLS phụ sau
 
 [Giữ mọi key và value rồi thay riêng query](results/last-query-geometry/README.md) làm patch đứng đầu đổi ở khoảng 21% số head của sketch và 33% ở photo. Khoảng 81–83% bình phương thay đổi của logit đã trừ trung bình đến từ hướng trên 49 vị trí. Đây là phép đo tín hiệu bên trong, không thể diễn giải như phần trăm tăng mAP.
 
+[Tách riêng thay đổi trên sketch, photo và mốc](results/query-domain-intervention/README.md) cho thấy phía photo đóng góp +2,822 / +1,262 điểm mAP ảnh–ảnh trên pilot. Khi thêm hệ số trùng từ, lợi ích biên của đầu đọc mới giảm 1,573 / 0,691 điểm trung bình trên các thứ tự thêm thành phần. [Thay luôn query ở nhánh từ của photo](results/photo-word-intervention/README.md) làm mAP kết hợp giảm 0,218 / 0,118 điểm. Vì thế cấu hình khóa chỉ can thiệp vào đường thị giác.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
@@ -104,4 +106,6 @@ Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNo
 
 Cùng OpenAI CLIP ViT-B/32 đóng băng, không gradient, không huấn luyện, không nhiều góc nhìn, không chọn từ theo danh sách lớp test. Mỗi ảnh có thể mã hóa độc lập. Các thống kê tập test, lớp và ID nguồn phục vụ phân tích sau khi tính điểm, chọn mẫu pilot hoặc chấm bài. Không bỏ hay gộp photo. Gallery có 17.100 / 12.552 / 27.262 dòng, bao gồm 12 / 47 / 400 dòng trùng byte sau lần đầu. Một ảnh mốc seen trùng byte với một ảnh đánh giá, vẫn được giữ nguyên theo giao thức. Đây là giới hạn khi diễn giải độc lập ở cấp tệp.
 
-Cần một kiểm định độc lập sau khóa, với từng nguồn dữ liệu được phê duyệt. Mọi phân tích trên Sketchy ở đây là thăm dò. Không được dùng TU để chọn phương pháp. Các nhánh chưa qua điều kiện hai split không được chấm TU. Khoảng 95% trong các báo cáo chi tiết dùng bootstrap theo lớp, chưa hiệu chỉnh cho lựa chọn và nhiều phép thử. Toàn bộ nhân quả được phát biểu trong phạm vi các can thiệp tính toán đã kiểm tra.
+[Đối chiếu từ điển sau khi khóa](results/early-write-ablation/vocabulary.csv) cho thấy tên 18/25, 14/21 và 15/30 lớp xuất hiện nguyên dạng khi đổi gạch dưới thành khoảng trắng và chuyển thành chữ thường. Trên nhóm khác tên, cấu hình mới hơn B1 mạnh 8,191 / 6,141 / 4,903 điểm. Những từ gần nghĩa vẫn có thể mang thông tin lớp.
+
+Cần một kiểm định độc lập sau khóa, với từng nguồn dữ liệu được phê duyệt. Mọi phân tích trên Sketchy ở đây là thăm dò. Không dùng TU để chọn phương pháp. Các nhánh chưa qua điều kiện hai split không được chấm TU. Khoảng 95% trong các báo cáo chi tiết lấy mẫu lại theo lớp, hoặc theo từ khi so các trường hợp cùng từ. Chưa hiệu chỉnh cho lựa chọn và nhiều phép thử. Toàn bộ nhân quả được phát biểu trong phạm vi các can thiệp tính toán đã kiểm tra.

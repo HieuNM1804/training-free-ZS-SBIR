@@ -58,6 +58,21 @@ Cấu hình đầy đủ tốt hơn B1 mạnh ở 24/25, 18/21 và 22/30 lớp. 
 
 [Chạy lại Ext-1](results/replay-sketchy_1.json) · [Ext-2](results/replay-sketchy_2.json) · [TU](results/replay-tuberlin.json) · [Đối chiếu các cấu hình](../../../experiments/early_write_ablation/comparison.py)
 
+## Từ điển chứa bao nhiêu tên lớp đánh giá?
+
+Sau khi khóa và chạy xong, đối chiếu tên lớp với từ điển 601 từ bằng cách chuyển chữ thường và thay dấu gạch dưới bằng khoảng trắng. Không loại bỏ từ hoặc tính lại điểm. Mọi sketch trong một nhóm được giữ nguyên gallery ban đầu. [Từng lớp, gồm cả số truy vấn trượt](vocabulary.csv)
+
+| Nhóm tên lớp | Số lớp | Số sketch | B1 mạnh | Điểm đã khóa | Mức tăng |
+|---|---:|---:|---:|---:|---:|
+| Ext-1 trùng tên | 18 | 10.214 | 73,646 | 81,565 | +7,918 |
+| Ext-1 khác tên | 7 | 3.965 | 55,101 | 63,292 | +8,191 |
+| Ext-2 trùng tên | 14 | 8.460 | 73,979 | 78,855 | +4,875 |
+| Ext-2 khác tên | 7 | 4.234 | 61,710 | 67,851 | +6,141 |
+| TU trùng tên | 15 | 1.070 | 68,888 | 74,714 | +5,825 |
+| TU khác tên | 15 | 1.060 | 70,824 | 75,728 | +4,903 |
+
+Nhóm khác tên có thể có từ đồng nghĩa, từ rộng hơn hoặc từ cụ thể hơn. Ví dụ lớp *airplane* có thể hưởng lợi từ *aircraft*. Đây là kiểm tra sự phụ thuộc vào cách viết trên những lớp khác nhau, không chứng minh khả năng hoạt động khi từ điển thiếu khái niệm. So sánh nhóm có điều kiện theo lớp, không phải tác động nhân quả của việc có hay thiếu một từ. Chỉ dùng danh sách lớp để phân tầng sau chấm.
+
 ## Sử dụng
 
 [API](../../../tf_sbir/withheld_visual_retrieval.py) dùng cùng checkpoint OpenAI ViT-B/32 và tệp mốc đã khóa như phương pháp cục bộ. Cần cung cấp các ảnh seen gốc một lần để tính thống kê cho đầu đọc thay đổi. Mỗi batch tham chiếu là một cặp gồm danh sách mã dòng theo đúng thứ tự của anchors.pt và tensor pixel CLIP đã chuẩn hóa. [Ví dụ nạp mốc, kiểm tra độ độc lập và chấm](../../../experiments/early_write_ablation/replay.py).
@@ -78,5 +93,6 @@ Bản chạy dùng hai Tesla T4 Kaggle, seed 42, không gradient, không huấn 
 ```powershell
 python -m experiments.early_write_ablation.verify
 python -m experiments.early_write_ablation.comparison
+python -m experiments.early_write_ablation.vocabulary
 python -m pytest tests/test_early_write_ablation.py -q
 ```
