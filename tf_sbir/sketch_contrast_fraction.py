@@ -38,11 +38,14 @@ def transform(x, z, u, key):
     c = unit(a, (a.square()+b.square()).sqrt())
     s = unit(b, (a.square()+b.square()).sqrt())
     after = unit(d, (d.square()+t.square()).sqrt())
-    direction = torch.where(d>0, unit(current, d), unit(old, a))
-    normal = torch.where(t>0, unit(residual, t), unit(other, b))
+    # A nominally zero component can carry tiny non-centered roundoff.
+    # Do not amplify that error into the replacement direction.
+    eps = torch.finfo(z.dtype).eps**.5
+    direction = torch.where(d > eps*t, unit(current, d), unit(old, a))
+    normal = torch.where(t > eps*d, unit(residual, t), unit(other, b))
     if key == "direction":
         # Keep both output lengths but revert the channel direction of the contrast.
-        change = d*torch.where(a>0, unit(old, a), direction)-current
+        change = d*torch.where(a > eps*b, unit(old, a), direction)-current
     else:
         length = c*d+s*t
         proposed = length*(c*direction+s*normal)
