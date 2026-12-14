@@ -91,6 +91,16 @@ Giữ đường CLIP gốc cho B1 và các từ. Tạo một bản CLS phụ sau
 
 [Truy vết từng cặp photo đúng và sai](results/lexical-visual-crossings/README.md) phân biệt hai lý do lợi ích giảm. Trong nhóm cặp mà hình học mới sửa được, 67,02% / 64,83% đã được hình học cũ nhân độ trùng từ xếp đúng và vẫn đúng sau khi thay. Chỉ 14,85% / 17,17% trở thành cùng sai ở cả hai đầu sau khi nhân. Phép đếm này giải thích phần nào vì sao tăng điểm hình học riêng khó chuyển thành tăng điểm kết hợp. Xác suất đúng trên một cặp và mAP có trọng số thứ hạng khác nhau.
 
+### Có cần thay đổi CLS riêng cho từng ảnh?
+
+[Tách dịch chuyển chung và thay đổi riêng](results/last-query-specificity/README.md) cho thấy nếu chỉ cộng cùng độ lệch trung bình đo trên mốc seen, mAP ảnh–ảnh thay đổi −0,211 / +0,208 điểm. [Giữ góc nhưng đổi hướng](results/centered-query-controls/README.md) làm mất khoảng 0,57 điểm. Góc ở đây đo giữa hai query 768 chiều sau khi trừ tâm seen của từng điều kiện. Khi chặn thông điệp trước, sketch đổi khoảng 38°, photo khoảng 54°. Đích đến là trạng thái khác của chính ảnh đầu vào.
+
+![So sánh CLS từng ảnh và query cố định theo độ sâu](results/query-depth-timing/timing.png)
+
+[Thay thời điểm đọc CLS](results/query-depth-timing/README.md) trong khi giữ nguyên mọi key và value cho một đối chứng mạnh. Ngay cả CLS đầu vào, hằng số theo ảnh, cũng cho mAP 69,069 / 67,811 so với 65,682 / 65,822 khi dùng query cuối. Key ở từng vị trí vẫn thay đổi theo ảnh. [Đối chứng đổi chỗ các trọng số](results/initial-query-controls/README.md) giữ tổng và entropy nhưng giảm mAP tới 51,417 / 45,786 điểm.
+
+[Tách logit trung bình theo 12 head và phần riêng](results/head-map-sharing/README.md) cho thấy khi chỉ softmax trên patch, phần chung đóng góp +2,525 / +2,044 điểm vào chênh lệch giữa query gốc và query cố định. Phần riêng đóng góp +0,359 / +0,331. Những thay đổi này bao gồm tác động chuẩn hóa theo photo seen. Đây là phép thử mAP ảnh–ảnh trên 800 / 672 sketch với đầy đủ gallery. Không dùng các số này để giải thích trực tiếp điểm kết hợp với B1.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
@@ -101,6 +111,7 @@ Giữ đường CLIP gốc cho B1 và các từ. Tạo một bản CLS phụ sau
 | [Sketch2Inspire](https://arxiv.org/html/2608.29364v1) phân biệt độ phù hợp theo lớp và cấu trúc | Sự khác biệt giữa hai tiêu chí đã được mô tả. Tại đây phép đo giữ nguyên thứ tự ứng viên và tách chính xác ảnh hưởng của việc dời một ảnh mẫu tới AP. |
 | [I-JEPA](https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf) học predictor biểu diễn đích | Các phép phản chiếu và các đầu đọc trên không huấn luyện predictor. Đối chiếu JEPA chủ yếu ở [kiểm tra dự đoán tín hiệu bị giữ lại](results/held-head-prediction/README.md). |
 | [Hydra Effect](https://arxiv.org/abs/2307.15771) và [Explorations of Self-Repair](https://proceedings.mlr.press/v235/rushing24a.html) đo bù trừ trong mô hình ngôn ngữ | Ở đây dùng hai thông điệp từ patch tới CLS, tách riêng chuẩn hóa L2 và LayerNorm, rồi kiểm tra hiệu ứng trên truy vấn cùng mức xác suất nhưng tác động thứ hạng trái dấu. |
+| [CaiT](https://arxiv.org/pdf/2103.17239) và [Scaling Vision Transformers](https://arxiv.org/pdf/2106.04560) nghiên cứu cách gom thông tin từ patch vào một vector | Dùng query cố định đã có tiền lệ. Phần kiểm chứng ở đây giữ nguyên bảng patch của CLIP, lần lượt đưa vào 23 trạng thái CLS và thay chéo bản đồ chung, riêng giữa các head. |
 
 Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
 
