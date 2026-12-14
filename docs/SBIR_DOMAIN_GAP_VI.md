@@ -27,6 +27,10 @@ Các phép chẩn đoán trong mục 2–4 dùng cấu hình cục bộ cũ làm
 
 ## 2. Khoảng cách hai miền và biên xếp hạng
 
+[Đối chiếu hạng ảnh mẫu và bốn lớp chung](results/redistribution-text-transfer/rank-audit.md) cho thấy bản khóa tìm đúng ảnh mẫu ở top 10 thêm 32 / 114 lần so với B1 mạnh, nhưng xác suất thắng một photo cùng lớp giảm 2,135 / 1,263 điểm phần trăm. Khoảng 95% chỉ nằm hoàn toàn phía âm trên Ext-1. Trên 17 lớp riêng của Ext-2, mAP@200 đạt 74,194 so với 69,235 của B1. Mức 75,498 là kết quả chính thức trên đủ 21 lớp.
+
+![Phân bố hạng của ảnh mẫu trong cùng lớp](results/redistribution-text-transfer/within-rank.png)
+
 Xét hai sketch q₁, q₂ và hai photo mẫu p₁, p₂. Một sketch ưu tiên ảnh mẫu khi biên a = q₁ᵀ(p₁−p₂) dương, tương tự b = q₂ᵀ(p₂−p₁). Muốn ghép đúng hai cặp chỉ cần a+b > 0. Muốn cả hai truy vấn tự chọn đúng cần (a+b)/2 > |a−b|/2. Thành phần làm một photo dễ thắng ở cả hai truy vấn có thể che phần phân biệt.
 
 - [Toàn bộ cặp trong lớp](results/paired-domain-geometry/README.md) cho 71,43% / 72,54% khả năng ghép đúng dưới ràng buộc một đối một. Khi chọn độc lập, hai sketch cùng chọn một photo ở 82,39% / 82,04% số cặp. Trên toàn gallery, thành phần chung giữa truy vấn chiếm 77,89% / 73,87% tổng bình phương biên của cosine CLS, giảm còn 6,44% / 4,78% với B1.
