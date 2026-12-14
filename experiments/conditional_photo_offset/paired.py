@@ -96,13 +96,14 @@ def run(split, commit, phase):
         if i % 1024 == 0:
             print("queries", i, flush=True)
     arrays = dict(query_index=ids, class_id=ql[ids].numpy(), source_id=source.cpu().numpy(),
-                  holdout=reference_test, intercept=intercept.cpu().numpy(),
+                  holdout=reference_test, reference_intercept=intercept.cpu().numpy(),
                   support=effective.cpu().numpy(), norms=means.norm(dim=1).cpu().numpy())
     for key, pieces in hist.items():
+        assert key not in arrays, key
         z = arrays[key] = torch.cat(pieces).numpy()
         results[key] = dict(**original.summarize(z), win=float(z[:, 5].mean(dtype=float)))
         print(key, results[key], flush=True)
-    f = data.OUT/f"paired-{phase}-{split}.npz"
+    f = data.OUT/f"replay-{phase}-{split}.npz"
     np.savez_compressed(f, **arrays)
     data.encode.write_json(f.with_suffix(".json"), dict(
         split=split, classes=classes, queries=len(ql), photos=len(gl), coverage=coverage,
