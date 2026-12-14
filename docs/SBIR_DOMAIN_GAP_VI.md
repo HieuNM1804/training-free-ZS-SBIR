@@ -1,0 +1,83 @@
+# Vì sao CLIP chọn cùng một photo cho những sketch khác nhau?
+
+**Kết luận thực nghiệm.** CLIP ViT-B/32 chứa thông tin phân biệt vật thể, nhưng một số photo có lợi thế trên nhiều truy vấn. Ở đầu vào, vị trí tương đối của các vùng ít chi tiết và nhiều chi tiết trong sketch đã mang thông tin về ảnh mẫu. CLIP cần xử lý sâu hơn ở phía photo để tạo quan hệ giữa các vùng khớp với tín hiệu này. Đến đầu ra, truy vấn qua từ giảm mạnh mức ưu tiên một số photo. Tuy nhiên một từ phụ có thể kéo cả nhóm photo sai lên đầu bảng. Ba hiện tượng này được đo riêng. Chưa có bằng chứng rằng một cơ chế duy nhất giải thích cả ba.
+
+## 1. Kết quả có thể sử dụng ngay
+
+| Một cấu hình dùng chung cho ba bộ | Ext-1 mAP@all | Ext-2 mAP@200 | TU mAP@all | Trung bình đều |
+|---|---:|---:|---:|---:|
+| B1 gốc, k = 8 | 66,652 | 68,443 | 68,066 | 67,720 |
+| B1 mạnh, k = 601 | 68,460 | 69,887 | 69,852 | 69,400 |
+| B1 mạnh × đồng thuận từ của CLS | 74,322 | 71,549 | 74,154 | 73,342 |
+| Gộp bằng chứng patch trước khi đối chiếu B1 | 76,104 | 75,256 | 74,437 | 75,266 |
+| Đối chiếu B1 tại từng patch rồi gộp | **76,348** | 75,121 | **74,689** | **75,386** |
+| Chênh lệch hàng cuối so với B1 mạnh | +7,888 | +5,234 | +4,837 | +5,986 |
+
+Trung bình trộn các ngưỡng AP khác nhau. Hai split Sketchy có bốn lớp chung. TU còn thiếu 0,311 điểm nếu yêu cầu từng bộ đều đạt 75. Nghiên cứu đã quan sát TU trong các đợt trước. Các lần khóa trước TU kiểm tra khả năng chuyển cấu hình, chưa tạo ra một tập kiểm định độc lập.
+
+[Phương pháp chính, cách chạy từ pixel và độ bất định](results/local-lexical-agreement/README.md) dùng một CLIP cố định, một ảnh gốc, 601 danh từ Open Images với một prompt cho mỗi miền và 4.096 mốc photo seen không nhãn. B1 mạnh dùng β = 30, cùng checkpoint và toàn bộ dữ liệu. Cấu hình kết hợp dùng β = 10 cho phân bố nguồn và β = 30 cho vector text, theo lựa chọn trước trên Sketchy. Không dò k hoặc β trong đợt nghiên cứu này.
+
+**Mức tăng nào thuộc về phần mới?** Chỉ nhân B1 với trùng từ đã tăng trung bình 3,942 điểm. Phương pháp đầy đủ hơn đối chứng đó 2,044 điểm. Riêng việc đổi thứ tự gộp tăng 0,120 điểm trung bình và giảm 0,136 ở Ext-2. [Phép phản chiếu](results/layernorm-fiber/README.md) có hai bất biến kiểm tra được, nhưng khoảng tin cậy của mức tăng riêng chứa 0 trên cả ba bộ. Mức tăng 5,986 điểm là của toàn cấu hình. Không nên gán mức tăng đó cho một thành phần mới.
+
+## 2. Khoảng cách hai miền và biên xếp hạng
+
+Xét hai sketch q₁, q₂ và hai photo mẫu p₁, p₂. Một sketch ưu tiên ảnh mẫu khi biên a = q₁ᵀ(p₁−p₂) dương, tương tự b = q₂ᵀ(p₂−p₁). Muốn ghép đúng hai cặp chỉ cần a+b > 0. Muốn cả hai truy vấn tự chọn đúng cần (a+b)/2 > |a−b|/2. Thành phần làm một photo dễ thắng ở cả hai truy vấn có thể che phần phân biệt.
+
+- [Toàn bộ cặp trong lớp](results/paired-domain-geometry/README.md) cho 71,43% / 72,54% khả năng ghép đúng dưới ràng buộc một đối một. Khi chọn độc lập, hai sketch cùng chọn một photo ở 82,39% / 82,04% số cặp. Trên toàn gallery, thành phần chung giữa truy vấn chiếm 77,89% / 73,87% tổng bình phương biên của cosine CLS, giảm còn 6,44% / 4,78% với B1.
+- [Can thiệp ở attention đầu tiên](results/patch-input-domain/README.md) bỏ riêng đóng góp từ phần hằng của bộ lọc conv1. Khoảng cách hai tâm giảm nhưng mAP ảnh–ảnh giảm 4,17 / 3,62 điểm ở pilot. Can thiệp vào token nhận là patch gây ảnh hưởng lớn hơn can thiệp vào CLS.
+- [Điểm cấu trúc chung theo bán kính](results/radial-structure-bias/README.md) có thể bị triệt mạnh. Tỷ trọng bình phương biên chung giảm từ 21,05% / 22,39% xuống 3,07% / 3,69%, nhưng số lượt trúng top 10 chỉ tăng 28 / 6 và mAP pilot kết hợp thấp hơn mốc gốc. Cần kiểm tra cả phần phân biệt bị mất.
+
+## 3. Một hệ số trên mỗi patch giải thích điều gì?
+
+![Ba cách ghép độ sâu cho cùng phép đo cấu trúc](results/relation-origin/depth.png)
+
+Nét vẽ tập trung chi tiết vào khoảng 12 vị trí hiệu dụng, so với 25–26 ở photo. Ở một patch, gọi xᵢ là đầu ra conv1 cộng vị trí sau khi trừ trung bình theo chiều đặc trưng, rᵢ = (‖xᵢ‖²/768 + ε)^(−1/2). Sau hệ số gain, viết phần tử số đã trừ trung bình thành μ + δᵢ. Thành phần chung μ triệt tiêu khi lấy hiệu hai patch trước chuẩn hóa. Sau chuẩn hóa, nó đóng góp (rᵢ−rⱼ)μ. Chỉ riêng kênh này đã tạo ra quan hệ không gian.
+
+[Phép phân rã có dấu](results/depth-asymmetry-controls/README.md) cho thấy phần chứa ‖μ‖² chiếm 91,33% / 91,67% **chênh lệch điểm cấu trúc trung bình giữa ảnh mẫu và photo khác cùng lớp**. Khi giữ đủ các thành phần, hạng của từng photo còn phụ thuộc vào hai phần khác có dấu đối nhau. Không sử dụng tỷ lệ trên để giải thích mAP.
+
+| Đầu đọc cấu trúc | Số truy vấn trúng mẫu top 10 Ext-1 | Ext-2 |
+|---|---:|---:|
+| Sketch block 8, photo trước block 1 | 99 | 126 |
+| Cả hai block 8 | 470 | 528 |
+| Sketch trước block 1, photo block 8 | 676 | 769 |
+| Dùng chung mẫu số LayerNorm trên cả sketch | 37 | 60 |
+| Chỉ giữ 49 số rᵢ phía sketch | 675 | 753 |
+| Căn phương sai RGB trong từng patch sketch | 671 | 745 |
+
+Có 633 / 714 lượt trúng chung giữa 49 số và vector đầy đủ. RGB cũng làm tốt, nên dữ liệu chưa cho thấy cần một đặc trưng học sâu phía sketch để đọc bố cục này. [Mô hình xác suất hướng](results/directional-sketch-law/README.md) cho một cách suy ra cosine trên các quan hệ từ độ nhạy của log mật độ. Mở rộng thành tích phân trên toàn miền tham số làm giảm số trúng còn 482 / 561.
+
+[API bất đối xứng và chạy lại từ pixel](results/relation-origin/README.md) kết hợp cấu trúc với điểm chính, tăng số trúng từ 389 lên 1.116 và 437 lên 981. mAP thay đổi −0,112 / +0,017 điểm. [Tách riêng việc dời ảnh mẫu](results/patch-relation-geometry/README.md) ở nhánh 8 × 8 cho thấy chi phí mAP nằm chủ yếu ở thứ tự các photo còn lại. Trên TU không có cặp ảnh mẫu tương ứng để suy rộng chỉ số này theo cùng giao thức.
+
+## 4. Vì sao trùng từ tăng mAP mà làm nhiều sketch trượt?
+
+Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của từng từ trong W là r(w) = p(w)y(w)/W. Hiệu giữa log W và trung bình log y theo p bằng KL(p || r). Phần này cho phép một từ chỉ có xác suất vừa phải ở sketch vẫn giải thích photo. Nó có thể giúp xếp nhiều ảnh đúng cùng lớp lên cao, đồng thời nâng ảnh sai có cùng liên tưởng.
+
+| Cấu hình | Trượt Ext-1 / 14.179 | Trượt Ext-2 / 12.694 | Trượt TU / 2.130 |
+|---|---:|---:|---:|
+| B1 mạnh | 1.075 | 691 | 88 |
+| B1 mạnh × trùng từ CLS | 1.351 | 986 | 189 |
+| Phương pháp chính | 1.151 | 726 | 106 |
+
+Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, hoặc top 200 trên Ext-2. [Bảng chấm gốc](results/lexical-miss-channel/README.md)
+
+- [Tách ba thành phần của trùng từ](results/lexical-rank-decomposition/README.md) cho thấy nếu bỏ phần KL, 378/496 và 397/460 ca trượt mới của B1 sẽ có ảnh đúng trở lại. Nhưng số ảnh đúng trung bình trong top K giảm từ 75,76 xuống 69,60 và từ 140,60 xuống 120,88. Lỗi mới lặp trên bản vẽ khác của cùng vật thể khoảng 10,5%, cao hơn đối chứng cùng lớp khác vật thể.
+- [Đổi bằng chứng theo bố cục từng từ](results/word-layout-evidence/README.md) tăng chênh lệch điểm từ giữa photo đúng và sai lớp khoảng 23%. Khoảng 86% mức tăng là do độ lớn của vector truy vấn, một thừa số không thể đổi thứ tự trong số học chính xác.
+- [Giảm điểm theo lượng thay đổi vùng ủng hộ từ](results/location-change-evidence/README.md) giảm số trượt pilot nhưng mAP giảm 0,77 / 0,99 điểm. Cả ứng viên đúng cũng cần thay đổi vị trí ủng hộ. Chưa có quy tắc đạt đồng thời ba mục tiêu về mAP, tìm ảnh mẫu và giảm trượt.
+
+## 5. Đánh giá tính mới và giới hạn công bố
+
+| Tiền lệ | Điều cần phân biệt ở đây |
+|---|---|
+| [FREEDOM](https://arxiv.org/abs/2412.03297) dùng từ rời rạc cho chuyển miền | Chuyển truy vấn qua từ là nền tảng có sẵn. Thí nghiệm dùng từ điển nhỏ cố định và đo chính xác các trường hợp đổi thứ hạng. |
+| [STRAD](https://arxiv.org/pdf/1911.13251) và [MA-SBIR](https://arxiv.org/pdf/2401.04860) học cách xử lý bất đối xứng miền hoặc tách biểu diễn miền và nội dung | Đọc CLIP đóng băng ở hai độ sâu, đảo vai trò và thay riêng phép chia trong LayerNorm để kiểm tra nguyên nhân. |
+| [SENet](https://openaccess.thecvf.com/content/CVPR2023/html/Lee_Revisiting_Self-Similarity_Structural_Embedding_for_Image_Retrieval_CVPR_2023_paper.html) và [Splice](https://arxiv.org/pdf/2311.12193) dùng tự tương đồng nội ảnh | Tự tương đồng đã có tiền lệ. Phần đáng kiểm tra là sự hình thành quan hệ từ hệ số chuẩn hóa và tính bất đối xứng giữa hai miền. |
+| [Sketch2Inspire](https://arxiv.org/html/2608.29364v1) phân biệt độ phù hợp theo lớp và cấu trúc | Sự khác biệt giữa hai tiêu chí đã được mô tả. Tại đây phép đo giữ nguyên thứ tự ứng viên và tách chính xác ảnh hưởng của việc dời một ảnh mẫu tới AP. |
+| [I-JEPA](https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf) học predictor biểu diễn đích | Các phép phản chiếu và các đầu đọc trên không huấn luyện predictor. Đối chiếu JEPA chủ yếu ở [kiểm tra dự đoán tín hiệu bị giữ lại](results/held-head-prediction/README.md). |
+
+Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
+
+## 6. Phạm vi kiểm định
+
+Cùng OpenAI CLIP ViT-B/32 đóng băng, không gradient, không huấn luyện, không nhiều góc nhìn, không chọn từ theo danh sách lớp test. Mỗi ảnh có thể mã hóa độc lập. Các thống kê tập test, lớp và ID nguồn phục vụ phân tích sau khi tính điểm, chọn mẫu pilot hoặc chấm bài. Không bỏ hay gộp photo. Gallery có 17.100 / 12.552 / 27.262 dòng, bao gồm 12 / 47 / 400 dòng trùng byte sau lần đầu. Một ảnh mốc seen trùng byte với một ảnh đánh giá, vẫn được giữ nguyên theo giao thức. Đây là giới hạn khi diễn giải độc lập ở cấp tệp.
+
+Cần một kiểm định độc lập sau khóa, với từng nguồn dữ liệu được phê duyệt. Mọi phân tích trên Sketchy ở đây là thăm dò. Không được dùng TU để chọn phương pháp. Các nhánh chưa qua điều kiện hai split không được chấm TU. Khoảng 95% trong các báo cáo chi tiết dùng bootstrap theo lớp, chưa hiệu chỉnh cho lựa chọn và nhiều phép thử. Toàn bộ nhân quả được phát biểu trong phạm vi các can thiệp tính toán đã kiểm tra.

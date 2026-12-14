@@ -2,6 +2,8 @@
 
 ## Current B1 study on the original galleries
 
+[Research report in Vietnamese](docs/SBIR_DOMAIN_GAP_VI.md) covers the measured domain gaps, the role of LayerNorm in asymmetric structural retrieval, failure cases of lexical agreement, comparisons with prior work, and the limits of the present validation.
+
 The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Results, full inference example and limitations in Vietnamese](docs/results/local-lexical-agreement/README.md)
 
 | mAP (%) | Sketchy Ext-1, all | Sketchy Ext-2, top 200 | TU-Berlin, all |
@@ -19,6 +21,8 @@ The simpler lexical multiplier raises mAP on all three datasets but also [increa
 - [Why the gap grows when each patch counts equally](docs/results/patch-input-domain/README.md). The gap in the spatially constant component is 2.70 and 2.26 percentage points when weighted by energy, rising to 41.60 and 40.32 points with equal patch weights. Removing its first attention update on sketches shrinks the centroid gap but reduces pilot visual mAP by 4.17 and 3.62 points.
 - [Which patch relations survive a new drawing of the same object](docs/results/patch-relation-geometry/README.md). A one-pass structural variant raises full-gallery source-photo recall at 10 from 2.74% to 7.52% and from 3.44% to 7.81% on Sketchy. The change to other candidates' ranks costs category mAP on Ext-1. The report includes the two-order attribution and pixel replays.
 - [Which side benefits from depth](docs/results/relation-origin/README.md). Comparing the sketch before the first block with the photo after block 8 retrieves the source in the top ten for 676 and 769 queries. Reversing the two depths yields 99 and 126. A one-pass API and a pixel replay separate structural retrieval from its combination with the semantic score.
+- [How a single LayerNorm multiplier per patch retains most of that signal](docs/results/depth-asymmetry-controls/README.md), [what an angular density predicts](docs/results/directional-sketch-law/README.md) and [how much comes from center bias](docs/results/radial-structure-bias/README.md).
+- [Which word contributions cause new complete misses](docs/results/lexical-rank-decomposition/README.md) and [how restricting changes in patch support affects hits and category AP](docs/results/location-change-evidence/README.md).
 - [Why a 23% larger lexical margin barely changes mAP](docs/results/word-layout-evidence/README.md). A four-factor decomposition attributes about 86% of the increase to a positive scale shared by all candidates for a query. This alone leaves exact ranks unchanged.
 - [How much a rare structural match counts](docs/results/structural-rank-evidence/README.md). Using the rank of structural evidence against a fixed seen reference bank reduces the category mAP loss. Fewer queries retain the exact source photo in the top ten than with the Gaussian score.
 - [How a hidden change reaches the final MLP, with 35 ablations and a pixel replay](docs/results/layernorm-fiber/README.md)
