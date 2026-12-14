@@ -1,0 +1,634 @@
+{
+  "split": "sketchy_1",
+  "classes": [
+    "airplane",
+    "bell",
+    "butterfly",
+    "camel",
+    "chicken",
+    "cup",
+    "deer",
+    "harp",
+    "horse",
+    "parrot",
+    "pineapple",
+    "ray",
+    "rifle",
+    "scissors",
+    "snail",
+    "squirrel",
+    "swan",
+    "tank",
+    "teddy_bear",
+    "tree",
+    "umbrella",
+    "volcano",
+    "wheelchair",
+    "windmill",
+    "wine_bottle"
+  ],
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "sources": {
+    "experiments/query_cue_dependence/study.py": "ee39f3561662846edd3c59f541dc6d6952d7fd0d3e079cd397651c95a951aaf4",
+    "tf_sbir/single_noun.py": "801757ec98d11c6e7912be3359e09e7b13888243fb2b9f75cd4d62dcb7d395bd",
+    "tf_sbir/text_visual_fusion.py": "f333eb02e313fbb74c09d6800752a0b560c25ba9a02333fe0f78130c49773416",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "docs/results/beta30-text-baseline-v1/reference_query.py": "ba204e4a4303d870e7a6e44e78fd69bf1a69ea303db8e6a5b4872e9470fc8b19",
+    "experiments/lexical_rank_calibration/common.py": "35b8d3dcd8a99c22db004b882243203240d316a60a7d0a7e708d8639643f22f3",
+    "experiments/patch_evidence_cancellation/capture.py": "8de66dcac1014fb16d070ab325e96ad59771c9e8b06b893a8dcfc388fe6d4579",
+    "tf_sbir/patch_logit_evidence.py": "6879e0094d355f276907f540ddd1c1e740f43d431f6b9df6e7ff69df51215a70",
+    "experiments/text_visual_fusion/encode.py": "359228ec6ef7e2d8c8f7a2fb8fdc5870cfc2614c5970a824958224427bff32ea",
+    "experiments/layernorm_fiber/common.py": "c9cb090d8621859a04663fa9641e11afcca728d324ed4358e2b15b860780151a",
+    "experiments/layernorm_fiber/capture.py": "411bb1b979c8738580b9e7e26e709c4707297a8387a6bdc335cfc405b69804b4",
+    "experiments/depiction_cross_moments/gaussian.py": "85b2ce0a900846b5b9717adb334f577dac9add43a9cddab954f4cdb4fb325c2e",
+    "tf_sbir/depiction_cross_moments.py": "d84be1f34276935e9e463c684dfd59358c01c30124918b0602c1c2543a265a5a",
+    "experiments/paired_domain_geometry/capture.py": "4257ac14e8aecb57c8a4c81356ae7298bda0f8db235eacb91102148d79909a38",
+    "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "experiments/paired_domain_geometry/study.py": "b839fe3adf4946c40e7faaedea0422f1d2b8b070e7a0fe9fc5e80955a7fd173e",
+    "tf_sbir/paired_domain_geometry.py": "0190bedc1bf856ee1b4cb09d3f4171e8495c6bcc36734bc1de28652548b64afa",
+    "experiments/patch_relation_geometry/capture.py": "1e7f412a3d52e8b3311d45b7aab6fbd0305766c25436a81f2ce65c59a4c86390",
+    "tf_sbir/patch_relation_geometry.py": "f74bc9cb2ad9a180b73ae924894b261bbe5c3e8ae5712d0de79c0a06007e1ee9",
+    "experiments/relation_origin/capture.py": "95369df0b5b5f46e5663a5119d287d5d6808a61773f9990345720920f9d3d9f2",
+    "tf_sbir/relation_origin.py": "856202a052875b040773cc68296bec95b0f643e6ad812f2ea518ea98967fbb10",
+    "tf_sbir/patch_input_domain.py": "3f6226f93efaaf20de016355d765a57adeab71702679e510f5d084c1f948078a",
+    "experiments/patch_relation_geometry/study.py": "9a0d3b33992313f2f79162f8adb6acbfeead4619963c55878b8a499f0dca75cb",
+    "tf_sbir/ranking_anova.py": "a7b30b702a0f951be4471c2d2a9f29d60c382db55ab560a5acf01f5b6d27e71c",
+    "experiments/relation_origin/study.py": "962d8bbe7a3500ef6f1cc79514510e0f4c3dff43d0a0a6b315d41b9883e4e262",
+    "experiments/depth_asymmetry_controls/study.py": "c4decf1df47d841bb4d526802bd3918ba9f3602728ba2d7aab9797227b61a7a4",
+    "tf_sbir/depth_asymmetry_controls.py": "40e3617ef82a929364c3d193bb5cf237239daa82b8e0c8a7bbc2a13ca397eea7",
+    "tf_sbir/data.py": "30f2068cede81dcf629c4bbf67a95144c2fd7b6eb25ecc14d0711a9e85bd18fb"
+  },
+  "queries": 14179,
+  "photos": 17100,
+  "seed": 42,
+  "commit": "8c64e67f56bd2bff0ee84a22ac61f5c4a0b36632",
+  "branch": "research/depth-asymmetry-controls",
+  "results": {
+    "forward_joint": {
+      "sketch": "early_joint",
+      "photo": "deep_joint",
+      "full": 676,
+      "within": 2487,
+      "means": [
+        0.19010202691979688,
+        0.07896667246858642,
+        0.06973406467211182,
+        0.7461279168419193,
+        173.05293039001342,
+        4015.2204316242332,
+        0.12701883066506806
+      ]
+    },
+    "reverse_joint": {
+      "sketch": "deep_joint",
+      "photo": "early_joint",
+      "full": 99,
+      "within": 637,
+      "means": [
+        0.06632048663228535,
+        0.061709891666328044,
+        0.059215495283223646,
+        0.4825461224437189,
+        354.49192467733974,
+        8804.750440792723,
+        0.07546371394315537
+      ]
+    },
+    "both8_joint": {
+      "sketch": "deep_joint",
+      "photo": "deep_joint",
+      "full": 470,
+      "within": 2028,
+      "means": [
+        0.2509287916724001,
+        0.13855095002576667,
+        0.12631585739499945,
+        0.717125734869083,
+        192.51096692291418,
+        4484.046265604063,
+        0.12511460610762395
+      ]
+    },
+    "both0_joint": {
+      "sketch": "early_joint",
+      "photo": "early_joint",
+      "full": 222,
+      "within": 994,
+      "means": [
+        0.06888728066250198,
+        0.03325036806248127,
+        0.031282638974229525,
+        0.5778705376320644,
+        289.6176387615488,
+        7155.737181747655,
+        0.09549333521404894
+      ]
+    },
+    "forward_cka": {
+      "sketch": "early_cka",
+      "photo": "deep_cka",
+      "full": 632,
+      "within": 2337,
+      "means": [
+        0.43849987342404045,
+        0.3702803076099665,
+        0.35828800749245715,
+        0.742034155215722,
+        175.1917977290359,
+        3788.564778898371,
+        0.1208124691445095
+      ]
+    },
+    "reverse_cka": {
+      "sketch": "deep_cka",
+      "photo": "early_cka",
+      "full": 106,
+      "within": 670,
+      "means": [
+        0.3870151797790976,
+        0.37333342921028473,
+        0.364973333612283,
+        0.5404145748602318,
+        314.5190775089922,
+        7414.745045489809,
+        0.07990690457719163
+      ]
+    },
+    "both8_cka": {
+      "sketch": "deep_cka",
+      "photo": "deep_cka",
+      "full": 453,
+      "within": 1945,
+      "means": [
+        0.5108544819161556,
+        0.4370991284970513,
+        0.420191880785046,
+        0.715780629641045,
+        192.95881232809086,
+        4127.915579377954,
+        0.1275830453487552
+      ]
+    },
+    "both0_cka": {
+      "sketch": "early_cka",
+      "photo": "early_cka",
+      "full": 197,
+      "within": 905,
+      "means": [
+        0.40459796540390264,
+        0.36728912003832803,
+        0.36112173829077665,
+        0.6312657405513072,
+        251.989667818605,
+        6015.162705409409,
+        0.0910501445800127
+      ]
+    },
+    "forward_distance": {
+      "sketch": "early_distance",
+      "photo": "deep_distance",
+      "full": 299,
+      "within": 1265,
+      "means": [
+        0.7792908839744274,
+        0.7638535101101475,
+        0.7611703371848633,
+        0.6203629987197297,
+        259.11171450737004,
+        6088.114218210029,
+        0.09027434938994287
+      ]
+    },
+    "reverse_distance": {
+      "sketch": "deep_distance",
+      "photo": "early_distance",
+      "full": 128,
+      "within": 633,
+      "means": [
+        0.8612995125467363,
+        0.8565189971835718,
+        0.8543122117059827,
+        0.5493666811094978,
+        307.27836941956417,
+        7360.327702940969,
+        0.07370054305663305
+      ]
+    },
+    "both8_distance": {
+      "sketch": "deep_distance",
+      "photo": "deep_distance",
+      "full": 560,
+      "within": 1959,
+      "means": [
+        0.881384398896197,
+        0.8634404745414014,
+        0.8599716030758539,
+        0.7115630976310847,
+        195.6994498906834,
+        4300.567458918118,
+        0.145496861555822
+      ]
+    },
+    "both0_distance": {
+      "sketch": "early_distance",
+      "photo": "early_distance",
+      "full": 149,
+      "within": 633,
+      "means": [
+        0.768493419373201,
+        0.7667051132638866,
+        0.7646122261880778,
+        0.49277657159032756,
+        347.4699908315114,
+        8370.297129557797,
+        0.08554905141406305
+      ]
+    },
+    "forward_site": {
+      "sketch": "early_site",
+      "photo": "deep_site",
+      "full": 623,
+      "within": 2349,
+      "means": [
+        0.31808054227083926,
+        0.22603612468400644,
+        0.20945194906781264,
+        0.7415231027634426,
+        176.04936878482263,
+        3740.1671486000423,
+        0.12462091825939771
+      ]
+    },
+    "reverse_site": {
+      "sketch": "deep_site",
+      "photo": "early_site",
+      "full": 98,
+      "within": 626,
+      "means": [
+        0.2130309284093601,
+        0.2198322982707879,
+        0.20971278922088613,
+        0.45479108027993514,
+        374.52457860215816,
+        8970.600500740533,
+        0.07891952888073912
+      ]
+    },
+    "both8_site": {
+      "sketch": "deep_site",
+      "photo": "deep_site",
+      "full": 412,
+      "within": 1866,
+      "means": [
+        0.4155414018674112,
+        0.32884977262416437,
+        0.30844981689380485,
+        0.7048285005837354,
+        200.77942732209607,
+        4311.700049368785,
+        0.12440933775301503
+      ]
+    },
+    "both0_site": {
+      "sketch": "early_site",
+      "photo": "early_site",
+      "full": 206,
+      "within": 952,
+      "means": [
+        0.1842702150363273,
+        0.16469770047943183,
+        0.15598690956087444,
+        0.5290804592659615,
+        323.94851541011354,
+        7683.073453699133,
+        0.09683334508780592
+      ]
+    },
+    "forward_null": {
+      "sketch": "early_null",
+      "photo": "deep_null",
+      "full": 615,
+      "within": 2343,
+      "means": [
+        0.3188370467203016,
+        0.22611645381456036,
+        0.20942794698760753,
+        0.7419625857929155,
+        175.7258269271458,
+        3733.0032089710135,
+        0.1236335425629452
+      ]
+    },
+    "reverse_null": {
+      "sketch": "deep_null",
+      "photo": "early_null",
+      "full": 101,
+      "within": 634,
+      "means": [
+        0.21332420138091315,
+        0.2176253186193716,
+        0.2073659623019811,
+        0.462960098473963,
+        368.9261231398547,
+        8823.819310247549,
+        0.07793215318428662
+      ]
+    },
+    "both8_null": {
+      "sketch": "deep_null",
+      "photo": "deep_null",
+      "full": 412,
+      "within": 1856,
+      "means": [
+        0.4158762558962081,
+        0.327732920084419,
+        0.30720238359104435,
+        0.7069689421233711,
+        199.26771986740957,
+        4278.276853092602,
+        0.12391564990478877
+      ]
+    },
+    "both0_null": {
+      "sketch": "early_null",
+      "photo": "early_null",
+      "full": 208,
+      "within": 950,
+      "means": [
+        0.1849392597998424,
+        0.1639152867923806,
+        0.1550597041234862,
+        0.5348965446639107,
+        319.9505254249242,
+        7574.4880809648075,
+        0.09690387192326681
+      ]
+    },
+    "input_rgb_mean": {
+      "sketch": "rgb_mean",
+      "photo": "deep_joint",
+      "full": 596,
+      "within": 2302,
+      "means": [
+        0.16396697889360354,
+        0.06762333439264315,
+        0.06003255230104317,
+        0.7392116335502876,
+        177.591579095846,
+        4154.536885534946,
+        0.1137597855984202
+      ]
+    },
+    "inv_rgb_mean": {
+      "sketch": "deep_joint",
+      "photo": "rgb_mean",
+      "full": 45,
+      "within": 447,
+      "means": [
+        0.07044351569998154,
+        0.0651748288772091,
+        0.062018633007479444,
+        0.4970387916772101,
+        345.6956767049863,
+        8542.39124761972,
+        0.061781507863742154
+      ]
+    },
+    "input_rgb_variance": {
+      "sketch": "rgb_variance",
+      "photo": "deep_joint",
+      "full": 637,
+      "within": 2368,
+      "means": [
+        0.17434050162860984,
+        0.07196459705544449,
+        0.06371682205633518,
+        0.7432137895508171,
+        174.8743211792087,
+        4074.561393610269,
+        0.11721560053600395
+      ]
+    },
+    "inv_rgb_variance": {
+      "sketch": "deep_joint",
+      "photo": "rgb_variance",
+      "full": 111,
+      "within": 945,
+      "means": [
+        0.0827445108475668,
+        0.037865003444311957,
+        0.03603213008223501,
+        0.5982117943875048,
+        275.51308272797803,
+        6844.700155159038,
+        0.06319204457296002
+      ]
+    },
+    "input_rgb_std": {
+      "sketch": "rgb_std",
+      "photo": "deep_joint",
+      "full": 671,
+      "within": 2484,
+      "means": [
+        0.19474972779850047,
+        0.08039914772121103,
+        0.07103167791070224,
+        0.7489448717807595,
+        171.00098737569647,
+        3966.612137668383,
+        0.123774596233867
+      ]
+    },
+    "inv_rgb_std": {
+      "sketch": "deep_joint",
+      "photo": "rgb_std",
+      "full": 146,
+      "within": 963,
+      "means": [
+        0.09487544386347423,
+        0.048736624113759515,
+        0.046828021747624425,
+        0.5917249997938896,
+        280.3601452852811,
+        6953.487375696453,
+        0.06911629875167502
+      ]
+    },
+    "input_conv": {
+      "sketch": "conv",
+      "photo": "deep_joint",
+      "full": 37,
+      "within": 358,
+      "means": [
+        0.005097460508695182,
+        0.002223981368643575,
+        0.002158787296200078,
+        0.5139741422477785,
+        333.7783341561464,
+        8310.0242612314,
+        0.050990902038225545
+      ]
+    },
+    "inv_conv": {
+      "sketch": "deep_joint",
+      "photo": "conv",
+      "full": 30,
+      "within": 301,
+      "means": [
+        0.029353995502015073,
+        0.03474193960170716,
+        0.033405742954450895,
+        0.4767336181881684,
+        358.624021440158,
+        8917.633119401933,
+        0.041822413428309474
+      ]
+    },
+    "input_raw": {
+      "sketch": "raw",
+      "photo": "deep_joint",
+      "full": 37,
+      "within": 359,
+      "means": [
+        0.005120588936930215,
+        0.0022831013319271998,
+        0.002216734492717539,
+        0.5137750142106082,
+        333.9160025389661,
+        8313.154489033077,
+        0.05084984836730376
+      ]
+    },
+    "inv_raw": {
+      "sketch": "deep_joint",
+      "photo": "raw",
+      "full": 31,
+      "within": 303,
+      "means": [
+        0.029444077662055666,
+        0.03482964137070279,
+        0.03350017352444192,
+        0.4766687136063313,
+        358.681712391565,
+        8919.054587770646,
+        0.04203399393469215
+      ]
+    },
+    "input_isotropic": {
+      "sketch": "isotropic",
+      "photo": "deep_joint",
+      "full": 665,
+      "within": 2482,
+      "means": [
+        0.18902939832966825,
+        0.07801822891164387,
+        0.06892020187304573,
+        0.7472972885048501,
+        172.2391564990479,
+        3998.8683263981948,
+        0.12398617674024967
+      ]
+    },
+    "inv_isotropic": {
+      "sketch": "deep_joint",
+      "photo": "isotropic",
+      "full": 88,
+      "within": 611,
+      "means": [
+        0.06547826164959908,
+        0.0658253073287818,
+        0.06331399079688828,
+        0.4688977192979882,
+        364.3063333098244,
+        9041.326574511602,
+        0.07595740179138162
+      ]
+    },
+    "input_no_position": {
+      "sketch": "no_position",
+      "photo": "deep_joint",
+      "full": 679,
+      "within": 2488,
+      "means": [
+        0.1896585522949084,
+        0.07793444012085504,
+        0.0687946418818161,
+        0.7481085165228475,
+        171.66231751181326,
+        3984.9730940122718,
+        0.12412723041117145
+      ]
+    },
+    "inv_no_position": {
+      "sketch": "deep_joint",
+      "photo": "no_position",
+      "full": 85,
+      "within": 625,
+      "means": [
+        0.06405299509426596,
+        0.06236537667316198,
+        0.05994082904668026,
+        0.47395507260601094,
+        360.5434797940617,
+        8956.724451653854,
+        0.07609845546230341
+      ]
+    },
+    "break_sketch": {
+      "sketch": "early_unpaired",
+      "photo": "deep_joint",
+      "full": 21,
+      "within": 255,
+      "means": [
+        0.008895734562603848,
+        0.011011959869718304,
+        0.011407675273866333,
+        0.4724865811938367,
+        362.5567388391283,
+        9065.474575075817,
+        0.03977713519994358
+      ]
+    },
+    "break_photo": {
+      "sketch": "early_joint",
+      "photo": "deep_unpaired",
+      "full": 17,
+      "within": 303,
+      "means": [
+        0.0028405048925678267,
+        0.0008899927666464971,
+        0.00077965156696565,
+        0.5177159846034993,
+        330.58375061710984,
+        8225.066542069259,
+        0.039353974187178224
+      ]
+    }
+  },
+  "errors": [
+    0.0,
+    7.053837180137634e-06
+  ],
+  "label_diagnostic": true,
+  "columns": [
+    "source",
+    "same",
+    "other",
+    "win",
+    "within_rank",
+    "full_rank",
+    "class_top"
+  ],
+  "device": "Tesla T4",
+  "npz_sha256": "3b51f8119521907e4032dedad3a7aa0b6b32df22e7e910f608c4a49d5126aa1d"
+}
