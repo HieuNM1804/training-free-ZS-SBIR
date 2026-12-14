@@ -113,3 +113,63 @@ def test_nearest_fraction_is_feasible_and_attains_the_distance_lower_bound():
     torch.testing.assert_close(d, p)
     torch.testing.assert_close(t, q)
     torch.testing.assert_close(center(out)-project(center(out), u), center(z)-project(center(z), u))
+
+
+def test_fraction_of_spatial_energy_and_attention_factorial():
+    from tf_sbir.contrast_energy import fraction
+    from tf_sbir.sketch_contrast_readout import decompose
+
+    torch.manual_seed(42)
+    u = axis(torch.randn(5, 16, 8), 1e-5)
+    layer = torch.randn(16, 5, 8)
+    assert (fraction(layer, u) < 1).all()
+    torch.testing.assert_close(fraction(layer, u), fraction(layer+torch.randn(1, 5, 8), u))
+    torch.testing.assert_close(fraction(project(layer, u), u), torch.ones(5))
+    order = torch.randperm(16)
+    weights = torch.randn(5, 4, 16).softmax(-1)
+    native, mean, only, remove, reflected, permuted, wrong = decompose(weights, u, order)
+    for x in (native, mean, only, remove, reflected, permuted, wrong):
+        torch.testing.assert_close(x.sum(-1), torch.ones(5, 4))
+    torch.testing.assert_close(native, weights)
+    torch.testing.assert_close(only+remove, weights+mean)
+    torch.testing.assert_close(wrong+permuted, weights+mean)
+    torch.testing.assert_close(native@native.transpose(-1, -2), reflected@reflected.transpose(-1, -2))
+    torch.testing.assert_close(decompose(reflected, u, order)[4], native)
+    torch.testing.assert_close(((only-mean)*(remove-mean)).sum(-1), torch.zeros(5, 4))
+
+
+def test_channel_rotation_preserves_all_pairwise_inner_products_and_matched_distance():
+    from tf_sbir.sketch_gram_intervention import intervention
+
+    torch.manual_seed(42)
+    u = axis(torch.randn(3, 16, 40, dtype=torch.double), 1e-5)
+    x = torch.randn(3, 17, 40, dtype=torch.double)
+    variants, perturbation, errors = intervention(x, u, torch.randperm(16))
+    assert errors.max() < 1e-10
+    torch.testing.assert_close(variants[:, :, 0], x[None, :, 0].expand_as(variants[:, :, 0]))
+    for v in variants:
+        torch.testing.assert_close(v @ v.transpose(1, 2), x @ x.transpose(1, 2))
+        torch.testing.assert_close(v.mean(1), x.mean(1))
+        torch.testing.assert_close(v.mean(2), x.mean(2))
+    for first, second in ((3, 4), (5, 6)):
+        torch.testing.assert_close(perturbation[:, first, 0], perturbation[:, second, 0])
+        assert perturbation[:, first, 1].min() > 1e-3
+        assert perturbation[:, second, 1].max() < 1e-10
+
+
+def test_logit_exchange_is_additive_orthogonal_and_invariant_to_softmax_gauge():
+    from tf_sbir.sketch_contrast_transfer import exchange
+
+    torch.manual_seed(42)
+    u = axis(torch.randn(3, 16, 40), 1e-5)
+    x, y = torch.randn(2, 3, 5, 16)
+    order = torch.randperm(16)
+    all_logits, mass = exchange(x, y, u, order)
+    assert mass.shape == (3, 5, 2) and mass.min() >= 0 and mass.max() <= 1
+    l, b, primary, residual, wrong, other = all_logits
+    torch.testing.assert_close(l+b, primary+residual)
+    torch.testing.assert_close(l+b, wrong+other)
+    torch.testing.assert_close(((primary-b)*(residual-b)).sum(-1), torch.zeros(3, 5))
+    shifted, fraction = exchange(x+torch.randn(3, 5, 1), y+torch.randn(3, 5, 1), u, order)
+    torch.testing.assert_close(fraction, mass)
+    torch.testing.assert_close(shifted.softmax(-1), all_logits.softmax(-1))
