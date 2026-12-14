@@ -62,6 +62,8 @@ def check(s, detail=True):
                             last = z[:,2,2]-z[:,2,i]
                             print(tag, mode, "11", effect(first,groups,1), "12",effect(last,groups,1),
                                   "interaction",effect(joint,groups,1))
+                    h = d[:,:,2,0] + d[:,:,0,2] - d[:,:,0,0] - d[:,:,2,2]
+                    print("H by site", np.round(h.mean(0),5), "photo minus sketch", effect(h[:,4]-h[:,2],groups,1))
 
 
 if __name__ == "__main__":
