@@ -4,7 +4,7 @@
 
 [Research report in Vietnamese](docs/SBIR_DOMAIN_GAP_VI.md) covers the measured domain gaps, the role of LayerNorm in asymmetric structural retrieval, failure cases of lexical agreement, comparisons with prior work, and the limits of the present validation.
 
-The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Locked method, pixel API and limitations in Vietnamese](docs/results/early-write-ablation/README.md) · [Paired comparisons](docs/results/early-write-ablation/comparison.csv)
+The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independently. It uses one input per image, a public 601-word dictionary and a fixed bank of 4,096 unlabeled seen photos. It retains every official photo row, including byte-identical files. [Locked method, pixel API and limitations in Vietnamese](docs/results/static-patch-read/README.md) · [Paired comparisons](docs/results/static-patch-read/comparison.csv)
 
 | mAP (%) | Sketchy Ext-1, all | Sketchy Ext-2, top 200 | TU-Berlin, all |
 |---|---:|---:|---:|
@@ -12,9 +12,12 @@ The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independ
 | B1 selected on Sketchy, k = 601 | 68.460 | 69.887 | 69.852 |
 | B1 multiplied by native lexical agreement | 74.322 | 71.549 | 74.154 |
 | Local lexical agreement with B1 and visual evidence | 76.348 | 75.121 | 74.689 |
-| Same method, withholding the preceding patch read on the visual path | **76.455** | **75.184** | **75.218** |
+| Withholding the preceding patch read on the visual path | 76.455 | 75.184 | 75.218 |
+| Fixed spatial filters on the 49 final patches | **76.964** | **75.498** | **75.216** |
 
-The last row uses one configuration across all three protocols. Its unweighted mean is **75.619**, up 6.219 points over the selected B1 and 2.278 over B1 times native word agreement. The isolated visual change adds 0.233 points over the [local control](docs/results/local-lexical-agreement/README.md) in a paired pixel replay. Its interval includes zero on both Sketchy splits. Each dataset has appeared in exploratory work. The configuration was [locked on Sketchy](docs/results/early-write-ablation/results/transfer-lock.json) before repeated transfer to TU-Berlin.
+The last row uses one configuration across all three protocols. Its unweighted mean is **75.893**, up 6.493 points over the selected B1 and 2.551 over B1 times native word agreement. The new visual read alone adds 0.507 points over the [local control](docs/results/local-lexical-agreement/README.md) and 0.274 over the [previous lock](docs/results/early-write-ablation/README.md) in paired pixel replays. The last two methods are essentially tied on TU. The full method also has more queries with zero hits in the precision window than B1 on all three datasets. The configuration was [locked on Sketchy](docs/results/static-patch-read/results/transfer-lock.json) before repeated transfer to TU-Berlin. All three datasets have appeared in prior work here.
+
+The [static read](tf_sbir/static_patch_read.py) combines the checkpoint's initial class token and final query/key projections into 12 fixed filters. They select different patch locations in each image without using the final class token in that read. [Spatial order and concentration](docs/results/static-patch-order/README.md) both contribute. [Shifting all keys](docs/results/key-origin-controls/README.md) reverses the correlation with key norm without changing attention. [Removing all seen references and using original word overlap](docs/results/reference-free-read/README.md) gives 76.069 and 72.426 on Sketchy. [Four-factor ablation](docs/results/static-score-attribution/README.md) distinguishes reference normalization from lexical changes.
 
 The simpler lexical multiplier raises mAP on all three datasets but also [increases the number of queries with no correct photo in the top K](docs/results/lexical-miss-channel/README.md). [Within-class assignment tests on Sketchy](docs/results/photo-error-coupling/README.md) isolate a tradeoff. Breaking the association between the two scores on wrong-class photos improves the hit rate by 0.77 and 0.48 percentage points. Doing so on correct-class photos costs 1.85 and 2.62 points. These diagnostics use labels only after scoring.
 
