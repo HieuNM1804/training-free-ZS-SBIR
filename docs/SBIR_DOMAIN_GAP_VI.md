@@ -89,6 +89,8 @@ Giữ đường CLIP gốc cho B1 và các từ. Tạo một bản CLS phụ sau
 
 [Tách riêng thay đổi trên sketch, photo và mốc](results/query-domain-intervention/README.md) cho thấy phía photo đóng góp +2,822 / +1,262 điểm mAP ảnh–ảnh trên pilot. Khi thêm hệ số trùng từ, lợi ích biên của đầu đọc mới giảm 1,573 / 0,691 điểm trung bình trên các thứ tự thêm thành phần. [Thay luôn query ở nhánh từ của photo](results/photo-word-intervention/README.md) làm mAP kết hợp giảm 0,218 / 0,118 điểm. Vì thế cấu hình khóa chỉ can thiệp vào đường thị giác.
 
+[Truy vết từng cặp photo đúng và sai](results/lexical-visual-crossings/README.md) phân biệt hai lý do lợi ích giảm. Trong nhóm cặp mà hình học mới sửa được, 67,02% / 64,83% đã được hình học cũ nhân độ trùng từ xếp đúng và vẫn đúng sau khi thay. Chỉ 14,85% / 17,17% trở thành cùng sai ở cả hai đầu sau khi nhân. Phép đếm này giải thích phần nào vì sao tăng điểm hình học riêng khó chuyển thành tăng điểm kết hợp. Xác suất đúng trên một cặp và mAP có trọng số thứ hạng khác nhau.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
