@@ -65,7 +65,18 @@ Chạy lại từ pixel khớp toàn bộ trạng thái trước khi bỏ từ. 
 
 [Kiểm tra sự kiện](../../../experiments/withheld_word_context/association.py) · [Kiểm tra cột từ](../../../experiments/withheld_word_context/verify_boundary.py) · [Ext-1](results/replay-sketchy_1.json) · [Ext-2](results/replay-sketchy_2.json)
 
+## 4. Cùng sketch và cùng ảnh đúng, từ quyết định có lặp lại?
+
+[Hai split chung 2.231 sketch và 2.205 photo](../shared-query-distractors/README.md) của bốn lớp. Với cấu hình cục bộ, 192 sự kiện xuất hiện ở Ext-1 và 141 ở Ext-2. Trong 296 cặp sketch–từ có tác động ở ít nhất một giao thức, 259 chỉ xuất hiện ở một bên, 36 cùng dấu và 1 trái dấu. Với B1 nhân đồng thuận CLS, các số tương ứng là 526, 82 và 4 trên 612. Cả gallery ảnh sai lẫn ngưỡng precision đều khác nhau giữa hai phép chấm.
+
+Có thể tách một phần hai tác động bằng đúng các bộ đếm cũ. Khi chỉ một phép bỏ từ làm đổi trúng sang trượt, số ảnh sai đứng trên sau phép bỏ đó phải là cực đại trên 601 lần. Nếu đổi trượt sang trúng thì là cực tiểu. Hai cực trị đều được lưu, nên có thể đổi K mà giữ cùng điểm và đúng từ đang kiểm tra. Trong 156 trường hợp chỉ một từ quyết định ở Ext-1, 103 vẫn quyết định ở K = 200 trên cùng gallery. Trong 103 trường hợp đó, 75 mất tác dụng khi đổi sang gallery Ext-2 tại **cùng K = 200**. Chiều ngược lại có 108 trường hợp, 85 còn tác dụng tại K = 100 và 51 trong số đó mất tác dụng khi chuyển gallery. Không dùng các ngưỡng chéo để báo điểm chính thức. Sai số số học giữa các lượt riêng có thể ảnh hưởng một số ca sát biên.
+
+Như vậy trạng thái có tính quyết định của một từ phụ thuộc mạnh vào các lớp gây nhầm được đưa vào đánh giá. Việc dự đoán đúng *từ nào hợp với vật thể* và *từ nào làm thay đổi trạng thái tại một ngưỡng cụ thể* cần được đánh giá riêng. Phân tích này dùng các hàng đã chấm độc lập, không sửa thứ hạng hay xây dựng quy tắc theo tên lớp.
+
+[Phép kiểm tra giữa hai giao thức](../../../experiments/withheld_word_context/verify_shared.py)
+
 ```powershell
+python -m experiments.withheld_word_context.verify_shared
 python -m pytest -q tests/test_withheld_word_context.py
 python -m experiments.withheld_word_context.verify
 python -m experiments.withheld_word_context.association
