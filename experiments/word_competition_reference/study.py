@@ -11,6 +11,9 @@ import torch
 from experiments.paired_domain_geometry import reference, probe
 from experiments.patch_relation_geometry import cross
 from tf_sbir import word_competition_reference as model
+from tf_sbir.local_agreement_retrieval import LocalAgreementRetrieval
+from tf_sbir import reflected_retrieval, local_agreement_retrieval
+from tf_sbir.data import CLIP_MEAN, CLIP_STD, threaded_batches
 
 data, common = cross.data, cross.common
 BRANCH = "research/word-competition-reference"
@@ -20,7 +23,8 @@ PLAN = ("Pilot. Require local mean AP above original and controls and no more mi
 
 def sources():
     return {**cross.sources(), **reference.sources(), **probe.sources(),
-            **common.sources(Path(__file__), Path(model.__file__))}
+            **common.sources(Path(__file__), Path(model.__file__), Path(reflected_retrieval.__file__),
+                             Path(local_agreement_retrieval.__file__))}
 
 
 def anchors():
@@ -29,18 +33,23 @@ def anchors():
     paths = [p for p in rows if p.split("/")[1] == "photo"]
     assert data.encode.rows_digest(rows) == reference.bank.SEEN
     assert len(paths) == 4096 and [reference.bank.row_id(p) for p in paths] == bank["ids"]
-    through = data.evaluate.read(reference.CACHE / "seen/ready.json")["through_chunk"]
-    fields = common.load(paths, through, digest)
-    reader = common.capture.reader()
-    memory = cross.NounMatch(data.ROOT / "baselines/text601_k8_sum", bank)
+    ck = next(Path("/kaggle/input/datasets/nguynminhhiuu/clipvit32").rglob("ViT-B-32.pt"))
+    encoder = LocalAgreementRetrieval(ck, data.base.REF / "anchors.pt")
+    mu = torch.tensor(CLIP_MEAN, device="cuda")[:, None, None]
+    sd = torch.tensor(CLIP_STD, device="cuda")[:, None, None]
+    rows = data.encode.Pixels(reference.CACHE / "pixels", paths)
+    fields = defaultdict(list)
+    for b in threaded_batches(rows, 48, 2, True):
+        raw = b.cuda(non_blocking=True).permute(0, 3, 1, 2).contiguous().float() / 255
+        for k, v in encoder.encode((raw - mu) / sd, "photo").items():
+            fields[k].append(v)
+    out = {k: torch.cat(v) for k, v in fields.items()}
     u, v = [bank[k].cuda() for k in ("native", "patch")]
-    d = memory.read(u, v, "photo", 601, 10)
-    d.update(c=fields["c"].cuda(), m=fields["m"].cuda(), lex=d["p"])
-    out, error = cross.routes.tables(cross.Fiber(reader), memory, d, memory.photo, "target", "exchange")
-    pieces = [common.gaussian.codes({k: fields[k][i:i+256] for k in common.capture.COV_FIELDS},
-                                    "mean", False)["joint"] for i in range(0, len(u), 256)]
-    matrix, _, det = [torch.cat(z).cuda() for z in zip(*pieces, strict=True)]
-    return dict(u=u, v=d["v"], h=out["h"], raw=d["p"], lex=out["lex"], ct=matrix, det=det), digest, error
+    d = encoder.nouns.read(u, v, "photo", 601, 10)
+    error = float((out["visual"] - d["v"]).abs().max())
+    assert error < 1e-4 and len(out["lexical"]) == 4096
+    return dict(u=u, v=out["visual"], h=out["point"], raw=d["p"], lex=out["lexical"],
+                ct=out["covariance"], det=out["logdet"]), digest, error
 
 
 def fixed_geometry(name, q, a, cov, idx):
