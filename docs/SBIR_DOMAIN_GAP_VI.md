@@ -48,6 +48,8 @@ Có 633 / 714 lượt trúng chung giữa 49 số và vector đầy đủ. RGB c
 
 [API bất đối xứng và chạy lại từ pixel](results/relation-origin/README.md) kết hợp cấu trúc với điểm chính, tăng số trúng từ 389 lên 1.116 và 437 lên 981. mAP thay đổi −0,112 / +0,017 điểm. [Tách riêng việc dời ảnh mẫu](results/patch-relation-geometry/README.md) ở nhánh 8 × 8 cho thấy chi phí mAP nằm chủ yếu ở thứ tự các photo còn lại. Trên TU không có cặp ảnh mẫu tương ứng để suy rộng chỉ số này theo cùng giao thức.
 
+**Nếu vật thể lệch vị trí thì sao?** [Thử nghiệm bỏ liên hệ tọa độ giữa hai ảnh](results/patch-contrast-subspace/README.md) dùng tương phản nét vẽ để chọn một hướng ở block 8 rồi đo phương sai các patch photo theo hướng đó. Cách này tìm lại ảnh mẫu trong top 10 ở 26 / 7 truy vấn. Tráo vị trí tương phản trước khi chọn hướng lại đạt 73 / 54. [Trừ phần chiếu lên ma trận tán xạ của chính sketch](results/conditional-contrast-geometry/README.md) làm giảm thiên lệch chung nhưng độ chính xác lớp hạng đầu giảm 1,62 / 9,71 điểm phần trăm. Cả hai thử nghiệm đều chưa tách được thông tin về vật thể khỏi phần ưu tiên chung.
+
 ## 4. Vì sao trùng từ tăng mAP mà làm nhiều sketch trượt?
 
 Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của từng từ trong W là r(w) = p(w)y(w)/W. Hiệu giữa log W và trung bình log y theo p bằng KL(p || r). Phần này cho phép một từ chỉ có xác suất vừa phải ở sketch vẫn giải thích photo. Nó có thể giúp xếp nhiều ảnh đúng cùng lớp lên cao, đồng thời nâng ảnh sai có cùng liên tưởng.
@@ -61,6 +63,7 @@ Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của 
 Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, hoặc top 200 trên Ext-2. [Bảng chấm gốc](results/lexical-miss-channel/README.md)
 
 - [Tách ba thành phần của trùng từ](results/lexical-rank-decomposition/README.md) cho thấy nếu bỏ phần KL, 378/496 và 397/460 ca trượt mới của B1 sẽ có ảnh đúng trở lại. Nhưng số ảnh đúng trung bình trong top K giảm từ 75,76 xuống 69,60 và từ 140,60 xuống 120,88. Lỗi mới lặp trên bản vẽ khác của cùng vật thể khoảng 10,5%, cao hơn đối chứng cùng lớp khác vật thể.
+- [Bỏ lần lượt từng từ trong 601 từ](results/single-word-fragility/README.md) giữ nguyên B1 và bỏ cùng một đóng góp khỏi mọi photo. Ở phương pháp chính, có thể cứu 551/1.151 và 461/726 ca trượt. Trong số này 494 và 384 ca chỉ có duy nhất một từ giúp đảo kết quả. Từ giải thích cho photo sai thứ K cứu được 505 và 411 ca nhưng cần nhãn. Nếu luôn bỏ từ mạnh nhất của sketch thì số trượt lại tăng 351 và 129. Đây là cận trên hậu kiểm và đối chứng, chưa phải cách sửa lỗi.
 - [Đổi bằng chứng theo bố cục từng từ](results/word-layout-evidence/README.md) tăng chênh lệch điểm từ giữa photo đúng và sai lớp khoảng 23%. Khoảng 86% mức tăng là do độ lớn của vector truy vấn, một thừa số không thể đổi thứ tự trong số học chính xác.
 - [Giảm điểm theo lượng thay đổi vùng ủng hộ từ](results/location-change-evidence/README.md) giảm số trượt pilot nhưng mAP giảm 0,77 / 0,99 điểm. Cả ứng viên đúng cũng cần thay đổi vị trí ủng hộ. Chưa có quy tắc đạt đồng thời ba mục tiêu về mAP, tìm ảnh mẫu và giảm trượt.
 
