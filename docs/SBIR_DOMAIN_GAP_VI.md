@@ -97,6 +97,12 @@ Hai đường của attention ảnh hưởng lẫn nhau. Ở photo, thông đi�
 
 Trong 35.852 / 34.488 cặp sketch vẽ cùng một photo, bản vẽ có tỉ lệ thay đổi logit dọc hướng này cao hơn được lợi thêm trung bình 0,199 / 0,263 điểm AP thị giác khi sửa thành phần đó, sau khi trừ đối chứng hoán vị. Tác dụng đo trên cả hệ thống là 0,049 / 0,033 điểm. [Dùng cùng tín hiệu để giải thích sự phân bố từng từ trên các patch](results/contrast-lexical-support/README.md) cũng không tăng mAP kết hợp. Hai phương án thay cách đọc CLS và thay hỗ trợ từ dừng ở pilot. Mỗi sketch được chấm độc lập trước khi ghép các bản vẽ để phân tích.
 
+### Hướng chung đọc thông tin gì ở từng ảnh?
+
+[Tách key trung bình của 4.096 photo seen và phần còn lại](results/query-key-dependence/README.md) cho thấy hướng m nói trên tạo ra hai tác dụng. Bản đồ cố định trên 49 vị trí đóng góp +0,677 / +1,156 điểm mAP thị giác. Phản ứng của phần key khác bản đồ trung bình đóng góp +0,967 / +1,338. Đây là phân bổ trung bình theo 24 thứ tự trên hai pilot. Cả bốn khoảng 95% đều dương, nhưng chưa có bằng chứng chắc chắn một phần mạnh hơn phần kia. Phần key còn lại có thể bao gồm cả sai khác đặc trưng của miền sketch.
+
+[Dùng phản ứng theo key để phân bổ lại bằng chứng từ](results/lexical-key-response/README.md) thay đổi từ đứng đầu ở 5,75 / 4,46% sketch ngay cả khi giữ cố định trọng số mỗi head và vector CLIP trung bình. mAP kết hợp giảm 0,015 / 0,196 điểm. Tác dụng của một thay đổi khi dùng cho V chưa dự báo được tác dụng khi chuyển sang cách đọc từ.
+
 ### Ưu thế của query cố định phụ thuộc cách tách thông điệp đến đâu?
 
 [Viết lại LayerNorm và phép chiếu mà vẫn giữ nguyên Q, K, V](results/value-origin-invariance/README.md) làm lộ sự phụ thuộc của đầu đọc phụ vào gốc tọa độ. Một độ lệch chung cho mọi ảnh trở thành hiệu ứng phụ thuộc từng ảnh khi chuẩn hóa độ dài trước khi trừ trung bình seen. Trên Ext-2, hai cách viết tương đương của CLIP làm mAP thị giác chênh 0,749 điểm. Số hạng phụ thuộc độ dài đóng góp +1,300 điểm, phần thay ma trận làm trắng đóng góp −0,518 điểm và phần hằng −0,034 điểm. Chênh mAP kết hợp chỉ còn 0,050 điểm.
@@ -131,6 +137,20 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 ![Khi chặn tín hiệu patch ở block 12, tác động của việc bật lại ở block 11 tăng từ 0,079 lên 2,149 logit trên Ext-1 và từ 0,122 lên 2,178 trên Ext-2](results/patch-write-compensation/transmission.png)
 
 [Phân rã chính xác hiệu hai điều kiện](results/patch-write-compensation/README.md) cho thấy riêng hai mẫu số chuẩn hóa cuối đóng góp 0,699 / 1,013 logit. Sự thay đổi cách CLS đọc các patch cuối đóng góp 1,241 / 0,994. Dùng mọi lớp và 601 từ, phần attention này có tương quan giữa hai miền 0,820 / 0,811, cao hơn 0,780 / 0,761 của CLS gốc. Tuy vậy, [thay vector ảnh–ảnh bằng hướng thay đổi attention](results/conditional-patch-response/README.md) làm mAP kết hợp giảm 2,724 / 0,550 điểm trên pilot. Trung bình theo lớp che khuất độ biến thiên giữa các ảnh.
+
+### Phân biệt ảnh hưởng của lớp và của từng sketch
+
+[Kiểm tra lại các sự kiện thay đổi trạng thái trúng hoặc trượt sau khi bỏ một từ](results/withheld-word-context/README.md) phát hiện một yếu tố gây nhiễu. Với hai bản vẽ từ hai photo khác nhau nhưng cùng từ quyết định, hai vai trò trái dấu chỉ chiếm 0,185 / 0,597% cặp cùng lớp, so với 68,008 / 44,900% cặp khác lớp. Tỉ lệ này xét mọi từ làm đổi trạng thái, kể cả khi có nhiều từ. Trong phép nội suy theo từ và log odds ở nhóm chỉ một từ quyết định, mọi đối chứng trái vai trò có lớp khác với ca gốc.
+
+Nếu đã biết lớp đúng và biết một từ có thể đảo kết quả, chỉ xét có photo đúng trong top K theo xác suất của từ đó cho độ chính xác cân bằng 95,15 / 96,58% khi đoán vai trò. **Đây là phép chẩn đoán dùng nhãn sau xếp hạng.** Cột xác suất của photo đã tham gia vào việc chọn sự kiện. Khi chỉ dùng 600 từ còn lại và mốc seen để xác nhận từ, độ chính xác cân bằng còn 48,94 / 45,59%. Ba trong 1.499 sự kiện ở Ext-2 đổi trạng thái khi chạy lại từ pixel sau khi bỏ từ, sát ngưỡng K. Vẫn giữ các sự kiện gốc.
+
+[Chọn giữa hai từ bằng độ giống ảnh seen](results/visual-word-choice/README.md) không giảm tổng số trượt trên pilot. Trên toàn bộ sự kiện cũ, phép chọn này tăng trọng số cho 93,63 / 90,21% từ cần giữ nhưng cũng tăng cho 93,84 / 94,77% từ gây trượt. Tín hiệu thị giác xác nhận được một liên tưởng mạnh vẫn có thể dẫn đến ảnh sai lớp.
+
+Trên 2.231 sketch chung giữa hai split, có 296 cặp sketch–từ mà bỏ từ làm đổi trạng thái trúng ở ít nhất một giao thức. Chỉ 36 cùng vai trò, 1 trái vai trò và 259 chỉ làm đổi trạng thái ở một giao thức. [Tách riêng việc thay gallery khỏi việc đổi K](results/withheld-word-context/README.md) cho thấy trong 103 trường hợp vẫn có tác động khi chấm lại ở K = 200 trên Ext-1, có 75 mất tác động khi chuyển gallery sang Ext-2 ở cùng K. Chỉ tiêu này phụ thuộc các ảnh gây nhầm có mặt trong gallery.
+
+[Chỉ thay trọng số từ khi ảnh và text bất đồng](results/word-disagreement/README.md) giảm tổng số trượt từ 93 xuống 87 và tăng mAP pilot 0,050 / 0,231 điểm. Tuy nhiên trung bình mAP vẫn thấp hơn đối chứng tráo mốc. Khi loại liên hệ giữa từ và điểm thị giác bằng kỳ vọng trên mọi hoán vị, phần tăng thêm do thị giác còn +0,056 / −0,092 điểm. Trên Ext-2, thay đổi mẫu số AP@200 đóng góp −0,125 điểm vào mức tăng +0,231. Không đưa phương án này qua TU.
+
+Một hệ quả đáng chú ý là phần thị giác riêng tăng chênh trung bình log bằng chứng trùng từ giữa photo đúng và sai khoảng 0,230 / 0,235. Khi xét riêng K ứng viên đúng và K ứng viên sai mạnh nhất ở thứ hạng ban đầu, con số chỉ còn 0,052 / 0,046. Hiệu ứng yếu đi ở cả 25 và 21 lớp. Tăng chênh lệch trung bình trên toàn gallery không đảm bảo loại được đối thủ mạnh ở đầu bảng.
 
 ### Từ phép chẩn đoán đến đầu đọc thị giác
 
