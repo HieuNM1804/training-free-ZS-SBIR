@@ -146,3 +146,50 @@ Chênh lệch thực 33,705 / 31,690 được tách theo ba đối chứng lồn
 Chỉ dùng m cũng cho chênh lệch lớn hơn thực 1,247 / 2,085 điểm. Sau khi trừ m ở cả hai phía của phép so sánh, chênh lệch theo hiệu riêng từng ảnh **thấp hơn** đối chứng mốc đã trừ m khoảng 3,087 / 3,637 điểm. Không thể coi toàn bộ 14–15 điểm vượt kỳ vọng đẳng hướng là tác dụng đặc thù của từng ảnh. Mốc thuộc miền photo nên phép thử không thể loại riêng mọi đặc điểm chung của miền sketch.
 
 [Thiết kế](../../../experiments/contrast_query_constraint/reference.py) · [Mã tính theo từng hướng](../../../tf_sbir/contrast_reference_direction.py) · [Ext-1](results/reference-sketchy_1.json) · [Ext-2](results/reference-sketchy_2.json)
+
+## Khi nào hướng chung giúp truy hồi?
+
+![Đối chứng trên toàn tập và đóng góp AP trên mẫu thử](directions.png)
+
+Đây là phép đo **xếp hạng** trên 800 / 672 sketch. Ở đầu vào của phép nhân key, gọi q là query cuối, q₀ là query cố định và q̄ là trung bình query cuối trên 4.096 photo seen. Hiệu q₀ − q tách đúng thành m = q₀ − q̄ và e = q̄ − q. Chỉ dùng m cho q + m, vẫn giữ biến thiên riêng của q. Chỉ dùng e đưa query về chính q̄. Dùng cả hai cho q₀. Mỗi ảnh vẫn dùng toàn bộ key và value riêng của nó. Vì vậy m giống nhau trên mọi ảnh có thể tạo bản đồ logit khác nhau.
+
+| Thay đổi trên sketch | mAP thị giác | mAP kết hợp |
+|---|---:|---:|
+| Giữ q | 68,011 / 65,952 | 76,894 / 76,043 |
+| Chỉ thêm m | 69,617 / 68,391 | 77,116 / 76,357 |
+| Chỉ thêm e | 68,039 / 65,912 | 76,858 / 76,046 |
+| Thêm m và e | 69,718 / 68,455 | 77,124 / 76,355 |
+
+Trung bình hai thứ tự can thiệp, m đóng góp +1,643 [0,616, 2,633] / +2,490 [0,906, 4,378] trên tổng +1,708 / +2,502 điểm mAP thị giác. Phần e còn +0,064 [−0,281, 0,405] / +0,012 [−0,666, 0,766]. m đóng góp +0,244 [−0,065, 0,602] / +0,311 [0,009, 0,652] cho mAP kết hợp. Việc ép mọi ảnh dùng cùng một query q̄ hầu như không đem lại lợi ích trung bình. Khoảng chứa 0 chưa chứng minh e vô ích cho từng ảnh. Trên Ext-2 phần e vẫn tăng tỉ lệ thắng trong lớp 0,238 [0,096, 0,371] điểm phần trăm trên đường thị giác.
+
+Tách riêng logit của m và e sau khi nhân với key đã trừ trung bình. Mỗi phần có một thành phần dọc u và một thành phần vuông góc u. Chấm đủ 16 điều kiện và lấy trung bình 24 thứ tự đưa bốn thành phần vào.
+
+| Đóng góp vào mAP thị giác | Ext-1, khoảng 95% | Ext-2, khoảng 95% |
+|---|---:|---:|
+| m dọc u | +0,792 [0,223, 1,370] | +1,557 [0,573, 2,756] |
+| m vuông góc u | +0,843 [0,257, 1,430] | +0,932 [0,191, 1,705] |
+| e dọc u | +0,082 [−0,078, 0,237] | +0,065 [−0,289, 0,463] |
+| e vuông góc u | −0,009 [−0,254, 0,235] | −0,051 [−0,382, 0,327] |
+
+Dọc u, đóng góp của m lớn hơn của e **0,710 [0,094, 1,305] / 1,492 [0,514, 2,578]** điểm. Tương tác khiến gộp bốn thành phần sau khi chia theo 24 thứ tự có thể khác cách chia hai phần theo hai thứ tự. Tổng bằng cùng một chênh mAP. Chưa tách được tác dụng của ưu tiên vị trí cố định với tác dụng khi m đọc key mang nội dung riêng của ảnh. Thử nghiệm chẩn đoán này không chọn một trong 16 ô làm phương pháp.
+
+[Mã tách](../../../tf_sbir/contrast_query_factors.py) · [Kế hoạch](../../../experiments/contrast_query_constraint/factors.py) · [Ext-1](results/factors-pilot-sketchy_1.json) · [Ext-2](results/factors-pilot-sketchy_2.json)
+
+## Giới hạn và cách kiểm tra
+
+[Pan và cộng sự](https://arxiv.org/abs/2405.14880) đã phân tích phổ của tương tác query và key. [Is CLIP Cross-Eyed?](https://arxiv.org/html/2604.05971v1) đã dùng attention phân bổ lại trên các patch. Phép chiếu cực tiểu chuẩn và kỳ vọng theo phân bố hướng đều có tiền lệ. Bằng chứng riêng ở đây liên kết ràng buộc trước phép chiếu Q, ảnh hưởng của một hướng chung lấy từ photo seen lên key từng ảnh và tác dụng của nó lên thứ hạng sketch so với photo. Không huấn luyện bộ dự đoán hay xoay ảnh để khớp với một đích biết trước.
+
+CLIP ViT-B/32 đóng băng trên Kaggle T4, seed 42. Không gradient hay tăng cường dữ liệu. Giữ nguyên 17.100 / 12.552 photo và mọi bản trùng, cùng cách chấm mAP@all và P@100 / mAP@200 và P@200. Pilot lấy 32 sketch mỗi lớp. Các khoảng 95% lấy mẫu lại 5.000 lần theo lớp, ghép cặp, chưa hiệu chỉnh nhiều so sánh. Hai split chung bốn lớp. Nghiên cứu trên Sketchy mang tính thăm dò, không dùng TU cho các phép thử này.
+
+```powershell
+python -m pytest -q tests/test_contrast_query_constraint.py
+python -m experiments.contrast_query_constraint.verify
+python -m experiments.contrast_query_constraint.verify_spectrum
+python -m experiments.contrast_query_constraint.verify_domains
+python -m experiments.contrast_query_constraint.verify_direction
+python -m experiments.contrast_query_constraint.verify_residual
+python -m experiments.contrast_query_constraint.redraw
+python -m experiments.contrast_query_constraint.verify_reference
+python -m experiments.contrast_query_constraint.verify_factors
+python -m experiments.contrast_query_constraint.figure
+```
