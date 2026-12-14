@@ -65,9 +65,12 @@ class LocalWithoutAnchors:
         point = self.query(self.b1,u,601,30) if role=="sketch" else u
         result = dict(point=point,visual=visual)
         if role=="photo":
-            result["lexical"] = (100*(v @ self.photo.T)).softmax(1)
+            # Reproduce the original photo path, including its numerical order of operations.
+            raw = (100*(u @ self.photo.T)).softmax(1)
+            shift = 100*((v-u) @ self.photo.T)
+            result["lexical"] = (raw.clamp_min(1e-35).log()+shift).softmax(1)
             if controls:
-                result["native"] = (100*(u @ self.photo.T)).softmax(1)
+                result["native"] = raw
             return result
         weights = delta.norm(dim=2)
         total = weights.sum(1,keepdim=True).clamp_min(1e-20)

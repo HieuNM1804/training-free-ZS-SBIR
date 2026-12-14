@@ -74,7 +74,7 @@ def run(split,commit):
         x = arrays[k] = torch.cat(blocks).numpy()
         results[k] = study.summarize(x)
         print(k,results[k],flush=True)
-    f = data.OUT/f"local-{split}.npz"
+    f = data.OUT/f"aligned-{split}.npz"
     np.savez_compressed(f,**arrays)
     data.encode.write_json(f.with_suffix(".json"),dict(seed=42,device=torch.cuda.get_device_name(),
         plan=PLAN,split=split,queries=len(ql),photos=len(gl),coverage=coverage,classes=classes,anchors=0,
