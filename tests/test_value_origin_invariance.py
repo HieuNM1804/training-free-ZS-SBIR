@@ -53,3 +53,14 @@ def test_three_factors_close_for_each_origin_and_each_row(monkeypatch):
     for name in ("native", "folded", "mirror"):
         torch.testing.assert_close(z[:, 0, 3], z[:, 1, 3])
         torch.testing.assert_close(y[name+"111"].norm(dim=1), torch.ones_like(x[20:, 0]))
+
+
+def test_full_affine_read_is_unchanged_for_either_origin():
+    from tf_sbir.value_origin_message import verify
+
+    torch.manual_seed(42)
+    shapes = ((3, 9, 12), (3, 3, 9), (12,), (12, 12), (12,), (12, 12), (12,), (12,), (12, 7))
+    z, a, *remaining = [torch.randn(shape, dtype=torch.double) for shape in shapes]
+    weights = a.softmax(-1)
+    assert verify(z, weights, *remaining).max() < 1e-10
+    assert verify(z, weights*.5, *remaining).min() > .01
