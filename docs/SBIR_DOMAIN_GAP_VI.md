@@ -73,11 +73,7 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 
 Đặt D bằng chênh lệch hai vai trò trên photo khác cùng lớp trừ chênh lệch trên sketch khác vật thể cùng lớp. Khi phân rã embedding cuối, block 11 đóng góp 2,472 / 2,301 logit vào D. [Tắt thông điệp patch vào CLS và chạy lại phần còn lại](results/successive-patch-writes/README.md) cho kết quả phụ thuộc vào block 12.
 
-| Khi bật lại thông điệp ở block 11 | Ext-1 | Ext-2 |
-|---|---:|---:|
-| Block 12 vẫn đọc patch | 0,079 | 0,122 |
-| Block 12 không đọc patch vào CLS | 2,149 | 2,178 |
-| Hiệu hai điều kiện, tính trước khi làm tròn | 2,071 | 2,055 |
+![Khi chặn tín hiệu patch ở block 12, tác động của việc bật lại ở block 11 tăng từ 0,079 lên 2,149 logit trên Ext-1 và từ 0,122 lên 2,178 trên Ext-2](results/patch-write-compensation/transmission.png)
 
 [Phân rã chính xác hiệu hai điều kiện](results/patch-write-compensation/README.md) cho thấy riêng hai mẫu số chuẩn hóa cuối đóng góp 0,699 / 1,013 logit. Sự thay đổi cách CLS đọc các patch cuối đóng góp 1,241 / 0,994. Dùng mọi lớp và 601 từ, phần attention này có tương quan giữa hai miền 0,820 / 0,811, cao hơn 0,780 / 0,761 của CLS gốc. Tuy vậy, [thay vector ảnh–ảnh bằng hướng thay đổi attention](results/conditional-patch-response/README.md) làm mAP kết hợp giảm 2,724 / 0,550 điểm trên pilot. Trung bình theo lớp che khuất độ biến thiên giữa các ảnh.
 

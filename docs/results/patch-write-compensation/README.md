@@ -12,6 +12,8 @@ Trên mọi bảng bốn trạng thái đặt H(x) = x₁₀ + x₀₁ − x₀�
 
 ## Chênh lệch của hai vai trò từ
 
+![Mức tăng khi bật lại thông điệp patch block 11 tùy trạng thái của block 12 và bốn phần của hiệu hai điều kiện](transmission.png)
+
 Tính [chênh lệch theo cùng từ và log odds](../word-role-trajectory/README.md), dùng ca gây trượt làm gốc, cùng prompt drawing, đọc trên những vật thể khác cùng lớp. Hiệu ở bảng bằng giá trị trên photo trừ giá trị trên sketch, tính bằng logit. Mỗi hàng là có dấu, nên một số phần có thể triệt nhau.
 
 | Phần trong H | Ext-1 | Ext-2 |
@@ -47,4 +49,5 @@ Trên **mọi lớp và cả 601 từ**, lấy trung bình từng tọa độ lo
 ```powershell
 python -m experiments.patch_write_compensation.verify
 python -m pytest tests/test_patch_write_compensation.py -q
+python -m experiments.patch_write_compensation.figure
 ```
