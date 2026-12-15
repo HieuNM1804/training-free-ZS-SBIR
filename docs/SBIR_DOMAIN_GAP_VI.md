@@ -25,6 +25,8 @@ Ba cấu hình cuối vượt 75 trên từng bộ. Tính trung bình và chênh
 
 **Kiểm chứng từng từ bằng các từ còn lại.** [Lần chạy lại từ pixel](results/conditional-name-residual/comparison.csv) cho thấy mAP trung bình tăng 0,057 điểm so với bộ lọc cố định và 0,048 điểm so với bản thêm cấu trúc. Cả hai so sánh đều có khoảng 95% chứa 0 trên từng bộ. So với bộ lọc cố định, tỷ lệ photo mẫu thắng một photo khác cùng lớp tăng 0,265 [0,088, 0,438] / 0,182 [0,058, 0,300] điểm phần trăm. Số mẫu trong top 10 tăng từ 417 / 494 lên 443 / 505, dưới bản thêm cấu trúc. Hai phương án đều phát triển từ bộ lọc cố định và chưa được cộng với nhau. Trên cả hai split, một đối chứng chỉ gỡ từng từ và chuẩn hóa lại đạt mAP cao hơn ứng viên. Chưa chứng minh phần chiếu theo prompt là cần thiết cho mAP. Mức tăng 6,551 điểm thuộc về toàn cấu hình.
 
+[Kiểm tra độ nhạy theo lớp](results/conditional-name-residual/sensitivity.csv) cho bốn lớp chung giữa các split Sketchy cùng số lần xuất hiện khi lấy mẫu lại. Mức tăng trung bình ba giao thức có khoảng 95% là [4,679, 8,420] điểm so với B1 và [−0,029, 0,162] so với bộ lọc cố định. Phép thử giữ nguyên thứ hạng và kết quả của từng truy vấn. Nó không tính đến quá trình chọn phương án qua nhiều vòng nghiên cứu.
+
 **Tác động khi thêm cấu trúc.** [Dùng quan hệ giữa patch để điều chỉnh xác suất trùng từ](results/structure-conditioned-agreement/README.md) tăng mAP trung bình 0,009 điểm so với bộ lọc cố định. Cả ba khoảng 95% của chênh lệch đều chứa 0. Trên Sketchy, số sketch có đúng photo mẫu vào top 10 tăng từ 417 / 494 lên 604 / 646, tỉ lệ thắng một photo khác cùng lớp tăng 1,568 / 1,471 điểm phần trăm. Nhân trực tiếp với một nhân Gaussian trên cấu trúc tìm trúng nhiều mẫu hơn, 1.186 / 1.114, nhưng cho mAP thấp hơn 0,101 / 0,001 điểm. Mức tăng trung bình 6,502 so với B1 mạnh chỉ có ý nghĩa khi nói về toàn bộ hệ thống.
 
 ![So sánh bộ lọc cố định với B1 và các đối chứng mạnh hơn](results/static-patch-read/contrasts.png)
@@ -168,6 +170,18 @@ Một hệ quả đáng chú ý là phần thị giác riêng tăng chênh trung
 Trên 9,70 / 7,65 triệu cặp ảnh nguồn và đối thủ cùng lớp, trong số cơ hội sửa đúng, chỉ 5,90% / 5,76% thật sự đảo được thứ tự. Nếu dùng riêng, tín hiệu kiểm chứng chọn đúng ảnh nguồn 61,38% / 58,61% trước mọi đối thủ cùng lớp. Trước 100 / 200 đối thủ cùng lớp mạnh nhất theo bản khóa, tỷ lệ giảm còn 43,46% / 46,10%. Đối thủ được chọn theo điểm gốc nên nhóm này chịu ảnh hưởng của quy tắc chọn.
 
 Dùng sketch của một nguồn khác cùng lớp để chọn nhóm đối thủ đã tái hiện 86,43% / 81,97% mức giảm lợi thế của tín hiệu kiểm chứng so với Bhattacharyya đủ từ. Riêng tổng căn xác suất của photo, một cách xếp ảnh giống nhau cho mọi sketch, cũng thắng 68,89% / 61,46% trong nhóm mạnh nhất theo truy vấn đang xét. Điều này hạn chế diễn giải về khả năng giữ chi tiết vật thể từ một nhóm đối thủ được chọn có điều kiện.
+
+[Đổi vai hai nguồn](results/conditional-name-residual/direction.md) kiểm tra riêng các cặp mà cả hai photo đều có bản vẽ. Giữ trọng số chọn cặp, cho từng bản vẽ chọn ảnh của mình và lấy trung bình hai chiều. Tín hiệu kiểm chứng từ chuyển từ kém Bhattacharyya đủ từ 17,730 / 7,089 điểm phần trăm sang hơn 2,540 / 3,236 điểm. Cách chọn chiều giải thích 94,92% / 90,77% mức giảm lợi thế khi chuyển từ mọi cặp sang đối thủ mạnh trên tập này. Đây là chênh lệch giữa hai tín hiệu ở một phép thử giới hạn. Không dùng nhiều sketch để suy luận.
+
+### Phân bố từ giống nhau hơn có giúp tìm ảnh tốt hơn?
+
+[Tách độ trải, khoảng cách hai từ đầu và hình dạng phần còn lại](results/name-concentration-origin/README.md) dùng A là độ giống của căn xác suất với hướng đều trên 601 từ. A cao khi phân bố trải đều. Với CLS gốc, A của sketch cao hơn photo nguồn trung bình 0,159 / 0,199. Dùng chung template ở cả hai phía vẫn có chênh lệch rõ. Với đầu đọc từ trong WG, chênh lệch tăng lên 0,566 / 0,596. Phần lớn thay đổi đến từ việc dùng căn xác suất ở sketch. Không thể gán hết cho thông tin cục bộ của patch.
+
+![Tách ba phần đóng góp vào độ tập trung](results/name-concentration-origin/factors.png)
+
+Trên toàn bộ hai split, giữ thứ tự từ, khoảng cách chuẩn hóa giữa hai từ đầu và hình dạng phần còn lại của WG. Chỉ thay độ lệch chuẩn logit của sketch từ giá trị CLS gốc sang giá trị WG. Cả 26.873 lượt truy vấn đều giảm độ lệch chuẩn. Phân bố sketch do đó trải đều hơn. Đầu bảng có thêm trung bình 2,684 / 2,211 photo đúng trong 200 vị trí đầu. Đóng góp của phần đầu vào AP toàn bảng tăng 0,603 / 0,681 điểm, phần còn lại giảm 0,481 / 0,922. Thay đổi mAP theo đúng giao thức là +0,121 [−0,370, 0,642] điểm ở Ext-1 và +1,713 [0,826, 2,554] điểm ở Ext-2. Đây là phân tích một thành phần cũ của WG, không cộng thêm vào điểm chính.
+
+Trong 2.231 sketch có danh sách đường dẫn khớp nhau theo lớp ở hai split, mức chênh giữa hai hiệu ứng mAP là 1,776 điểm. Thay ngưỡng chấm đóng góp 1,766 điểm và thay gallery 0,010 điểm khi trung bình hai thứ tự đổi. Chỉ có bốn lớp chung. Không thể coi chênh lệch giữa mAP@all và mAP@200 là bằng chứng riêng về chuyển miền. [Bảng tổng precision và các đối chứng](results/name-concentration-origin/README.md#kiểm-tra-trên-toàn-bộ-hai-split)
 
 ### Từ phép chẩn đoán đến đầu đọc thị giác
 
