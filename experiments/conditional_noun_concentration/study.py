@@ -74,7 +74,7 @@ def run(split,commit):
             # C/Cy can exceed unity. Use its strictly increasing bounded representation.
             if key=="relative":
                 x = x/(1+x)
-            d = study.probe.compare(x,a,l,target,represented)
+            d = study.model.compare(x,a,l,target,represented)
             other = l[:,None]!=target[None]
             value = x.gather(1,a[:,None])
             beat = (x<value).float()+.5*(x==value).float()
