@@ -1,0 +1,72 @@
+{
+  "split": "sketchy_1",
+  "commit": "840ac26652c179b7b7271f74300aff6c8a74549b",
+  "mode": "zero",
+  "seen": 0,
+  "seed": 42,
+  "plan": "Partition every negative-before-positive inversion with its exact AP weight. Replay the same pair with the source photo and every other sketch drawn from it. Report all four combinations, rank the three largest, keep singleton loss separate. Hold images and gallery fixed. No alternative retrieval method or score adjustment.",
+  "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "groups": [
+    "photo_wrong_redraw_wrong",
+    "photo_correct_redraw_wrong",
+    "photo_correct_redraw_correct",
+    "photo_wrong_redraw_correct",
+    "no_redraw"
+  ],
+  "queries": 14179,
+  "photos": 17100,
+  "coverage": {
+    "sketch": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576",
+    "photo": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+  },
+  "classes": [
+    "airplane",
+    "bell",
+    "butterfly",
+    "camel",
+    "chicken",
+    "cup",
+    "deer",
+    "harp",
+    "horse",
+    "parrot",
+    "pineapple",
+    "ray",
+    "rifle",
+    "scissors",
+    "snail",
+    "squirrel",
+    "swan",
+    "tank",
+    "teddy_bear",
+    "tree",
+    "umbrella",
+    "volcano",
+    "wheelchair",
+    "windmill",
+    "wine_bottle"
+  ],
+  "ap_p": [
+    0.6915898280362353,
+    0.7685422116490014
+  ],
+  "error": 1.8621061403933936e-07,
+  "tensors": {
+    "sketch": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd",
+    "photo": "7235c28dcbaa4d2ff6565a90fe082664e0fc00cefdaff4335a44c430c39304ed"
+  },
+  "device": "Tesla T4",
+  "sources": {
+    "experiments/ext1_visual_error_audit/audit.py": "185da9489943a6f107c800b40f054969515f6e051a33be72f995c546978797bc",
+    "experiments/ext1_visual_error_audit/inversions.py": "09c09f95ac1670537fcac6a855d7dbe4a9eb38e44746e305f7ea12e283708348",
+    "experiments/ext1_visual_error_audit/capture.py": "2eb2625e0e7188ee32b387d1276b3beb304adcffecd008a2556a6685076a9eca",
+    "tf_sbir/static_patch_read.py": "caa7f762f987036e8841fcb4ee332661bf3bc4f84018f68a6bb4524c9afb6b3c",
+    "tf_sbir/text_visual_fusion.py": "f333eb02e313fbb74c09d6800752a0b560c25ba9a02333fe0f78130c49773416",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f",
+    "baselines/text601_k8_sum/native_clip.py": "68ce278b4886fe416413b3a8c26e5968ef482e1e2c020d47a9d69aa8cde6c384",
+    "tf_sbir/data.py": "30f2068cede81dcf629c4bbf67a95144c2fd7b6eb25ecc14d0711a9e85bd18fb",
+    "experiments/text_visual_fusion/encode.py": "359228ec6ef7e2d8c8f7a2fb8fdc5870cfc2614c5970a824958224427bff32ea"
+  },
+  "sha256": "bb898f2417ad7ce4c6280feb3076d4a5fe6ccbe8a32eaca40ef6af22d0f639e1"
+}
