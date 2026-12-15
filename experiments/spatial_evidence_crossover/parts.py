@@ -47,7 +47,12 @@ def run(split, commit):
     q,g = banks
     for b in banks:
         assert (b["mean"]-3/48).abs().max()<1e-6
-        assert (b["detail"].norm(dim=1)-1).abs().max()<1e-5
+        norm = b["detail"].norm(dim=1)
+        # A constant contrast map is zero. No term requires a unit photo contrast.
+        assert ((norm==0)|((norm-1).abs()<1e-5)).all()
+    assert (q["detail"].norm(dim=1)-1).abs().max()<1e-5
+    m["zero_detail"] = [int((b["detail"].norm(dim=1)==0).sum()) for b in banks]
+    print("zero detail, kept",m["zero_detail"],flush=True)
     idx = torch.randperm(49,generator=torch.Generator().manual_seed(42)).cuda()
     shell = model.rings(idx.device)
     hist, sums, sq = defaultdict(list), {}, {}
