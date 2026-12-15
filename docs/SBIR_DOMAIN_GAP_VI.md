@@ -253,6 +253,23 @@ Khi đọc cả hai phía bằng cosine sau mỗi attention và MLP, mức trùn
 
 Hai phép thử tiếp theo giữ thứ tự cuối của 601 từ. [Gán dãy xác suất chung từ photo seen](results/reference-rank-spectrum/README.md) làm tỷ lệ thắng trong lớp tăng 1,413 / 0,472 điểm phần trăm nhưng mAP giảm 1,066 / 0,859 điểm trên pilot. [Chuyển phân bố số từ được ủng hộ qua thông điệp cuối](results/prefix-mass-transport/README.md) phục hồi phần lớn mAP đã mất nhưng gần như hòa với đối chứng chuyển trực tiếp theo thứ hạng và làm giảm tỷ lệ thắng so với WG. Cả hai dừng tại pilot. Bằng chứng mạnh hơn hiện nằm ở sự khác nhau giữa thứ tự tên từ và dãy xác suất.
 
+### Vùng nào làm photo đổi quyết định giữa hai từ?
+
+[Chặn thông điệp từng patch trong block cuối](results/sketched-word-switch/README.md) cho thấy nếu bỏ cả 49 thông điệp khỏi CLS cuối, từ đứng đầu của CLIP gốc thay đổi ở 8.786 / 7.010 photo. Trong nhóm đổi từ có bản vẽ, chặn riêng một patch có thể làm từ cũ vượt lại từ mới ở 12,23% / 13,93% số sketch khi xét có ít nhất một vị trí như vậy. Bản đồ thay đổi biên logit khớp bản vẽ thật hơn bản vẽ khác nguồn cùng lớp. Khi xét hai bản vẽ của cùng một photo, mức khớp này chỉ dự đoán đúng chiều thay đổi biên của sketch ở 51,51% / 50,76% số cặp. Hai khoảng 95% chứa 50%.
+
+[Giữ nguyên toàn bộ logit ở cả hai đầu](results/sketched-word-switch/plane.md) và quan hệ giữa các đóng góp patch, một phép xoay phần bù vẫn đảo được dấu lợi thế khớp bản vẽ. Phần ngoài mặt phẳng hai đầu ra đóng góp khoảng 74% lợi thế ban đầu sau khi trừ độ lớn. [Phép chiếu theo vị trí](results/sketched-word-switch/spatial.md) cho thấy riêng ba bản đồ tạo được từ photo trước khi tra từ điển giữ 76,8% / 79,9% của lợi thế ngoài mặt phẳng. Hệ số kết hợp ba bản đồ vẫn phụ thuộc cặp từ. Khi tách thành phần này, tỷ lệ ghép đúng cặp từ với photo giảm từ 56,17% / 56,55% xuống 51,75% / 51,04%. Cho mỗi lớp trọng số bằng nhau, tỷ lệ còn 53,62% / 53,92%. Không thể khẳng định phần dư mất mọi thông tin về từ.
+
+![Phân biệt khớp vùng và nhận ra cặp từ](results/sketched-word-switch/specificity.png)
+
+
+### Biết vùng nào ủng hộ một từ có giúp truy hồi?
+
+[Phép thử từ và vị trí](results/word-spatial-agreement/README.md) dùng ba bản đồ của từng photo để tạo một hướng cho mỗi danh từ. So hướng này với bố cục nét vẽ bằng xác suất trùng dấu trên siêu phẳng ngẫu nhiên. Trên toàn bộ Sketchy, khi đòi hỏi cả trùng từ và trùng dấu, số lượt tìm được ảnh nguồn ở top 10 tăng từ 417 / 494 lên **730 / 678**. Tuy nhiên mAP giảm 0,210 / 0,016 điểm so với bộ lọc cố định.
+
+[Chia thành bốn đối chứng](results/word-spatial-agreement/condition.md) cho thấy **87,25% / 88,22%** phần tăng tỷ lệ thắng ảnh cùng lớp vẫn quy được cho bố cục chung theo cách tính trung bình hai thứ tự can thiệp. Khi chỉ cập nhật xác suất từ phía photo có điều kiện theo vị trí, mAP đạt **77,021 / 75,512**. Trung bình hai split hơn bộ lọc cố định 0,036 điểm và kém bản kiểm chứng bằng các từ còn lại 0,020 điểm. Dừng trước TU theo tiêu chí đã đặt.
+
+[Đổi phía cập nhật](results/word-spatial-agreement/side.md) trong pilot cho thấy cùng bằng chứng làm thay đổi xác suất trùng từ nhiều hơn khoảng 8,6 / 8,8 lần khi cập nhật sketch. Đây là tỷ số của hai trung bình trị tuyệt đối trên các cặp thật. Đổi phía tăng tỷ lệ thắng trong lớp 2,539 / 2,747 điểm phần trăm, đồng thời làm mAP giảm 0,516 / 0,211 điểm. Cần kiểm tra lại khi dùng chung đầu đọc và prompt trước khi quy sự chênh lệch này cho bản chất hai miền.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
