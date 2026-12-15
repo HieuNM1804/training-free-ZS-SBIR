@@ -9,7 +9,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from tf_sbir import fixed_prefix_routing as model
+from baselines.text601_k8_sum import native_clip
+from tf_sbir import fixed_prefix_routing as model, text_visual_fusion as fusion
 from experiments.fixed_prefix_routing import tokenize_bank
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,20 +55,30 @@ def run(commit):
     checkpoint_path = checkpoint()
     info = json.loads((ASSET/"construction.json").read_bytes())
     tokens = json.loads(TOK.read_bytes())
-    assert sha(checkpoint_path)==info["checkpoint"]
+    fusion.check_file(checkpoint_path,fusion.CHECKPOINT_SHA)
+    assert info["checkpoint"]==fusion.FULL_MODEL_SHA
     assert tokens["words"]==info["vocabulary_sha256"]==sha(ASSET/"words.json")
     assert sha(ASSET/"raw-text-bank.pt")=="c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e"
     ids = [torch.tensor(z) for r in tokens["ids"] for z in r]
     ids = torch.nn.utils.rnn.pad_sequence(ids,batch_first=True).reshape(2,601,-1).cuda()
-    raw = torch.jit.load(str(checkpoint_path),map_location="cpu").eval()
+    jit = torch.jit.load(str(checkpoint_path),map_location="cpu")
+    raw = native_clip.build_model(jit.state_dict()).float().eval().requires_grad_(False)
+    digest = hashlib.sha256()
     for param in raw.parameters():
-        param.requires_grad_(False)
-    state = {k:v.cuda().float() for k,v in raw.state_dict().items() if not k.startswith("visual.")}
+        digest.update(param.detach().numpy().tobytes())
+    assert digest.hexdigest()==fusion.FULL_MODEL_SHA
+    raw.cuda()
+    state = {k:v for k,v in raw.state_dict().items() if not k.startswith("visual.")}
+    padded = F.pad(ids.flatten(0,1),(0,77-ids.shape[-1]))
+    canonical = F.normalize(torch.cat([raw.encode_text(b) for b in padded.split(128)]),dim=-1).view(2,601,-1)
     print("tokens",ids.shape,"keys",len(state),flush=True)
     bank = torch.load(ASSET/"raw-text-bank.pt",weights_only=True,map_location="cuda")
     reference = torch.stack([F.normalize(bank[t].float(),dim=1) for t in ("source","target")])
     parts,direct,mass,errors = model.factor(state,ids)
     replay = (parts[-1,[0,7]]-direct).norm(dim=-1)
+    base = (direct-canonical).norm(dim=-1)
+    print("vs native",base.max().item(),flush=True)
+    assert base.max()<1e-4
     pair = (parts[-1,[0,7]]*reference).sum(-1)
     print("max error",errors.tolist(),"endpoint",replay.max().item(),"archive",pair.amin(1).tolist(),
           pair.mean(1).tolist(),flush=True)
@@ -83,11 +94,11 @@ def run(commit):
     torch.save(dict(corners=parts[-1].contiguous().clone(),direct=direct),cache)
     f = OUT/"text.npz"
     np.savez_compressed(f,power=terms.cpu().numpy(),mass=mass.cpu().numpy(),errors=errors.cpu().numpy(),
-                        replay=replay.cpu().numpy(),reference=pair.cpu().numpy(),end=ids[0].argmax(1).cpu().numpy())
-    files = [Path(__file__),Path(model.__file__),Path(tokenize_bank.__file__),TOK,ASSET/"words.json",
+                        canonical=base.cpu().numpy(),replay=replay.cpu().numpy(),reference=pair.cpu().numpy(),end=ids[0].argmax(1).cpu().numpy())
+    files = [Path(__file__),Path(model.__file__),Path(fusion.__file__),Path(native_clip.__file__),Path(tokenize_bank.__file__),TOK,ASSET/"words.json",
              ASSET/"raw-text-bank.pt",ASSET/"construction.json"]
     meta = dict(commit=commit,branch="research/fixed-prefix-routing",plan=PLAN,device=torch.cuda.get_device_name(),
-                seed=42,checkpoint=info["checkpoint"],factors=model.FACTORS,corners=model.CORNERS,
+                seed=42,checkpoint_file=fusion.CHECKPOINT_SHA,checkpoint=info["checkpoint"],factors=model.FACTORS,corners=model.CORNERS,
                 sources={str(p.relative_to(ROOT)):sha(p) for p in files},sha256=sha(f),cache=sha(cache),
                 components=["total","mean","centered"],statistics=["squared norm","dot with total"],
                 shares=shares[-1].tolist())
