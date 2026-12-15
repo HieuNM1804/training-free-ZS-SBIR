@@ -21,7 +21,8 @@ def root_and_basis(matrix):
     if not (value>0).all():
         raise ValueError("Expected three independent spatial coordinates")
     root = (u*value.sqrt()[None])@u.T
-    base = torch.linalg.solve(root,matrix)
+    # Reuse the positive spectral factors. No additional dense solver is needed.
+    base = ((u/value.sqrt()[None])@u.T)@matrix
     return root,base
 
 
