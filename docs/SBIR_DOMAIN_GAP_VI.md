@@ -241,6 +241,18 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 
 [Tách tích vô hướng thành hai thừa số](results/lexical-order-ceiling/README.md) cho thấy ngay cả khi bỏ thông tin về tên từ, tích hai dãy xác suất đã sắp thứ tự vẫn làm thay đổi thứ hạng. Bỏ thừa số đó khỏi cấu hình bộ lọc cố định giảm 146 / 111 lượt trượt trong cửa sổ precision. mAP thay đổi +0,292 / −1,320 điểm. Một can thiệp giảm lỗi nặng có thể làm thứ hạng của số đông kém đi.
 
+### Photo nào được nhiều sketch khác nguồn chọn?
+
+[Đo mức trùng của 10 photo đứng đầu trong mỗi lớp](results/photo-preference-depth/README.md) trên 8,03 / 7,69 triệu cặp có thứ tự loại ảnh hưởng của việc một ảnh được vẽ lại nhiều lần trong cùng cặp. Chỉ số R đã trừ mức ngẫu nhiên, bằng 1 khi hai danh sách trùng hoàn toàn và không hòa. Cosine CLS gốc và điểm trùng từ W đều thường xuyên đưa một số photo lên đầu, với R tự lặp 0,469 / 0,502 và 0,464 / 0,399. Nhưng R chéo giữa hai nhánh chỉ là **0,015 / 0,005**. Cùng có xu hướng chọn lặp không đồng nghĩa với việc cùng chọn một nhóm photo.
+
+![Tách mức trùng ảnh qua độ sâu khỏi độ tập trung của tên từ](results/photo-preference-depth/depth.png)
+
+Khi đọc cả hai phía bằng cosine sau mỗi attention và MLP, mức trùng với kết quả WG đã khóa đạt bền vững nửa giá trị cuối từ attention 7. Chênh lệch độ tập trung từ giữa nhóm photo mà WG chọn và các photo cùng lớp chỉ đạt mốc đó tại attention 12. Đây là hai mốc mô tả sau khi quan sát dữ liệu. Đầu đọc cuối được giữ cố định và có thể không phù hợp với các lớp sớm.
+
+[Đổi đường truyền trong block 12](results/photo-preference-depth/paths.md) cho thấy khoảng 90% / 89% mức giảm A của nhóm photo này ở CLS gốc nằm ở đường trực tiếp của thông điệp patch. Khi chỉ mở lại đường trực tiếp và đường qua MLP cho phân bố từ của photo, giữ nguyên phần còn lại của WG, mAP tăng **3,785 / 2,816** điểm. Mức lặp R giữa các sketch giảm **0,122 / 0,100** dù xác suất từ trên nhóm photo đó tập trung hơn. Nguồn trong top 10 toàn gallery tăng từ 287 / 400 lên 417 / 494 lượt. Tỷ lệ thắng trong lớp thay đổi +1,615 / −0,643 điểm phần trăm, hai khoảng 95% chứa 0. Đây là chênh lệch so với việc chặn hai đường trong đúng đầu đọc đó, không cộng thêm vào mức tăng so với B1.
+
+Hai phép thử tiếp theo giữ thứ tự cuối của 601 từ. [Gán dãy xác suất chung từ photo seen](results/reference-rank-spectrum/README.md) làm tỷ lệ thắng trong lớp tăng 1,413 / 0,472 điểm phần trăm nhưng mAP giảm 1,066 / 0,859 điểm trên pilot. [Chuyển phân bố số từ được ủng hộ qua thông điệp cuối](results/prefix-mass-transport/README.md) phục hồi phần lớn mAP đã mất nhưng gần như hòa với đối chứng chuyển trực tiếp theo thứ hạng và làm giảm tỷ lệ thắng so với WG. Cả hai dừng tại pilot. Bằng chứng mạnh hơn hiện nằm ở sự khác nhau giữa thứ tự tên từ và dãy xác suất.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
