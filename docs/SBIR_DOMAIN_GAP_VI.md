@@ -12,15 +12,18 @@
 | Gộp bằng chứng patch trước khi đối chiếu B1 | 76,104 | 75,256 | 74,437 | 75,266 |
 | Đối chiếu B1 tại từng patch rồi gộp | 76,348 | 75,121 | 74,689 | 75,386 |
 | Chặn lần đọc trước trên đường thị giác | 76,455 | 75,184 | 75,218 | 75,619 |
-| Đọc 49 patch bằng bộ lọc cố định của CLIP | **76,964** | **75,498** | **75,216** | **75,893** |
+| Đọc 49 patch bằng bộ lọc cố định của CLIP | 76,964 | 75,498 | 75,216 | 75,893 |
 | Thêm quan hệ giữa 49 patch vào xác suất trùng từ | 76,957 | 75,522 | 75,227 | 75,902 |
-| Chênh lệch của hàng trên với B1 mạnh | +8,497 | +5,635 | +5,375 | +6,502 |
+| Bộ lọc cố định và kiểm chứng bằng các từ còn lại | **76,999** | **75,575** | **75,278** | **75,950** |
+| Chênh lệch của hàng trên với B1 mạnh | +8,538 | +5,688 | +5,426 | +6,551 |
 
-Hai cấu hình cuối cùng vượt 75 trên từng bộ. Trung bình trộn các ngưỡng AP khác nhau. Hai split Sketchy có bốn lớp chung. Mỗi lần chuyển sang TU đều đã khóa trước [bộ lọc cố định](results/static-patch-read/results/transfer-lock.json) hoặc [bản thêm cấu trúc](results/structure-conditioned-agreement/results/posterior-transfer-lock.json). Nghiên cứu đã quan sát TU trong các đợt trước, nên phép đo này kiểm tra chuyển giao lặp lại. Chưa có tập kiểm định độc lập.
+Ba cấu hình cuối vượt 75 trên từng bộ. Tính trung bình và chênh lệch trước khi làm tròn. Trung bình trộn các ngưỡng AP khác nhau. Hai split Sketchy có bốn lớp chung. Mỗi lần chuyển sang TU đều đã khóa trước [bộ lọc cố định](results/static-patch-read/results/transfer-lock.json), [bản thêm cấu trúc](results/structure-conditioned-agreement/results/posterior-transfer-lock.json) hoặc [bản kiểm chứng từ](results/conditional-name-residual/results/transfer-lock.json). Nghiên cứu đã quan sát TU trong các đợt trước, nên phép đo này kiểm tra chuyển giao lặp lại. Chưa có tập kiểm định độc lập.
 
 [Bộ lọc cố định, cách chạy từ pixel và độ bất định](results/static-patch-read/README.md) dùng một CLIP cố định, một ảnh gốc, 601 danh từ Open Images với một prompt cho mỗi miền và 4.096 mốc photo seen không nhãn. B1 mạnh dùng β = 30, cùng checkpoint và toàn bộ dữ liệu. Cấu hình kết hợp dùng β = 10 cho phân bố nguồn và β = 30 cho vector text, theo lựa chọn trước trên Sketchy. Không dò k hoặc β trong đợt nghiên cứu này.
 
 **Mức tăng nào thuộc về phần mới?** Nhân B1 với trùng từ tăng trung bình 3,942 điểm. Bản bộ lọc cố định hơn đối chứng đó 2,551 điểm. Riêng việc đổi thứ tự gộp ở [phương pháp cục bộ](results/local-lexical-agreement/README.md) tăng 0,120 điểm trung bình. [Phép phản chiếu](results/layernorm-fiber/README.md) có hai bất biến kiểm tra được, nhưng khoảng tin cậy của mức tăng riêng chứa 0 trên cả ba bộ. Bộ lọc cố định tăng trung bình 0,507 điểm so với đối chứng cục bộ và 0,274 điểm so với [bản chặn lần đọc trước](results/early-write-ablation/README.md). So với bản chặn, mức tăng có khoảng 95% nằm trọn phía dương trên Ext-1. Hai bản gần như hòa trên TU. [Mức tăng 6,493 điểm so với B1 mạnh](results/static-patch-read/comparison.csv) là của toàn cấu hình.
+
+**Kiểm chứng từng từ bằng các từ còn lại.** [Lần chạy lại từ pixel](results/conditional-name-residual/comparison.csv) cho thấy mAP trung bình tăng 0,057 điểm so với bộ lọc cố định và 0,048 điểm so với bản thêm cấu trúc. Cả hai so sánh đều có khoảng 95% chứa 0 trên từng bộ. So với bộ lọc cố định, tỷ lệ photo mẫu thắng một photo khác cùng lớp tăng 0,265 [0,088, 0,438] / 0,182 [0,058, 0,300] điểm phần trăm. Số mẫu trong top 10 tăng từ 417 / 494 lên 443 / 505, dưới bản thêm cấu trúc. Hai phương án đều phát triển từ bộ lọc cố định và chưa được cộng với nhau. Trên cả hai split, một đối chứng chỉ gỡ từng từ và chuẩn hóa lại đạt mAP cao hơn ứng viên. Chưa chứng minh phần chiếu theo prompt là cần thiết cho mAP. Mức tăng 6,551 điểm thuộc về toàn cấu hình.
 
 **Tác động khi thêm cấu trúc.** [Dùng quan hệ giữa patch để điều chỉnh xác suất trùng từ](results/structure-conditioned-agreement/README.md) tăng mAP trung bình 0,009 điểm so với bộ lọc cố định. Cả ba khoảng 95% của chênh lệch đều chứa 0. Trên Sketchy, số sketch có đúng photo mẫu vào top 10 tăng từ 417 / 494 lên 604 / 646, tỉ lệ thắng một photo khác cùng lớp tăng 1,568 / 1,471 điểm phần trăm. Nhân trực tiếp với một nhân Gaussian trên cấu trúc tìm trúng nhiều mẫu hơn, 1.186 / 1.114, nhưng cho mAP thấp hơn 0,101 / 0,001 điểm. Mức tăng trung bình 6,502 so với B1 mạnh chỉ có ý nghĩa khi nói về toàn bộ hệ thống.
 
@@ -120,6 +123,8 @@ Với hai phân bố từ p và y, W = Σ p(w)y(w). Tỷ số đóng góp của 
 | Phương pháp cục bộ | 1.151 | 726 | 106 |
 | Thêm chặn lần đọc trước trên đường thị giác | 1.177 | 723 | 111 |
 | Bộ lọc cố định trên 49 patch cuối | 1.166 | 710 | 114 |
+| Cấu trúc điều chỉnh trùng từ | 1.159 | 704 | 114 |
+| Kiểm chứng bằng các từ còn lại | 1.148 | 708 | 109 |
 
 Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, hoặc top 200 trên Ext-2. [Bảng chấm gốc](results/lexical-miss-channel/README.md)
 
@@ -151,6 +156,18 @@ Trên 2.231 sketch chung giữa hai split, có 296 cặp sketch–từ mà bỏ 
 [Chỉ thay trọng số từ khi ảnh và text bất đồng](results/word-disagreement/README.md) giảm tổng số trượt từ 93 xuống 87 và tăng mAP pilot 0,050 / 0,231 điểm. Tuy nhiên trung bình mAP vẫn thấp hơn đối chứng tráo mốc. Khi loại liên hệ giữa từ và điểm thị giác bằng kỳ vọng trên mọi hoán vị, phần tăng thêm do thị giác còn +0,056 / −0,092 điểm. Trên Ext-2, thay đổi mẫu số AP@200 đóng góp −0,125 điểm vào mức tăng +0,231. Không đưa phương án này qua TU.
 
 Một hệ quả đáng chú ý là phần thị giác riêng tăng chênh trung bình log bằng chứng trùng từ giữa photo đúng và sai khoảng 0,230 / 0,235. Khi xét riêng K ứng viên đúng và K ứng viên sai mạnh nhất ở thứ hạng ban đầu, con số chỉ còn 0,052 / 0,046. Hiệu ứng yếu đi ở cả 25 và 21 lớp. Tăng chênh lệch trung bình trên toàn gallery không đảm bảo loại được đối thủ mạnh ở đầu bảng.
+
+### Khi đã biết từ đóng góp mạnh nhất, còn nhận ra được ảnh nguồn không?
+
+[Ghép theo cùng từ và mức điểm](results/residual-word-evidence/README.md) chỉ có đủ đối thủ ở 162/800 sketch Ext-1. Không kết luận rằng phần từ còn lại giúp phân biệt lớp trên toàn bộ truy vấn. Tuy nhiên khi đổi chéo hai photo nguồn cùng lớp và giữ từ mạnh nhất ở cả bốn ô, có thể đo riêng hai tác động. Gỡ từ mà không chuẩn hóa làm giảm khả năng ghép đúng. Chuẩn hóa lại giúp ghép một đối một tăng 2,391 / 1,829 điểm phần trăm. Trừ mức trùng ngẫu nhiên giúp mỗi sketch tự chọn đúng tăng thêm 3,054 / 3,309 điểm, nhưng thay đổi tỷ lệ ghép một đối một chỉ +0,051 / −0,354. Trong điều kiện này, phần trùng ngẫu nhiên xếp hạng photo giống nhau cho cả hai sketch.
+
+![Ảnh hưởng của từng bước lên hai cách chọn nguồn](results/residual-word-evidence/exchange.png)
+
+[Phương pháp kiểm chứng từ](results/conditional-name-residual/README.md) thực hiện riêng cho mỗi từ w. Bỏ w, chuẩn hóa hai phân bố, lấy căn bậc hai và chiếu bỏ hướng hằng cùng hai hướng tương đồng với w do prompt sketch và photo tạo ra. Dùng tích vô hướng còn lại để kiểm chứng phần đóng góp của w. Tính kỳ vọng chính xác theo 601 khả năng từ trùng. Từng ảnh vẫn được mã hóa riêng.
+
+Trên 9,70 / 7,65 triệu cặp ảnh nguồn và đối thủ cùng lớp, trong số cơ hội sửa đúng, chỉ 5,90% / 5,76% thật sự đảo được thứ tự. Nếu dùng riêng, tín hiệu kiểm chứng chọn đúng ảnh nguồn 61,38% / 58,61% trước mọi đối thủ cùng lớp. Trước 100 / 200 đối thủ cùng lớp mạnh nhất theo bản khóa, tỷ lệ giảm còn 43,46% / 46,10%. Đối thủ được chọn theo điểm gốc nên nhóm này chịu ảnh hưởng của quy tắc chọn.
+
+Dùng sketch của một nguồn khác cùng lớp để chọn nhóm đối thủ đã tái hiện 86,43% / 81,97% mức giảm lợi thế của tín hiệu kiểm chứng so với Bhattacharyya đủ từ. Riêng tổng căn xác suất của photo, một cách xếp ảnh giống nhau cho mọi sketch, cũng thắng 68,89% / 61,46% trong nhóm mạnh nhất theo truy vấn đang xét. Điều này hạn chế diễn giải về khả năng giữ chi tiết vật thể từ một nhóm đối thủ được chọn có điều kiện.
 
 ### Từ phép chẩn đoán đến đầu đọc thị giác
 
@@ -225,6 +242,8 @@ Khi [giữ bằng chứng từ cục bộ và bỏ mọi mốc](results/local-wi
 | [DisAmb](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Modeling_the_Visual_Ambiguity_of_Human_Sketches_CVPR_2026_paper.pdf) kiểm tra sự mơ hồ do nền và vật thể đồng xuất hiện, dùng nhãn và mặt nạ để huấn luyện | Đối chiếu bản vẽ chung nguồn kiểm soát photo và lớp. Hệ số chuẩn hóa của patch không cần nhãn để tính, nhưng cũng chưa được xác nhận là mặt nạ vật thể. |
 | [When Lines Meet Textures](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhu_When_Lines_Meet_Textures_Spatial-Frequency_Aligned_Diffusion_Features_for_Cross-Sparsity_CVPR_2026_paper.pdf) khảo sát chênh lệch tần số và căn chỉnh đặc trưng khuếch tán | Phép đo trên CLIP bám theo một tương phản của từng ảnh và dùng vị trí tráo làm đối chứng. Chưa tách được đầy đủ ảnh hưởng của phổ không gian khỏi nội dung. |
 | [Phân tích ma trận query và key](https://arxiv.org/abs/2405.14880) và [hình học của các hướng chuẩn hóa](https://arxiv.org/pdf/1512.02863) đã cung cấp công cụ phân tích phổ | Kiểm tra lần lượt hướng đẳng hướng, hướng của photo seen và hướng thật của từng ảnh trên cùng bảng patch rồi nối kết với thay đổi AP. |
+
+[Selective Match Kernels](https://avrithis.net/data/pub/pdf/journ/J25.ijcv15.asmk.pdf) đã so các phần dư khi trùng từ thị giác. [DKD](https://arxiv.org/pdf/2203.08679) đã tách xác suất ngoài lớp đích trong huấn luyện. Ở đây mỗi từ công khai được kiểm chứng bằng phần còn lại của cùng từ điển, sau khi chiếu bỏ các hướng liên quan đến chính từ đó. Điểm đáng chú ý là khả năng phân biệt lợi ích do ghép đúng với lợi ích do bớt chọn cùng một photo. Chưa có bằng chứng đủ mạnh về tính mới của toàn hệ thống.
 
 Bằng chứng mạnh nhất là chuỗi phép thử về độ sâu và LayerNorm trên cùng CLIP, cùng gallery và các đối chứng đảo chiều. Chưa chứng minh rằng mô hình đã học hình dạng thuần túy, rằng kết quả giữ được khi vẽ từ trí nhớ, hay rằng cơ chế riêng giải thích mức tăng lớn theo lớp. Không có cơ sở để gắn nhãn SOTA hoặc công bố A* từ bảng này.
 

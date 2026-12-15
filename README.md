@@ -13,8 +13,11 @@ The frozen CLIP ViT-B/32 study compares each sketch with photos encoded independ
 | B1 multiplied by native lexical agreement | 74.322 | 71.549 | 74.154 |
 | Local lexical agreement with B1 and visual evidence | 76.348 | 75.121 | 74.689 |
 | Withholding the preceding patch read on the visual path | 76.455 | 75.184 | 75.218 |
-| Fixed spatial filters on the 49 final patches | **76.964** | **75.498** | **75.216** |
+| Fixed spatial filters on the 49 final patches | 76.964 | 75.498 | 75.216 |
 | Structural evidence for lexical agreement | 76.957 | 75.522 | 75.227 |
+| Conditional evidence from the other names | **76.999** | **75.575** | **75.278** |
+
+[Conditional word evidence](docs/results/conditional-name-residual/README.md) averages **75.950**, up **6.551** points over strong B1. For each shared word, the remaining name probabilities are renormalized. Their square roots are compared after excluding the constant direction and two prompt similarity profiles for that word. A [paired pixel replay](docs/results/conditional-name-residual/comparison.csv) places the incremental effect at +0.057 over the fixed filters and +0.048 over the structural extension. All split-wise 95% class bootstrap intervals for those AP differences include zero. The unprojected conditional control scores higher category mAP on both Sketchy splits. The proposed intervention improves within-class source wins over fixed filters by 0.265 / 0.182 percentage points. It finds 443 / 505 source photos in the global top ten, below the structural extension. [Frozen configuration](docs/results/conditional-name-residual/results/transfer-lock.json) · [Inference code](tf_sbir/conditional_name_retrieval.py)
 
 The [structural extension](docs/results/structure-conditioned-agreement/README.md) averages **75.902** over three protocols with different AP cutoffs. It gains 6.502 points over the stronger B1. The change from fixed filters alone is only +0.009 on average, with class bootstrap intervals spanning zero on all three protocols. On Sketchy, the number of queries with the source photo in the global top ten increases from 417 / 494 to 604 / 646. A simpler Gaussian product retrieves more source photos, 1,186 / 1,114, at slightly lower category mAP. This conflict matters for interpreting the benchmark. [Pre-transfer lock](docs/results/structure-conditioned-agreement/results/posterior-transfer-lock.json) · [One-pass API](tf_sbir/structure_conditioned_retrieval.py)
 
@@ -39,6 +42,8 @@ The fixed read without the structural extension also uses one configuration acro
 [Revisiting pivotal words](docs/results/withheld-word-context/README.md) identifies a confound in the matched-odds comparison. Almost all opposite roles for the same word involve different classes. Given a pivotal event and its true class, checking the photo column alone predicts the role at 95.15% / 96.58% balanced accuracy. This label-dependent diagnostic cannot be used for retrieval. [Choosing between candidate words with seen photos](docs/results/visual-word-choice/README.md) favors both helpful and harmful words.
 
 [Acting on disagreements between visual and lexical evidence](docs/results/word-disagreement/README.md) increases pilot mAP by 0.050 / 0.231 points and reduces the total number of misses by six. A shuffled control scores higher on average. The AP@200 denominator reduces the gain by 0.125 points. The proposed change was excluded from transfer.
+
+[Swapping two source photos](docs/results/residual-word-evidence/README.md) separates an assignment benefit from a tendency for two sketches to prefer the same photo. When all four matches share the strongest noun, removing the permutation expectation improves individual decisions by 3.05 / 3.31 percentage points. The joint assignment changes by +0.05 / −0.35. These diagnostics use labels only after scoring. [Step-by-step effects](docs/results/residual-word-evidence/exchange.png)
 
 An [offset estimated separately for each word](docs/results/conditional-photo-offset/README.md) improved the reference calibration and the mean probability of beating a photo in the same class. Both pilot versions failed the predeclared mAP condition and were excluded from transfer.
 
