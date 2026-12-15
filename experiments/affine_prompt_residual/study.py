@@ -9,10 +9,10 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from experiments.fixed_prefix_routing import replay as old
+from experiments.fixed_prefix_routing import replay
 from tf_sbir import affine_prompt_residual as model
 
-data,study = old.data,old.study
+data,study,old = replay.data,replay.study,replay.old
 PREVIOUS = Path("/kaggle/working/fixed-prefix-routing")
 PLAN = ("Given the value-driven role effect, is it a common translation followed by final "
         "normalization or content specific to the noun? In the fixed text EOT residual "
@@ -31,7 +31,7 @@ PLAN = ("Given the value-driven role effect, is it a common translation followed
 
 
 def sources():
-    return {**old.sources(),**{p.relative_to(study.ROOT).as_posix():study.sha(p) for p in
+    return {**replay.sources(),**{p.relative_to(study.ROOT).as_posix():study.sha(p) for p in
              (Path(__file__),Path(model.__file__),Path(study.__file__),study.TOK)}}
 
 
@@ -75,7 +75,7 @@ def recover():
 
 @torch.inference_mode()
 def run(split,commit):
-    assert split in old.SPLITS
+    assert split in replay.SPLITS
     data.setup()
     tables,terms,perm,word,error,canonical = recover()
     print("restored",split,error,"unchanged words",int((perm==torch.arange(601,device=perm.device)).sum()),flush=True)
