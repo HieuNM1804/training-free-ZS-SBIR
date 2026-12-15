@@ -282,6 +282,18 @@ Hai phép thử tiếp theo giữ thứ tự cuối của 601 từ. [Gán dãy x
 
 [So hướng từ với hai hướng vuông góc](results/conditional-spatial-axis/README.md) làm mAP pilot giảm trung bình 0,139 điểm. 57 trong 63 lượt mới trúng nguồn cũng có ở đối chứng thưởng chung cho mọi từ. [Giữ nguyên tổng xác suất](results/conditional-spatial-axis/vote.md) khôi phục phần lớn mAP nhưng mất lợi thế top 10. Cả hai dừng ở pilot. [Đối chứng tích phân](results/conditional-spatial-axis/null.md) tái tạo gần đúng hiệu ứng khi tráo mọi tên bằng hai mômen từ điển và điểm gốc do photo xác định. Tái tạo tốt hơn ma trận hướng vẫn thua phép đo thuần thị giác khi so 99 ảnh nguồn. Chưa có bằng chứng gắn nhãn từ cho các trục này cải thiện mAP.
 
+### Vì sao một tín hiệu đúng trên từng cặp ảnh lại làm giảm mAP?
+
+[Phép xoay giữ nguyên đầu ra trước và sau khi CLS đọc patch](results/endpoint-rotation-average/README.md) kiểm tra thông tin hướng còn sót lại khi đã giữ nguyên mọi điểm từ toàn ảnh. Dùng kỳ vọng giải tích trên 510 chiều vuông góc, không cần sinh ảnh hay lấy trung bình nhiều lượt suy luận. Phần vượt kỳ vọng cải thiện xác suất ảnh nguồn thắng một photo cùng lớp 0,650 / 1,301 điểm phần trăm trên pilot, trong khi mAP giảm 0,057 / 0,093 điểm.
+
+![Khi cố định photo và thay từng phần của sketch](results/endpoint-rotation-average/channel-exchange.png)
+
+[Thay một phần của sketch sau khi chấm](results/endpoint-rotation-average/donors.md) giữ nguyên photo, lần lượt dùng một bản vẽ lại, một bản khác nguồn cùng lớp, hoặc một bản khác lớp. Từ vẽ lại sang khác nguồn cùng lớp, tỷ lệ phân biệt được cặp thật tăng khoảng 18,58 / 18,49 điểm phần trăm khi thay tương phản không gian và chỉ 0,625 / 1,031 khi thay phân bố từ. Từ khác nguồn cùng lớp sang khác lớp, tỷ lệ tăng 1,867 / 0,963 với tương phản và 10,229 / 11,540 với từ. [Đổi chéo cả hai yếu tố](results/endpoint-rotation-average/pairs.md) chưa cung cấp đủ bằng chứng rằng cần đúng phân bố từ của từng bản vẽ để khớp đúng từng vật thể.
+
+[Giữ cùng các cặp nguồn ở cả hai chiều](results/conditional-noun-concentration/reciprocal.md) giải thích thêm một giới hạn. Khi hai ảnh đã trùng một tên, xác suất lặp lại chính tên đó phân biệt cặp thật với cặp sai khác lớp tốt hơn 18,834 / 19,577 điểm phần trăm nếu giữ photo thay vì giữ sketch. Trừ độ tập trung tên riêng của photo thu hẹp khoảng cách xuống 3,122 / 4,907 điểm. Phép trừ này giữ nguyên từng quyết định ghép hai nguồn với hai bản vẽ. Tỷ lệ ghép đúng trong lớp vẫn chỉ 48,298% / 47,138%.
+
+[Kiểm tra trên toàn gallery](results/conditional-noun-concentration/README.md) và hai pilot [giữ khối lượng xác suất](results/conditional-noun-concentration/retained.md), [dùng thay đổi độ tập trung](results/conditional-noun-concentration/change.md) đều chưa cho ứng viên tốt hơn. Cách cuối giúp thắng thêm trung bình 0,281 / 0,182 lượt trước hai photo sai sát điểm. [Tách AP theo từng hạng](results/conditional-noun-concentration/prefix.md) cho thấy Ext-1 được 0,088 điểm ở 100 hạng đầu và mất 0,364 sau đó. Trên Ext-2, mẫu số thay đổi theo số ảnh đúng trong top 200, bù đủ phần mất ở tử số để mAP nhích 0,045 điểm. Các can thiệp này chỉ dùng Sketchy.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
