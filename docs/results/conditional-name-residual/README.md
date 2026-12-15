@@ -114,6 +114,27 @@ Cả hai thừa số làm thu hẹp lợi ích biên. G giải thích phần l�
 
 [Phép đo biên](../../../tf_sbir/conditional_name_margin.py) · [Kế hoạch](../../../experiments/conditional_name_residual/margin.py) · [Ext-1](results/margin-full-sketchy_1.json) · [Ext-2](results/margin-full-sketchy_2.json)
 
+### Tại sao thứ tự giữa hai tín hiệu lại đảo khi chỉ giữ đối thủ mạnh?
+
+Điểm của mọi sketch với từng photo được cố định trước. Với mỗi sketch, giữ đúng ảnh nguồn, cùng toàn bộ tập photo đối thủ cùng lớp, đổi cách chọn nhóm K đối thủ để tính tỷ lệ thắng. Ở mỗi lượt, ảnh nguồn đang xét không là đối thủ của chính nó. Ảnh còn lại trùng nội dung được giữ nguyên. Khi có đồng hạng ở ngưỡng K, chia đều khối lượng còn lại giữa các hàng hòa. Lấy trung bình trên từng bản vẽ dùng để chọn nhóm rồi trên truy vấn cần chấm. Để so trên cùng đối tượng, bảng dưới dùng 14.178 / 12.694 sketch có cả bản vẽ khác cùng nguồn và bản vẽ nguồn khác trong lớp. Một sketch Ext-1 không có bản vẽ thứ hai. Mọi truy vấn vẫn tham gia kết quả chính.
+
+[Bailey và cộng sự](https://www.microsoft.com/en-us/research/publication/user-variability-and-ir-system-evaluation/) đã cho thấy cách diễn đạt cùng một nhu cầu tìm kiếm có thể đổi kết quả đánh giá. [Nghiên cứu về pooling](https://www.nist.gov/publications/bias-and-limits-pooling-large-collections) xét nhãn đánh giá không đầy đủ. Ở đây nhãn lớp và nguồn đã có, điều thay đổi là đối thủ. Việc dùng quyết định từ truy vấn khác chỉ phục vụ chẩn đoán sau khi chấm.
+
+Gọi B là Bhattacharyya trên đủ 601 từ. U = (Σ√p)(Σ√y)/601 là kỳ vọng nếu tráo tên từ ở một phía. Vì Σ√p dương, **U xếp photo theo duy nhất Σ√y cho mọi sketch**. U không thể phân biệt sketch nào thuộc nguồn nào. Các số là % lần thắng khi mỗi tín hiệu đứng riêng.
+
+| Chọn đối thủ | B | U | B − U | e |
+|---|---:|---:|---:|---:|
+| Toàn bộ cùng lớp | 53,386 / 54,668 | 47,355 / 48,443 | 59,306 / 58,954 | 61,384 / 58,610 |
+| Top K của bản vẽ nguồn khác cùng lớp | 66,251 / 60,493 | 68,624 / 61,405 | 51,587 / 52,084 | 52,135 / 52,329 |
+| Top K của bản vẽ khác cùng nguồn | 64,495 / 59,048 | 68,891 / 61,460 | 48,131 / 49,690 | 49,388 / 50,263 |
+| Top K của chính bản vẽ | 61,048 / 56,930 | 68,891 / 61,460 | 40,068 / 44,711 | 43,460 / 46,103 |
+
+Chênh tỷ lệ thắng của e so với B chuyển từ +7,998 / +3,942 sang −17,588 / −10,828 điểm phần trăm. Ngay bước dùng quyết định của nguồn khác, chênh lệch đã giảm 22,114 [18,810, 25,520] / 12,106 [8,674, 15,564] điểm, tức 86,43% / 81,97% mức giảm quan sát. Chuyển sang bản vẽ khác cùng nguồn giảm tiếp 0,991 / 0,622, rồi sang chính bản vẽ giảm 2,481 / 2,042. Đây là phân rã theo đúng trình tự đã định, không chứng minh tỷ lệ nhân quả của thiên lệch photo.
+
+So e với B − U trên nhóm cuối, mức chênh đổi thành +3,391 [−0,707, 7,480] / +1,392 [−2,279, 4,890]. Hai khoảng đều chứa 0. Trừ một thành phần chỉ xếp hạng photo đã đủ đổi dấu so sánh điểm trung bình. Không nên coi toàn bộ lợi thế của B trên nhóm này là nhờ thông tin chi tiết vật thể.
+
+[Quy tắc chọn](../../../tf_sbir/name_selection_audit.py) · [Thiết kế](../../../experiments/conditional_name_residual/selection.py) · [Ext-1](results/selection-full-sketchy_1.json) · [Ext-2](results/selection-full-sketchy_2.json)
+
 ## Mã và cách kiểm tra
 
 - [Công thức thí nghiệm](../../../tf_sbir/conditional_name_residual.py) và [API dùng một lần mã hóa](../../../tf_sbir/conditional_name_retrieval.py). Khởi tạo `ConditionalNameRetrieval` theo [cùng thứ tự mốc như API cũ](../static-patch-read/README.md), gọi `encode(images, role)` với `sketch` hoặc `photo`, rồi `scores(sketches, photos)`. Thứ tự cột là thứ tự photo đầu vào.
@@ -123,10 +144,11 @@ Cả hai thừa số làm thu hẹp lợi ích biên. G giải thích phần l�
 Dùng Kaggle T4, seed 42. Mỗi metadata ghi checksum mã và tệp số liệu. Trong từng tệp npz, mỗi truy vấn có AP và precision theo evaluator KD-SBIR. Trên Sketchy còn có chỉ số nguồn và chẩn đoán hạng, hòa ở hạng trung bình. Thống kê trượt dùng P bằng 0. Khoảng 95% lấy mẫu lại 5.000 lần theo lớp, chưa hiệu chỉnh thăm dò và nhiều so sánh. Hai split Sketchy có chung 4 lớp. Các kết quả không phải ba phép xác nhận độc lập.
 
 ```powershell
-python -m pytest tests/test_conditional_name_residual.py tests/test_conditional_name_margin.py tests/test_conditional_name_retrieval.py -q
+python -m pytest tests/test_conditional_name_residual.py tests/test_conditional_name_margin.py tests/test_conditional_name_retrieval.py tests/test_name_selection_audit.py -q
 python -m experiments.conditional_name_residual.verify
 python -m experiments.conditional_name_residual.verify_full
 python -m experiments.conditional_name_residual.verify_margin
 python -m experiments.conditional_name_residual.verify_replay
 python -m experiments.conditional_name_residual.comparison
+python -m experiments.conditional_name_residual.verify_selection
 ```
