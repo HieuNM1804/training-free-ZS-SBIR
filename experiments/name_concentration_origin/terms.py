@@ -95,7 +95,7 @@ def run(split, commit, phase):
     for key, parts in hist.items():
         z = arrays[key] = torch.cat(parts).numpy()
         results[key] = dict(**original.summarize(z), win=float(z[:, 5].mean(dtype=float)))
-    print("endpoints", results["arm00"], results["arm15"], flush=True)
+    print("endpoints", results[model.KEYS[0]], results[model.KEYS[-1]], flush=True)
     f = data.OUT/f"terms-{phase}-{split}.npz"
     np.savez_compressed(f, **arrays)
     data.encode.write_json(f.with_suffix(".json"), dict(
