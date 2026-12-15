@@ -1,5 +1,7 @@
 # Bao nhiêu chênh lệch giữa sketch và photo do cách đọc CLIP?
 
+**Đính chính về prompt.** [Mã hóa lại đủ 601 tên](../fixed-prefix-routing/README.md) xác nhận bảng đã lưu dùng `a sketch of a {t}.` và `a photo of a {t}.` Các số liệu dưới đây dùng chính bảng đó. Ký hiệu D hoặc draw trong mã cũ chỉ phía sketch.
+
 **Kết quả chính.** Với cùng bằng chứng vị trí, hai đầu đọc khác nhau giải thích 89,5% / 81,0% chênh lệch trung bình về khối lượng xác suất bị di chuyển trên hai split Sketchy. Mức còn lại phụ thuộc ảnh. Ngay cả khi dùng CLIP gốc với cùng prompt cho hai miền, phân bố từ của sketch vẫn phân tán hơn. Đổi prompt khi giữ các bước khác cố định có ảnh hưởng nhỏ hơn phép kết hợp với prior B1.
 
 ## Động cơ
@@ -12,7 +14,7 @@
 
 14.179 / 12.694 sketch, 2.500 / 2.100 nguồn, 25 / 21 lớp. Mỗi split giữ đủ 17.100 / 12.552 photo. Một vector đầu ra và một tập 49 đóng góp patch trong một lượt CLIP cho mỗi dòng. Đổi quy tắc đọc trên cùng các tensor, không đổi pixel. Tất cả can thiệp lên từ dùng đủ 601 danh từ. Các phân bố mang cùng prior được tính từ chính ảnh đang xét.
 
-- **D và P gốc** dùng softmax của 100 lần cosine CLS với cùng prompt drawing hoặc photo cho cả hai miền.
+- **D và P gốc** dùng softmax của 100 lần cosine CLS với cùng prompt sketch hoặc photo cho cả hai miền.
 - **D và P sau phản chiếu** dùng đúng dịch chuyển logit của [đầu đọc đã khóa](../layernorm-fiber/README.md). Phía photo của phương pháp dùng P sau phản chiếu, gọi là Y.
 - **Prior** là phân bố B1 với β = 10 sau phản chiếu. **Kết hợp** là trung bình nhân đã chuẩn hóa của prior và D sau phản chiếu.
 - **Cục bộ**, gọi là L, đưa trung bình nhân vào trong phép gộp 49 bản đồ từ theo đúng [nhánh sketch](../local-lexical-agreement/README.md). So sánh kết hợp với cục bộ thay đồng thời cách đọc patch và cách gộp.
@@ -49,7 +51,7 @@ Gọi Wₚ⁺, Wᵧ⁺ là xác suất trùng từ sau cập nhật một phía.
 | Bản đồ photo | 6,476 / 8,508 | 6,319 / 8,790 | 14,141 / 15,516 |
 | Bản đồ sketch | −0,454 / −0,399 | −0,014 / +0,077 | 4,995 / 5,571 |
 
-**Dự đoán 2 không lặp lại trên hai split.** Dùng bản đồ photo cho R dương với cả D và P. Khi đổi sang bản đồ sketch, bốn khoảng 95% của hai cột đầu đều chứa 0. Trên Ext-2, P gốc có dấu dương rất nhỏ. Với đầu đọc bất đối xứng, cả hai cách tạo bản đồ đều cho R dương. Đổi hai đầu đọc cho nhau cho R âm ngay cả khi giữ bản đồ photo, −5,864 / −3,599. Thử lại với prompt drawing cho bản đồ và hai đầu đọc gốc vẫn cho biên nhỏ khi sketch tạo bản đồ. Dấu của R phụ thuộc mạnh vào đầu đọc.
+**Dự đoán 2 không lặp lại trên hai split.** Dùng bản đồ photo cho R dương với cả D và P. Khi đổi sang bản đồ sketch, bốn khoảng 95% của hai cột đầu đều chứa 0. Trên Ext-2, P gốc có dấu dương rất nhỏ. Với đầu đọc bất đối xứng, cả hai cách tạo bản đồ đều cho R dương. Đổi hai đầu đọc cho nhau cho R âm ngay cả khi giữ bản đồ photo, −5,864 / −3,599. Thử lại với prompt sketch cho bản đồ và hai đầu đọc gốc vẫn cho biên nhỏ khi sketch tạo bản đồ. Dấu của R phụ thuộc mạnh vào đầu đọc.
 
 ## Tách lợi thế khớp nguồn ra khỏi chênh lệch trung bình
 

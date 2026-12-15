@@ -39,7 +39,7 @@ Mỗi ô ở bảng sau là 100 lần hiệu A trung bình, theo thứ tự Ext-
 | Đầu đọc | Tổng | Độ trải t | Khoảng cách g | Phần còn lại r |
 |---|---:|---:|---:|---:|
 | CLS gốc, template theo miền | +15,946 / +19,935 | +7,276 / +8,259 | +3,859 / +5,735 | +4,812 / +5,940 |
-| CLS gốc, cả hai dùng drawing | +15,496 / +18,776 | +9,524 / +10,135 | +4,233 / +6,110 | +1,739 / +2,531 |
+| CLS gốc, cả hai dùng sketch | +15,496 / +18,776 | +9,524 / +10,135 | +4,233 / +6,110 | +1,739 / +2,531 |
 | CLS gốc, cả hai dùng photo | +14,581 / +18,004 | +5,130 / +5,917 | +4,196 / +5,364 | +5,255 / +6,723 |
 | CLS gốc, đảo hai template | +14,130 / +16,845 | +7,419 / +7,816 | +4,587 / +5,746 | +2,124 / +3,282 |
 | Hai phân bố đã khóa trong WG | +56,639 / +59,643 | +56,870 / +57,445 | +1,461 / +2,737 | −1,692 / −0,539 |
@@ -69,7 +69,7 @@ g chiếm 51,42% / 44,85%. Khoảng 95% của phần g trừ nửa tổng đều
 
 [SaLS, mục 4.5](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/03461.pdf) dùng cực trị logit của chính mẫu trước thích nghi để chỉnh thang cho bộ phân loại. [Domain-Smoothing Network](https://www.ijcai.org/proceedings/2021/158) học cách giảm khoảng cách miền và dùng bộ nhớ theo lớp. Ở đây đo riêng một độ lệch giữa hai phân bố từ, không đánh đồng nó với khoảng cách giữa hai embedding. Phép thử liên quan tới [đổi thứ tự theo cùng ảnh](../word-order-transfer/README.md) nhưng tách riêng t, g, r và hoán vị tên.
 
-Giữ toàn bộ WG ngoại trừ phân bố của sketch trong W. Mỗi sketch cung cấp hai dãy logit cho cùng 601 danh từ. Dãy thứ nhất lấy từ CLS gốc so với template drawing, dãy thứ hai là log xác suất của đầu đọc sketch trong WG. Với bốn yếu tố có hai lựa chọn, đo tất cả 16 tổ hợp và lấy trung bình qua 24 thứ tự chuyển từ gốc sang đầu đọc WG. Nếu hòa, thứ tự ổn định theo từ điển. Không dùng từ của photo nguồn để dựng bất kỳ dãy nào. Đầu đọc photo, vector B1, nhánh thị giác và hiệp phương sai giữ nguyên nên thay đổi A của sketch cũng là thay đổi của hiệu A giữa sketch và photo nguồn. Không chọn hàng trung gian để chuyển TU.
+Giữ toàn bộ WG ngoại trừ phân bố của sketch trong W. Mỗi sketch cung cấp hai dãy logit cho cùng 601 danh từ. Dãy thứ nhất lấy từ CLS gốc so với template sketch, dãy thứ hai là log xác suất của đầu đọc sketch trong WG. Với bốn yếu tố có hai lựa chọn, đo tất cả 16 tổ hợp và lấy trung bình qua 24 thứ tự chuyển từ gốc sang đầu đọc WG. Nếu hòa, thứ tự ổn định theo từ điển. Không dùng từ của photo nguồn để dựng bất kỳ dãy nào. Đầu đọc photo, vector B1, nhánh thị giác và hiệp phương sai giữ nguyên nên thay đổi A của sketch cũng là thay đổi của hiệu A giữa sketch và photo nguồn. Không chọn hàng trung gian để chuyển TU.
 
 Dùng hai pilot theo hash cố định, 800 / 672 sketch trên đủ hai gallery. Đầu mút gốc trong can thiệp vẫn dùng các nhánh còn lại của WG. Nó khác B1 mạnh vì chỉ thay riêng một thành phần của hệ thống.
 

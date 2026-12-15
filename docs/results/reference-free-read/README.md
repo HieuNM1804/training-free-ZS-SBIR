@@ -1,6 +1,6 @@
 # Bỏ tất cả mốc photo seen và dùng B1 nguyên bản
 
-Đo trực tiếp khả năng chuyển của đầu đọc thị giác mà không có 4.096 mốc. Dùng cùng CLIP ViT-B/32, B1 lịch sử k = 601, β = 30, một prompt drawing và một prompt photo cho mỗi từ trong 601 danh từ. W là tích vô hướng hai phân bố từ softmax từ CLS nguyên bản. V là cosine trực tiếp trên thông điệp patch sau phép chiếu có gain. Đầu đọc gốc có key CLS và query cuối. Đầu đọc cố định dùng query từ CLS đầu vào trên đúng 49 patch. Cả hai không dùng thống kê ảnh ngoài truy vấn và ứng viên. Bỏ cả phản chiếu, phân bố từ cục bộ và hệ số hiệp phương sai.
+Đo trực tiếp khả năng chuyển của đầu đọc thị giác mà không có 4.096 mốc. Dùng cùng CLIP ViT-B/32, B1 lịch sử k = 601, β = 30, một prompt sketch và một prompt photo cho mỗi từ trong 601 danh từ. W là tích vô hướng hai phân bố từ softmax từ CLS nguyên bản. V là cosine trực tiếp trên thông điệp patch sau phép chiếu có gain. Đầu đọc gốc có key CLS và query cuối. Đầu đọc cố định dùng query từ CLS đầu vào trên đúng 49 patch. Cả hai không dùng thống kê ảnh ngoài truy vấn và ứng viên. Bỏ cả phản chiếu, phân bố từ cục bộ và hệ số hiệp phương sai.
 
 | Cấu hình | Ext-1 mAP@all / P@100 | Ext-2 mAP@200 / P@200 | Trúng ảnh mẫu top 10 | Trượt hoàn toàn |
 |---|---:|---:|---:|---:|

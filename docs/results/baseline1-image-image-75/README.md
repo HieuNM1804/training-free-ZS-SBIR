@@ -1,5 +1,7 @@
 # Baseline 1 kết hợp với ảnh–ảnh trên bộ dữ liệu gốc
 
+**Đính chính về prompt.** [Mã hóa lại đủ 601 tên](../fixed-prefix-routing/README.md) xác nhận bảng đã lưu dùng `a sketch of a {t}.` và `a photo of a {t}.` Các số liệu dưới đây dùng chính bảng đó. Ký hiệu D hoặc draw trong mã cũ chỉ phía sketch.
+
 Mục tiêu là cùng một cấu hình đạt ít nhất **75 mAP trên từng split**. Hai split Sketchy dùng để thăm dò và chọn cấu hình. Kết quả dưới đây đo trên toàn bộ sketch và toàn bộ gallery. Chưa có cấu hình trong bảng đạt 75 trên cả hai split Sketchy.
 
 ## Sau khi cho phép tuning B1
@@ -54,7 +56,7 @@ B1 lấy 8 từ trong bộ 601 từ Open Images, dùng β = 30 để tạo vecto
 
 Ở hàng chuẩn hóa riêng patch, mã trừ vector patch trung bình của các mốc rồi dùng hiệp phương sai của chúng để chuẩn hóa các hướng trước khi tính cosine. Điểm text B giữ nguyên. Mức tăng mAP so với B1 là **4,58 / 3,36 điểm**. Khoảng bootstrap 95% ghép cặp theo lớp lần lượt là **[1,46 đến 8,41]** và **[−0,25 đến 7,93]**.
 
-Các hàng có đồng thuận từ dùng thêm hai phân bố. CLIP đọc sketch bằng prompt `a drawing of a {t}.` và photo bằng `a photo of the {t}.` trên cùng 601 từ. Tích vô hướng giữa hai phân bố softmax là hệ số nhân vào điểm truy hồi. Riêng hàng cuối còn áp hai biến đổi đối ngẫu lên vector text và vector photo. Chúng giữ tử số của tích vô hướng trước chuẩn hóa, đồng thời thay đổi mẫu số của cosine. Kết quả ở các hàng này phụ thuộc vào nhánh từ bổ sung. Công thức chia đều 0,5 dùng trực tiếp B và V, dù chương trình ablation đã nạp bộ 4.096 mốc để đánh giá các đối chứng trong cùng lượt.
+Các hàng có đồng thuận từ dùng thêm hai phân bố. CLIP đọc sketch bằng prompt `a sketch of a {t}.` và photo bằng `a photo of a {t}.` trên cùng 601 từ. Tích vô hướng giữa hai phân bố softmax là hệ số nhân vào điểm truy hồi. Riêng hàng cuối còn áp hai biến đổi đối ngẫu lên vector text và vector photo. Chúng giữ tử số của tích vô hướng trước chuẩn hóa, đồng thời thay đổi mẫu số của cosine. Kết quả ở các hàng này phụ thuộc vào nhánh từ bổ sung. Công thức chia đều 0,5 dùng trực tiếp B và V, dù chương trình ablation đã nạp bộ 4.096 mốc để đánh giá các đối chứng trong cùng lượt.
 
 Khi giữ k = 8, β = 30, quy tắc trung bình mAP hai split với trọng số bằng nhau xếp mức 75,4705 / 71,9646 trên mức 75,0380 / 72,3006. Trên Ext-1, giá trị chưa làm tròn của công thức giữ trọng số 0,75 và thêm đồng thuận từ là **75,00343351864716**. [Bảng đầy đủ, gồm precision và các đối chứng](ablation.csv)
 

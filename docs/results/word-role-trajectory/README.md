@@ -13,7 +13,7 @@ Với một ca gây trượt, lấy hai ca cần giữ cùng từ có log(p/(1�
 
 Đọc trực tiếp CLIP gốc, đặt L(x,w) = 100 u(x)ᵀ(T(w) − mean(T)). Cả u và mỗi vector từ T đã chuẩn hóa. Trong mỗi cột, cùng một prompt dùng cho cả hai miền để tách ảnh hưởng của pixel khỏi thay đổi câu. Hai cột là các phép đo riêng. Số dưới đây là chênh lệch L trung bình giữa hai vai trò.
 
-| Nơi đọc L sau khi ghép trên sketch gốc | Prompt drawing Ext-1 / Ext-2 | Prompt photo Ext-1 / Ext-2 |
+| Nơi đọc L sau khi ghép trên sketch gốc | Prompt sketch Ext-1 / Ext-2 | Prompt photo Ext-1 / Ext-2 |
 |---|---:|---:|
 | Sketch đã chọn | 0,057 / 0,054 | 0,066 / 0,019 |
 | Các bản vẽ khác cùng photo nguồn | 4,135 / 4,523 | 3,890 / 4,361 |
@@ -22,13 +22,13 @@ Với một ca gây trượt, lấy hai ca cần giữ cùng từ có log(p/(1�
 | Mọi photo khác cùng lớp | 8,403 / 10,929 | 8,022 / 10,632 |
 | Chỉ 99 photo nguồn khác cùng lớp | 8,684 / 11,466 | 8,282 / 11,228 |
 
-**Điều có thể kết luận.** Với prompt drawing, từ được ủng hộ gần như ngang nhau ở sketch đã chọn. Đây là kết quả một phần của điều kiện ghép. Chênh lệch tăng khi nhìn bản vẽ khác cùng vật thể, nhưng còn kém các bản vẽ từ vật thể khác cùng lớp 1,129 [0,671, 1,688] / 1,118 [0,012, 2,433]. Có dấu hiệu cả bản vẽ lẫn vật thể liên quan tới độ mơ hồ. Ở phía photo, chênh lệch của chính ảnh mẫu trừ các photo khác cùng lớp là 0,055 [−0,421, 0,890] / 0,074 [−0,660, 0,668]. Không thấy bằng chứng ổn định cho lợi thế riêng của ảnh mẫu. Đổi chiều ghép vẫn cho chênh lệch lớn ở ảnh khác cùng lớp, 9,318 / 10,538 với prompt drawing.
+**Điều có thể kết luận.** Với prompt sketch, từ được ủng hộ gần như ngang nhau ở sketch đã chọn. Đây là kết quả một phần của điều kiện ghép. Chênh lệch tăng khi nhìn bản vẽ khác cùng vật thể, nhưng còn kém các bản vẽ từ vật thể khác cùng lớp 1,129 [0,671, 1,688] / 1,118 [0,012, 2,433]. Có dấu hiệu cả bản vẽ lẫn vật thể liên quan tới độ mơ hồ. Ở phía photo, chênh lệch của chính ảnh mẫu trừ các photo khác cùng lớp là 0,055 [−0,421, 0,890] / 0,074 [−0,660, 0,668]. Không thấy bằng chứng ổn định cho lợi thế riêng của ảnh mẫu. Đổi chiều ghép vẫn cho chênh lệch lớn ở ảnh khác cùng lớp, 9,318 / 10,538 với prompt sketch.
 
 **Giới hạn.** Nhóm được chọn dựa trên tác động của từ đến một chỉ tiêu theo lớp. Có thể dự kiến trước rằng các lớp có nhiều photo ủng hộ từ sẽ khác nhau. Ảnh mẫu và ảnh cùng lớp nằm trong gallery đã xác định vai trò. Chúng không độc lập với phép chọn mẫu. Các bản vẽ khác không tham gia tính điểm của truy vấn gốc. Không suy được rằng CLIP đã đánh mất mọi tín hiệu trong sketch hoặc có thể dùng nhãn để sửa lỗi. Khi dùng tín hiệu patch của riêng sketch, chênh lệch 0,667 / 0,506 ở chiều ghép đầu đổi thành 0,503 / −0,186 khi đảo chiều. Tín hiệu chưa ổn định.
 
 ## Chênh lệch giữa hai miền đến từ đâu trong đầu ra?
 
-Giữ prompt drawing. Lấy chênh lệch hai vai trò ở nhóm photo khác cùng lớp, trừ đi chênh lệch ở nhóm sketch từ vật thể khác cùng lớp. Hai nhóm tránh dùng chính sketch đã chọn và photo nguồn của nó. Mỗi sketch hay photo được tính riêng, trung bình theo từng ca gốc rồi mới so hai vai trò. Khi ghép theo bản vẽ khác, một truy vấn Ext-1 không có bản vẽ thứ hai được loại khỏi phép tương phản này, vẫn có trong mọi bảng truy hồi.
+Giữ prompt sketch. Lấy chênh lệch hai vai trò ở nhóm photo khác cùng lớp, trừ đi chênh lệch ở nhóm sketch từ vật thể khác cùng lớp. Hai nhóm tránh dùng chính sketch đã chọn và photo nguồn của nó. Mỗi sketch hay photo được tính riêng, trung bình theo từng ca gốc rồi mới so hai vai trò. Khi ghép theo bản vẽ khác, một truy vấn Ext-1 không có bản vẽ thứ hai được loại khỏi phép tương phản này, vẫn có trong mọi bảng truy hồi.
 
 | Thành phần của chênh lệch | Ext-1 | Ext-2 |
 |---|---:|---:|
