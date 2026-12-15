@@ -40,8 +40,8 @@ def run(mode,commit):
     names,gl,src = io.labels()
     ql = gl[src]
     n,m = scores.shape
-    c,p = len(names),m//len(names)
-    assert n==14179 and m==17100 and p==684 and (gl.bincount()==p).all()
+    c,p = len(names),int(gl.bincount().max())
+    assert n==14179 and m==17100 and c==25 and p==800
     keys,sources = src.unique(return_inverse=True)
     peers = [torch.where(src==j)[0].tolist() for j in keys.tolist()]
     rows = [[len(peers[j])-1]+[v for v in peers[j] if v!=i] for i,j in enumerate(sources.tolist())]
@@ -57,9 +57,17 @@ def run(mode,commit):
         values.append(v)
     ap = torch.cat(values)
     print(mode,"official",ap.double().mean(0).tolist(),"peers",table.shape,flush=True)
-    perm = gl.argsort(stable=True)
-    ranks = torch.cat([order(z) for z in torch.cat([scores,pp]).split(128)])[:,perm].contiguous().cuda()
-    source_col = perm.argsort()[src].cuda()
+    # Pad only the diagnostic counting table. No padding enters the ranking or the evaluator.
+    perm = torch.full((c,p),m,dtype=torch.long)
+    for j,size in enumerate(gl.bincount().tolist()):
+        perm[j,:size] = torch.where(gl==j)[0]
+    flat = perm.flatten()
+    at = torch.empty(m,dtype=torch.long)
+    at[flat<m] = torch.where(flat<m)[0]
+    original = torch.cat([order(z) for z in torch.cat([scores,pp]).split(128)])
+    ranks = torch.nn.functional.pad(original,(0,1),value=32767)[:,flat].contiguous().cuda()
+    source_col = at[src].cuda()
+    size = gl.bincount()[ql].cuda()
     sources,cls = sources.int().cuda(),ql.int().cuda()
     grouped,self_item,far = [],[],[]
     for i in range(0,n,64):
@@ -69,9 +77,11 @@ def run(mode,commit):
         pos = cls[sl,None].long()*p+torch.arange(p,device="cuda")
         rank = ranks[sl].gather(1,pos).double()
         # (rank_i - i) false positives precede the i-th hit. Each costs 1 / (P * rank_i).
-        wrong = rank-rank.argsort(1).argsort(1)-1
+        valid = rank<32767
+        wrong = (rank-rank.argsort(1).argsort(1)-1)*valid
+        counts *= valid[:,:,None,None]
         assert torch.equal(counts[:,:,:,0].sum(2),wrong.long())
-        terms = split_loss(counts,table[sl,0])/(p*rank[:,:,None,None])
+        terms = split_loss(counts,table[sl,0])/((size[sl,None]*rank)[:,:,None,None])
         assert terms.min()>-1e-11
         grouped.append(terms.sum(1).cpu())
         item = terms.sum(2)
