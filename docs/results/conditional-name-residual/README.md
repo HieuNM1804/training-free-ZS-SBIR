@@ -76,6 +76,12 @@ Trên 10.081 / 9.039 sketch có photo nguồn nằm ngoài pilot, thay đổi tr
 
 So với WG, mức tăng thắng trong lớp từ API là +0,265 [0,088, 0,438] / +0,182 [0,058, 0,300] điểm phần trăm. Lợi ích trên tiêu chí này có bằng chứng rõ hơn thay đổi mAP. So với bản tráo mặt phẳng trên lượt đầy đủ, mức tăng thắng trong lớp là +0,072 [0,024, 0,121] / +0,048 [−0,014, 0,107] điểm phần trăm. Bằng chứng về đóng góp riêng của mặt phẳng prompt yếu hơn ở Ext-2.
 
+### Độ nhạy của điểm trung bình với thành phần lớp
+
+[Phân tích bổ sung](sensitivity.csv) giữ cố định thứ hạng toàn gallery. Lấy mẫu lại 5.000 lần các lớp, dùng cùng số lần xuất hiện cho bốn lớp chung giữa hai split Sketchy, tính lại trung bình truy vấn trong từng giao thức rồi cho ba giao thức trọng số bằng nhau. Hàng chính dùng 42 lớp Sketchy và 30 lớp TU. Khoảng 95% của chênh lệch mAP với B1 mạnh là [4,679, 8,420], với WG là [−0,029, 0,162], với bản cấu trúc là [−0,043, 0,158]. Khi cho sáu lớp có cùng tên ở hai bộ dùng chung trọng số, còn 66 nhóm, kết quả định tính giữ nguyên.
+
+Lần lượt bỏ trọng số của từng lớp khi tính trung bình, mức tăng mAP với WG nằm trong [0,023, 0,069] điểm. Lợi thế quan sát được không phụ thuộc riêng một lớp, nhưng vẫn có thể đổi dấu khi thành phần nhiều lớp cùng thay đổi. Chênh tỷ lệ trượt so với WG là −0,126 [−0,235, −0,027] điểm phần trăm. So với B1 mạnh chênh lệch này là +0,545 [−0,554, 1,536]. Đây là kiểm tra độ nhạy hậu kiểm theo [mã tính](../../../experiments/conditional_name_residual/sensitivity.py), không hiệu chỉnh quá trình phát triển phương pháp và không đo biến thiên nếu đổi gallery. Không có hàng ảnh nào bị xóa khi truy hồi.
+
 ## Vì sao hiệu ứng trên hai photo không chuyển hết sang retrieval?
 
 Giữ nguyên quyết định về chuyển bộ. Với cặp gồm ảnh nguồn i và đối thủ j, đặt B = Sᵢ − Sⱼ cho điểm trước can thiệp S = WG, eᵢ và eⱼ là hiệu chỉnh. Biên mới tách chính xác thành
@@ -153,4 +159,5 @@ python -m experiments.conditional_name_residual.verify_margin
 python -m experiments.conditional_name_residual.verify_replay
 python -m experiments.conditional_name_residual.comparison
 python -m experiments.conditional_name_residual.verify_selection
+python -m experiments.conditional_name_residual.sensitivity
 ```
