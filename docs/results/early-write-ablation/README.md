@@ -44,7 +44,7 @@ Cấu hình chọn trước cần vượt cả hai đối chứng ở cả hai s
 | Cục bộ, chạy lại từ pixel | 76,348 / 80,119 | 75,120 / 73,295 | 74,688 / 78,508 | 75,386 |
 | Cục bộ với đường thị giác mới | **76,455 / 80,137** | **75,184 / 73,393** | **75,218 / 78,886** | **75,619** |
 
-Đối chứng mạnh B1 k = 601, β = 30 là cấu hình được chọn trước theo [kết quả B1 trên hai split Sketchy](../baseline1-image-image-75/tuning.csv). Cùng checkpoint, gallery và bộ chấm. B1 không nhận mốc photo seen. Cấu hình đầy đủ thêm 4.096 mốc seen không nhãn. Cả hai bên dùng từ điển 601 từ Open Images với một prompt drawing và một prompt photo. Trung bình trên ba giao thức chỉ là số mô tả do ngưỡng AP khác nhau.
+Đối chứng mạnh B1 k = 601, β = 30 là cấu hình được chọn trước theo [kết quả B1 trên hai split Sketchy](../baseline1-image-image-75/tuning.csv). Cùng checkpoint, gallery và bộ chấm. B1 không nhận mốc photo seen. Cấu hình đầy đủ thêm 4.096 mốc seen không nhãn. Cả hai bên dùng từ điển 601 từ Open Images với một prompt sketch và một prompt photo. Trung bình trên ba giao thức chỉ là số mô tả do ngưỡng AP khác nhau.
 
 | Mức tăng mAP và khoảng 95% theo lớp | Ext-1 | Ext-2 | TU |
 |---|---:|---:|---:|

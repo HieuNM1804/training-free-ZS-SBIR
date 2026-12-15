@@ -12,7 +12,7 @@ Dùng cùng CLIP ViT-B/32, cùng một ảnh gốc. Từ sau block 10 xét hai l
 
 Cập nhật các token song song nên thay riêng đầu ra attention của CLS ở block 11 giữ nguyên các patch đưa vào block 12. CLS sau MLP 11 đi tiếp vào block 12, do đó attention cuối và MLP cuối đều được tính lại. Chín tổ hợp dùng chung trạng thái đến block 10. Không đổi pixel. Sai số tối đa khi giữ cả hai lần đọc gốc là 0,00000228 so với CLIP. [Phép tính](../../../tf_sbir/successive_patch_writes.py) và [kiểm thử bằng cách tính riêng từng tổ hợp](../../../tests/test_successive_patch_writes.py).
 
-Giữ nguyên các nhóm có vai trò từ trái ngược, ghép theo cùng từ và log odds như nghiên cứu trên. Dùng ca gây trượt làm gốc. Đo chênh lệch logit của nhóm cần giữ trừ nhóm gây trượt. Chỉ lấy các vật thể khác cùng lớp. Đại lượng D là chênh lệch này trên photo trừ chênh lệch trên sketch, với cùng prompt drawing ở hai vế. Mỗi ô dưới là D trên Ext-1 / Ext-2.
+Giữ nguyên các nhóm có vai trò từ trái ngược, ghép theo cùng từ và log odds như nghiên cứu trên. Dùng ca gây trượt làm gốc. Đo chênh lệch logit của nhóm cần giữ trừ nhóm gây trượt. Chỉ lấy các vật thể khác cùng lớp. Đại lượng D là chênh lệch này trên photo trừ chênh lệch trên sketch, với cùng prompt sketch ở hai vế. Mỗi ô dưới là D trên Ext-1 / Ext-2.
 
 | Block 11 ↓ và block 12 → | Tắt | Đều | Gốc |
 |---|---:|---:|---:|

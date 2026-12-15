@@ -14,7 +14,7 @@ Trên mọi bảng bốn trạng thái đặt H(x) = x₁₀ + x₀₁ − x₀�
 
 ![Mức tăng khi bật lại thông điệp patch block 11 tùy trạng thái của block 12 và bốn phần của hiệu hai điều kiện](transmission.png)
 
-Tính [chênh lệch theo cùng từ và log odds](../word-role-trajectory/README.md), dùng ca gây trượt làm gốc, cùng prompt drawing, đọc trên những vật thể khác cùng lớp. Hiệu ở bảng bằng giá trị trên photo trừ giá trị trên sketch, tính bằng logit. Mỗi hàng là có dấu, nên một số phần có thể triệt nhau.
+Tính [chênh lệch theo cùng từ và log odds](../word-role-trajectory/README.md), dùng ca gây trượt làm gốc, cùng prompt sketch, đọc trên những vật thể khác cùng lớp. Hiệu ở bảng bằng giá trị trên photo trừ giá trị trên sketch, tính bằng logit. Mỗi hàng là có dấu, nên một số phần có thể triệt nhau.
 
 | Phần trong H | Ext-1 | Ext-2 |
 |---|---:|---:|
@@ -25,13 +25,13 @@ Tính [chênh lệch theo cùng từ và log odds](../word-role-trajectory/READM
 | Tổng hai mẫu số | 0,699 [0,508, 0,976] | 1,013 [0,588, 1,714] |
 | H đầy đủ | 2,071 [1,560, 2,784] | 2,055 [1,211, 2,809] |
 
-Khoảng 95% lấy mẫu lại theo từ như phép đo trước. Khoảng của phần attention trên Ext-2 gồm 0. Khi chuyển cả hai miền sang prompt photo, ước lượng của phần attention là 1,217 / 0,965 và của hai mẫu số là 0,655 / 0,972. Dùng ca gây trượt của B1 nhân độ trùng từ CLS, phần attention với prompt drawing còn 0,796 / 1,148. Không dùng các nhóm này để học hoặc hiệu chỉnh trọng số.
+Khoảng 95% lấy mẫu lại theo từ như phép đo trước. Khoảng của phần attention trên Ext-2 gồm 0. Khi chuyển cả hai miền sang prompt photo, ước lượng của phần attention là 1,217 / 0,965 và của hai mẫu số là 0,655 / 0,972. Dùng ca gây trượt của B1 nhân độ trùng từ CLS, phần attention với prompt sketch còn 0,796 / 1,148. Không dùng các nhóm này để học hoặc hiệu chỉnh trọng số.
 
 ## Đối chứng không chọn theo lỗi
 
 Trên **mọi lớp và cả 601 từ**, lấy trung bình từng tọa độ logit theo lớp trong từng miền, rồi trừ trung bình đều giữa các lớp. Lấy cosine Frobenius của hai ma trận lớp × từ của hai miền. Hai vế dùng cùng loại prompt. Tất cả ảnh giữ nguyên trọng số trong lớp, không cần chỉ định từ nào mô tả từng lớp. Các trung bình theo nhãn chỉ được tạo cho chẩn đoán sau khi mã hóa độc lập.
 
-| Thành phần | Prompt drawing Ext-1 / Ext-2 | Prompt photo Ext-1 / Ext-2 |
+| Thành phần | Prompt sketch Ext-1 / Ext-2 | Prompt photo Ext-1 / Ext-2 |
 |---|---:|---:|
 | CLS gốc | 0,780 / 0,761 | 0,750 / 0,733 |
 | H toàn phần | 0,788 / 0,821 | 0,774 / 0,810 |
@@ -40,7 +40,7 @@ Trên **mọi lớp và cả 601 từ**, lấy trung bình từng tọa độ lo
 | Mẫu số LayerNorm | 0,675 / 0,711 | 0,634 / 0,680 |
 | Mẫu số L2 | 0,400 / 0,380 | 0,329 / 0,313 |
 
-Độ tương quan phân bố theo lớp có thể lớn trong khi thông tin từng ảnh nhỏ. Với prompt drawing, tích vô hướng trung bình trên các ô của hai ma trận đã trừ trung bình là 0,099 / 0,083 cho thành phần attention, so với 1,507 / 1,590 cho CLS. Phải thử trực tiếp trên từng sketch trước khi gọi đây là cải tiến.
+Độ tương quan phân bố theo lớp có thể lớn trong khi thông tin từng ảnh nhỏ. Với prompt sketch, tích vô hướng trung bình trên các ô của hai ma trận đã trừ trung bình là 0,099 / 0,083 cho thành phần attention, so với 1,507 / 1,590 cho CLS. Phải thử trực tiếp trên từng sketch trước khi gọi đây là cải tiến.
 
 [Rushing và Nanda](https://proceedings.mlr.press/v235/rushing24a.html) đã chỉ ra vai trò của chuẩn hóa khi phân tích tự bù trong mô hình ngôn ngữ. Ở đây phép tách có thêm chuẩn hóa L2 và đầu đọc theo từ của CLIP. Không khẳng định CLIP đã học chủ đích bù lỗi cho đường truyền bị chặn.
 

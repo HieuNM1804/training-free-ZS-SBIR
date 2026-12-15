@@ -2,7 +2,28 @@
 
 **Kết luận thực nghiệm.** CLIP ViT-B/32 chứa thông tin phân biệt vật thể, nhưng một số photo có lợi thế trên nhiều truy vấn. Ở đầu vào, vị trí tương đối của các vùng ít chi tiết và nhiều chi tiết trong sketch đã mang thông tin về ảnh mẫu. CLIP cần xử lý sâu hơn ở phía photo để tạo quan hệ giữa các vùng khớp với tín hiệu này. Đến đầu ra, truy vấn qua từ giảm mạnh mức ưu tiên một số photo. Tuy nhiên một từ phụ có thể kéo cả nhóm photo sai lên đầu bảng. Ba hiện tượng này được đo riêng. Chưa có bằng chứng rằng một cơ chế duy nhất giải thích cả ba.
 
-## 1. Kết quả có thể sử dụng ngay
+## 1. Kết quả với hai câu mô tả đã quy định
+
+**Đính chính về văn bản.** [Tái tạo 601 vector ở từng miền](results/fixed-prefix-routing/README.md) xác định được hai câu trong bảng cũ là `a sketch of a {t}.` và `a photo of a {t}.` Tôi đã ghi nhầm hai câu này trong tài liệu. Bảng dưới dùng đúng `a drawing of a {t}.` và `a photo of the {t}.` cho cả B1 và phương pháp, dựng lại hình học B1 và mọi nhánh dùng từ, giữ nguyên ảnh và tham số. Mọi kết quả từ bảng cũ được tách riêng ở dưới.
+
+| Cặp quy định | Ext-1 mAP@all | Ext-2 mAP@200 | TU mAP@all | Trung bình đều |
+|---|---:|---:|---:|---:|
+| B1 mạnh, k = 601, β = 30 | 68,803 | 69,727 | 69,996 | 69,509 |
+| Đọc patch bằng bộ lọc cố định và kết hợp B1 | 77,006 | 75,660 | 74,800 | 75,822 |
+| Thêm kiểm chứng bằng các tên còn lại | **77,040** | **75,735** | **74,836** | **75,870** |
+| Chênh lệch với B1 mạnh | +8,237 | +6,008 | +4,840 | +6,362 |
+
+Trung bình tăng 6,362 điểm so với B1 cùng prompt, khoảng 95% theo lớp [4,374, 8,377]. TU còn thấp hơn 75 khoảng 0,164 điểm. Thêm phần kiểm chứng theo tên vào hệ đã có chỉ tăng 0,048 [−0,029, 0,136] điểm. Khi so với B1, số lượt không có ảnh đúng trong cửa sổ precision thay đổi −31 / +38 / +30. [Đối chiếu từng truy vấn và số lớp](results/fixed-prefix-routing/paired.csv) · [Khóa trước TU](results/fixed-prefix-routing/results/prompt-lock.json).
+
+[Phân rã bên trong encoder văn bản](results/fixed-prefix-routing/paths.md) giải thích vì sao không thể suy từ mức attention lên khả năng phân biệt tên. Khi chuyển từ tiền tố sketch sang photo, 78,27% năng lượng chênh lệch vector là một dịch chuyển chung bị softmax triệt tiêu ở đầu đọc cosine trực tiếp. Trong phần còn lại, 85,14% theo tích vô hướng đến từ nội dung truyền qua value, 11,40% từ phân bổ giữa năm token đầu và 3,46% từ tổng trọng số của năm token này.
+
+### Phần nào mang lại mức tăng?
+
+[B1 nhân xác suất trùng từ của CLIP gốc](results/fixed-prefix-routing/contrasts.md) đạt 73,502 điểm mà không cần mốc seen. Phép nhân này đã giải thích 3,993 trong tổng 6,362 điểm tăng nếu đặt trước các thay đổi khác. Phần còn lại giúp tăng 2,368 [0,252, 4,484] điểm, gồm cả tác động của việc sử dụng 4.096 mốc seen. Kiểm tra đồng thời năm so sánh cho thấy đổi bộ đọc thị giác tăng 0,513 [0,082, 0,945] điểm khi giữ các phần khác cố định. Bước kiểm chứng theo tên có tác dụng nhỏ trong phân biệt ảnh cùng lớp, chưa đủ bằng chứng về mAP. Đây là các so sánh sau khi đã thăm dò nhiều phương pháp.
+
+![Đóng góp của hệ thống và của từng thay đổi](results/fixed-prefix-routing/contrasts.png)
+
+### Bảng cũ và các đối chứng đã chạy với bảng đó
 
 | Một cấu hình dùng chung cho ba bộ | Ext-1 mAP@all | Ext-2 mAP@200 | TU mAP@all | Trung bình đều |
 |---|---:|---:|---:|---:|
@@ -137,7 +158,7 @@ Trượt là không có photo đúng lớp trong top 100 trên Ext-1 và TU, ho�
 
 ### Vì sao cùng một từ lúc cần giữ, lúc lại gây trượt?
 
-[Dự báo từ qua các lần đảo hạng của 4.096 ảnh seen](results/word-competition-reference/README.md) không tốt hơn đối chứng tráo liên hệ giữa ảnh và điểm hình học. Trong 494 / 384 ca chỉ có duy nhất một từ giúp cứu truy vấn, có 481 / 366 ca mà chính từ đó lại cần giữ ở sketch khác. [Ghép hai vai trò theo cùng từ và cùng log odds trên sketch](results/word-role-trajectory/README.md) cho phép xem bằng chứng khác nhau ở đâu. Dùng cùng prompt drawing ở mọi ảnh, lấy logit của từ trừ trung bình 601 logit. Hiệu giữa nhóm cần giữ và nhóm gây trượt là 0,057 / 0,054 ở sketch được ghép, tăng lên 4,135 / 4,523 ở bản vẽ khác cùng nguồn và 8,403 / 10,929 ở photo khác cùng lớp. Ghép theo độ tin cậy làm giảm khác biệt đầu vào. Vai trò ban đầu dùng nhãn của gallery nên kết quả ở photo có thể phản ánh chính cách chọn nhóm.
+[Dự báo từ qua các lần đảo hạng của 4.096 ảnh seen](results/word-competition-reference/README.md) không tốt hơn đối chứng tráo liên hệ giữa ảnh và điểm hình học. Trong 494 / 384 ca chỉ có duy nhất một từ giúp cứu truy vấn, có 481 / 366 ca mà chính từ đó lại cần giữ ở sketch khác. [Ghép hai vai trò theo cùng từ và cùng log odds trên sketch](results/word-role-trajectory/README.md) cho phép xem bằng chứng khác nhau ở đâu. Dùng cùng prompt sketch ở mọi ảnh, lấy logit của từ trừ trung bình 601 logit. Hiệu giữa nhóm cần giữ và nhóm gây trượt là 0,057 / 0,054 ở sketch được ghép, tăng lên 4,135 / 4,523 ở bản vẽ khác cùng nguồn và 8,403 / 10,929 ở photo khác cùng lớp. Ghép theo độ tin cậy làm giảm khác biệt đầu vào. Vai trò ban đầu dùng nhãn của gallery nên kết quả ở photo có thể phản ánh chính cách chọn nhóm.
 
 Đặt D bằng chênh lệch hai vai trò trên photo khác cùng lớp trừ chênh lệch trên sketch khác vật thể cùng lớp. Khi phân rã embedding cuối, block 11 đóng góp 2,472 / 2,301 logit vào D. [Tắt thông điệp patch vào CLS và chạy lại phần còn lại](results/successive-patch-writes/README.md) cho kết quả phụ thuộc vào block 12.
 

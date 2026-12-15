@@ -1,5 +1,7 @@
 # Có thể đổi cách CLIP gọi tên ảnh khi giữ nguyên hai phép đọc thị giác
 
+**Đính chính về prompt.** [Mã hóa lại đủ 601 tên](../fixed-prefix-routing/README.md) xác nhận bảng đã lưu dùng `a sketch of a {t}.` và `a photo of a {t}.` Các số liệu dưới đây dùng chính bảng đó. Ký hiệu D hoặc draw trong mã cũ chỉ phía sketch.
+
 Một phản chiếu bên trong block cuối của CLIP ViT-B/32 đạt **76,104 / 75,256 / 74,437 mAP**. TU-Berlin còn thiếu 0,563 điểm so với mục tiêu. Bằng chứng rõ nhất là kết quả can thiệp có đối chứng ở cùng độ dịch chuyển. Bằng chứng về lợi ích truy hồi của hướng tự tính từ ảnh còn yếu.
 
 | Cấu hình chấm đủ từng truy vấn | Ext-1 mAP@all / P@100 | Ext-2 mAP@200 / P@200 | TU-Berlin mAP@all / P@100 |
@@ -37,7 +39,7 @@ Sau đó tính lại MLP trên h + d. Mọi thay đổi đầu ra so với trư�
 
 ## Từ thay đổi bên trong CLIP tới điểm truy hồi
 
-Truy vấn B1 dùng toàn bộ 601 danh từ Open Images. Prompt của sketch là `a drawing of a {t}.`, của photo là `a photo of the {t}.`. Ảnh sau can thiệp cho phân bố B1 với β = 10 và vector truy vấn text với β = 30. Phần đọc từ cục bộ của sketch xuất phát từ các hướng value gốc, mỗi hướng có trọng số theo mức đóng góp của patch vào thay đổi embedding. Cập nhật log xác suất từ cục bộ bằng 100 lần tích vô hướng giữa thay đổi embedding và từng vector từ. Lấy trung bình hình học với phân bố B1 rồi chuẩn hóa tổng. Phía photo dùng xác suất từ sau can thiệp.
+Truy vấn B1 dùng toàn bộ 601 danh từ Open Images. Prompt của sketch là `a sketch of a {t}.`, của photo là `a photo of a {t}.`. Ảnh sau can thiệp cho phân bố B1 với β = 10 và vector truy vấn text với β = 30. Phần đọc từ cục bộ của sketch xuất phát từ các hướng value gốc, mỗi hướng có trọng số theo mức đóng góp của patch vào thay đổi embedding. Cập nhật log xác suất từ cục bộ bằng 100 lần tích vô hướng giữa thay đổi embedding và từng vector từ. Lấy trung bình hình học với phân bố B1 rồi chuẩn hóa tổng. Phía photo dùng xác suất từ sau can thiệp.
 
 Điểm chung là tích vô hướng hai phân bố từ nhân với trung bình của cosine B1–photo và cosine patch–patch, nhân hệ số exp(−KL) của hai hiệp phương sai trong 16 + 16 tọa độ. Hai cosine dùng biến đổi từ 4.096 photo seen cố định. Nhánh patch giữ cách đọc trực tiếp từ m gốc. Hệ số hiệp phương sai và phép đọc từ cục bộ là phần kế thừa của baseline. [Đọc đặc trưng](../../../experiments/layernorm_fiber/capture.py) · [Hình học](../../../experiments/layernorm_fiber/common.py) · [Xếp hạng](../../../experiments/layernorm_fiber/reflection.py)
 

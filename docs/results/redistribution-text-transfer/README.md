@@ -2,7 +2,7 @@
 
 ## Thí nghiệm tách các đường tính điểm
 
-Thay cả hai phía bằng một trong ba CLS đã [đo riêng trên toàn bộ Sketchy](../cls-redistribution-control/README.md). AR bỏ tự chú ý của CLS cuối rồi chuẩn hóa trên các patch. Bản cố định cũng dùng AR nhưng lấy query từ CLS đầu vào. Cả ba vẫn có residual, bias và MLP cuối. Dùng đúng từ điển Open Images, mỗi từ một prompt drawing và một prompt photo. Không dùng mốc, phản chiếu hay đọc từ cục bộ.
+Thay cả hai phía bằng một trong ba CLS đã [đo riêng trên toàn bộ Sketchy](../cls-redistribution-control/README.md). AR bỏ tự chú ý của CLS cuối rồi chuẩn hóa trên các patch. Bản cố định cũng dùng AR nhưng lấy query từ CLS đầu vào. Cả ba vẫn có residual, bias và MLP cuối. Dùng đúng từ điển Open Images, mỗi từ một prompt sketch và một prompt photo. Không dùng mốc, phản chiếu hay đọc từ cục bộ.
 
 T là cosine giữa vector truy vấn B1 (k = 601, β = 30) và CLS của photo. W là tích vô hướng giữa hai phân bố trên 601 từ, lấy softmax của 100 lần cosine tới các prompt tương ứng. Từng ô là mAP của cùng 800 / 672 sketch, mỗi lớp 32 truy vấn, với đầy đủ 17.100 / 12.552 dòng photo chính thức. Pilot này khác phân bố lớp của kết quả toàn tập.
 

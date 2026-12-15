@@ -28,7 +28,7 @@ Kiểm tra bằng phép can thiệp thứ hai. Lần lượt trừ một thông 
 
 Với mọi cặp sketch và photo, lấy tích vô hướng s với d, m, e và các đối chứng. Tính thêm chênh lệch logit hai từ a, b ở sketch. **Sau khi tính điểm**, đối chiếu bản vẽ của photo với trung bình mọi bản vẽ cùng lớp nhưng khác nguồn cho đúng photo và hai từ đó. Hiệu theo bản vẽ có đơn vị logit nhân độ tương phản đã chuẩn hóa. Các hiệu cho d, m, e vẫn cộng đúng quan hệ tuyến tính. Mỗi bản vẽ có một phiếu.
 
-Lần kiểm tra chặt hơn ghép từng cặp bản vẽ của cùng một photo. Đếm tỷ lệ bản vẽ có s · e lớn hơn cũng có biên logit a trừ b lớn hơn. Hòa ở bản đồ được nửa điểm, loại cặp có cùng giá trị đích khỏi tỷ số vì không có chiều so sánh. Đo thêm trên các cặp thực sự chọn khác từ khi chỉ được chọn a hoặc b. Thay template drawing bằng template photo chỉ trong phép đo đối chứng này và khi đo biên, không đưa cả hai vào truy hồi. Tất cả ảnh được mã hóa độc lập trước khi ghép bản vẽ.
+Lần kiểm tra chặt hơn ghép từng cặp bản vẽ của cùng một photo. Đếm tỷ lệ bản vẽ có s · e lớn hơn cũng có biên logit a trừ b lớn hơn. Hòa ở bản đồ được nửa điểm, loại cặp có cùng giá trị đích khỏi tỷ số vì không có chiều so sánh. Đo thêm trên các cặp thực sự chọn khác từ khi chỉ được chọn a hoặc b. Thay template sketch bằng template photo chỉ trong phép đo đối chứng này và khi đo biên, không đưa cả hai vào truy hồi. Tất cả ảnh được mã hóa độc lập trước khi ghép bản vẽ.
 
 [Ba dự đoán khóa trước khi chạy](../../../experiments/sketched_word_switch/study.py) yêu cầu trên cả hai split ở nhóm đổi từ có hiệu dương cho e với cả hai phép đo, phần e vượt một nửa hiệu của d, và khi so các bản vẽ cùng nguồn thì từ a được ưu tiên hơn ở bản vẽ nhấn mạnh các vị trí có e cao hơn.
 
@@ -52,7 +52,7 @@ Bảng đo trung bình **bản vẽ thật trừ bản vẽ khác nguồn cùng 
 
 ### Quyết định trên sketch lại chủ yếu giống những bản vẽ khác cùng lớp
 
-Giữ cố định a và b do photo chọn. Với template drawing, tỷ lệ a thắng b ở bản vẽ thật là 73,19% / 72,38%, ở các bản vẽ khác nguồn cùng lớp là 73,01% / 72,96%. Hiệu +0,19 [−0,87, 1,24] / −0,58 [−1,65, 0,70] điểm phần trăm. Dùng cùng template photo cho sketch cho +0,08 / −0,57 điểm. Như vậy mức ủng hộ tuyệt đối cao có thể xuất hiện cả trên bản vẽ không cùng nguồn.
+Giữ cố định a và b do photo chọn. Với template sketch, tỷ lệ a thắng b ở bản vẽ thật là 73,19% / 72,38%, ở các bản vẽ khác nguồn cùng lớp là 73,01% / 72,96%. Hiệu +0,19 [−0,87, 1,24] / −0,58 [−1,65, 0,70] điểm phần trăm. Dùng cùng template photo cho sketch cho +0,08 / −0,57 điểm. Như vậy mức ủng hộ tuyệt đối cao có thể xuất hiện cả trên bản vẽ không cùng nguồn.
 
 **Dự đoán thứ ba chưa có bằng chứng vững.** Trên 17.646 / 16.197 cặp vẽ lại những photo đổi từ, s · e và biên từ ở sketch cùng thay đổi một chiều trong 51,51% [49,89, 53,61] / 50,76% [49,17, 52,32] số cặp. Ở 3.312 / 3.119 cặp chọn khác từ, tỷ lệ dự đoán đúng chiều là 52,69% [49,06, 56,55] / 49,86% [45,93, 54,24]. Kết quả chưa cho phép dùng s · e làm chỉ báo tin vào từ mới khi xử lý một bản vẽ cụ thể.
 

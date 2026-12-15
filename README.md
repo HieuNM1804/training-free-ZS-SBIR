@@ -1,6 +1,21 @@
 # Training-free zero-shot sketch-based image retrieval
 
-## Current B1 study on the original galleries
+## Verified single-prompt replay
+
+The archived B1 bank uses `a sketch of a {t}.` and `a photo of a {t}.` Previous documentation gave the wrong templates. [Re-encoding all 601 names](docs/results/fixed-prefix-routing/README.md) identified both bank prompts and reproduced the stored B1 query geometry. We then rebuilt B1, patch votes and the conditional readout with the prescribed `a drawing of a {t}.` and `a photo of the {t}.` All original photo rows and all parameters were retained.
+
+| mAP (%) with the prescribed prompts | Ext-1, all | Ext-2, top 200 | TU-Berlin, all | Mean |
+|---|---:|---:|---:|---:|
+| B1, k = 601, β = 30 | 68.803 | 69.727 | 69.996 | 69.509 |
+| B1 with fixed patch filters and lexical agreement | 77.006 | 75.660 | 74.800 | 75.822 |
+| With conditional name evidence | **77.040** | **75.735** | **74.836** | **75.870** |
+| Gain over B1 | +8.237 | +6.008 | +4.840 | +6.362 |
+
+The mean gain over B1 is 6.362 points, with a class bootstrap interval of 4.374 to 8.377. The conditional step alone adds 0.048 points (−0.029 to 0.136). TU falls 0.164 points short of 75. Complete misses change by −31 / +38 / +30 compared with B1. [Reproduction and caveats](docs/results/fixed-prefix-routing/README.md) · [Paired comparisons](docs/results/fixed-prefix-routing/paired.csv) · [Causal text-prefix analysis](docs/results/fixed-prefix-routing/paths.md) · [Lock before transfer](docs/results/fixed-prefix-routing/results/prompt-lock.json)
+
+[Stronger controls and novelty audit](docs/results/fixed-prefix-routing/contrasts.md) use the same single prompt per domain throughout. B1 times native lexical agreement reaches 73.502 without seen references. The full system gains 2.368 points (simultaneous 95% interval 0.252 to 4.484) over this stronger control. Substituting the fixed visual read adds 0.513 (0.082 to 0.945) to the preceding read. These five comparisons account for shared Sketchy categories, with no correction for the larger history of method selection. [Contrast table](docs/results/fixed-prefix-routing/contrasts.csv) · [Figure](docs/results/fixed-prefix-routing/contrasts.png)
+
+## Original galleries with the archived B1 bank
 
 [Research report in Vietnamese](docs/SBIR_DOMAIN_GAP_VI.md) covers the measured domain gaps, the role of LayerNorm in asymmetric structural retrieval, failure cases of lexical agreement, comparisons with prior work, and the limits of the present validation.
 
