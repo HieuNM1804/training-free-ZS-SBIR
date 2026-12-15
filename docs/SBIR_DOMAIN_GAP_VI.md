@@ -270,6 +270,18 @@ Hai phép thử tiếp theo giữ thứ tự cuối của 601 từ. [Gán dãy x
 
 [Đổi phía cập nhật](results/word-spatial-agreement/side.md) trong pilot cho thấy cùng bằng chứng làm thay đổi xác suất trùng từ nhiều hơn khoảng 8,6 / 8,8 lần khi cập nhật sketch. Đây là tỷ số của hai trung bình trị tuyệt đối trên các cặp thật. Đổi phía tăng tỷ lệ thắng trong lớp 2,539 / 2,747 điểm phần trăm, đồng thời làm mAP giảm 0,516 / 0,211 điểm. Cần kiểm tra lại khi dùng chung đầu đọc và prompt trước khi quy sự chênh lệch này cho bản chất hai miền.
 
+### Đâu là chênh lệch do ảnh và đâu là chênh lệch do đầu đọc?
+
+[Đổi chéo hai đầu đọc trên cùng ảnh](results/spatial-evidence-crossover/README.md) phân rã mức thay đổi của phân bố từ khi bổ sung một dấu không gian. Hai quy tắc đọc khác nhau giải thích 67,1% / 62,7% chênh lệch độ phân tán Gini và 89,5% / 81,0% chênh lệch về khối lượng xác suất di chuyển, theo trung bình hai thứ tự đổi. Phần lớn ảnh hưởng của đầu đọc đến từ việc kết hợp với prior. Dùng cùng prompt photo và cosine CLS gốc, độ phân tán ở sketch vẫn cao hơn 22,974 / 28,552 điểm.
+
+[Giữ thứ tự tên, đổi dãy xác suất](results/spatial-evidence-crossover/rank.md) cho thấy trong phép kiểm tra vị trí, thay dãy xác suất giải thích 9,809 / 9,827 điểm phần trăm trong tổng mức tăng 11,276 / 12,329 khi chuyển từ phân bố sketch sang phân bố photo. Chỉ xét hạng của ảnh mẫu so với 99 nguồn khác cùng lớp. Tách hai yếu tố làm thay đổi cách diễn giải mức tăng do “khớp từ”.
+
+![Đổi thứ tự, xác suất và cách tính bằng chứng vị trí](results/conditional-spatial-axis/spatial-controls.png)
+
+[Bỏ hướng từ, giữ không gian ba chiều của photo](results/spatial-evidence-crossover/parts.md) đạt 70,661% / 69,706% thắng trên cùng 99 đối thủ. Đảo vai chỉ đạt 57,656% / 58,574%. Tách bố cục quanh tâm giảm mạnh phần ưu tiên chung, giữ gần nguyên tỷ lệ thắng. Trong top 10 toàn gallery, phép chiếu trúng nguồn 253 / 234 lần, còn đối chứng dùng quan hệ trước block 1 trên sketch và sau block 8 trên photo trúng 676 / 769 lần.
+
+[So hướng từ với hai hướng vuông góc](results/conditional-spatial-axis/README.md) làm mAP pilot giảm trung bình 0,139 điểm. 57 trong 63 lượt mới trúng nguồn cũng có ở đối chứng thưởng chung cho mọi từ. [Giữ nguyên tổng xác suất](results/conditional-spatial-axis/vote.md) khôi phục phần lớn mAP nhưng mất lợi thế top 10. Cả hai dừng ở pilot. [Đối chứng tích phân](results/conditional-spatial-axis/null.md) tái tạo gần đúng hiệu ứng khi tráo mọi tên bằng hai mômen từ điển và điểm gốc do photo xác định. Tái tạo tốt hơn ma trận hướng vẫn thua phép đo thuần thị giác khi so 99 ảnh nguồn. Chưa có bằng chứng gắn nhãn từ cho các trục này cải thiện mAP.
+
 ## 5. Đánh giá tính mới và giới hạn công bố
 
 | Tiền lệ | Điều cần phân biệt ở đây |
