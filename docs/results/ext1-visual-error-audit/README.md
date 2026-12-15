@@ -77,6 +77,21 @@ Trong mức −6,38 có **−5,43** điểm gắn với A. Khi chọn các cặp
 
 **Hai dấu hiệu yếu hơn.** Trên các cặp đảo, lấy tổng lượng cạnh ảnh sai trừ ảnh đúng, có trọng số mất AP, rồi trừ chênh lệch kỳ vọng của hai nhóm ảnh trong cùng truy vấn. Kết quả −0,149 [−0,272, −0,021] theo đơn vị tổng sai phân trung bình các ô. Ảnh sai có xu hướng ít biến thiên hơn. Trong các cặp bản vẽ cùng nguồn, bản có bán kính nét gần bán kính cạnh photo nguồn hơn đạt +2,14 AP [0,97, 3,30]. Khi so hai bản cực trị theo độ lệch tâm nét với ảnh nguồn, khoảng 95% của ΔAP chứa 0. Các phép đo không có mặt nạ vật thể nên chưa thể kết luận nền ảnh chi phối, hay cam kết sửa tỷ lệ sẽ cải thiện mAP.
 
+
+### Kiểm tra riêng độ phủ nét và attention trước MVP
+
+Ký hiệu $M=N(m)$ và $E=N(e)$. Trong mỗi cặp, gọi bản vẽ có $M$ lớn hơn là bản thứ nhất. Tính $\Delta$ bằng bản thứ nhất trừ bản thứ hai. Ba dòng sau phân hoạch đủ 35.852 cặp, không đổi ảnh hay điểm. Lấy trung bình trong nguồn, sau đó lấy trung bình đều theo nguồn và tính bootstrap cụm lớp ghép cặp.
+
+| Điều kiện | Cặp | ΔAP [95%] |
+|---|---:|---:|
+| Nét tập trung hơn, $\Delta E<0$ | 7.967 | −7,57 [−9,92, −5,19] |
+| Độ phủ attention tăng mạnh hơn nét, $0<\Delta E<\Delta M$ | 16.591 | −3,50 [−5,71, −1,38] |
+| Độ phủ nét tăng mạnh hơn attention, $\Delta E>\Delta M$ | 11.294 | +5,34 [2,97, 7,60] |
+
+Khi chỉ giữ các cặp có cùng số ô phẳng và $|\Delta E|\le1$ ô hiệu dụng, 1.018 cặp thuộc 771 nguồn còn lại có $\Delta M=+2,86$, $\Delta E=+0,07$ và **ΔAP −5,36 [−8,01, −2,97]**. Giá trị âm ở 20/25 lớp. Ngược lại, với cùng số ô phẳng và $|\Delta M|\le1$, bản có $E$ nhỏ hơn mất 3,35 điểm [−6,67, −0,13] trên 462 cặp thuộc 411 nguồn. Một ô là dung sai mô tả của phép so sánh, không phải tham số của thuật toán.
+
+Giới hạn của bằng chứng rất quan trọng. Trong 11.898 cặp mà bản có $D$ lớn hơn lại có ít attention hơn trên ô phẳng, ΔAP tính theo chiều tăng $D$ chỉ là −1,26 [−3,31, 0,69]. Tác dụng riêng của độ phủ so với attention trên vùng phẳng chưa rõ. Đây là phân tích quan sát bổ sung, không có bảo đảm về mức tăng của phép chiếu. Xem [script](../../../experiments/ext1_visual_error_audit/disentangle.py) và [bảng đầy đủ](support-contrasts.csv).
+
 ## 5. Chạy lại
 
 Tại gốc nhánh nghiên cứu, ba lệnh sau chỉ cần NumPy và các bảng đã lưu. Lệnh đầu in xếp hạng lỗi và khoảng 95% theo **điểm**. Lệnh hai kiểm tra mã băm và kết quả lịch sử rồi ghi lại hai bảng CSV. Lệnh ba tính các đối chứng trong cùng nguồn. Với lệnh ba, bốn số trong ngoặc vuông lần lượt là ΔAP tổng, phần đóng góp vào ΔAP của A, B và C.
