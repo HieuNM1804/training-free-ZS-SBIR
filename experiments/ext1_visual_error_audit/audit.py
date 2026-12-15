@@ -63,7 +63,8 @@ def run(mode,commit):
         perm[j,:size] = torch.where(gl==j)[0]
     flat = perm.flatten()
     at = torch.empty(m,dtype=torch.long)
-    at[flat<m] = torch.where(flat<m)[0]
+    at[flat[flat<m]] = torch.where(flat<m)[0]
+    assert torch.equal(flat[at],torch.arange(m))
     original = torch.cat([order(z) for z in torch.cat([scores,pp]).split(128)])
     ranks = torch.nn.functional.pad(original,(0,1),value=32767)[:,flat].contiguous().cuda()
     source_col = at[src].cuda()
