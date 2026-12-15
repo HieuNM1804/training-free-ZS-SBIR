@@ -74,6 +74,15 @@ def run(commit):
     print("tokens",ids.shape,"keys",len(state),flush=True)
     bank = torch.load(ASSET/"raw-text-bank.pt",weights_only=True,map_location="cuda")
     reference = torch.stack([F.normalize(bank[t].float(),dim=1) for t in ("source","target")])
+    # The archived file is a different pair of single prompts. Prove its identity independently.
+    audit = TOK.with_name("forensic.json")
+    doc = json.loads(audit.read_bytes())
+    saved = [torch.tensor(z) for rows in doc["other"]["indefinite"] for z in rows]
+    saved = torch.nn.utils.rnn.pad_sequence(saved,batch_first=True).cuda()
+    padded_old = F.pad(saved,(0,77-saved.shape[-1]))
+    rebuilt = F.normalize(torch.cat([raw.encode_text(b) for b in padded_old.split(128)]),dim=-1).view(2,601,-1)
+    archive = (reference-rebuilt).norm(dim=-1)
+    assert archive.max()<1e-5
     parts,direct,mass,errors = model.factor(state,ids)
     replay = (parts[-1,[0,7]]-direct).norm(dim=-1)
     base = (direct-canonical).norm(dim=-1)
@@ -82,7 +91,7 @@ def run(commit):
     pair = (parts[-1,[0,7]]*reference).sum(-1)
     print("max error",errors.tolist(),"endpoint",replay.max().item(),"archive",pair.amin(1).tolist(),
           pair.mean(1).tolist(),flush=True)
-    assert replay.max()<1e-4 and pair.min()>.99 and torch.isfinite(parts).all()
+    assert replay.max()<1e-4 and (pair<.9999).all() and torch.isfinite(parts).all()
     terms = torch.stack([model.decompose(v) for v in parts])
     means = terms.mean(3)
     shares = means[:,:,:,1]/means[:,:,:1,0].clamp_min(1e-24)
@@ -91,11 +100,11 @@ def run(commit):
         print(i+1,y[:,1:].cpu().numpy().round(5).tolist(),flush=True)
     assert not parts.requires_grad and not any(t.requires_grad or t.grad is not None for t in raw.parameters())
     cache = CACHE/"text.pt"
-    torch.save(dict(corners=parts[-1].contiguous().clone(),direct=direct),cache)
+    torch.save(dict(corners=parts[-1].contiguous().clone(),direct=direct,canonical=canonical),cache)
     f = OUT/"text.npz"
     np.savez_compressed(f,power=terms.cpu().numpy(),mass=mass.cpu().numpy(),errors=errors.cpu().numpy(),
-                        canonical=base.cpu().numpy(),replay=replay.cpu().numpy(),reference=pair.cpu().numpy(),end=ids[0].argmax(1).cpu().numpy())
-    files = [Path(__file__),Path(model.__file__),Path(fusion.__file__),Path(native_clip.__file__),Path(tokenize_bank.__file__),TOK,ASSET/"words.json",
+                        archive=archive.cpu().numpy(),canonical=base.cpu().numpy(),replay=replay.cpu().numpy(),reference=pair.cpu().numpy(),end=ids[0].argmax(1).cpu().numpy())
+    files = [audit,Path(__file__),Path(model.__file__),Path(fusion.__file__),Path(native_clip.__file__),Path(tokenize_bank.__file__),TOK,ASSET/"words.json",
              ASSET/"raw-text-bank.pt",ASSET/"construction.json"]
     meta = dict(commit=commit,branch="research/fixed-prefix-routing",plan=PLAN,device=torch.cuda.get_device_name(),
                 seed=42,checkpoint_file=fusion.CHECKPOINT_SHA,checkpoint=info["checkpoint"],factors=model.FACTORS,corners=model.CORNERS,
