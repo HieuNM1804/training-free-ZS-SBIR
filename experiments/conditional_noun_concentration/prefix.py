@@ -55,7 +55,7 @@ def run(split,commit):
     for k,values in hist.items():
         arrays[k] = torch.cat(values).numpy()
         print(k,arrays[k].mean(0),flush=True)
-    dest = data.OUT/f"prefix-{split}.npz"
+    dest = data.OUT/f"prefix_v2-{split}.npz"
     np.savez_compressed(dest,**arrays)
     prior["sources"].update(ex.original.common.sources(Path(__file__),Path(model.__file__)))
     prior.update(prefix_commit=commit,check=PLAN,parts=model.COLUMNS,terms=model.GROUPS,

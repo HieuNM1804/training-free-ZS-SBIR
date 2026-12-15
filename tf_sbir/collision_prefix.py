@@ -53,9 +53,13 @@ def audit(initial,updated,labels,targets,head,limit,bracket):
     effect = early+late+edge+norm
     torch.testing.assert_close(effect.sum(1),(new-old).sum(1),atol=1e-10,rtol=0)
     total = delta.sum(2)
-    h = (n1[:,head-1]-n0[:,head-1])/head
+    # With ties, the first head entries of topk(m) need not equal topk(head).
+    def count_head(x):
+        return positive.cpu().gather(1,order(x.float(),head)).double().sum(1)
+    a,b = count_head(initial),count_head(updated)
+    h = (b-a)/head
     scalars = torch.stack((old.sum(1),new.sum(1),early.sum(1),late.sum(1),edge.sum(1),norm.sum(1),
                            n0[:,-1],n1[:,-1],total.clamp_min(0).sum(1),total.clamp_max(0).sum(1),h,
-                           (new-old).sum(1),n0[:,head-1]==head,n1[:,head-1]==head),1)
+                           (new-old).sum(1),a==head,b==head),1)
     by_group = torch.stack((old,new,early,late,edge,norm,counts.double()),2)
     return scalars,by_group
