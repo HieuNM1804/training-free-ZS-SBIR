@@ -135,6 +135,8 @@ So e với B − U trên nhóm cuối, mức chênh đổi thành +3,391 [−0,7
 
 [Quy tắc chọn](../../../tf_sbir/name_selection_audit.py) · [Thiết kế](../../../experiments/conditional_name_residual/selection.py) · [Ext-1](results/selection-full-sketchy_1.json) · [Ext-2](results/selection-full-sketchy_2.json)
 
+[Đổi chiều trên cùng cặp có hai ảnh nguồn](direction.md) cho thấy khi cân bằng cả hai chiều, e vượt B 2,540 / 3,236 điểm phần trăm trong nhóm đối thủ mạnh còn có thể đổi vai. Chọn chiều của cặp chiếm 94,92% / 90,77% mức giảm lợi thế khi chuyển từ mọi cặp sang đối thủ mạnh. Kết luận này chỉ áp dụng cho chênh lệch của hai tín hiệu trên tập cặp có thể đổi vai.
+
 ## Mã và cách kiểm tra
 
 - [Công thức thí nghiệm](../../../tf_sbir/conditional_name_residual.py) và [API dùng một lần mã hóa](../../../tf_sbir/conditional_name_retrieval.py). Khởi tạo `ConditionalNameRetrieval` theo [cùng thứ tự mốc như API cũ](../static-patch-read/README.md), gọi `encode(images, role)` với `sketch` hoặc `photo`, rồi `scores(sketches, photos)`. Thứ tự cột là thứ tự photo đầu vào.
