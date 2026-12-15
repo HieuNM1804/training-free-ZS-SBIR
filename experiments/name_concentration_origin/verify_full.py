@@ -71,10 +71,11 @@ def check(s):
                 print(s, tag, panel, "AP", effect(x[:, 2], labels), "win", effect(x[:, 4], labels),
                       "miss", effect(x[:, 5], labels))
         # For each fixed gap and tail, lowering logit spread strictly increases A.
-        # The sign test below uses observed spread and the exact locked A only.
+        # Compare spread changes under the observed locked gap and tail.
         levels = factors["levels"]
         change = levels[:, 0, 0, 1]-levels[:, 4, 0, 1]
-        print(s, "smaller locked spread", int((change>0).sum()), "of", len(q))
+        print(s, "smaller locked spread", int((change>0).sum()), "of", len(q),
+              "A gain native to locked", effect(levels[:, 4, 0, 0]-levels[:, 0, 0, 0], q))
         return m, q, locked, native, mask, change
 
 
