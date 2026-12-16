@@ -23,6 +23,20 @@ def main():
         packed = cluster(np.column_stack((part,denom)),labels)
         print(k,"macro (plus AP-weighted last column)",np.column_stack(
             (part.mean(0)/denom.mean(0),ci(packed[:,:4]/packed[:,4:]))).round(6))
+    def contrast_shares(part):
+        frac = part.sum(0)/full.sum(0)
+        return np.array([frac[1],frac[3],frac[1]-frac[3]])
+    point = contrast_shares(off)
+    v = cluster(np.column_stack((off,full)),labels)
+    f = v[:,:4]/v[:,4:]
+    print("off-diagonal class / inversion / difference, % and 95% CI",
+          (100*np.column_stack((point,ci(np.stack((f[:,1],f[:,3],f[:,1]-f[:,3]),1))))).round(3))
+    by_cls = []
+    for c in np.unique(labels):
+        take = labels != c
+        frac = off[take].sum(0)/full[take].sum(0)
+        by_cls.append(100*(frac[1]-frac[3]))
+    print("omitting one class, difference range", np.min(by_cls), np.max(by_cls))
     for role in ("sketch","photo"):
         mag = u[role+"_component_norm"]
         print(role, "sum squared head norms (full norm=1)",
