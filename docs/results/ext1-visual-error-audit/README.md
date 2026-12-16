@@ -1,6 +1,36 @@
 # Sketchy Ext‑1 · Mất AP ở đâu khi chỉ dùng thị giác?
 
-**Quyết định nghiên cứu.** Ưu tiên kiểm tra xem CLIP có phân bổ attention quá rộng so với lượng thông tin trong từng bản vẽ hay không. Chênh lệch độ phủ vẫn liên quan tới AP khi giữ nguyên ảnh nguồn và số ô phẳng. Độ giống nhau của hai bản đồ xét theo từng ô lại không có bằng chứng tương tự. [Ba phương án và tiêu chí dừng](proposals.md) mới là giả thuyết. Chưa có kết quả của phương pháp mới.
+**Kết quả ngày 16/12/2026.** Đã thử độc lập sáu cơ chế thuần thị giác. Không cơ chế nào đạt ngưỡng 71,39. Điểm cao nhất là **70,022**. Chênh lệch giữa hai hướng có điểm cao nhất là 0,033 [−0,693, +0,743] mAP khi bootstrap ghép cặp theo lớp. Không có căn cứ để chọn một hướng thắng. Xem [kết quả từng phép thử](trials.csv), [AP từng lớp](class-ap.csv) và [biểu đồ theo lớp](source.html).
+
+| Cơ chế | mAP | Δ với zero-data [95%] | Δ với 69,389 [95%] | Kết luận |
+|---|---:|---:|---:|---|
+| [Độ phủ attention theo nét](mvp.md) | 69,989 | +0,830 [+0,433, +1,258] | +0,600 [−2,286, +3,742] | Loại |
+| [Chiếu bỏ trục chi tiết](mvp.md) | 65,436 | −3,723 [−5,346, −2,278] | −3,953 [−7,289, −0,536] | Loại |
+| [Đối sánh theo vị trí](mvp.md) | 53,165 | −15,994 [−19,207, −12,587] | −16,225 [−20,226, −11,951] | Loại |
+| [Giảm ảnh hưởng của ô phẳng lặp tại block 11](depth.md) | 68,173 | −0,986 [−1,436, −0,487] | −1,216 [−4,348, +2,008] | Loại |
+| [Tương tác giữa các head](cross-head.md) | 68,207 | −0,952 [−1,612, −0,349] | −1,182 [−4,068, +1,860] | Loại |
+| [Chuẩn hóa theo đáp ứng của trọng số](shift.md) | **70,022** | +0,863 [+0,279, +1,440] | +0,633 [−2,387, +3,937] | Loại |
+
+[Mã tổng hợp](../../../experiments/ext1_visual_error_audit/trial_report.py) sử dụng toàn bộ truy vấn, không chọn kết quả tốt nhất riêng theo lớp hay ảnh. Các khoảng 95% mô tả bất định trên tập phát triển, chưa điều chỉnh cho việc khảo sát nhiều giả thuyết. Không có kết quả đánh giá trên tập độc lập. Ba phép thử đầu bám sát [đề xuất đã khóa](proposals.md). Ba giả thuyết kế tiếp được ghi riêng trước khi lập trình. Mọi phép thử đều thay một cơ chế trên cùng baseline, không ghép nhánh.
+
+**Phát hiện cần giữ.** Trên đủ 17.100 photo, đối sánh theo vị trí tăng tỷ lệ tìm đúng nguồn trong top 10 từ 3,76% lên 7,98% (+4,22 [2,84, 5,74] điểm phần trăm) trong khi mAP theo lớp giảm 15,99 điểm. Cả hai biến đổi cùng xảy ra ở 21/25 lớp. Khi chỉ so với các photo cùng lớp, tỷ lệ đúng nguồn trong top 10 tăng từ 5,11% lên 10,62%. Tối ưu hóa độ giống ảnh nguồn có thể làm mất bất biến cần thiết để nhận dạng cả lớp. Cosine tuyệt đối cũng không đủ để đánh giá năng lực phân biệt. Xem [bảng kiểm tra](source.md) cùng [các bước tái lập](restore.md).
+
+**So riêng với B1.** Bản cũ dùng bank ban đầu đạt 68,460 mAP. B1 với hai prompt đã sửa theo quy định, k = 601 và β = 30, đạt 68,803. Tệp [explicit](../fixed-prefix-routing/results/explicit-sketchy_1.json) và lượt [compare](../fixed-prefix-routing/results/compare-sketchy_1.json) có cùng thứ tự ảnh, prompt và P@100 từng truy vấn. Chênh lệch AP từng truy vấn tối đa 0,0000287 trên thang 0–1, phù hợp bản kê đã lưu. Chênh lệch mAP tuyệt đối dưới 0,000001 điểm. So với B1 đã sửa, kết quả cao nhất tăng 1,219 điểm [−3,009, +6,155]. Xem [bảng đối chiếu](comparison-b1.csv). B1 chỉ tham gia so sánh sau khi chấm. Không suy ra điểm kết hợp B1 hoặc mức trung bình nhiều tập từ bảng này.
+
+### Lệnh kiểm tra kết quả
+
+Chạy tại gốc nhánh Git, chỉ cần NumPy.
+
+~~~powershell
+python -m experiments.ext1_visual_error_audit.mvp.gate coverage detail fields multiplicity cross shift
+python -m experiments.ext1_visual_error_audit.trial_report
+python -m experiments.ext1_visual_error_audit.source_figure
+python -m experiments.ext1_visual_error_audit.full_report
+python -m experiments.ext1_visual_error_audit.reference_check
+python -m experiments.ext1_visual_error_audit.verify
+~~~
+
+Các lệnh kiểm tra mã băm, kết quả từng truy vấn, ID theo thứ tự gốc, bảng theo lớp và đồng nhất thức AP. Biểu đồ được tạo từ các tệp NPZ cục bộ, không có phụ thuộc mạng.
 
 ## 1. Hai mốc cần phân biệt
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketchy Ext‑1 · Phân lớp và nhận dạng ảnh nguồn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#172e30;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:34px 32px 70px}h1{font:600 clamp(28px,4vw,44px)/1.13 Georgia,serif;letter-spacing:-.02em;margin:12px 0 14px}
+.top{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:750;color:#026d64}p{max-width:85ch;margin:9px 0 18px}
+label{font-weight:650;font-size:13px;display:flex;flex-direction:column;gap:5px}
+nav,.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+select{font:inherit;background:#fff;color:inherit;padding:10px 12px;border:1px solid #afaead;border-radius:5px;max-width:100%}
+.stats{background:#173b3b;color:white;padding:17px 22px;border-radius:8px;margin-bottom:12px}
+.stats small{font-size:13px;display:block;color:#d2e5df}.stats strong{display:block;font-size:28px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;background:#fff;font-size:14px}
+td,th{border-bottom:1px solid #e5e7e4;padding:5px 10px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#e2e8e4;position:sticky;top:0;z-index:3}
+tr:hover{background:#fff3d6}.meter{position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),#aab6b0 calc(50% - 1px),#aab6b0 50%,transparent 50%);height:20px}
+.meter span{position:absolute;top:4px;height:12px;display:block;border-radius:2px}.pos{background:#087c72}.neg{background:#b85035}
+.graph{width:27%}.legend{font-size:13px;color:#3c5250}.p{color:#087c72}.n{color:#ac4024}.wrap{overflow:auto;max-height:78vh;border-radius:6px}
+footer{font-size:14px;color:#425858;margin-top:16px}.num{width:76px}
+@media(max-width:750px){main{padding:20px 14px}nav,.stats{grid-template-columns:1fr}label{min-width:0}.stats{gap:12px}.stats strong{font-size:23px}td,th{padding:5px}table{font-size:12px}.graph{min-width:80px}}
+@media print{.wrap{max-height:none;overflow:visible}nav{display:none}body{print-color-adjust:exact}td{padding:2px 6px}main{padding:8px}}
+</style>
+<main>
+<div class="top">Sketchy Ext‑1 · 14.179 sketch · 17.100 photo</div>
+<h1>Tìm đúng lớp và tìm đúng ảnh nguồn</h1>
+<p>Mỗi hàng so một phương pháp với fixed-prefix zero-data trên cùng các truy vấn. AP đo khả năng tìm cả lớp trong toàn gallery. Chọn phạm vi so sánh ảnh nguồn. Lựa chọn đầu tiên xét toàn bộ 17.100 photo. Các lựa chọn còn lại chỉ xét các photo cùng lớp với truy vấn.</p>
+<nav>
+<label>Phép thử và phạm vi ảnh nguồn<select id="method"><option>Vị trí · Toàn gallery</option><option>Vị trí · Cùng lớp</option><option>Độ phủ · Cùng lớp</option><option>Chiếu trục chi tiết · Cùng lớp</option><option>Ô phẳng · Cùng lớp</option></select></label>
+<label>Chỉ số ảnh nguồn<select id="metric"><option value="3">Đúng nguồn trong top 10</option><option value="1">Thắng photo khác</option></select></label>
+<label>Sắp xếp lớp<select id="sort"><option>Theo thay đổi AP tăng dần</option><option>Theo mức tăng chỉ số ảnh nguồn</option><option>Theo tên lớp</option></select></label>
+</nav>
+<section class="stats" aria-live="polite" id="stats"></section>
+<p id="explain"></p>
+<p class="legend"><b class="n">■ Giảm</b> &nbsp; <b class="p">■ Tăng</b> &nbsp; Mỗi vạch giữa ứng với 0. Cùng thang từ −40 đến +40 ở cả hai cột. Bên trái tính theo điểm AP, bên phải theo điểm phần trăm.</p>
+<div class="wrap">
+<table><thead><tr><th>Lớp</th><th>Số sketch</th><th colspan="2">Δ AP lớp</th><th colspan="2" id="right">Δ ảnh nguồn</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<footer>
+<p>Khoảng 95% dùng 5.000 lượt bootstrap ghép cặp theo 25 lớp. Tổng hợp trên toàn tập lấy trọng số theo số truy vấn. Mỗi truy vấn có một ảnh nguồn theo định danh gốc. Với đồng hạng ở ngưỡng top 10, chia đều xác suất. Chỉ số thắng là tỷ lệ photo khác trong phạm vi đã chọn nằm sau ảnh nguồn, cho nửa điểm khi bằng nhau.</p>
+<p>Chỉ dùng nhãn và quan hệ nguồn để phân tích sau xếp hạng. Giữ tất cả photo trùng. Bảng này đối chiếu bốn phép thử có kết quả ảnh nguồn. Hai phép thử hình học tiếp theo chỉ được chấm theo lớp. <a href="source-by-class.csv">Dữ liệu CSV</a></p>
+</footer></main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const fmt=x=>(x>0?'+':'')+x.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const conf=x=>'['+fmt(x[0])+' đến '+fmt(x[1])+']';
+function measure(x){
+ const w=Math.min(50,Math.abs(x)*1.25);
+ return '<td class="graph"><div class="meter"><span class="'+(x<0?'neg':'pos')+'" style="left:'+(50-(x<0?w:0))+'%;width:'+w+'%"></span></div></td><td class="num">'+fmt(x)+'</td>';
+}
+function refresh(){
+ const g=data[el('method').selectedIndex],m=Number(el('metric').value),order=el('sort').selectedIndex;
+ const ix=m===3?1:0, name=m===3?'Đúng nguồn @10':'Thắng photo khác';
+ el('stats').innerHTML=[[0,'Thay đổi mAP'],[m,'Thay đổi tỷ lệ '+name.toLowerCase()]].map(([i,label])=>'<div><small>'+label+'</small><strong>'+fmt(g.means[i])+'</strong><small>95% '+conf(g.interval[i])+'</small></div>').join('')+'<div><small>AP giảm, chỉ số ảnh nguồn tăng</small><strong>'+g.cls[ix]+' / 25 lớp</strong><small>'+g.count[ix].toLocaleString('vi-VN')+' truy vấn cùng hiện tượng</small></div>';
+ el('explain').textContent=el('method').selectedOptions[0].text+' · Trong '+g.cls[ix]+' lớp, AP giảm trong khi chỉ số ảnh nguồn tăng. Trên từng truy vấn, '+(g.share[ix]*100).toLocaleString('vi-VN',{maximumFractionDigits:2})+'% gặp đồng thời hai thay đổi này.';
+ el('right').textContent='Δ '+name;
+ const rows=g.rows.slice().sort((a,b)=>order===0?a[2]-b[2]:order===1?b[m+2]-a[m+2]:a[0].localeCompare(b[0]));
+ el('rows').innerHTML=rows.map(r=>'<tr><td>'+r[0].replaceAll('_',' ')+'</td><td>'+r[1]+'</td>'+measure(r[2])+measure(r[2+m])+'</tr>').join('');
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',refresh));refresh();
+</script>
+</html>
