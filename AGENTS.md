@@ -19,3 +19,9 @@ Khi một lựa chọn triển khai có thể vượt phạm vi đã thống nh�
 - Chạy thực nghiệm trên GPU Google Colab với Sketchy-Ext-1, Sketchy-Ext-2 và TU-Berlin-Ext. Máy local dùng cho mã nguồn, Git, notebook và các số liệu đã lưu. Ưu tiên thông lượng thực tế, chấp nhận sai số làm tròn nhỏ giữa các GPU.
 - Chỉ dò tham số trên hai split Sketchy. Chọn theo trung bình của mAP@all trên Ext-1 và mAP@200 trên Ext-2 với trọng số bằng nhau. Khi hòa mAP, dùng trung bình precision. Lưu cấu hình và commit đã chốt trước khi chấm TU-Berlin. TU-Berlin chỉ dùng để đo khả năng chuyển sang bộ dữ liệu khác. Nhãn và kết quả TU-Berlin không tham gia chọn phương pháp hoặc tham số.
 - Ưu tiên cơ chế có thể sử dụng giữa các miền ảnh với cùng mã nguồn và tối đa ba công trình cung cấp cơ chế chính. Báo cáo rõ các phép biến đổi hoặc tài nguyên đặc thù cho sketch trong các phương pháp đối chứng.
+
+## Đánh giá tính mới khi thích nghi phương pháp cho SBIR
+
+Có thể tái triển khai một phương pháp training-free đã công bố và chỉ điều chỉnh một chi tiết để phù hợp với SBIR. Một thay đổi nhỏ vẫn có thể là đóng góp chính có tính mới tốt nếu giải quyết được vấn đề đặc thù của truy hồi sketch–photo và có bằng chứng cho thấy vì sao thay đổi đó có tác dụng. Đánh giá đóng góp theo phát hiện và cơ chế, không theo số dòng mã hay số thành phần thay đổi.
+
+Khảo sát rộng các hướng training-free trên CLIP, kể cả ngoài SBIR. Trích dẫn công trình gốc, nêu rõ phần kế thừa và phần điều chỉnh. Khi kiểm chứng đóng góp, so sánh bản tái lập và bản thích nghi trong cùng điều kiện, tách riêng tác dụng của thay đổi bằng ablation. Giữ nguyên các ràng buộc dữ liệu, giao thức và ngưỡng loại đã thống nhất.

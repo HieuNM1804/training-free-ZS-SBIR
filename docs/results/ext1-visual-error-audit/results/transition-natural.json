@@ -1,0 +1,130 @@
+{
+  "split": "sketchy_1",
+  "seen": 0,
+  "commit": "c1bb54c7da8d5e684a3cc7303977a8e3ea9696a5",
+  "plan": "Follow the last patch-writing block along its natural trajectory. Compare entry, post-attention, post-MLP. Decompose the change in AP across the block into two sides using all four endpoint combinations. The mixed combinations are attribution controls. No selection by class or query, no additional training or score modification.",
+  "group": "natural",
+  "pairs": {
+    "entry": [
+      20,
+      20
+    ],
+    "post_attention": [
+      21,
+      21
+    ],
+    "exit": [
+      22,
+      22
+    ],
+    "sketch_advanced": [
+      22,
+      20
+    ],
+    "photo_advanced": [
+      20,
+      22
+    ]
+  },
+  "inputs": [
+    {
+      "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+      "seed": 42,
+      "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+      "stages": [
+        "input",
+        "attention1",
+        "mlp1",
+        "attention2",
+        "mlp2",
+        "attention3",
+        "mlp3",
+        "attention4",
+        "mlp4",
+        "attention5",
+        "mlp5",
+        "attention6",
+        "mlp6",
+        "attention7",
+        "mlp7",
+        "attention8",
+        "mlp8",
+        "attention9",
+        "mlp9",
+        "attention10",
+        "mlp10",
+        "attention11",
+        "mlp11",
+        "attention12",
+        "mlp12"
+      ],
+      "role": "sketch",
+      "count": 14179,
+      "split": "sketchy_1",
+      "seen": 0,
+      "sha256": "429deb5f908f9eaf0622b59abbf0072dbc9bb8461244e86ae329bcb5663a774d",
+      "maximum_patch_error": 0.0,
+      "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+      "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "input": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd"
+    },
+    {
+      "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+      "seed": 42,
+      "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+      "stages": [
+        "input",
+        "attention1",
+        "mlp1",
+        "attention2",
+        "mlp2",
+        "attention3",
+        "mlp3",
+        "attention4",
+        "mlp4",
+        "attention5",
+        "mlp5",
+        "attention6",
+        "mlp6",
+        "attention7",
+        "mlp7",
+        "attention8",
+        "mlp8",
+        "attention9",
+        "mlp9",
+        "attention10",
+        "mlp10",
+        "attention11",
+        "mlp11",
+        "attention12",
+        "mlp12"
+      ],
+      "role": "photo",
+      "count": 17100,
+      "split": "sketchy_1",
+      "seen": 0,
+      "sha256": "ac429ca82ca7dcbf55525fa9e4a825472d01fcd108d8bd44181502c51c96beb3",
+      "maximum_patch_error": 0.0,
+      "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+      "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "input": "7235c28dcbaa4d2ff6565a90fe082664e0fc00cefdaff4335a44c430c39304ed"
+    }
+  ],
+  "columns": [
+    "ap",
+    "p100",
+    "ahead",
+    "tie",
+    "ahead_same",
+    "tie_same",
+    "cosine"
+  ],
+  "sha256": "861000a407ed994085797fbc8c36dcd8893279ef5d3f64c19623344fd7bee291",
+  "sources": {
+    "experiments/ext1_visual_error_audit/transition.py": "68876b79a2f378613c9d4a654dc719f089f4a031151095e15ce6c48171ca1100",
+    "experiments/ext1_visual_error_audit/capture.py": "2eb2625e0e7188ee32b387d1276b3beb304adcffecd008a2556a6685076a9eca",
+    "experiments/ext1_visual_error_audit/trajectory.py": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f"
+  }
+}
