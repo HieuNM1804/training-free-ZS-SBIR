@@ -1,10 +1,14 @@
 """Fixed paired gate, run only after inference. A class is a bootstrap cluster."""
 import sys
+import json
 import numpy as np
 from experiments.ext1_visual_error_audit.details import load, cluster, ci, DIR, sha
 
 
 def baseline(stem):
+    ref = json.loads((DIR/(stem+".json")).read_bytes())
+    assert ref["split"] == "sketchy_1" and ref["sha256"] == sha(DIR/(stem+".npz"))
+    assert ref["seen"] == (0 if stem == "zero" else 4096)
     with np.load(DIR/(stem+".npz"), allow_pickle=False) as f:
         return {k:f[k] for k in ("ap_p","query_index","class_id","source_id","photo_class")}
 
@@ -40,6 +44,22 @@ def check(tag):
         np.testing.assert_allclose(after,np.minimum(m,e),atol=1e-7,rtol=0)
         assert (nnz >= 1).all() and (nnz <= 49).all() and (moved >= 0).all()
         print("active", int((m>e).sum()), "M E after nonzero moved", a["support"].mean(0))
+    if tag == "detail":
+        frac, valid, cosine = a["projection"].T
+        assert len(frac)==17100 and cosine[valid==1].max()<1e-8
+        assert (frac>=0).all() and (frac<=1+1e-7).all()
+        print("photo projection mean norm fraction, retained unchanged", frac.mean(), int((valid==0).sum()))
+    if tag == "fields":
+        assert a["sketch_radius"].shape==(14179,) and a["photo_radius"].shape==(17100,)
+        assert a["sketch_radius"].min()>0 and a["photo_radius"].min()>0
+        assert max(d["max_integral_error"] for d in meta["frozen"]) < 1e-5
+        print("number of GPUs",int(a["devices"]))
+    if tag == "multiplicity":
+        for entry in meta["frozen"]:
+            data, ident = load("depth-flat-"+entry["role"])
+            assert entry["changed"]==int((data["stats"][:,0]>0).sum())
+            assert entry["input"]==ident["input"] and entry["identity_error"]<1e-5
+            print(entry["role"],entry["changed"],entry["avg_cosine"])
     gate = ap.mean() >= 71.39 and (intervals[1:,0] > 0).all()
     print("PASS to mechanism control" if gate else "REJECT")
     return gate

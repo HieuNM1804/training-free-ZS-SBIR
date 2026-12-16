@@ -32,3 +32,17 @@ $$
 Nếu một nhóm có logit bằng nhau, tổng khối lượng chưa chuẩn hóa của nhóm bằng của một ô. Với vị trí khác nhau, nó bằng trung bình các số mũ của logit. Không giả định các token đã qua 10 block giống nhau. Không xóa hay gộp ảnh trong gallery.
 
 Áp dụng đúng một lần ở self-attention của block 11 cho cả sketch và photo. Không thay đổi đầu vào RGB, vị trí, residual, MLP hay phép đọc fixed-prefix. Không siêu tham số. Mỗi ảnh chỉ dùng thống kê của nó. Chấm cả Ext‑1, giữ ngưỡng 71,39 và cận bootstrap dương với cả hai mốc. Nếu trượt, dừng ngay. Nếu qua, đối chứng riêng bằng cách hoán vị số lặp giữa các vị trí trong ảnh, rồi kiểm tra chênh lệch mAP và hiệu ứng trên các cặp đồng nguồn đã cố định.
+
+## Kết quả phép can thiệp
+
+**Loại.** Cấu hình này đạt 68,173 mAP và 76,058 P@100. Chênh lệch so với fixed-prefix zero-data là −0,986 [−1,436, −0,487] điểm. Chênh lệch so với chỉ mục 69,389 là −1,216 [−4,348, +2,008]. Chỉ 3/25 lớp có chênh AP dương so với zero-data.
+
+Đã kiểm tra phép cộng log trọng số bằng phép chia xác suất đã chuẩn hóa rồi chuẩn hóa lại. Cả 14.179 sketch và 5.507 photo có vị trí lặp. 11.593 photo còn lại khớp đầu ra gốc. Cosine giữa vector trước và sau can thiệp đạt trung bình 0,97969 với sketch và 0,99975 với photo. Không có ảnh nào bị lọc.
+
+Điều này bác bỏ cách hiệu chỉnh theo số ô cùng màu tại block 11. Hai ô trùng màu đầu vào vẫn có thể lưu ngữ cảnh khác nhau sau mười block. Tương quan ở block 11 không đủ để kết luận các thông điệp đó có hại. Chưa chứng minh chúng hữu ích hay yếu tố nào đã tạo ra tương quan.
+
+Chạy lại phép kiểm tra từ bảng số đã lưu bằng lệnh dưới đây.
+
+~~~powershell
+python -m experiments.ext1_visual_error_audit.mvp.gate multiplicity
+~~~
