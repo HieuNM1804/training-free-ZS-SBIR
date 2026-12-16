@@ -54,6 +54,13 @@ def check(tag):
         assert a["sketch_radius"].min()>0 and a["photo_radius"].min()>0
         assert max(d["max_integral_error"] for d in meta["frozen"]) < 1e-5
         print("number of GPUs",int(a["devices"]))
+    if tag == "cross":
+        ev = a["eigenvalues"]
+        assert ev.shape==(768,) and np.all(np.diff(ev)>=0)
+        assert int((ev>0).sum())==int(a["output_width"])
+        assert abs(ev.sum()) < 1e-8 and ev.min() < 0
+        assert all(e["max_replay_error"]<1e-5 for e in meta["frozen"])
+        print("positive directions", (ev>0).sum(), "extreme eigenvalues",ev.min(),ev.max())
     if tag == "multiplicity":
         for entry in meta["frozen"]:
             data, ident = load("depth-flat-"+entry["role"])
