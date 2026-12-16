@@ -54,6 +54,15 @@ def check(tag):
         assert a["sketch_radius"].min()>0 and a["photo_radius"].min()>0
         assert max(d["max_integral_error"] for d in meta["frozen"]) < 1e-5
         print("number of GPUs",int(a["devices"]))
+    if tag == "shift":
+        ev = a["eigenvalues"]
+        assert ev.shape==(512,) and ev.min()>=0 and np.all(np.diff(ev)>=0)
+        np.testing.assert_allclose(ev.mean(),float(a["rho"]),rtol=1e-10)
+        assert a["identity_error"]<1e-10
+        spectrum,spec = load("weight-diagnostic")
+        assert spec["inputs"]==meta["inputs"]
+        np.testing.assert_allclose(ev[::-1],spectrum["sv"]**2,rtol=1e-5,atol=1e-12)
+        print("average eigenvalue",float(a["rho"]), "response error",float(a["identity_error"]))
     if tag == "cross":
         ev = a["eigenvalues"]
         assert ev.shape==(768,) and np.all(np.diff(ev)>=0)
