@@ -1,0 +1,386 @@
+{
+  "meaning": "Oracle picks the best measured AP for each query using benchmark labels. It is a diagnostic only, and bounds only the listed finite set of arms.",
+  "arms": [
+    [
+      "latent-evidence-sbir",
+      "results",
+      "likelihood-",
+      "baseline1"
+    ],
+    [
+      "latent-evidence-sbir",
+      "results",
+      "likelihood-",
+      "previous"
+    ],
+    [
+      "attention-contrast-sbir",
+      "results",
+      "",
+      "contrast_sum/b1"
+    ],
+    [
+      "foreground-support-sbir",
+      "results",
+      "",
+      "object/untouched_text"
+    ],
+    [
+      "fixed-photo-reference-sbir",
+      "results-standard-rows",
+      "",
+      "centered_image_b1"
+    ],
+    [
+      "fixed-photo-reference-sbir",
+      "results-standard-rows",
+      "analogy-small-",
+      "white_b1"
+    ],
+    [
+      "direct-patch-correspondence",
+      "results",
+      "",
+      "quadratic/b1"
+    ]
+  ],
+  "splits": {
+    "sketchy_1": {
+      "queries": 14179,
+      "official_gallery_rows": 17100,
+      "arm_means": {
+        "baseline1": 66.65205179712602,
+        "previous": 70.4872155147645,
+        "contrast_sum/b1": 69.93530928943984,
+        "object/untouched_text": 70.61771086656422,
+        "centered_image_b1": 71.22445342611195,
+        "white_b1": 71.22893022791406,
+        "quadratic/b1": 70.42398677342902
+      },
+      "best_fixed_in_set": "white_b1",
+      "best_fixed_map": 71.22893022791406,
+      "per_query_label_oracle_map": 74.56464565105453,
+      "per_query_label_oracle_minus_best_fixed": 3.335715423140474,
+      "queries_where_all_arms_below_75_ap": 4672,
+      "queries_where_a_visual_arm_improves_b1": 10817,
+      "classes": {
+        "airplane": {
+          "queries": 659,
+          "b1": 80.2776875235423,
+          "per_query_oracle": 81.21710960854168,
+          "queries_where_a_visual_arm_improves_b1": 118
+        },
+        "bell": {
+          "queries": 536,
+          "b1": 20.468226922536964,
+          "per_query_oracle": 43.98637263276684,
+          "queries_where_a_visual_arm_improves_b1": 536
+        },
+        "butterfly": {
+          "queries": 562,
+          "b1": 58.725171724248185,
+          "per_query_oracle": 61.42750734705942,
+          "queries_where_a_visual_arm_improves_b1": 291
+        },
+        "camel": {
+          "queries": 640,
+          "b1": 67.71946674622595,
+          "per_query_oracle": 70.61625272519886,
+          "queries_where_a_visual_arm_improves_b1": 294
+        },
+        "chicken": {
+          "queries": 624,
+          "b1": 71.06291144780623,
+          "per_query_oracle": 79.30699581901233,
+          "queries_where_a_visual_arm_improves_b1": 617
+        },
+        "cup": {
+          "queries": 647,
+          "b1": 77.3086201584505,
+          "per_query_oracle": 83.79081464034881,
+          "queries_where_a_visual_arm_improves_b1": 646
+        },
+        "deer": {
+          "queries": 518,
+          "b1": 80.96134887514887,
+          "per_query_oracle": 84.7377850668771,
+          "queries_where_a_visual_arm_improves_b1": 439
+        },
+        "harp": {
+          "queries": 534,
+          "b1": 70.68827206499121,
+          "per_query_oracle": 76.55834641438744,
+          "queries_where_a_visual_arm_improves_b1": 484
+        },
+        "horse": {
+          "queries": 688,
+          "b1": 89.13303709480651,
+          "per_query_oracle": 90.06281876667987,
+          "queries_where_a_visual_arm_improves_b1": 149
+        },
+        "parrot": {
+          "queries": 552,
+          "b1": 75.33441663393076,
+          "per_query_oracle": 76.62899942717691,
+          "queries_where_a_visual_arm_improves_b1": 162
+        },
+        "pineapple": {
+          "queries": 555,
+          "b1": 77.42791826703527,
+          "per_query_oracle": 84.90664237640999,
+          "queries_where_a_visual_arm_improves_b1": 548
+        },
+        "ray": {
+          "queries": 468,
+          "b1": 23.379619457782844,
+          "per_query_oracle": 42.08807628175132,
+          "queries_where_a_visual_arm_improves_b1": 467
+        },
+        "rifle": {
+          "queries": 571,
+          "b1": 71.9322938083976,
+          "per_query_oracle": 74.29442017216189,
+          "queries_where_a_visual_arm_improves_b1": 331
+        },
+        "scissors": {
+          "queries": 558,
+          "b1": 71.80576912818417,
+          "per_query_oracle": 85.00727315359218,
+          "queries_where_a_visual_arm_improves_b1": 558
+        },
+        "snail": {
+          "queries": 590,
+          "b1": 63.03110784918575,
+          "per_query_oracle": 69.33484648203445,
+          "queries_where_a_visual_arm_improves_b1": 483
+        },
+        "squirrel": {
+          "queries": 638,
+          "b1": 54.647809898218014,
+          "per_query_oracle": 61.59125821642741,
+          "queries_where_a_visual_arm_improves_b1": 505
+        },
+        "swan": {
+          "queries": 536,
+          "b1": 89.04320133266164,
+          "per_query_oracle": 89.77228097684348,
+          "queries_where_a_visual_arm_improves_b1": 184
+        },
+        "tank": {
+          "queries": 556,
+          "b1": 76.03200716723642,
+          "per_query_oracle": 79.06877013033242,
+          "queries_where_a_visual_arm_improves_b1": 518
+        },
+        "teddy_bear": {
+          "queries": 521,
+          "b1": 88.8206635999588,
+          "per_query_oracle": 93.12980300222385,
+          "queries_where_a_visual_arm_improves_b1": 520
+        },
+        "tree": {
+          "queries": 533,
+          "b1": 55.01100292662071,
+          "per_query_oracle": 65.28154607919546,
+          "queries_where_a_visual_arm_improves_b1": 519
+        },
+        "umbrella": {
+          "queries": 496,
+          "b1": 65.04973868496957,
+          "per_query_oracle": 67.18299367350917,
+          "queries_where_a_visual_arm_improves_b1": 354
+        },
+        "volcano": {
+          "queries": 504,
+          "b1": 27.422040069860124,
+          "per_query_oracle": 63.04492296160213,
+          "queries_where_a_visual_arm_improves_b1": 498
+        },
+        "wheelchair": {
+          "queries": 542,
+          "b1": 89.20216659140323,
+          "per_query_oracle": 90.89996218021506,
+          "queries_where_a_visual_arm_improves_b1": 466
+        },
+        "windmill": {
+          "queries": 598,
+          "b1": 18.980841902386782,
+          "per_query_oracle": 51.71503260063886,
+          "queries_where_a_visual_arm_improves_b1": 594
+        },
+        "wine_bottle": {
+          "queries": 553,
+          "b1": 89.3241295672239,
+          "per_query_oracle": 90.65405744324973,
+          "queries_where_a_visual_arm_improves_b1": 536
+        }
+      },
+      "inputs": {
+        "latent-evidence-sbir/baseline1": "fc70a83746e5a4fae236ba04c841da4f1d09d3d9e9792a1b02df3690809bee2c",
+        "latent-evidence-sbir/previous": "fc70a83746e5a4fae236ba04c841da4f1d09d3d9e9792a1b02df3690809bee2c",
+        "attention-contrast-sbir/contrast_sum/b1": "f31051c0c2e34fe69b79fab88d86e13a6e61bda42ee7011952e83b009b599964",
+        "foreground-support-sbir/object/untouched_text": "24e5aa92dfda1db219b16adeec7da47b624786ea893f158efb4d6a0f53af76b1",
+        "fixed-photo-reference-sbir/centered_image_b1": "8c3e233d2ed7a15331310f99bc8075cc1eba6e0e3d6197ccfd315b396f390922",
+        "fixed-photo-reference-sbir/white_b1": "f876ec5f2bca76c1378a1f8ddfb1303c7a07ac9f09327c11f535655be91c58e9",
+        "direct-patch-correspondence/quadratic/b1": "b1914cc2b138d39888a3652c94e20ffc727c62b32730197800b55fc98942809f"
+      }
+    },
+    "sketchy_2": {
+      "queries": 12694,
+      "official_gallery_rows": 12552,
+      "arm_means": {
+        "baseline1": 68.44342012389055,
+        "previous": 70.5765598904942,
+        "contrast_sum/b1": 70.58371265910358,
+        "object/untouched_text": 71.33354275048539,
+        "centered_image_b1": 71.29621612772578,
+        "white_b1": 71.80560604475025,
+        "quadratic/b1": 71.02593803877659
+      },
+      "best_fixed_in_set": "white_b1",
+      "best_fixed_map": 71.80560604475025,
+      "per_query_label_oracle_map": 76.51021553116539,
+      "per_query_label_oracle_minus_best_fixed": 4.70460948641514,
+      "queries_where_all_arms_below_75_ap": 3883,
+      "queries_where_a_visual_arm_improves_b1": 6386,
+      "classes": {
+        "bat": {
+          "queries": 635,
+          "b1": 40.60222220721207,
+          "per_query_oracle": 49.58150407376252,
+          "queries_where_a_visual_arm_improves_b1": 431
+        },
+        "cabin": {
+          "queries": 546,
+          "b1": 76.10017806171497,
+          "per_query_oracle": 85.65769231428594,
+          "queries_where_a_visual_arm_improves_b1": 529
+        },
+        "cow": {
+          "queries": 728,
+          "b1": 87.76488080874577,
+          "per_query_oracle": 89.43548215254323,
+          "queries_where_a_visual_arm_improves_b1": 241
+        },
+        "dolphin": {
+          "queries": 590,
+          "b1": 67.80334690011153,
+          "per_query_oracle": 70.87713562714852,
+          "queries_where_a_visual_arm_improves_b1": 286
+        },
+        "door": {
+          "queries": 578,
+          "b1": 56.22112822790459,
+          "per_query_oracle": 63.34658367947311,
+          "queries_where_a_visual_arm_improves_b1": 275
+        },
+        "giraffe": {
+          "queries": 673,
+          "b1": 73.73540024550142,
+          "per_query_oracle": 79.31312910479564,
+          "queries_where_a_visual_arm_improves_b1": 309
+        },
+        "helicopter": {
+          "queries": 746,
+          "b1": 72.95082347610361,
+          "per_query_oracle": 78.13743355215075,
+          "queries_where_a_visual_arm_improves_b1": 225
+        },
+        "mouse": {
+          "queries": 670,
+          "b1": 66.00011372913175,
+          "per_query_oracle": 71.31424178970394,
+          "queries_where_a_visual_arm_improves_b1": 236
+        },
+        "pear": {
+          "queries": 575,
+          "b1": 91.06030941113181,
+          "per_query_oracle": 93.48270345760429,
+          "queries_where_a_visual_arm_improves_b1": 108
+        },
+        "raccoon": {
+          "queries": 735,
+          "b1": 47.053319661633495,
+          "per_query_oracle": 50.067912716119466,
+          "queries_where_a_visual_arm_improves_b1": 337
+        },
+        "rhinoceros": {
+          "queries": 556,
+          "b1": 70.02730911991578,
+          "per_query_oracle": 78.83934404963641,
+          "queries_where_a_visual_arm_improves_b1": 453
+        },
+        "saw": {
+          "queries": 532,
+          "b1": 27.943188984255144,
+          "per_query_oracle": 38.695157288272576,
+          "queries_where_a_visual_arm_improves_b1": 412
+        },
+        "scissors": {
+          "queries": 558,
+          "b1": 75.26770344921337,
+          "per_query_oracle": 89.49314139083722,
+          "queries_where_a_visual_arm_improves_b1": 372
+        },
+        "seagull": {
+          "queries": 666,
+          "b1": 63.08404981893104,
+          "per_query_oracle": 85.63903892783074,
+          "queries_where_a_visual_arm_improves_b1": 481
+        },
+        "skyscraper": {
+          "queries": 545,
+          "b1": 78.09127683322365,
+          "per_query_oracle": 80.61507397507309,
+          "queries_where_a_visual_arm_improves_b1": 183
+        },
+        "songbird": {
+          "queries": 529,
+          "b1": 92.65392968650126,
+          "per_query_oracle": 92.67753503532175,
+          "queries_where_a_visual_arm_improves_b1": 5
+        },
+        "sword": {
+          "queries": 605,
+          "b1": 85.51297837190391,
+          "per_query_oracle": 87.93986800091325,
+          "queries_where_a_visual_arm_improves_b1": 165
+        },
+        "tree": {
+          "queries": 533,
+          "b1": 84.79006592965708,
+          "per_query_oracle": 89.24112941333098,
+          "queries_where_a_visual_arm_improves_b1": 341
+        },
+        "wheelchair": {
+          "queries": 542,
+          "b1": 93.14730127436208,
+          "per_query_oracle": 94.45986845726456,
+          "queries_where_a_visual_arm_improves_b1": 195
+        },
+        "windmill": {
+          "queries": 598,
+          "b1": 21.569811890356515,
+          "per_query_oracle": 64.4987915676573,
+          "queries_where_a_visual_arm_improves_b1": 571
+        },
+        "window": {
+          "queries": 554,
+          "b1": 72.53579661540607,
+          "per_query_oracle": 80.38557670962079,
+          "queries_where_a_visual_arm_improves_b1": 231
+        }
+      },
+      "inputs": {
+        "latent-evidence-sbir/baseline1": "509722f30c7c4236bc0952a34e9ab2c734d58025f88cff0563f65b9fa6909c91",
+        "latent-evidence-sbir/previous": "509722f30c7c4236bc0952a34e9ab2c734d58025f88cff0563f65b9fa6909c91",
+        "attention-contrast-sbir/contrast_sum/b1": "3bb204edbb65f494635dad8ba16451dd55e0ff557695bb584d67153fdc6757e7",
+        "foreground-support-sbir/object/untouched_text": "98a010fead8877e01666e4ccea75f113b3e64fc122be7355fd87380a16a87286",
+        "fixed-photo-reference-sbir/centered_image_b1": "ab9118ebbdc52548d7acd1738415715eeea9358578b700ad1d3af93c79a48fd6",
+        "fixed-photo-reference-sbir/white_b1": "dc9496788bd14bc5bee311af370938b1ec5a542320da7e86466d7dd7438dc877",
+        "direct-patch-correspondence/quadratic/b1": "f637ad1c83bd4bc10b8de73a7a9ed794796dcc0b22d2b105f8d60f0a78da1d23"
+      }
+    }
+  },
+  "source_sha256": "11499644e116e94b29056c7585ac0b775190b20b247baafa49d512721b6856b8"
+}
