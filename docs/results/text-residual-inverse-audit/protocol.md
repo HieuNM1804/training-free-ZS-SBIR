@@ -1,0 +1,7 @@
+# Residual inversion diagnostic
+
+For each of the 601 approved public words, encode the locked drawing and photo templates. At each of the twelve text blocks, retain the actual EOS state before the MLP. Given its true output y=x+MLP(LN(x)), try the damped fixed-point inverse initialized at y. Evaluate damping 1, 0.25 and 0.0625, recording forward residual and distance to the true input at 10, 50 and 200 steps. All computation uses frozen ViT-B/32 and inference mode on the two Kaggle T4 devices.
+
+The fixed-point inverse is motivated by Invertible Residual Networks, which supplies contraction-based conditions. The frozen CLIP blocks were not trained under those conditions. Therefore convergence and recovery are measured rather than assumed. [ICML 2019](https://proceedings.mlr.press/v97/behrmann19a.html)
+
+The follow-up selects the first 64 words per tested block with a small forward residual and relative input error above 0.1. The selected blocks have zero-based indices 1, 5 and 11. It computes LayerNorm and MLP in FP64, constructs targets from the true FP32-generated states in that arithmetic, and refines alternate roots for 100 iterations. A verified alternate has residual below 1e-9 and relative separation above 0.1. This is finite-precision evidence of ambiguity in unconstrained inversion. Alternate states need not correspond to any valid text input. The study neither proves exact mathematical noninjectivity nor measures retrieval.
