@@ -1,0 +1,3 @@
+# Phân nhóm lại theo đúng cặp được đo
+
+Đối chứng sau khi thấy khác biệt giữa AB và CD. Chỉ Ext-1. Dùng mẫu 46 tái lập bảng ghép. Với mỗi lỗi q,p,n tìm h cùng lớp n đứng sát phía trên p. Gán nhóm A-D từ thứ tự p,h qua photo nguồn và một bản vẽ lại, so với nhóm cũ gán theo p,n trên đúng h. Không nội suy hoặc thay score. Kiểm tra riêng lỗi gốc q,p,n có chênh cosine tối đa 0,001. Thêm đối chứng photo khác nguồn cùng lớp query, chọn đều từ 99 nguồn khác, để tách độ khó chung. Đo chênh C của đối thủ trừ p. Dùng bootstrap theo 25 cụm lớp, 5.000 lần seed 42. Chỉ báo dự đoán mới có ích nếu hiệu ứng theo nguồn còn khi gán lại và mạnh hơn đối chứng. Đo cả độ phủ để phân biệt tái phân bổ với mất dữ liệu.

@@ -1,0 +1,5 @@
+# Đối chứng giữ người nhận và độ lớn thay đổi xác suất
+
+22/12/2026 · Ext‑1 phát triển · 4922e206. [Đổi tên giữa hai bản vẽ](role_exchangetop.md) và [so sánh độ tin cậy](role_exchangeconf.txt). Ở mỗi cặp, chỉ thay đổi bản có xác suất hạng đầu thấp hơn, hòa thì cân đều hai khả năng. Khi dùng từ thắng của bản còn lại thay cho từ hạng hai của chính bản nhận, B1 hơn 3,72 và Z hơn 2,04 điểm. Đây là kiểm tra chẩn đoán cần nguồn đã biết.
+
+Bước kế tiếp đo đối chứng sát hơn bằng cách giữ nguyên bản nhận và thay từ được đưa lên bằng từ có trọng số gần nhất, loại hai vị trí đã chọn. Khi hai từ thắng giống nhau, giữ nguyên điểm ở cả hai phép. Đo trên cả hai chiều trước khi ghép cặp theo độ tự tin. Kiểm tra sai khác tương đối trung bình của lượng dịch chuyển, báo cáo riêng khi sai khác dưới 5%. Áp dụng một từ điển riêng, mọi ảnh giữ nguyên, nhãn chỉ sau xếp hạng. Kiểm tra chênh lệch thay tên qua bản khác trừ đối chứng cùng khối lượng trên mỗi cặp, cân đều nguồn, bootstrap 25 lớp, 5.000 lần seed 42. Nếu cận dưới không dương, chưa kết luận danh tính từ có ích riêng ngoài độ lớn thay đổi. Không dùng cặp cùng nguồn khi suy luận.

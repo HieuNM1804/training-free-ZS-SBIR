@@ -1,0 +1,3 @@
+# Tổn thất khi dùng chung thứ hạng cho một mã sketch
+
+23/12/2026 · `research/common-ranking-bound` trên 4922e206 · chỉ phân tích kết quả Ext‑1 đã lưu. Với [ID của hai tên đầu](role_signmap.md), đo mAP tối đa trên mẫu nếu mỗi sketch có cùng tên đầu bắt buộc dùng cùng thứ hạng, tương tự cho cặp có thứ tự. Dùng nhãn để tính cận chẩn đoán. Chia 100 trừ điểm [chỉ dùng tên đầu](role_axisbound.md) thành tổn thất không tránh được vì trùng mã và phần còn lại. Hai tên tạo nhiều nhóm nhỏ nên không dùng chênh cận để dự đoán gain. Đối chứng kiểm tra mức giảm xác suất khác lớp trong cặp sketch khác nguồn khi đòi trùng thêm tên thứ hai, so với hoán vị tên thứ hai trong cùng tên đầu. Chỉ đo sau suy luận. Không cung cấp ID hay nhãn cho phương pháp. Không chọn k.

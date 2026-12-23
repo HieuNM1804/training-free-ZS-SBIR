@@ -1,0 +1,5 @@
+# Trọng số dịch ở cuối CLIP
+
+[Kế hoạch](readout_bias-plan.md) · [GPU](../../../experiments/ext1_pair_replay/readout_bias.py) · [Phân tích](../../../experiments/ext1_pair_replay/readout_bias_report.py) · [Dữ liệu](readout_bias.npz) · [Thống kê](readout_bias.txt)
+
+Nhánh `research/sketch-constant-response`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, Kaggle T4. Sai số trực giao dưới 4 × 10⁻¹⁵. Phục hồi hai bias V và Wo cho sai số 0,786 khi dự đoán phần đọc đều U và 1,137 cho toàn bộ S, so với dự báo 0 quy ước bằng 1. Cho phép tổ hợp mọi bias bằng hệ số tối ưu có nhãn trong metric photo còn lần lượt 0,401 và 0,641. Ngay cả trường hợp lý tưởng của U, chênh sai số với ô phẳng +0,0073 [−0,0092, 0,0229]. Chưa bác bỏ được mọi tổ hợp theo tiêu chí đã khóa. Không có bằng chứng để dùng chúng làm MVP. Cận dưới này cho phép biết đích nên không phải kết quả suy luận. Khoảng bootstrap hẹp ở nghiệm lý tưởng do chỉ lấy lại mẫu lớp truy vấn với đích gần như cố định. Chưa suy được mức ảnh hưởng lên mAP.

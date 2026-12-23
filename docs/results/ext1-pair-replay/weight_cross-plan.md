@@ -1,0 +1,3 @@
+# Phân rã AP của phép chiếu đã loại
+
+Ext‑1 phát triển, `research/weight-moment-null`, `e04f01ef`, T4. Theo [phân rã thứ hạng](radial_crossing.md) và [can thiệp M](weight_null.md). Đo chi phí mất AP ở R theo từng ảnh sai, phần tăng và phần giảm chính xác theo số ảnh đúng đứng trước từng ảnh sai. Xét nửa photo có đáp ứng M cao trong từng lớp, hòa chia đều. So chi phí, lợi ích và thiệt hại. Kiểm tra thêm trần khi cho mỗi ảnh sai nhận vị trí tốt hơn cho truy vấn trong hai trạng thái, cố định bậc của ảnh đúng. Đây là oracle có nhãn để bác bỏ tiềm năng, không phải cách tính điểm. Nếu trần vẫn dưới +2 điểm thì cơ chế này chưa tác động đủ lên các thứ hạng quan trọng. Đối chiếu AP gốc. Bootstrap 25 lớp truy vấn, 5.000 lượt seed 42.

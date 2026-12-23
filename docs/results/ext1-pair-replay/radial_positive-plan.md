@@ -1,0 +1,3 @@
+# Tách hạng nội lớp và thiệt hại khi photo là đáp án đúng
+
+Ext‑1 phát triển, `research/radial-patch-moment` trên `e04f01ef`, Tesla T4. Giữ đúng các cặp và hai nửa của [kiểm tra trước](radial_roles.md). Chỉ đo trên truy vấn cùng lớp photo. Với mỗi photo đúng, đo tỷ lệ đứng trên các ảnh sai và precision tại hạng của photo trong từng truy vấn, trung bình trong lớp. Đối chiếu chênh thay đổi R trừ F giữa bên giảm ưu tiên nhiều hơn trên lớp ngoài và bên kia. Chỉ kết luận thiệt hại tương đối trên cả hai nếu hai cận trên âm. Báo mức tăng tuyệt đối từng bên để phân biệt tăng ít với giảm thực. Kiểm AP theo từng sketch và tổng đóng góp mAP. Giữ 17.100 ảnh. 5.000 bootstrap 25 lớp photo seed 42. Phân tích sau xếp hạng, không thay thuật toán.

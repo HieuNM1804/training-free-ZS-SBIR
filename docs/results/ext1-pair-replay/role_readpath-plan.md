@@ -1,0 +1,1 @@
+Ext-1. Decompose the 2.823 point difference in photo MLP effects between W0 and native Z. For each reader keep sketch fixed. Exchange photo probability order and sorted values before/after MLP, average the two paths. Use 5000 paired class resamples seed 42. No mixing or tunable parameter. Check both endpoint AP vectors. Verify top name tie count. Labels only for scoring.

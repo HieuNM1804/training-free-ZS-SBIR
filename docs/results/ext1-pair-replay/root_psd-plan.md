@@ -1,0 +1,3 @@
+# Tách phần phổ âm sau căn có dấu
+
+Chỉ Ext‑1. Sau root_rank, tách A = P − N thành hai ma trận nửa xác định dương có không gian ảnh vuông góc, dùng đúng các trị riêng > 0 và < 0, không cắt hạng. Chấm phần P với cùng vector photo và evaluator. Vì nhân mọi điểm của một sketch với cùng hằng dương không đổi thứ hạng, giữ nguyên thang từ A. Kiểm tra tái tạo A, đối chiếu phổ với lần trước và đối chiếu biên lớp trước khi chấm. Giả thuyết các hướng dương ngoài hạng một giải thích phần lớn lợi ích cần cận dưới 95% của hai lần AP(P) trừ AP(A) và AP(hạng một) dương. Kiểm tra riêng AP(A) trừ AP(P). Dừng diễn giải về ích lợi của phổ âm nếu khoảng chứa 0. Bootstrap ghép 5.000 lần trên 25 lớp, seed 42. Đây là đối chứng hậu nghiệm. Không tìm hạng hay thay baseline.

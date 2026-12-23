@@ -1,0 +1,7 @@
+# Chặn attention tự củng cố nhận định cũ của CLS
+
+23/12/2026 · `research/patch-confirmation-constraint` từ `4922e206` · Kaggle T4 × 2 · chỉ Ext‑1 phát triển. [Chẩn đoán trước](role_crossquery.md) cho thấy attention 12 giảm lỗi lặp ít hơn ở bản vẽ cùng nguồn. Giả thuyết cần bác bỏ là các patch được chọn vì nội dung trùng tín hiệu đã có trong CLS, lấn át các chi tiết sửa sai. Chênh theo nguồn chưa chứng minh điều này.
+
+Kế thừa phân rã giá trị theo head và patch của [Gandelsman và cộng sự, ICLR 2024](https://arxiv.org/abs/2310.05916) và phép chiếu phân bố có ràng buộc của [Hu và cộng sự, ACL 2016](https://aclanthology.org/P16-1228/). Kiểm tra mới ở đây là giới hạn kỳ vọng theo hướng CLS đến, cho riêng từng head ở sketch. Không distillation hay học tham số. Hướng lấy qua ln_post và phép chiếu cuối trước attention, chỉ là đại lượng đại diện. Đo tích vô hướng với mỗi giá trị qua phép ghi, trừ trung bình kênh, gain và phép chiếu, bỏ hệ số chuẩn hóa chung. Trừ trung bình 49 patch để được e. Giữ nguyên khối lượng attention tới CLS. Tìm phân bố a gần p gốc nhất theo KL(a||p) thỏa E_a e ≤ 0. Nghiệm softmax(log p − λe) giải một chiều, λ=0 nếu đã thỏa. Chỉ thay lượt ghi attention rồi chạy MLP gốc. Không dùng tên trong ràng buộc.
+
+Chấm gallery nguyên vẹn bằng đầu đọc gốc ở B1 và Z. Đối chứng dấu ngược và hoán vị e seed 42. Báo độ dịch, KL, AP, P100, bootstrap cặp 5000 theo lớp. Loại nếu không hơn cả hai đối chứng, không tăng 4 điểm B1 hoặc 1,5 Z trên nhánh tương ứng, hoặc CI95 tăng chứa 0. Không lựa chọn lại dấu. Không tuning.

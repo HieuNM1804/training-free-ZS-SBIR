@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Từ sketch đến thứ hạng ảnh · z trên Sketchy Ext-1</title>
+<style>
+:root{--ink:#172d3a;--quiet:#4b6470;--navy:#0a3045;--blue:#1851ad;--teal:#006b5b;--warm:#963b1b;--hair:#ccd9d8;--soft:#f1f6f4;--off:#fafbf7;--tint:#e2f3ed;--sky:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1152px;margin:0 auto;padding:26px 24px 44px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.6vw,43px);line-height:1.18;letter-spacing:-1.3px;margin:10px 0}h2{font-size:23px;letter-spacing:-.55px;line-height:1.25}h3{font-size:17px;line-height:1.35}b,strong{font-weight:680}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:1px solid var(--hair);background:white;border-radius:9px;text-align:left}button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #c76b04;outline-offset:3px}button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--tint)}small,.muted{color:var(--quiet);font-size:14px}header p{max-width:885px;color:#344f5c}.brand,.eyebrow{font-size:12px;font-weight:750;color:var(--teal);text-transform:uppercase;letter-spacing:1.35px}.brand,.between,.chooser,.inline,.prompt,.total,.mathrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand span+span{color:var(--quiet);letter-spacing:.7px}.chooser{margin:18px 0 14px;justify-content:flex-start;gap:8px}.chooser button{padding:7px 16px;font-weight:650}.chooser button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy);box-shadow:none}
+.panel{background:white;border:1px solid var(--hair);border-radius:16px;padding:21px 23px;margin-bottom:16px}.step{display:inline-block;color:var(--teal);font-size:.8em;margin-right:10px;font-weight:700}#gallery{display:grid;grid-template-columns:1.09fr repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.photo{display:flex;flex-direction:column;padding:10px;gap:4px;min-width:0}.photo:first-child{background:var(--sky);border-radius:10px;border:1px solid #c5d6f7}.photo small,.photo .micro{font-size:13px;line-height:1.35}.photo canvas{background:white;width:100%;max-width:164px;align-self:center;aspect-ratio:1;height:auto;margin:5px 0;border-radius:5px}.photo:first-child canvas{max-width:164px}.photo strong{font-weight:700;font-size:16px;line-height:1.2}.photo .label{font-size:13px;font-weight:650;line-height:1.3;color:var(--quiet)}.photo:first-child .label,.a{color:var(--blue)}.photo[aria-pressed=true] .label,.b{color:var(--teal)}.bad{color:var(--warm)}.stamp{font-size:13px;font-weight:650;padding:3px 0}.caption{border-left:3px solid var(--teal);padding:4px 0 4px 13px;max-width:1000px}.sub{margin:8px 0 14px}.rail{display:grid;grid-template-columns:1fr auto 1.1fr auto 1.15fr;align-items:center;gap:12px;margin:16px 0 8px}.rail div{padding:10px 12px;background:var(--soft);border-radius:8px;align-self:stretch}.rail strong,.rail small{display:block}.rail i{font-style:normal;font-size:20px}.sum{background:var(--navy);color:white;padding:17px 20px;border-radius:12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:15px 0}.sum small{color:#d9ebed}.sum strong{font-size:clamp(20px,2.4vw,29px);line-height:1.25}.sum output{font-size:23px;font-weight:650;display:block}.sum .metric{text-align:right}.kw{color:#93f2cc;overflow-wrap:anywhere}.topbar{display:flex;gap:12px;align-items:center;margin:15px 0 8px;flex-wrap:wrap}input,select{background:white;padding:7px 10px;border:1px solid #b3c6c8;border-radius:8px;max-width:100%}#search{width:100%;max-width:255px}#matches{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}#matches button,.key{padding:4px 10px;font-size:14px}.wtable{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:8px;border-bottom:1px solid #dbe4e3}th{color:var(--quiet);font-size:13px;font-weight:650}th:first-child,td:first-child{text-align:left}td:first-child{max-width:180px;overflow-wrap:anywhere}tr.sel{background:var(--tint)}.wtable button{border:0;background:none;padding:1px;font-weight:650;text-decoration:underline;text-decoration-color:#85aaa4;text-underline-offset:3px;overflow-wrap:anywhere}.track{display:inline-block;background:#dfeae6;width:clamp(25px,10vw,110px);height:8px;border-radius:5px;vertical-align:middle;margin-right:8px;overflow:hidden}.track i{display:block;height:100%;background:var(--teal)}#rest{margin:10px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.flow{background:var(--sky);border-radius:12px;padding:15px 17px;min-width:0}.flow+div{background:var(--tint)}.prompt{font-size:16px;margin:8px 0;font-weight:650;overflow-wrap:anywhere}.mathrow{padding:6px 0;border-bottom:1px solid #bdd2d7;font-size:15px}.mathrow:last-child{border:0}.mathrow>span{max-width:100%}.mathrow b{font-weight:650}.foot{font-size:14px;color:var(--quiet);line-height:1.6;margin:15px 2px}.eq{background:#f0f4f1;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.55;overflow-wrap:anywhere}.eq strong{display:block;font-size:18px}.term{overflow-wrap:anywhere;color:var(--teal)}.back{background:var(--soft);padding:16px;border-radius:11px}details{margin:14px 0 2px}details p{margin:10px 0 0;max-width:975px}summary{color:var(--teal);font-weight:650}#status{font-size:14px}#exp{margin-top:10px}sup,sub{line-height:0}#compare .mathrow{align-items:flex-start}#compare small{display:block}.mono{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}#score{color:#a1efcf}#termname{overflow-wrap:anywhere}.inline{justify-content:flex-start}#topw{font-weight:600}#rankTag{font-weight:600}#readout{font-size:15px;line-height:1.55;margin-top:12px}#gallery button[aria-pressed=true]{outline:1px solid var(--teal)}
+@media(max-width:870px){main{padding:18px 14px}.panel{padding:17px 15px}#gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.photo:first-child{grid-column:1/-1;display:grid;grid-template-columns:104px auto;column-gap:16px;align-items:center;align-content:center}.photo:first-child canvas{grid-column:1;grid-row:1/6;margin:0}.photo:first-child>*:not(canvas){grid-column:2}.photo{padding:8px}.photo small,.photo .label,.photo .micro{font-size:12px}.track{display:none}.chooser button{padding:8px 11px;font-size:14px}h2{font-size:21px}.pair{gap:9px}}
+@media(max-width:660px){main{padding:14px 9px 22px}.brand{font-size:10px;gap:3px}.panel{padding:14px 11px;border-radius:12px}body{font-size:15px}#gallery{grid-template-columns:1fr 1fr;margin:11px 0}.photo canvas{max-width:126px}.photo:first-child{grid-template-columns:90px auto}.photo strong{font-size:15px}.chooser{gap:6px;margin:14px 0}.chooser button{padding:7px 9px;font-size:13px}.pair,.rail,.sum{grid-template-columns:1fr}.rail i{display:none}.rail{gap:5px}.rail div{padding:8px 10px}.sum{padding:13px 15px}.sum .metric{text-align:left}.sum output{font-size:20px}.flow{padding:11px}.mathrow{font-size:14px;gap:6px}#search{max-width:100%}.topbar{gap:7px}.wtable th,.wtable td{padding:7px 3px;font-size:12px}.wtable .partial{display:none}.wtable td:first-child{max-width:88px}.wtable th{font-size:11px}.eq{padding:11px 12px;font-size:14px}#sort{font-size:14px}.foot,small,.muted{font-size:13px}.prompt{font-size:15px}}
+@media print{main{max-width:none;padding:0}.panel{break-inside:avoid}.chooser button[aria-pressed=false],.topbar,#matches{display:none}.sum{color:#132e3e;background:white;border:1px solid #ccc}.sum small,#score,.kw{color:#006b5b}body{background:white}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="brand"><span>Sketchy Ext-1 · Truy hồi ảnh theo bản vẽ</span><span>CLIP ViT-B/32 &nbsp; / &nbsp; 17.100 ảnh</span></div>
+<h1>Vì sao z chọn ảnh này?</h1>
+<p>CLIP đo mỗi hình với cùng 33.121 mục từ. Mỗi từ cho một phần điểm khi cả hai hình cùng khớp với nó. Cộng các phần đó để xếp ảnh. Bạn có thể theo dõi từng phép tính dưới đây.</p>
+</header>
+<nav class="chooser" aria-label="Chọn truy vấn"><button data-case="0">Cối xay gió</button><button data-case="1">Ngựa</button><button data-case="2">Cá đuối</button></nav>
+<section class="panel" id="overview">
+<div class="between"><h2><span class="step">01</span>Chọn ảnh để đối chiếu với bản vẽ</h2><span class="muted" id="rankTag"></span></div>
+<div id="gallery"></div>
+<p id="story" class="caption" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2><span class="step">02</span>Hai hình gặp nhau ở từ nào?</h2>
+<div class="rail"><div><strong>RGB → CLIP</strong><small>Mỗi hình cho một vector 512 chiều.</small></div><i>→</i><div><strong>512 → 33.121 số</strong><small>Mỗi số ứng với một mục từ cố định.</small></div><i>→</i><div><strong>Nhân rồi cộng</strong><small>Nhân các số cùng cột, cộng đủ 33.121 cột.</small></div></div>
+<div class="sum" aria-live="polite"><div><strong id="headline"></strong><br><small id="explain"></small></div><div class="metric"><small>Điểm z dùng xếp hạng</small><output id="score"></output></div></div>
+<div class="topbar"><label for="sort">Xem theo</label><select id="sort"><option value="joint">Đóng góp vào điểm</option><option value="q">Trọng số p của sketch</option><option value="g">Trọng số p của photo</option><option value="raw">Cosine của sketch</option></select>
+<input type="search" id="search" autocomplete="off" aria-label="Tìm một từ tiếng Anh" placeholder="Tìm từ, ví dụ hammer"><small id="status" aria-live="polite"></small></div>
+<div id="matches"></div>
+<table class="wtable"><thead><tr><th>Chọn từ ↓</th><th class="a" id="colA">z sketch</th><th class="b" id="colB">z photo</th><th class="partial">Tích z</th><th>% điểm</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted" id="rest"></p>
+</section>
+<section class="panel" id="calc">
+<div class="between"><h2><span class="step">03</span>Tính từng số cho từ <span id="termname" class="term"></span></h2><button class="key" id="topw">Xem từ đóng góp lớn nhất</button></div>
+<p class="sub" id="aboutword"></p>
+<div class="pair" id="flows"></div>
+<div class="eq" id="partialEq"></div>
+<p id="readout"></p>
+<details open><summary>Vì sao phải đổi p thành z?</summary>
+<p>Ta cho nhóm 601 tên Open Images và nhóm 32.520 token bổ sung của CLIP mỗi nhóm một nửa tổng trọng số ban đầu. Trong mỗi nhóm, mọi mục có cùng trọng số μ. Một tên gốc có μ lớn gấp 54,11 lần một mục bổ sung. Đây là lựa chọn thiết kế, không phải tần suất học từ ảnh.</p>
+<p>Với một hình x, tính <b>pᵢ(x) = μᵢ exp(100 cosᵢ) / Σⱼ μⱼ exp(100 cosⱼ)</b>. Mẫu số chạy qua cả 33.121 mục của riêng hình đó. p cộng lại bằng 1 và biểu thị mức phù hợp tương đối trong từ điển. Nó không phải xác suất đúng lớp đã hiệu chuẩn.</p>
+<p>Nếu nhân p của hai hình, trọng số μ xuất hiện hai lần ở tử số. z nhân mỗi phía với <b>√(μ nhỏ nhất / μᵢ)</b> để trong tích chỉ còn một lần μᵢ cùng một hằng số chung. Hệ số là 0,135945 cho nhóm 601 và 1 cho nhóm bổ sung. z không được chuẩn hóa L2 thêm.</p>
+</details>
+</section>
+<section class="panel">
+<h2><span class="step">04</span>B1 nằm ở đâu trong quá trình này?</h2>
+<p class="sub">B1 là đối chứng chạy riêng. Hai cách đều dùng CLIP đóng băng và các câu mô tả, nhưng dùng chúng ở những bước khác nhau.</p>
+<div class="pair" id="compare"></div>
+<p id="closing" class="caption"></p>
+<details><summary>Ảnh, cách chọn ví dụ và độ chính xác số</summary>
+<p>Ba truy vấn trong Sketchy Ext-1 có AP của z gần trung vị của lớp tương ứng nhất. Mỗi truy vấn được chấm trên đủ 17.100 ảnh, giữ cả bản trùng. Bốn ảnh minh họa được chọn sau khi xếp hạng gồm ảnh cùng lớp đứng cao nhất theo z, ảnh khác lớp đứng cao nhất theo z, ảnh nguồn người vẽ tham chiếu và ảnh hạng 1 của B1. Chỉ số bản vẽ và ảnh trong tệp bắt đầu từ 0, thứ hạng bắt đầu từ 1.</p>
+<p>Ảnh hiển thị là đầu vào RGB 224 × 224 của mô hình. Mỗi bộ mô tả được tạo độc lập. Nhãn dùng để đọc kết quả sau khi chấm. Tìm hoặc chọn từ trên trang chỉ thay đổi phần hiển thị. Cả ba ví dụ dùng cùng cấu hình khóa của z, không cần gọi CLIP hay mạng khi mở trang.</p>
+<p>Hạng và điểm lấy từ tích ma trận FP32 trên Kaggle. Để đọc đóng góp từng từ, trang tính lại bằng số thực 64 bit từ logit FP32 đã lưu và kiểm tra sai số với phép cộng trên GPU. Phần trăm đóng góp có mẫu số là tổng tính lại. AP@all xét toàn bộ thứ hạng ảnh cùng lớp trong một truy vấn. AP không phải điểm của một cặp ảnh.</p>
+<p>Ngày 22/12/2026 · Seed 42 · GPU Tesla T4 · SHA-256 gói dữ liệu</p><p id="digest" class="mono"></p>
+</details>
+</section>
+<footer class="foot">Minh họa tại chỗ từ kết quả nghiên cứu trên tập phát triển Sketchy Ext-1. Ba ví dụ giúp giải thích cơ chế, không đại diện cho mức tăng trung bình.</footer>
+</main>
+<script id="payload" type="application/json"><!--payload--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {cases,words,sha}=JSON.parse($('payload').textContent);
+const names={windmill:'Cối xay gió',scissors:'Kéo',bell:'Chuông gió',horse:'Ngựa',camel:'Lạc đà',ray:'Cá đuối',umbrella:'Ô'};
+const titles=['Cùng lớp cao nhất','Khác lớp cao nhất','Ảnh nguồn','Hạng 1 của B1'];
+const stories=[
+'B1 xếp ảnh chuông gió đầu tiên. Với z, một ảnh cối xay gió từ hạng 350 lên hạng 1. Ảnh người vẽ nhìn theo lại ở hạng 4.501. Tìm đúng lớp và tìm đúng cá thể là hai câu hỏi khác nhau.',
+'Trên bản vẽ, trọng số p cho “mule” (la) cao hơn “horse” (ngựa). Ảnh đứng đầu khớp mạnh với “horse”, nên chính từ này đóng góp nhiều nhất cho cặp.',
+'Trên bản vẽ cá đuối và ảnh mang nhãn ô, CLIP đều cho “plastic bag” trọng số cao. Sự trùng khớp sai này đưa ảnh khác lớp lên hạng 1. Ảnh cá đuối đầu tiên chỉ ở hạng 7.'
+];
+const lessons=[
+'Từ “windmill” chỉ có trong phần mở rộng. Kết quả truy vấn này có cả lợi ích từ độ phủ từ điển. B1 và z còn khác cách biểu diễn, nên một ví dụ chưa tách được hai tác động.',
+'“Horse” có sẵn trong cả hai từ điển. Hai phương pháp đều trả về ngựa ở hạng 1, nhưng chọn hai bức ảnh khác nhau.',
+'B1 xếp một ảnh cá đuối đầu tiên. z xếp chiếc ô đầu tiên vì cùng khớp mạnh với một từ sai. Giữ mọi từ cũng giữ cả nhiễu của CLIP.'
+];
+const fmt=(x,n=4)=>x.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const int=x=>x.toLocaleString('vi-VN');
+const number=(x,n=6)=>x!==0&&Math.abs(x)<Math.pow(10,1-n)?x.toExponential(3).replace('.',','):fmt(x,n);
+const pct=(x,n=2)=>number(100*x,n)+'%';
+const bytes=txt=>{const raw=atob(txt),u=new Uint8Array(raw.length);for(let k=0;k<u.length;k++)u[k]=raw.charCodeAt(k);return u};
+const mu=i=>i<601 ? 0.5/601 : 0.5/32520, scale=i=>i<601?Math.sqrt(601/32520):1;
+const rank=(xs,i)=>1+xs.reduce((n,x)=>n+Number(x>xs[i]),0);
+const order=xs=>Array.from(xs.keys()).sort((i,j)=>xs[j]-xs[i]);
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+let c,choice,photo,term,group,sk,im,prod,total,joint;
+function describe(text){
+ const L=new Float32Array(bytes(text).buffer);
+ const r=Float64Array.from(L,(v,i)=>Math.exp(v)*mu(i)),D=sum(r);
+ const p=r.map(v=>v/D),z=p.map((v,i)=>v*scale(i));
+ if(L.length!==33121||Math.abs(sum(p)-1)>1e-9)throw Error('Dữ liệu p');
+ return {L,D,p,z,top:order(p),raw:order(L)};
+}
+function draw(canvas,text){
+ const src=bytes(text),ctx=canvas.getContext('2d'),v=ctx.createImageData(224,224);
+ for(let k=0,h=0;k<src.length;k+=3,h+=4){
+   v.data[h]=src[k];v.data[h+1]=src[k+1];v.data[h+2]=src[k+2];v.data[h+3]=255;
+ }
+ ctx.putImageData(v,0,0);
+}
+function choose(k){
+ choice=k;c=cases[k];group=c.logits.map(describe);sk=group[0];
+ document.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.case)===k));
+ $('rankTag').textContent='Truy vấn #'+c.query+' · '+names[c.category];
+ $('story').textContent=stories[k];$('closing').textContent=lessons[k];
+ $('gallery').innerHTML='';
+ for(let j=-1;j<4;j++){
+  const isQ=j===-1,el=document.createElement(isQ?'article':'button'),word=isQ?c.category:c.labels[j],right=c.category===word;
+  el.className='photo';
+  el.innerHTML='<span class="label">'+(isQ?'Sketch truy vấn':titles[j])+'</span><canvas width="224" height="224" role="img" aria-label="'+(isQ?'Bản vẽ ':'Ảnh ')+names[word]+'"></canvas>'+
+   '<strong>'+names[word]+'</strong>'+(isQ?'<small>CLIP · 512 chiều</small><span class="micro a">z · 33.121 chiều</span>':
+   '<span class="micro '+(right?'b':'bad')+'">z #'+int(c.ranks[0][j])+' &nbsp; · &nbsp; B1 #'+int(c.ranks[1][j])+'</span><small>Điểm z &nbsp;'+number(c.scores[0][j],7)+'</small>');
+  $('gallery').append(el);draw(el.querySelector('canvas'),c.rgb[j+1]);
+  if(!isQ)el.addEventListener('click',()=>pick(j));
+ }
+ pick(c.ranks[0][0]===1?0:1);
+}
+function pick(j){
+ photo=j;im=group[j+1];
+ document.querySelectorAll('#gallery button').forEach((b,k)=>b.setAttribute('aria-pressed',j===k));
+ prod=sk.z.map((v,i)=>v*im.z[i]);total=sum(prod);joint=order(prod);
+ if(Math.abs(total/c.products[j]-1)>1e-5||Math.abs(total/c.scores[0][j]-1)>1.1e-4)throw Error('Điểm z và dữ liệu nguồn khác nhau');
+ const t=joint[0];
+ $('headline').innerHTML='<span class="kw">'+words[t]+'</span> đóng góp '+pct(prod[t]/total);
+ $('explain').textContent='Bản vẽ '+names[c.category].toLowerCase()+' × ảnh '+names[c.labels[j]].toLowerCase()+' #'+c.ids[j]+' · Hạng '+int(c.ranks[0][j])+' trên 17.100';
+ $('score').textContent=number(c.scores[0][j],8);
+ $('sort').value='joint';$('search').value='';suggest();selectTerm(t);
+ const bnames=c.btop.map(([n,v])=>n+' ('+pct(v)+')').join(', ');
+ $('compare').innerHTML='<div class="flow"><h3 class="a">B1 · tạo truy vấn mới</h3><p class="sub">Biến đổi hình học đặc trưng sketch → tính trọng số trên 601 tên → trộn các vector câu photo đã biến đổi → chuẩn hóa thành vector 512 chiều. So với vector CLIP gốc của từng photo.</p><small>Ba tên có trọng số cao nhất của sketch theo B1</small><p>'+bnames+'.</p>'+row('Hạng ảnh đang xem','#'+int(c.ranks[1][j]))+row('AP@all của truy vấn',pct(c.aps[1]))+'</div>'+
+ '<div class="flow"><h3 class="b">z · so từng mục từ ở cả hai phía</h3><p class="sub">Cả sketch và photo đều đi từ 512 chiều sang 33.121 tọa độ. Điểm là tổng các tích cùng tọa độ. Không bước nào nhận vector truy vấn hay điểm của B1.</p><small>Ba tên có trọng số p cao nhất của sketch theo z</small><p>'+sk.top.slice(0,3).map(i=>words[i]+' ('+pct(sk.p[i])+')').join(', ')+'.</p>'+row('Hạng ảnh đang xem','#'+int(c.ranks[0][j]))+row('AP@all của truy vấn',pct(c.aps[0]))+'</div>';
+}
+function table(){
+ const key=$('sort').value,top={joint,q:sk.top,g:im.top,raw:sk.raw}[key].slice(0,5);
+ if(!top.includes(term))top.push(term);
+ const field=key==='joint'?'z':key==='raw'?'cos':'p';
+ const formatCell=(d,i)=>field==='p'?pct(d.p[i],3):field==='cos'?fmt(d.L[i]/100,5):number(d.z[i],6);
+ $('colA').textContent=field+' sketch';$('colB').textContent=field+' photo';
+ $('rows').innerHTML='';
+ top.forEach(i=>{
+  const r=document.createElement('tr'),x=prod[i]/total;
+  r.className=term===i?'sel':'';
+  r.innerHTML='<td><button aria-pressed="'+(term===i)+'">'+words[i]+'</button></td><td class="a">'+formatCell(sk,i)+'</td><td class="b">'+formatCell(im,i)+'</td><td class="partial">'+number(prod[i],8)+'</td><td><span class="track"><i style="width:'+(100*x)+'%"></i></span>'+(x<.0001?'&lt;0,01%':pct(x))+'</td>';
+  r.querySelector('button').addEventListener('click',()=>selectTerm(i,true));$('rows').append(r);
+ });
+ $('rest').textContent='Còn '+int(words.length-top.length)+' mục đóng góp '+pct(Math.max(0,1-sum(top.map(i=>prod[i]))/total))+'. Chọn từ trong bảng để xem phép tính ở bước 03. Đổi thứ tự bảng chỉ ảnh hưởng phần hiển thị.';
+}
+function row(a,b){return '<div class="mathrow"><span>'+a+'</span><b>'+b+'</b></div>'}
+function explainImage(d,q,i){
+ const title=q?'Sketch · '+names[c.category]:'Photo · '+names[c.labels[photo]];
+ const prompt=(q?'a drawing of a ':'a photo of the ')+words[i]+'.';
+ return '<div class="flow"><h3 class="'+(q?'a':'b')+'">'+title+'</h3><p class="prompt">“'+prompt+'”</p>'+
+ row('Cosine ảnh với câu',fmt(d.L[i]/100,6))+
+ row('Logit = 100 × cosine',fmt(d.L[i],5))+
+ row('Hạng theo cosine','#'+int(rank(d.L,i)))+
+ row('μ × exp(logit)',number(mu(i)*Math.exp(d.L[i]),2))+
+ row('Tổng trên 33.121 mục',number(d.D,2))+
+ row('p = tử số / tổng',pct(d.p[i],5))+
+ row('Hạng theo p','#'+int(rank(d.p,i)))+
+ row('z = p × '+fmt(scale(i),6),number(d.z[i],8))+
+ row('Hạng theo z','#'+int(rank(d.z,i)))+'</div>';
+}
+function selectTerm(i,focus=false){
+ term=i;table();
+ $('termname').textContent='“'+words[i]+'”';
+ $('aboutword').textContent=(i<601?'Nhóm 601 tên Open Images':'Nhóm 32.520 token bổ sung của CLIP')+' · μ = 1 / '+(i<601?'1.202':'65.040')+'. Hai câu cùng chỉ một mục từ. CLIP so từng hình với câu tương ứng.';
+ $('flows').innerHTML=explainImage(sk,true,i)+explainImage(im,false,i);
+ $('partialEq').innerHTML='<strong>'+number(sk.z[i],8)+' × '+number(im.z[i],8)+' ≈ '+number(prod[i],9)+'</strong>Đóng góp của “'+words[i]+'” là '+pct(prod[i]/total,3)+'. Cộng thêm '+number(total-prod[i],9)+' từ 33.120 mục còn lại cho tổng xấp xỉ '+number(total,9)+'.';
+ $('readout').textContent='Theo p của sketch, “'+words[i]+'” đứng thứ '+int(rank(sk.p,i))+'. Theo đóng góp cho cặp này, nó đứng thứ '+int(rank(prod,i))+'. Từ đứng đầu của sketch là “'+words[sk.top[0]]+'” theo p. Từ nào đóng góp nhiều nhất còn phụ thuộc vào ảnh đang so sánh.';
+ if(focus){const b=$('rows').querySelector('.sel button');if(b)b.focus({preventScroll:true});}
+}
+function suggest(){
+ const s=$('search').value.trim().toLowerCase();$('matches').innerHTML='';$('status').textContent='';
+ if(!s)return;
+ const ids=words.map((w,i)=>i).filter(i=>words[i].includes(s)).sort((i,j)=>Number(words[j]===s)-Number(words[i]===s)||Number(words[j].startsWith(s))-Number(words[i].startsWith(s))||words[i].length-words[j].length);
+ $('status').textContent=ids.length?int(ids.length)+' kết quả':'Không có mục này';
+ ids.slice(0,7).forEach(i=>{const b=document.createElement('button');b.textContent=words[i];b.onclick=()=>{selectTerm(i);$('search').value=words[i];suggest();$('search').focus()};$('matches').append(b)});
+}
+$('sort').onchange=table;
+$('search').oninput=suggest;
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')$('matches').querySelector('button')?.click()});
+$('topw').onclick=()=>{selectTerm(joint[0]);$('search').value='';suggest()};
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.case)));
+$('digest').textContent=sha;
+choose(0);
+</script></body></html>

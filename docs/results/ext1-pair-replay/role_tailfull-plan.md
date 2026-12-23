@@ -1,0 +1,7 @@
+# Tác dụng của độ tập trung khi giữ nguyên 601 tên
+
+23/12/2026 · `research/source-excluded-kernel` trên `4922e206` · Sau phép tách [mẫu số khi xóa nhóm](role_tailmass-plan.md). Kiểm tra trên Ext‑1 phát triển, tất cả 14.179 sketch và 17.100 photo gồm ảnh trùng. Giữ nguyên mọi tên. Không chọn phương pháp dựa trên AP từng mẫu. Chỉ dùng nhãn sau chấm. Không xem split khác.
+
+Trên 851 sketch có cận hạng tên lớp ngoài top 10 ở cả B1 và W₀, cố định sketch B1. So AP khi dùng phân bố W₀ nguyên bản ở photo với khi chuẩn hóa độ dài của vector đã trừ trung bình. Kiểm tra riêng dịch trung bình. Đối chiếu AP toàn bộ và tỷ lệ không có photo đúng trong 200 hạng đầu. Đối chứng là 4.635 sketch cùng chọn tên đúng ở cả hai hệ. Kiểm tra chênh hiệu bằng chuẩn hóa theo nguồn rồi theo lớp trên giao các lớp. Báo thêm cặp cùng nguồn có đủ hai nhóm để tách khác biệt ảnh nguồn khỏi khác biệt giữa sketch. Trả lại độ dài chỉ được xem là bất lợi riêng với nhóm sâu nếu hiệu AP âm và hiệu sâu trừ đứng đầu âm vững, CI loại 0 trong cả hai phép ghép. Các tập con được định nghĩa sau khi thấy phân tích trước. Giữ cố định gallery và bootstrap 5.000 lần theo 25 lớp seed 42.
+
+Dùng đủ 16 trạng thái [bảng nhân tố](role_b1spectrum.md) để tách đóng góp thứ tự và dãy giá trị mỗi phía bằng trung bình 24 đường thay, cùng tương tác thứ tự sketch × dãy photo. Dãy đã sắp chứa cả độ dài, độ dịch và hình dạng. Chỉ phép đo trước mới cô lập riêng độ dài. Báo cả hiệu trên các lớp không có tên và trên toàn tập. Không diễn giải khác biệt lớp như tác dụng thêm tên.

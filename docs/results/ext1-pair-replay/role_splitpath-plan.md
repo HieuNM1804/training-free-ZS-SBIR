@@ -1,0 +1,5 @@
+# Lựa chọn chung có xuất phát từ cách CLS đọc 49 patch của photo không?
+
+18/12/2026 · research/patch-tangent-readout · e04f01ef · T4 · Ext‑1 phát triển. Giữ nguyên đầu vào RGB và các trạng thái đã xác minh ở [phép hoán đổi đường](route_mediated_ap.md), tái dùng liền mạch [phép phân rã lỗi theo cặp](role_preference.md). Không đổi thuật toán. NN là gốc, FN thay attention giữa patch giữ hạng MLP, NF chỉ thay MLP, FF thay cả hai. Dùng cache của từng ảnh trước khi đối chiếu nguồn. Xử lý hòa nửa phiếu trên tích double. Giữ mọi ảnh trùng trong gallery và tất cả cặp nguồn khi đo.
+
+Dự đoán sửa attention ở riêng photo sẽ giảm B (hai sketch chọn cùng một ảnh) và tăng thắng nguồn nhiều hơn cùng can thiệp ở sketch. Phân rã trung bình theo hai thứ tự thay H và M cho B và tỷ lệ nhận đúng ảnh nguồn, kiểm tra hiệu photo trừ sketch bằng bootstrap 25 lớp ghép 5.000 lần seed 42. Chỉ coi là nguyên nhân chính nếu hiệu trực tiếp có đúng hai dấu qua khoảng tin cậy ở cả cosine và z, đồng thời thay FF ở photo vẫn làm giảm B và tăng tỷ lệ thắng. Báo thay đổi mAP từ lượt đã lưu để tách phân biệt nguồn khỏi xếp hạng theo lớp. Không lựa chọn tổ hợp theo điểm.

@@ -1,0 +1,1 @@
+22/12/2026 · Lặp lại toàn bộ [phép đo patch](role_patchtest-plan.md) vì khác biệt AP ở Z. Dùng hàm batched_metrics CPU trên cả hai nửa, kiểm tra cùng điểm đầu ra đọc bằng GPU và CPU trên đủ gallery. Cả hai GPU chia lô 64, seed 42, không đổi đối chứng. Báo chênh giữa lượt CPU và lượt GPU. Kết luận theo lượt CPU.

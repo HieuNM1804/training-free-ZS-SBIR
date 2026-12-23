@@ -1,0 +1,5 @@
+# Có thật một từ chi phối hai ảnh trên phần lớn lỗi mAP?
+
+18/12/2026 · research/word-conditional-patch-response · e04f01ef · Ext‑1 phát triển · T4. [Cận trước](role_ceiling.md) giới hạn theo từ đứng đầu của sketch w. Giữ nguyên z, nay xét mọi tọa độ trên 33.121 từ. Gọi D(q,g) là chỉ số có đóng góp quá nửa tích hoặc rỗng. Dùng ngưỡng nghiêm ngặt và tích với cùng độ chính xác như phép thử trước. Kiểm tra khoảng cách đến ngưỡng và so với tìm toàn bộ trên ví dụ nhỏ. Không chọn tham số xếp hạng.
+
+Tách chi phí AP trong và ngoài nhóm 00 cũ thành 5 trường hợp theo D ở ảnh đúng và sai. Cả hai rỗng, chỉ đúng có, chỉ sai có, khác từ, cùng từ. Với các đảo có từ chi phối, đo từ này đứng đầu vector của sketch, của photo, của cả hai hay không bên nào. Tính cận tăng AP theo số đảo buộc giữ cho mọi cặp cùng D khác rỗng, bất kể đó có phải từ đứng đầu sketch hay không. Nếu cận trên dưới 1,5 thì bỏ hướng chỉ sửa trật tự nội bộ cùng từ. Chỉ coi sự phân tán là cơ chế cần ưu tiên khảo sát khi trường hợp cả hai rỗng chiếm trên 50% chi phí trong nhóm 00 qua CI95. Bootstrap ghép 25 lớp 5.000 lần seed 42. Dùng toàn bộ photo, kể cả bản trùng. Không áp dụng D cho phương pháp tìm kiếm.

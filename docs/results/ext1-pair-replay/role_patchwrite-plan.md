@@ -1,0 +1,9 @@
+# Phần cập nhật chung của value sau MLP 11
+
+22/12/2026 · `research/patch-value-common-write`, nền `4922e206` · Chỉ Ext‑1 phát triển. [So sánh theo nguồn](role_pairplace.md) bác bỏ giả thuyết trọng số patch gốc gây hại so với đều. [Đọc ở các độ sâu](role_crosswrite.md) chỉ ra chênh lệch về khả năng chuyển sang photo. Kiểm tra một nguyên nhân cụ thể có thể tồn tại ngay cả khi vị trí hữu ích. MLP cuối cùng còn có thể thay nội dung các patch trước khi CLS đọc là MLP 11. Nếu nó ghi thêm một thông điệp chung lên các vị trí, thay trọng số mà giữ tổng attention mỗi head không xóa được thông điệp này. Chưa có bằng chứng phần chung là nhiễu.
+
+[CLIP Surgery](https://arxiv.org/abs/2304.05653) tách thông tin chung giữa lớp. [Gandelsman et al.](https://yossigandelsman.github.io/clip_decomposition/) phân tách đóng góp theo head và vị trí. Ở đây chỉ xét thay đổi value do một lần ghi xác định trong cùng ảnh, trước gộp và MLP cuối. Không chọn hướng theo tên hay gallery. Chưa khẳng định mới so với toàn bộ nghiên cứu.
+
+Gọi V⁻ và V⁺ là đầu ra phép chiếu value block 12, có ln_1, từ patch trước và sau MLP 11. Δ = V⁺ − V⁻. Bản chính M dùng V⁺ − mean_patch Δ. Giữ nguyên Q,K, self, CLS, trọng số, MLP 12 và photo. Đối chứng D bỏ phần thay đổi khác biệt giữa các patch, F bỏ toàn bộ Δ. Kiểm tra tái dựng độc lập attention và tổng M+D so với A+F trước MLP cuối. Không thay đổi đầu đọc B1 (601, GPU0) và Z (32.875, GPU1). Không hệ số. Cả bốn đánh giá trên 14.179 sketch, 17.100 photo giữ trùng với evaluator gốc. Nhãn chỉ sau chấm. Kiểm tra mAP@all và @200, AP theo các cặp từ block 10.
+
+Chỉ giữ M nếu tăng ít nhất 1,50 điểm @all trên một baseline, CI95 ghép lớp dương, 5.000 lượt seed 42, @200 không giảm và tốt hơn F, D. M phải giúp bản khó nếu giải thích bằng khả năng cứu bản khó. Nếu không thì loại, không thử trọng số hoặc chọn đối chứng thay thế. Đây là thăm dò.

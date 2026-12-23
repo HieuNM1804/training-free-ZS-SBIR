@@ -1,0 +1,9 @@
+# Tách lỗi suy luận tên và khâu xếp hạng bằng tên của B1
+
+22/12/2026 · `research/b1-name-channel` trên `4922e206` · T4 · Sketchy Ext‑1 phát triển · B1 601 tên, k=601, β=30, W₀ với 601 tên cùng prompt. Sau khi [phép đảo tên](role_b1inverse-plan.md) giảm mạnh lỗi tái hiện logit nhưng mất mAP, cần xác định thay đổi nào thực sự đem lại lợi thế cho W₀ trước B1. Không ghép nhánh hay tìm tham số.
+
+B1 tạo phân bố p trên tên và biến nó thành một vector bằng tổng có trọng số các hàng của A, là ma trận text đích sau phép loại trục và đổi thang phổ. Vector đó được chuẩn hóa trước cosine. Với photo g nguyên bản, thứ hạng trước làm tròn cũng là thứ hạng của tích pᵀ Ag. Đây là cách đánh giá một phân bố trên cùng **một hệ 601 tên**. Phép đảo logit thay đổi p thành giả ảnh. Phép đối ngẫu dùng trực tiếp p như trọng số của các phép đo tuyến tính trên photo.
+
+Dùng hai trạng thái mỗi phía trong thí nghiệm nhân tố. p từ B1 hoặc xác suất trực tiếp của CLIP gốc phía sketch của W₀. Đối chiếu bằng bộ giải mã B1 hoặc phân bố photo của W₀. Với bộ giải mã B1, tính đúng vector chuẩn hóa. Với W₀, giữ tích vô hướng của hai phân bố trên 601 tên. Không thay prompt, không ảnh seen hoặc thống kê gallery, không can thiệp điểm sau tính toán. Xác nhận B1 gốc và W₀ gốc khớp mỗi truy vấn. So sánh trước làm tròn giữa tổng qua tên và điểm B1. Mọi ảnh được xử lý riêng, gallery 17.100 ảnh đầy đủ giữ trùng.
+
+Đo tác dụng thay từng phía theo hai thứ tự. Phép thử chính là W₀ có lợi nhờ đổi cách đọc photo hơn nhờ đổi phân bố sketch. Cần hiệu hai tác dụng có CI95 dương ở cả @all và @200. Kiểm tra B1 với riêng photo qua W₀ có hơn B1 ít nhất 4 điểm ở @all với CI dương. Trường hợp đạt chỉ coi là đối chứng, không nhận cách thay một nửa W₀ là phương pháp mới. Báo tương tác hai phía, số lớp tăng, số truy vấn không ảnh đúng @200, tỷ lệ tên đầu trùng nhau, độ tập trung và hai độ sâu. Bootstrap ghép 25 cụm lớp 5.000 lần seed 42. Nếu hai phía tương tác mạnh, không quy toàn bộ cải thiện cho một phía.

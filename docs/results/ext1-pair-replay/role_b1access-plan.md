@@ -1,0 +1,9 @@
+# Một tên hiệu quả có nằm trong tầm lựa chọn của sketch?
+
+22/12/2026 · `research/b1-single-name-explanation` · Nền `4922e206` · Chỉ Ext‑1 phát triển. [Các truy vấn một tên](role_b1atoms.txt) cho U=93,412 với B1 và 95,763 với W₀ khi lấy tên có AP tốt nhất theo từng lớp. Mốc này biết đáp án. Có thể một tên hiệu quả nằm gần đầu danh sách, hoặc chỉ thấy sau khi duyệt hàng trăm tên. Trong trường hợp sau, giả thuyết chỉ cần làm tốt việc chọn lại một trong vài tên đầu sẽ thiếu căn cứ.
+
+Với cùng một decoder, chấm toàn bộ 601 tên vào gallery trước khi dùng lớp. Đặt A(k) là AP cao nhất trong k tên đầu của một ảnh. Lưu cả đường theo k từ 1 đến 601. Không chạy lại hệ với k khác. Đo vị trí đầu tiên đạt AP của chính truy vấn đầy đủ, xấp xỉ mất bao nhiêu bậc khi đòi đạt U, và phần khoảng U−H thu hồi sau mỗi lần nhân đôi số tên. Đo diện tích thiếu hụt trung bình trên log k, không chọn k tốt nhất.
+
+Đối chiếu cùng một nguồn với hai loại ảnh truy vấn ảo là sketch và photo gốc dùng để vẽ, chỉ trong chẩn đoán sau khi đánh giá. Đối với B1 giữ phép đọc gốc ở đầu vào cho cả hai loại ảnh. Đối với W₀ đo đủ hai loại ảnh nhân với hai mẫu câu, giữ nguyên bộ đọc photo. Tách tác dụng đổi ảnh (trung bình theo hai câu) và đổi câu (trung bình theo hai loại ảnh). Nếu được lợi do đổi ảnh nhiều hơn đổi vai trò, kỳ vọng phần giảm diện tích thiếu hụt của ảnh lớn hơn độ lớn thay đổi do câu qua CI95 cả hai độ sâu. Kiểm tra riêng trung bình cân theo mỗi trong 2.500 nguồn để giảm ảnh hưởng vẽ lại nhiều lần.
+
+Ghi rõ U dùng chính gallery có cả photo nguồn, có khả năng khớp với từ chỉ bối cảnh và không đại diện khả năng nhận diện nhãn của CLIP. Số đo photo không dùng như retrieval score hoặc kết quả kiểm định độc lập. Nếu trùng điểm, dùng thứ tự ổn định theo chỉ số từ. Không đặt tên hay ID của lớp benchmark vào trích xuất hoặc phương pháp. Bootstrap ghép 25 lớp 5.000 lần seed 42. Giữ nguyên gallery. Không dùng các đường cong để dò tham số.

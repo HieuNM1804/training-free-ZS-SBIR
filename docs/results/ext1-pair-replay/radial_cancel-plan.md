@@ -1,0 +1,5 @@
+# Tách sự triệt tiêu và độ tập trung của đóng góp từng patch
+
+Sketchy Ext‑1 phát triển, 18/12/2026, `research/radial-patch-moment` tại `e04f01ef`. Phân tích [tính lặp lại trên ảnh](radial_recurrence.md) bằng thông tin chỉ của một photo. Không thay xếp hạng. Đặt pᵢ = ‖mᵢ‖/Σ‖mⱼ‖, uᵢ = mᵢ/‖mᵢ‖. H = Σpᵢ² đo tập trung. K = 1−‖Σpᵢuᵢ‖² đo triệt tiêu khi cộng. D = K/(1−H) bằng trung bình 1−cos giữa hai patch khác nhau lấy theo p. D tách phần tự tương đồng khỏi K.
+
+Ghép theo mức gây nhầm F trên 23 lớp ngoài như lần trước. Thay cách sắp thứ tự trong từng cặp bằng D và H, hướng lớn hơn trước. Giả thuyết R phục hồi thông tin bị mất khi cộng dự đoán D cao có đóng góp ròng mAP lớn hơn và giảm đảo hạng nhiều hơn. Đối chứng H lớn để kiểm tra hiệu ứng chỉ do tập trung. Báo cả K. Chỉ giữ dự đoán khi cả hai cận dưới dương. Kiểm tra phụ khi chỉ xét các cặp có D và H bất đồng. Đo thống kê, không chỉnh điểm. Bootstrap 5.000 lượt lớp truy vấn seed 42, giữ gallery. Chưa chứng minh quan hệ nhân quả hay tác dụng trên ảnh đúng.

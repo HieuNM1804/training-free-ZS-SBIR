@@ -1,0 +1,7 @@
+# Dấu và trọng số biên trong đối chứng thời điểm
+
+22/12/2026 · `research/terminal-evidence-birth` · nền 4922e206 · chẩn đoán tiếp theo [phép thử đã loại](role_birth.md), không điều chỉnh phương pháp. Ext‑1 đủ 14.179 sketch và 17.100 photo. B1 GPU 0, Z một từ điển GPU 1. Seed 42. Không chọn thông số.
+
+B1 có hệ số photo r âm và dương. Giữ chính thứ tự hoán đổi h trong từng cặp tên liền hạng xác suất photo của lần trước. Tách trường hợp hai hệ số cùng dấu và trái dấu, chấm riêng khi đổi từng nhóm, phân bổ độ giảm AP bằng trung bình hai thứ tự can thiệp. Đo thêm tỷ lệ cặp trái dấu và phần năng lượng r² trong đó. Nếu trái dấu không gây trên nửa độ giảm với CI95 dương, không quy hiệu ứng chủ yếu cho dấu. Giữ cả r và h gốc trong hai đối chứng đầu. Không dùng nhãn trước khi chấm.
+
+Z có xác suất dương. Mỗi tên có vector h là căn phân bố ba thời điểm như công thức đã khóa. Đo đối chứng thay h theo tên bằng vector h trung bình của đúng ảnh, trọng số là xác suất cuối của từng tên. Khi thay cả hai phía, điểm số là điểm chuẩn nhân một hệ số toàn ảnh. So bảng 2×2 dùng trung bình hay h nguyên ở từng phía. Tương tác là AP(đúng cả hai) trừ AP(chỉ sketch) trừ AP(chỉ photo) cộng AP(hai trung bình). Không nhận bằng chứng ủng hộ tương tác theo tên nếu CI95 không dương ở cả @all và @200. Đây là phép đo hậu nghiệm. Đối chứng trung bình không bảo toàn chuẩn nên không tự nó khẳng định nhân quả. Tất cả bootstrap ghép theo 25 lớp, 5.000 lần.

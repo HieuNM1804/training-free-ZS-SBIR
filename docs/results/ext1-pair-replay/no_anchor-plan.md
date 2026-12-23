@@ -1,0 +1,5 @@
+# Khi từ đứng đầu sketch không có ở ảnh đúng lớp
+
+17/12/2026, Sketchy Ext‑1 phát triển. `research/shared-token-gain`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Chẩn đoán hậu nghiệm bằng kết quả T4 đã lưu, tuyệt đối không dùng số đếm hoặc nhãn vào điểm truy hồi. [Đối chứng W0](word_collision.md) · [Đối chứng F](cap_gain.md) · [Phân tích cặp đảo](photo_collision-plan.md).
+
+Đã thấy 3.593/14.179 sketch không có photo đúng lớp nào trùng từ argmax, mất 14,734 điểm. Kiểm tra tiếp chênh AP trên hai hình vẽ cùng nguồn, một có hỗ trợ và một thiếu. Loại photo nguồn khỏi phép đếm hỗ trợ để kiểm soát, giữ nguyên toàn bộ photo trong đánh giá. Đối chiếu W0 với Gram, F và B1 nếu có. Lấy trung bình trong nguồn trước, bootstrap 25 lớp 5.000 lần seed 42. Phân biệt mất mát W0 vượt Gram với lỗi đọc chung của hai mô hình. Nếu cận dưới chênh kép dương thì chỉ có bằng chứng liên hệ mạnh hơn ở W0. Tách tập thiếu từ ở toàn gallery với tập từ chỉ xuất hiện ngoài lớp và đo mức chênh tương ứng. Không coi số mất mát, việc chọn nhóm hậu nghiệm hoặc chênh với Gram là mức có thể cải thiện. Nhóm không có đủ cả hai phía không đóng góp vào tương phản ghép cặp.

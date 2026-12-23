@@ -1,0 +1,9 @@
+# Kiểm tra tín hiệu có dấu ngay biên xếp hạng của CLIP
+
+18/12/2026 · research/within-image-redraw-subspace từ e04f01ef40504c31c564b8cfdf6853175ac83488 · Tesla T4 · chỉ Sketchy Ext‑1 phát triển.
+
+[Phân rã](role_null.txt) cho thấy phần chéo làm đổi kết luận khi loại hướng CLS. Chọn sẵn các lỗi của q có thể phóng đại tác dụng của mọi thay đổi. Cần đo cả chiều làm hỏng. Giữ nguyên RGB qua đúng pipeline OpenAI CLIP, mọi photo kể cả trùng. Không có xử lý ảnh bổ sung. Dùng lại cache có dấu kiểm SHA của chính forward đó. Không fit, không chọn hệ số, không thử điểm ghép.
+
+Đặt M = RᵀR với R gồm 49 vector đáp ứng patch tại block cuối. d = (I − qqᵀ)Mq là phần tiếp tuyến của Mq. Hạng chéo bằng 1024(qᵀg)dᵀg nếu chuẩn hóa R. Kiểm tra dᵀg theo chiều dương, cho attention gốc N và đối chứng U chia đều cùng khối lượng patch từng head. Không áp dụng d để sửa điểm. Nếu quan hệ chỉ do cường độ qᵀg thì ở cùng cosine ta sẽ không tách được hai loại ảnh. So N và U để kiểm tra sự cần thiết của trọng số attention học sẵn.
+
+Với mỗi positive p lấy hai negative kề bên theo điểm nền b, một bên b cao hơn p và một bên thấp hơn, bỏ cặp thiếu hoặc hòa điểm với p. Với mỗi probe đo Win trên phía sai, Harm trên phía đúng, hiệu Win − Harm. Đối chứng nội suy tuyến tính của probe từ hai negative đến đúng b(p), báo tỷ lệ p vượt nội suy trừ 50%. Chuẩn hóa theo từng query có đủ cặp rồi bootstrap 25 cụm lớp 5.000 lần seed 42. Báo tỷ lệ bao phủ số positive và tổng mất AP. Chạy riêng theo thứ tự cosine CLIP và theo z. Đòi CI95 của hiệu và nội suy cùng dương ở cả hai thứ tự trước khi coi d là bằng chứng cho hướng can thiệp dương. Chỉ kết luận N hơn U nếu hiệu ghép qua CI ở cả hai. Đối chứng bổ sung là chính b, và dùng cosine ở biên z, z ở biên cosine. Đây là kiểm tra liên hệ cục bộ, chưa đo mAP của một phương pháp. Nhãn chỉ dùng sau trích xuất cho chẩn đoán.

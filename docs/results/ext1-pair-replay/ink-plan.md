@@ -1,0 +1,3 @@
+# Ô phẳng có xác định được dấu của hướng lớp còn thiếu?
+
+Chỉ chẩn đoán sketch, K cuối, Ext‑1. Lấy trung bình value chiếu cuối trên ô có biến thiên trừ trung bình ô phẳng. Bỏ span(x,y) và đo tích vô hướng đã chuẩn hóa với hướng tâm lớp photo đúng trừ tất cả lớp sai sau khi bỏ nguồn. Đo cùng phép chiếu khi hoán vị nhãn ô ngẫu nhiên cùng số, và khi hoán vị trong từng quỹ đạo đối xứng hình vuông 7×7 để giữ phân bố vị trí theo khoảng cách đến tâm. Không thay đổi pixel, token hay descriptor. Lấy 32 phép hoán vị seed 42 cho mỗi đối chứng. Yêu cầu cận dưới 95% của hiệu ghép theo lớp dương ở cả hai và bản thân dấu có ích dương. Báo tỷ lệ query đủ cả hai loại ô và so với hướng trung bình value. Không chọn dấu hay tối ưu tham số theo kết quả.

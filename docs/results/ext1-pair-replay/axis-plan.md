@@ -1,0 +1,3 @@
+# Đo theo tầng sau đối chứng tách đôi
+
+Với hai bản vẽ cùng nguồn, đo chênh biên lớp của 23 trạng thái sketch, giữ cố định photo sau MLP11. Trọng số có dấu là chênh AP trên nửa gallery đối diện. Mỗi nửa dùng p khác nhau, loại hàng ảnh nguồn khỏi thống kê và dùng 12 lớp sai khác nhau. Tính riêng phần tích vô hướng trên trục trung bình sketch trừ photo của 12 lớp đối thủ, mỗi lớp một phiếu, bỏ lớp đích. Kiểm tra trục bằng tỷ lệ xếp đúng sketch trên photo trong lớp đích và góc giữa hai ước lượng độc lập lớp. So sánh các bước attention và MLP của block 10, 11 đã có đánh đổi trong trajectory. Không tính ranking mới hay trừ trục khi truy hồi. Không chọn layer theo điểm.

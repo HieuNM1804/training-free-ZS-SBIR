@@ -1,0 +1,3 @@
+# Hai miền có cùng ưu tiên một tên trên ảnh sai lớp?
+
+23/12/2026 · `research/last-affine-factors` trên 4922e206 · phân tích CPU trên [lượt GPU](role_offset.md). Giữ nguyên 25 lớp và mọi bản trùng của Ext‑1. Với mỗi sketch đếm phần photo cùng tên đầu trong từng nhóm đúng và sai lớp, chia cho kích thước nhóm. So bốn ô có hoặc không β và đối chứng hoán vị. Dự báo nếu giảm trùng tên sai giải thích tương tác AP thì xác suất trùng ở lớp khác phải giảm khi phục hồi β một bên và tích lũy ít lợi ích khi phục hồi bên còn lại. Bootstrap 25 lớp ghép. Chỉ chẩn đoán.

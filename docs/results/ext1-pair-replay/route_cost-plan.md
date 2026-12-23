@@ -1,0 +1,5 @@
+# Ảnh được ưu tiên nội lớp có gây lỗi ngoại lớp?
+
+Sau route_pop, trên Ext‑1. Ước lượng độ tăng tần suất mỗi ảnh vượt nguồn nội lớp trên nửa A, đo tác động mAP trên sketch nửa B tất cả các lớp rồi đảo chiều. Chia đồng hạng tỷ lệ ở ranh giới 10%. Đối chứng 10% tăng ít nhất, 10% phổ biến sẵn theo mm. Tính lại trên 14.600 hàng ngoài nguồn, mọi thứ hạng vẫn giữ 17.100 hàng. Không dùng nhóm trong retrieval.
+
+Với mỗi dương vị trí r, chi phí là số âm trước nó chia r và số dương. Quy chi phí đồng thời theo danh tính ảnh âm, và trong bảng riêng theo ảnh dương. Hiệu chi phí aa trừ mm, dương là gây hại. Câu hỏi cần kiểm tra là khi ở vai trò âm, nhóm 10% tăng tần suất có cùng lúc gây tăng chi phí tuyệt đối và tăng so với 10% tổng thay đổi hay không. Khi ở vai trò dương, kiểm tra lợi ích và cân bằng theo attribution Shapley hai ảnh là trung bình hai bảng. Nếu ảnh có hại ròng trên cả hai tập, cận dưới 95% dương, mới cân nhắc hướng giảm tác động. Kiểm tra hậu nghiệm loại bỏ thành phần cạnh tranh cùng lớp. Bootstrap 5.000 lần seed 42, 25 cụm lớp truy vấn.

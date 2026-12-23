@@ -1,0 +1,5 @@
+# Độ nhạy với việc lấy chính W₀ làm chuẩn
+
+22/12/2026 · `research/b1-fixed-risk-transfer` · Nền `4922e206` · Ext‑1 phát triển. Kiểm tra sau khi có [bảng đầu](role_b1ledger.txt). Khi lấy cờ W₀ cố định, B1 → W₀ cho +8,518 điểm trong nhóm cả ba cùng ưu tiên đúng và −2,784 ở nhóm sketch không thắng. Lấy W₀ làm chuẩn có thể ưu ái hệ đang được so sánh. Ngay cả khi không chọn từ trực tiếp theo thứ hạng cần giải thích, tín hiệu lập cờ và chính thước đo đang có chung tham số hóa.
+
+Lặp nguyên [phân tích đã khóa](role_b1ledger-plan.md) nhưng thay duy nhất bảng tên đối chiếu và cờ Q,P,N bằng B1 gốc. Cùng 601 tên, cùng bốn phần nguồn, không thay xếp hạng. Báo cả hai định nghĩa. Chỉ xem phát hiện về nhóm 111 chi phối là ổn định khi hiệu đóng góp nhóm 111 trừ hai phần còn lại có CI95 dương ở cả hai cách chia. Chỉ nói nhóm sketch bị thiệt khi cả hai có CI âm với thay đổi tương ứng. Thêm phép so z với U và h, có cùng từ điển để phân biệt thay đổi về cách chuẩn hóa với việc thêm từ vựng. Bootstrap ghép 25 lớp truy vấn, seed 42, 5.000 lần giữ cố định gallery và cờ. Không chọn lại định nghĩa theo điểm.

@@ -1,0 +1,3 @@
+# Kiểm tra toàn bộ chi phí khi có nhiều đồng hạng
+
+18/12/2026 · research/word-conditional-patch-response · e04f01ef · Ext‑1 · T4. Phép ghép hai phía theo điểm đã qua phép đổi thang của evaluator chỉ bao phủ 24,08% chi phí, phía sketch lấn át khi hai cực đại khác nhau. Giữ thứ tự thực của evaluator gồm tie, giữ mọi positive có negative ở phía trên. Đo cùng phân rã trên toàn bộ chi phí, kể cả khi không còn negative thấp hơn. Đầu ra phía dưới không dùng ở lượt này. Kiểm tra chi phí năm nhóm khớp role_winner_v2. Đòi CI95 qua 25 lớp, 5.000 lượt seed 42 cho chiều lấn át. Đo thêm phần do cùng hay khác tập từ bằng chứng trong tương phản từ sketch. Chưa kết luận nhân quả hay thay đổi thuật toán.

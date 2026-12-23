@@ -1,0 +1,7 @@
+# Toàn bộ lớp truy vấn có cùng bị hút về một số lớp sai?
+
+22/12/2026 · Chẩn đoán sau khi đọc [bảng đảo thứ tự](role_rivalorder.txt) · Sketchy Ext‑1 · Cùng dữ liệu trên T4 và nền `4922e206`. Tính từ số tổng đã lưu, không thay mô hình. Câu hỏi là phần thay đổi chung theo lớp có phù hợp với một ưu tiên lớp âm độc lập lớp truy vấn hay không. Không suy từ hệ số 67,90% ở CLS sang hiện tượng này vì mỗi lớp truy vấn có thể nhầm một tập đối thủ hoàn toàn khác.
+
+Dùng vectơ mất A theo lớp âm trước ngưỡng hóa, có đủ thống kê trung bình theo lớp ở cả bốn cách đọc. Với mỗi nửa danh tính và mỗi lớp truy vấn i, lấy hiệu P trừ S rồi trừ trung bình các cột j khác i. Đặt đường chéo 0, gọi ma trận là D. Tách phép chiếu trực giao lên mô hình Dᵢⱼ = bⱼ + bᵢ/(n−1) ngoài đường chéo, tổng b bằng 0, n=25. Phần dư có tổng hàng và cột bằng 0, tách đối xứng và phản đối xứng. Tính tích chéo của hai nửa trên ba thành phần. Tỷ trọng có thể âm nếu tín hiệu không lặp được.
+
+Đối chứng chính bỏ hẳn hàng i. Dự đoán chênh hai cột j,k ở hàng i bằng chênh trung bình ở các hàng t khác i,j,k và thuộc nửa đối chiếu còn lại. Khôi phục hàng dự đoán tổng 0 bằng trung bình chênh với mọi k khác i, tính cả k=j với giá trị 0. Đảo hai nửa và lấy trung bình sai số. Báo tỷ lệ giảm sai số bình phương so với dự đoán 0. Chỉ kết luận có tín hiệu chung khi phần giảm qua CI95 dương ở seed 42 và giữ dấu ở 43. Cân đều mỗi hàng truy vấn, bootstrap 25 lớp 5.000 lần seed 42 với các dự đoán giữ cố định. Thống kê là hiệu chuẩn giả thuyết trên đối chứng có nhãn sau chấm. Không dùng để điều chỉnh điểm hoặc mô tả ảnh.

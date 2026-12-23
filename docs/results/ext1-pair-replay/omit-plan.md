@@ -1,0 +1,5 @@
+# Trần theo một địa chỉ ở đầu đọc, chỉ Ext‑1
+
+Trên sketch, cố định toàn bộ ViT và 49 value. Tính đại số tác động khi mỗi head bỏ cùng một địa chỉ và chuẩn hóa lại trong head. Giữ nguyên toàn bộ ảnh, kể cả ảnh trùng. Phép chẩn đoán này không thay input, không tổng hợp các lần đọc để truy hồi. Chấm lại với cùng gallery bằng AP đầy đủ. Tính trần khi nhìn nhãn để chọn giữ nguyên hoặc bỏ một trong 49 địa chỉ, rồi tách theo nhóm phẳng và có biến thiên pixel. Nếu trần thấp hơn 71,39 thì loại mọi cơ chế chỉ chọn một ô để bỏ ở phía sketch trên các tensor này.
+
+Nếu trần đủ, kiểm tra tính nhận diện. Địa chỉ có ảnh hưởng góc lớn nhất có giúp hơn chọn đều và giữ nguyên không? Đo cả chiều thiệt hại khi xoá và số địa chỉ có tác dụng dương. Để phân biệt chọn đúng địa chỉ với may mắn, chọn bằng AP trên nửa gallery A rồi kiểm tra trên B và ngược lại. Tính riêng mức tăng do dùng đúng sketch so với lấy địa chỉ từ bản vẽ lại. Đây là đối chứng nhãn, không dùng làm phương pháp. Báo cáo bootstrap ghép cặp theo lớp 5.000 lần seed 42. Cần 71,39 mAP đủ gallery và cận dưới dương so với cả hai baseline cho mọi đề xuất hợp lệ. Không chỉnh tham số nếu thất bại.

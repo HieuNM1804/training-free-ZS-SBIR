@@ -1,0 +1,5 @@
+# Chẩn đoán hậu nghiệm sai khác giữa V và chi phí ràng buộc
+
+18/12/2026 · research/sketch-evidence-constraint · e04f01ef40504c31c564b8cfdf6853175ac83488 · T4 · Ext‑1 phát triển. Theo [đăng ký](role_constrain-plan.md) và [kết quả âm](role_constrain.txt), kiểm tra công thức trước khi suy rộng. Giữ nguyên RGB, CLIP đóng băng, nhãn và nguồn chỉ sau khi chấm. Không phát triển biến thể điểm số.
+
+Gọi b=p(B), t là xác suất nhóm B ở posterior chung. u là KL giữa hai phân bố có điều kiện trong B, đi từ sketch tới posterior chung. V=b u là đóng góp KL thuận dùng trong chẩn đoán. Chi phí thực tế G khi ràng buộc là −log(1−t+t exp(−u)). Do Jensen, G≤t u. Đo trên cặp nguồn D(V), D(t u), D(G) trong và khác lớp theo role_chain. Đối chiếu với hiệu trực tiếp của log điểm hai phương pháp. Giả thuyết hậu nghiệm là đổi trọng số đã làm sai dự đoán về độ lớn hoặc dấu của tác dụng. Đo thêm D(log K) và D(log K mới), trung bình G tại nguồn, photo cùng lớp khác nguồn, khác lớp. Bootstrap ghép 25 lớp, 5.000 lần seed 42. Không suy ra tác dụng lên AP chỉ từ biên.

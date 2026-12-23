@@ -1,0 +1,5 @@
+# Đã có tín hiệu nào trước khi đi qua hai block cuối của bảng patch?
+
+Ext‑1 phát triển, CPU đọc lại dữ liệu T4, `research/redraw-routing-factorial` nền e04f01ef40504c31c564b8cfdf6853175ac83488. Dùng đúng [đầu đọc các trạng thái](ink_depth.md) và [chọn cặp](redraw_sort.md). Đo biên photo đúng ngoài ảnh nguồn trừ trung bình 24 lớp khác ở ô có nét. Không đưa bất kỳ thống kê gallery nào vào thuật toán truy hồi. So sánh cuối block 9, sau attention 10, MLP10, attention 11, MLP11 theo hai cách giữ chuẩn riêng và giữ mẫu số cuối. Cách thứ hai dùng thông tin sau thời điểm đo và chỉ dùng để quy phần đóng góp.
+
+Đo khoảng cách biên, phần hiện diện cuối block 9 và thay đổi qua hai MLP. Chỉ gọi hai MLP chiếm đa số khi CI 95% của đóng góp hai MLP trừ nửa chênh cuối dương ở cả hai chuẩn hóa. Kiểm lại trên những cặp giữ số ô phẳng. Đếm trên bản thiếu từ xác suất đổi dấu biên giữa cuối 9 và cuối 11 với chuẩn riêng, mỗi nguồn một phiếu. Kiểm tra xem giảm biên tương đối có đi cùng mất dấu dương hay không. Phép đo so với trung bình các lớp sai có thể bỏ sót một lớp gây nhầm mạnh. Không lấy tỷ lệ này làm dự báo mAP. Bootstrap 5.000 lần theo lớp, seed 42, gallery cố định.

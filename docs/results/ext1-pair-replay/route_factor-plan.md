@@ -1,0 +1,11 @@
+# Tương tác 4,52 điểm hình thành từ đâu?
+
+18/12/2026 · research/spatial-vote-mediation tại e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4 · Ext‑1 phát triển. Phân tích sau khi thấy [bảng AP](route_mediated_ap.md) lần đầu. Trên z có tương tác 4,524 điểm của việc thay attention và MLP. Một tương tác ở AP không xác định được tương tác ở CLIP, vì ngay cả phép xếp hạng cũng phi tuyến. Dùng các trạng thái đường truyền như [kế hoạch gốc](route_mediated_ap-plan.md). Ở đây chỉ đo cơ chế. Không tạo đầu đọc mới hoặc chọn theo mAP.
+
+Với thứ tự NN, FN, NF, FF và w = (1, −1, −1, 1), đặt I(X) = wᵀX và P(X) = X − wI(X)/4. Đây là bảng cộng tính gần nhất bình phương tối thiểu, giữ nguyên trung bình và cả hai hiệu chính. Áp dụng ở bốn tầng theo thứ tự thuận. Đặt L là vector logit text mỗi ảnh, A(L) = log Σ μ exp L. Điểm z sau lấy log bỏ hằng chung là A(Lq + Lg) − A(Lq) − A(Lg).
+
+1. Tính I của AP trên bốn hệ đã chấm. Sau đó đặt mỗi embedding CLS cuối bằng P của bốn embedding trên cùng một ảnh, không chuẩn hóa lại. Qua text tuyến tính, I(L) lúc này bằng 0. Tính lại I của AP bằng z. Chênh với bước gốc quy cho sự không cộng tính khi đi từ H+M đến CLS chuẩn hóa.
+2. Trên bảng log điểm của bước 1 bỏ riêng phần không cộng tính của −A(Lg). −A(Lq) không ảnh hưởng đến xếp hạng. So I của AP để kiểm tra ảnh hưởng của mẫu số từng photo. Tiếp tục bỏ cả phần không cộng tính của A(Lq+Lg), tương đương áp P trực tiếp lên log điểm bước 1.
+3. Phần I của AP còn lại khi I của log điểm bằng 0 đến từ thứ hạng và AP. Thử ngược thứ tự loại tương tác của hai số hạng log partition rồi lấy trung bình hai thứ tự. Kiểm tra phụ bằng cách áp P lên log điểm gốc mà không can thiệp CLS. Xét đồng thời hai miền và lần lượt chỉ sketch hoặc photo. Chênh hai miền khi chỉ thay sketch là đối chứng âm của mẫu số photo vì photo giữ nguyên.
+
+Kết luận một nguồn chiếm đa số nếu hiệu ứng của nó lớn hơn nửa tổng tương tác dương qua CI95, bootstrap cụm 25 lớp 5.000 lượt seed 42. Đánh giá chính trên cả hai miền, kiểm tra cơ chế trên từng miền, khi loại bất kỳ nguồn nào chỉ thay đúng phần I. Phân rã phụ thuộc thứ tự loại và tham số hóa log. Không suy ra tác động sinh học của neuron hoặc hiệu năng phương pháp từ phân rã phi tuyến này. Giữ tất cả photo trùng, cùng RGB chuẩn ViT‑B/32, cùng T và μ, không huấn luyện, không thấy ảnh khác ở lúc dựng embedding.

@@ -1,0 +1,7 @@
+# So sánh cùng vật thể, đổi miền biểu diễn
+
+Chỉ chẩn đoán Ext‑1. Phân biệt ba cơ chế có thể làm tâm sketch kém hơn khi chỉ được bỏ tối đa một địa chỉ ở đầu đọc. Một là lệch tâm toàn miền. Hai là tương phản giữa lớp đúng và lớp sai khác nhau tùy miền. Ba là phương sai riêng của mỗi bản vẽ. Ở đây chỉ kiểm tra miền của vector hướng dẫn chọn ô cho sketch, cố định 50 lựa chọn, mọi photo và AP lưu từ omit.
+
+Dùng đúng 2.500 nguồn có sketch. Loại nguồn truy vấn khỏi mọi hướng dẫn. Cho mỗi nguồn một trọng số bằng nhau. Lấy vector photo P, trung bình tất cả bản vẽ S của nguồn và một bản vẽ ngẫu nhiên U của nguồn với seed 42. So sánh các tương phản giữa trung bình các nguồn đúng và sai P, S, U. Phép trừ trung bình nguồn sai loại chính xác mọi tịnh tiến chung trong không gian sau chuẩn hóa. Nếu P vượt S với cận dưới dương thì chỉ sửa tịnh tiến khó giải thích được phần thiếu hụt ở phép chọn này. Nếu S vượt U thì có vai trò của độ biến động trong một nguồn. Để tách tác động của hướng dương và âm, đo cả cách chọn theo tâm đúng chưa trừ và theo tâm sketch đúng được dịch bởi chênh hai tâm sai.
+
+Đo toàn gallery và lặp lại với hướng dẫn chỉ lấy từ các nguồn có photo ở nửa A, chấm trên B rồi đảo lại. Cùng ảnh không bao giờ xuất hiện ở cả hai theo chỉ số. Không khẳng định độc lập theo nội dung ảnh trùng. So sánh ghép 5.000 lần theo 25 lớp. Cần P vượt S ở cả hai chiều và khoảng 95% hiệu trung bình nằm trên 0. Chỉ các phép so sánh đủ gallery mới đối chiếu với 71,39. Không dùng các tâm khi suy luận.

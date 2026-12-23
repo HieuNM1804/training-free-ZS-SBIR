@@ -1,0 +1,5 @@
+# Tách đóng góp của nơi đọc và head trong cặp cùng nguồn
+
+22/12/2026 · Kế tiếp [tách hai phía](role_crosswrite.md). Kiểm tra sau khi khóa hai tập kết quả có sẵn. Không thay gallery, phép chấm hoặc mô hình. Dùng đúng 35.852 cặp cùng nguồn theo AP sketch ở block 10. Kiểm tra trên AP toàn bảng và AP@200 sau khi can thiệp ngay ở attention 12 của sketch, giữ nguyên MLP, self, tổng attention mỗi head và decoder. Ba trạng thái như [phân tích trước](role_nativeplace.md). U đều vị trí, C giữ phân bố chung, A nguyên bản. Lấy trung bình cặp trong nguồn, đều nguồn trong từng lớp, đều 25 lớp, 5.000 lượt bootstrap cụm lớp seed 42.
+
+Nếu A−U làm giảm AP bản yếu ở cả hai hệ, cận trên CI95 âm, có bằng chứng attention gây hại bản yếu theo đối chứng U. Nếu cả hai bản hưởng lợi, kiểm tra A−U làm lợi bản mạnh hơn ở cả hai hệ hay không. Nếu cận dưới CI95 dương ở cả hai hệ, kiểm tra tiếp (C−U)−(A−C) trên chênh dễ trừ khó để tách vai trò chung và vai trò khác biệt giữa head. Đo thêm mức mất đi do riêng A−U âm để xét cận lấy lại. Đây là phân tích dữ liệu đã có, không phải gain của phương pháp.

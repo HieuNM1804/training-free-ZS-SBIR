@@ -1,0 +1,3 @@
+# Đối chứng giữ góc với F
+
+Ext‑1 phát triển, T4. So oracle AP chọn patch với chọn patch gần F nhất và chọn patch khớp góc F của oracle nhưng khác chỉ mục. Kiểm tiếp bằng 24 cặp kề nhau theo góc F trong mỗi sketch, để thừa hướng xa nhất. Điều kiện ghép là chênh cosine với F ≤0,001. Đo chênh AP tuyệt đối và so sánh vị trí gần hơn với xa hơn. Báo số sketch, góc, độ phủ và CI ghép theo 25 lớp. Nếu oracle kém hơn hoặc chỉ hơn lựa chọn gần F nhất dưới 2 điểm hoặc khớp khác vị trí dưới 2 điểm hay CI dưới không dương, không bác bỏ lời giải thích bằng độ gần F. Không dùng nhãn khi đo góc. Chỉ chẩn đoán, không đề xuất phương pháp. Giữ mọi ảnh. Đo cả hai họ 49 hướng.

@@ -1,0 +1,5 @@
+# Ghép đôi cùng lớp để loại thiên lệch cộng theo từng ảnh
+
+Phép chẩn đoán Ext‑1 sau route_cost, coi mỗi ảnh nguồn có trọng số bằng nhau. Với hai nguồn i,j cùng lớp và sketch q,r vẽ từ i,j, biên một chiều là s(q,i) − s(q,j). Biên ghép đôi bằng trung bình hai biên một chiều đúng s(q,i) − s(q,j) và s(r,j) − s(r,i). Mọi thiên lệch cộng phụ thuộc riêng vào ảnh hoặc truy vấn đều triệt tiêu. Tính chính xác mọi cặp nguồn khác nhau, mọi cặp bản vẽ có trọng số bằng nhau trong từng cặp nguồn. Nhãn nguồn chỉ dùng sau tính cosine. Không thay gallery, không dùng ghép đôi cho retrieval.
+
+So mm với aa, đối chứng ma và am, tính 0,5 cho đồng hạng. Kiểm tra đồng nhất thức biên trung bình giữa hai cách và tương tác aa − ma − am + mm. Bootstrap 25 cụm lớp, seed 42, 5.000 lần. Nếu ghép đôi giảm tỷ lệ đúng ở cận trên 95% thì loại giải thích thuần thiên lệch cộng. Nếu tăng với cận dưới dương trong khi một chiều giảm với cận trên âm, xem xét hướng giải thích liên quan thiên lệch theo ảnh. Nếu không chỉ báo cáo mức chưa phân giải. Không đánh đồng số đo này với mAP. Phân tích phụ dùng đối chứng cùng lớp so với hai nguồn khác lớp, phát hiện độ phân biệt ở cấp nào thay đổi.

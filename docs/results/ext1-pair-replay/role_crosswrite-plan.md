@@ -1,0 +1,3 @@
+# Tách lần ghi attention ở hai phía
+
+22/12/2026 · [Phép so trong nguồn](role_earlypair.md) tăng chênh lệch khi đọc cả hai phía sau attention cuối. Giữ 2.499 vật thể như kế hoạch trước, đọc CLS ở cả bốn tổ hợp trước và sau attention cuối. GPU0 ứng viên sketch, GPU1 photo. Phân bổ chênh theo hai thứ tự thay trạng thái. Đo thêm xác suất ảnh đúng vượt ảnh sai (tính nửa phiếu khi hòa) để tránh AP gần sàn. Hướng cặp cố định từ cuối block 10. Bác bỏ giải thích do cách sketch đọc patch nếu phía truy vấn không làm chênh lệch photo trừ sketch tăng ở cả hai chỉ số với cận dưới CI95 ghép lớp dương. Báo riêng tương tác và tác động giữ phía kia ở đầu ra attention. Không chỉnh điểm, không truy cập split khác.

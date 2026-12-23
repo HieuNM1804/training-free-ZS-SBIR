@@ -1,0 +1,3 @@
+# Giữ nguyên cơ sở text photo
+
+23/12/2026 · research/last-affine-factors từ 4922e206 · tiếp [bảng đối chứng](role_crossbeta.md). Ext‑1 phát triển. GPU 0 phân bố sketch B1, GPU 1 W₀. Đưa photo qua đúng T của W₀, giữ nguyên 601 tên. So pᵀTg với pᵀsoftmax(100Tg) khi khôi phục β photo. Giả thuyết hiệu kép vẫn dương. Dùng toàn gallery, nhãn sau trích xuất, bootstrap 25 lớp 5.000 lần seed 42. Chỉ chẩn đoán.

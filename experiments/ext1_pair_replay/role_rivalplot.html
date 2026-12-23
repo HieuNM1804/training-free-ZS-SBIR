@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Những lớp gây nhầm khi đổi miền đối chiếu · Sketchy Ext‑1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#12313b;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:30px 26px}h1{font-size:clamp(24px,3.8vw,36px);line-height:1.19;margin:.3em 0 .5em;letter-spacing:-.03em}
+h2{font-size:19px;margin:0 0 6px}p{margin:6px 0 16px;max-width:810px}header{color:#086963;font-weight:700;font-size:13px;letter-spacing:.07em}
+section{background:white;border:1px solid #d7e2e4;border-radius:14px;padding:20px;margin:16px 0}
+.controls,.row,.axis{display:grid;align-items:center;gap:12px}.controls{grid-template-columns:1fr 1.2fr 1fr}
+label{font-size:14px;font-weight:600}select{font:inherit;padding:9px 10px;width:100%;border:1px solid #a6bdc2;color:#12313b;border-radius:6px;background:white;margin-top:4px}
+.row,.axis{grid-template-columns:130px 1fr 140px;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
+.row{min-height:32px;border-top:1px solid #eaf0f1}.axis{padding-bottom:6px;color:#506c74;font-size:13px}
+.scale{display:flex;justify-content:space-between}.plot{position:relative;height:31px;background:linear-gradient(90deg,#f1f9f9 49.85%,#769199 49.85% 50.15%,#fffbf5 50.15%)}
+.line,.a,.b{position:absolute}.line{height:2px;background:#9bacb0;top:15px}.a,.b{width:9px;height:9px;transform:translate(-50%,-50%)}
+.a{background:#006c83;border-radius:50%;top:37%}.b{background:#bd5118;top:63%}
+.values{display:flex;justify-content:space-between;gap:4px}.values span{flex:1;text-align:right;color:#006c83}.values span+span{color:#ac4512}
+#key{font-weight:600;margin:14px 0 2px}small,footer{color:#46616c;font-size:14px}footer{overflow-wrap:anywhere}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-bottom:15px}.legend :first-child{color:#006c83}.legend :last-child{color:#ac4512}
+@media(max-width:620px){main{padding:18px 10px}section{padding:14px 10px}.controls{gap:8px;grid-template-columns:1fr 1fr}.controls label:nth-child(2){grid-column:1/-1;grid-row:2}.row,.axis{grid-template-columns:78px 1fr 98px;gap:5px;font-size:12px}.row div:first-child{overflow-wrap:anywhere}.legend{gap:9px}}
+</style>
+<main>
+<header>SKETCHY EXT‑1 &nbsp; / &nbsp; 25 LỚP &nbsp; / &nbsp; 2.500 NGUỒN</header>
+<h1>Lớp nào gây nhầm nhiều hơn khi chuyển từ bản vẽ sang ảnh chụp?</h1>
+<p>Giữ nguyên sketch truy vấn. Thay các bản vẽ đối chiếu bằng photo của đúng các vật thể đó. Mỗi hàng cho biết một lớp sai làm mất thêm hoặc bớt bao nhiêu điểm của chỉ số A.</p>
+<section>
+<div class="controls">
+<label>Cách đọc<select id="m"><option value="R">R</option><option value="fixed">Fixed-prefix</option><option value="CLS">CLS cosine</option><option value="z">z</option></select></label>
+<label>Lớp truy vấn<select id="q"></select></label>
+<label>Lần chia nguồn<select id="seed"><option>42</option><option>43</option></select></label>
+</div>
+<div id="key" aria-live="polite"></div><small id="cap"></small>
+</section>
+<section>
+<h2>Thay đổi tổn thất theo lớp sai</h2>
+<div class="legend"><span>● Nửa nguồn thứ nhất</span><span>■ Nửa nguồn thứ hai</span></div>
+<div class="axis"><span>Lớp sai</span><div class="scale"><span id="lo"></span><span>0</span><span id="hi"></span></div><div class="values"><span>●</span><span>■</span></div></div>
+<div id="rows"></div>
+<small>Âm ở bên trái nghĩa là lớp này gây mất ít điểm hơn khi đối chiếu với photo. Dương ở bên phải nghĩa là mất nhiều hơn. Hai dấu cùng phía cho thấy cùng chiều ở hai nửa. Thang đo tự điều chỉnh theo lựa chọn.</small>
+</section>
+<footer>Hai nửa dùng chung sketch truy vấn và có 50 danh tính đối chiếu mỗi lớp ở mỗi nửa. Nguồn của truy vấn có khối lượng 0. Tổng khối lượng mỗi nguồn khác là 1. Đây là thống kê chẩn đoán sau suy luận trên Ext‑1. Khi chấm mAP chính thức vẫn có đủ 17.100 ảnh. Mỗi lớp sai ở chế độ tổng hợp lấy trung bình qua 24 lớp truy vấn còn lại.<p id="hash"></p></footer>
+</main>
+<script>
+const data=@@DATA@@,el=id=>document.getElementById(id),fmt=x=>(x>0.0005?'+':'')+x.toLocaleString('vi-VN',{minimumFractionDigits:3,maximumFractionDigits:3});
+const radio=el('q'),name=i=>data.names[i].replaceAll('_',' ');
+radio.add(new Option('Tất cả lớp truy vấn',-1));
+data.names.forEach((s,i)=>radio.add(new Option(name(i),i)));
+function draw(){
+ const q=Number(radio.value),m=el('m').value,v=data.views[m],start=(Number(el('seed').value)-42)*2;
+ const a=v.delta.slice(start,start+2);
+ let rows=data.names.map((s,j)=>({j,val:a.map(b=>q<0?b.reduce((sum,r)=>sum+r[j],0)/24:b[q][j])})).filter(o=>q!==o.j);
+ rows.sort((a,b)=>Math.abs(b.val[0]+b.val[1])-Math.abs(a.val[0]+a.val[1])||a.j-b.j);
+ const limit=Math.max(0.1,Math.ceil(11*Math.max(...rows.flatMap(r=>r.val.map(Math.abs))))/10);
+ el('lo').textContent='−'+limit.toLocaleString('vi-VN');el('hi').textContent='+'+limit.toLocaleString('vi-VN');
+ let loss=rows.reduce((s,o)=>s+(o.val[0]+o.val[1])/2,0)*(q<0?24/25:1);
+ el('key').textContent='Chênh A của photo so với sketch là '+fmt(-loss)+' điểm';
+ el('cap').textContent='Hai nửa cùng chiều ở '+rows.filter(o=>o.val[0]*o.val[1]>0).length+'/'+rows.length+' lớp sai. Các hàng xếp theo độ lớn của chênh lệch trung bình.';
+ el('hash').textContent='SHA‑256 · '+v.sha;
+ el('rows').replaceChildren();
+ rows.forEach(({j,val})=>{
+  const [u,w]=val.map(x=>50+50*x/limit);
+  const r=document.createElement('div');r.className='row';
+  r.innerHTML='<div>'+name(j)+'</div><div class="plot"><i class="line" style="left:'+Math.min(u,w)+'%;width:'+Math.abs(u-w)+'%"></i><i class="a" style="left:'+u+'%"></i><i class="b" style="left:'+w+'%"></i></div><div class="values"><span>'+fmt(val[0])+'</span><span>'+fmt(val[1])+'</span></div>';
+  el('rows').appendChild(r);
+ });
+}
+['m','q','seed'].forEach(k=>el(k).addEventListener('change',draw));draw()
+</script></html>

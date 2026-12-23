@@ -1,0 +1,5 @@
+# Có thể chọn giữa hai tên đầu và phần còn lại chỉ bằng độ tự tin?
+
+Chẩn đoán sau [thí nghiệm chia đôi](role_posttwo.txt). Giới hạn cho mọi cách lựa chọn một trong ba biểu diễn F H R theo tối đa bốn khoảng liên tiếp của một đại lượng độc lập trên sketch. Không giới hạn thứ tự biểu diễn, được phép lặp. Cho phép mọi điểm cắt hợp lệ theo từng lớp riêng, thậm chí chọn chỉ báo tốt nhất cho mỗi lớp, dùng AP thật. Đây là cận trong mẫu, không triển khai bộ chọn, không giữ ngưỡng, không tuning. Báo cận toàn cục, cận ưu ái riêng từng lớp, bootstrap lớp 5.000 lần seed 42 cho cận ưu ái. Chỉ số gồm độ chênh hai logit đầu, xác suất lớn nhất và tổng xác suất hai vị trí đầu. Kiểm tra bằng duyệt hết trên ví dụ nhỏ cả khi có hòa. Bác bỏ nếu ngay cả cận này không đạt +4 ở B1 hoặc +1,5 ở Z. Không suy rộng ra các chính sách khác.
+
+Bổ sung số đo toàn mẫu từ [phép bỏ đơn](role_tailword.txt), tính tỷ trọng hiệu khi gán 0 ngoài nhóm đủ điều kiện và cận một phép loại khi biết AP. Không dùng các đối chứng để chọn từ ở suy luận.

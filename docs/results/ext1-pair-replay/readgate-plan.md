@@ -1,0 +1,3 @@
+# Đăng ký kiểm tra MLP11 trước khi đo
+
+Đọc trạng thái ngay trước và sau MLP11 bằng cùng fixed-prefix, đánh số block từ 1. Trong mỗi miền, giữ phía kia ở trạng thái cuối. Thay độc lập các trọng số đọc patch K và nội dung V, sau LayerNorm. Từ bốn trạng thái trong từng miền, tính đóng góp trung bình trên hai thứ tự thay thế và tương tác vào AP, P@100, biên lớp cùng hạng nguồn. Mục tiêu là tách tổn thất chọn vị trí khỏi thay đổi nội dung. Nếu V chiếm phần lớn và K yếu ở cả hai miền, không tập trung chỉnh attention tại đầu đọc. Nếu cùng dấu có lợi, không bỏ MLP. Không chọn tổ hợp điểm cao làm phương pháp. Đây là phép chẩn đoán đường truyền với cùng vector, không đánh giá ngoài Ext‑1.

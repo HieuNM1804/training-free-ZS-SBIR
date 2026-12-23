@@ -1,0 +1,5 @@
+# Kiểm định hình học trước can thiệp
+
+Giữ nguyên hai đầu đọc photo đã đo, sau MLP10 và sau MLP11. Sketch luôn sau MLP11. Tách chi phí AP theo hai vai trò của từng photo, đúng lớp bị đẩy xuống và sai lớp vượt lên. Trong mỗi vai trò, tổng mất trước và sau phải khớp kết quả đã lưu. Không cộng hai vai trò.
+
+Dự đoán chính của giả thuyết biến dạng có hại là thay đổi hình dạng mạnh hơn đi kèm mức tăng chi phí qua block lớn hơn. Đo bằng khoảng cách giữa hai vector chứa 1.176 khoảng cách patch đã chuẩn hóa L2. Đối chứng âm cho tính đặc hiệu gồm thay đổi tỷ lệ toàn cục và dịch tâm tương đối. So sánh trong cùng lớp photo, ghép cặp theo thứ tự độ khó trước block ở nửa nguồn khác và đo thay đổi ở nửa giữ lại. Hoán đổi hai nửa. Báo cả hai vai trò, hai chiều chia và mọi lớp. Đại lượng chính là khác biệt chi phí sau trừ trước giữa ảnh có biến dạng cao và thấp, chuẩn hóa theo chi phí trước của lớp và lấy trung bình lớp. Bootstrap theo 25 lớp photo, 5.000 lần. Dùng để kiểm tra giả thuyết quan sát, không nhận diện quan hệ nhân quả. Nếu hiệu ứng chỉ đi cùng độ dịch tâm, cần hạ mức ưu tiên của diễn giải biến dạng.

@@ -1,0 +1,3 @@
+# Ext-1 visual controls at both depths
+
+18/12/2026. Use the same cutoff diagnostic for the three frozen visual readouts GG, CC, RR on all 14,179 sketches and 17,100 photos. Verify that GG is the zero data fixed-prefix baseline using archived AP, otherwise label it separately. Compare CC and RR to GG, RR to CC. Report retrieval at both cutoffs, 95% paired class bootstrap (5000, seed 42), number of classes with positive change, class median, and worst mean over 20 of 25 classes. This is an internal generality check with the same gallery, no new model, tuning, or test split access. Agreement of direction between depths is necessary evidence for the proposed story, insufficient evidence for transfer.

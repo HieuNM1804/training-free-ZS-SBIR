@@ -1,0 +1,9 @@
+# Kiểm tra tác nhân gây nhầm bằng đổi xác suất từ đứng đầu
+
+18/12/2026 · Ext‑1 phát triển · research/lexical-refinement-invariance trên e04f01ef · T4. [Ghép entropy](refine_ambiguity.txt) cho thấy ảnh có xác suất trải rộng vừa làm ảnh đúng khó hơn vừa gây nhiều lỗi hơn trong vai trò âm, nhưng sau khi ghép thêm xác suất đứng đầu thì cả hai chênh chi phí đều chứa 0. Kiểm tra liệu việc thay duy nhất xác suất đầu có chuyển được lỗi, khi danh tính của các từ khác và kiểu nét/ảnh nền giữ nguyên.
+
+Dùng lại các cặp có H lệch dưới 0,01, cùng lớp và cùng hai ID đầu trên W0 và N. Giữ hai thứ tự ghép số lẻ bằng trọng số một nửa. Tách 601 tọa độ công khai của mỗi photo đã lưu thành tổng khối lượng, xác suất có điều kiện của từ đứng đầu, phân bố có điều kiện của phần còn lại. Chỉ trao đổi xác suất của từ đứng đầu giữa hai ảnh. Giữ tổng 601, tỷ lệ mọi cặp trong phần còn lại, toàn bộ tọa độ mở rộng và độ dài L1 của mỗi vector. Từ đang đứng đầu ban đầu có thể rớt hạng, ghi tỷ lệ này. Không đổi bất kỳ ảnh hay token đầu vào nào.
+
+Đo chênh giữa phía xác suất đầu thấp và cao trên các cặp theo từng lớp sketch. Khi sketch cùng lớp, ảnh nào có điểm thấp hơn. Khi sketch khác lớp, ảnh nào có điểm cao hơn. Trường hợp hòa chia đôi. Báo chênh trước và sau đổi, phân bổ thành phần do xác suất bằng nửa hiệu hai chênh, phần dư do nội dung khác bằng nửa tổng. Báo thêm theo điều kiện từ đầu sketch W0 trùng và khác từ đầu chung của photo. Chỉ dùng đối chứng trên điểm cặp vì thay cả hai ảnh cùng lớp có thể không đổi AP nếu hoán vị hoàn toàn. Không đưa vào suy luận.
+
+Chỉ chấp nhận cơ chế chi phối khi cả hai vai trò cho hiệu ban đầu dương và đảo dấu có CI95 sau trao đổi. Nếu một vai trò không đạt, giới hạn kết luận theo vai trò. Kiểm tra độ nhạy với các cặp mà từ đầu vẫn đứng đầu sau khi đổi. Cân theo cặp và trong cặp cân theo số truy vấn ở mỗi vai trò. Bootstrap 25 lớp photo 5.000 lần, seed 42, cố định tập truy vấn.

@@ -1,0 +1,3 @@
+# Đối chứng cosine tại từng ảnh đúng
+
+Giữ q và p. Tìm hai photo sai gần nhất bao quanh p theo cosine. Nội suy độ tập trung phổ của photo sai tại cosine của p. Chỉ dùng cho kiểm định, không tạo điểm retrieval. Khi hai mốc bằng nhau dùng trung bình. Nếu tập trung là dấu hiệu độc lập của âm giả, chênh lệch nội suy trừ C(q,p) phải dương. Báo độ phủ, hai phía riêng, mức chênh cosine và tỷ lệ dấu dương. Lấy 128 p theo chi phí AP của mỗi truy vấn và 128 p đều làm đối chứng, seed 48. Kiểm tra lặp lại gần ranh giới với cả hai khoảng cách cosine không quá 0,001. Giữ nguyên hàng trùng. Bootstrap 25 lớp ghép cặp. Kết quả mô tả tại những p có đối thủ hai bên, không áp cho đỉnh danh sách không có âm bên trên.

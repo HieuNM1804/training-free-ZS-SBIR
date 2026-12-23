@@ -1,0 +1,5 @@
+# Kiểm chứng trực tiếp thừa số trực giao
+
+22/12/2026 · `research/polar-text-transfer` từ `4922e206` · hai Tesla T4 · Sketchy Ext‑1 phát triển · [Kế hoạch gốc](role_polar-plan.md) · [GPU 0](../../../experiments/ext1_pair_replay/role_bdirectsvd.py) · [GPU 1](../../../experiments/ext1_pair_replay/role_ndirectsvd.py) · [CPU](../../../experiments/ext1_pair_replay/role_directsvd_report.py) · [Bảng](role_directsvd.txt) · [B1 và W₀](role_bdirectsvd.npz) · [Z](role_ndirectsvd.npz)
+
+Kiểm tra số học bổ sung sau khi quan sát tỉ lệ giữa hai giá trị kỳ dị cực trị vượt 3.000. Lấy CLS sau LN cuối nhân trực tiếp UVᵀ trong FP64, không lấy nghịch đảo. Kiểm tra đầu ra CLIP gốc khớp cache từng ảnh trước khi so sánh. Sai biệt chuẩn L2 lớn nhất giữa hai cách dựng ảnh là 0,0000395. AP từng truy vấn chênh tối đa 0,000117 trên thang 0–1. mAP lệch dưới 0,000002 điểm, P@100 trung bình trùng. Vì vậy sai số tái tạo không giải thích mức giảm 8,20 điểm của Z. [Kết quả](role_polar.md) và [phân rã đủ bốn ô](role_flip.md) chỉ áp dụng cho can thiệp lên nhánh ảnh với text giữ cố định.

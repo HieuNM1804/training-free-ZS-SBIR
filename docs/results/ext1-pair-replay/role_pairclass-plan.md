@@ -1,0 +1,5 @@
+# Thứ tự hai tên có phụ thuộc vào lớp?
+
+23/12/2026 · CPU từ kết quả Ext‑1 trên `research/source-excluded-kernel` từ `4922e206`. Dùng lại [đối chứng cùng cặp tên](role_pairidentity-plan.md) với ngưỡng số học chính 1e−4. Giữ các trường hợp có đồng thời nguồn khác cùng lớp và lớp khác cho đúng cặp. So dấu ưu tiên AP của lớp đang xét khi loại toàn bộ nguồn hiện tại với dấu ưu tiên trung bình các lớp còn lại. Cân đều lớp khác rồi nguồn rồi sketch trong mỗi nguồn. Đánh giá chênh AP trên cùng sketch, bootstrap ghép lớp 5.000 lượt seed 42, giữ phần đối chứng cố định. Báo phần cặp giữ được, số lớp, số cặp tên khác nhau, tỷ lệ hai dấu bất đồng và cận khi đã biết nhãn. Nếu có dưới 10 lớp hoặc 20 cặp tên riêng biệt ở bất kỳ hệ nào thì chỉ mô tả, không kết luận chung. Không sử dụng nhãn ở bước truy hồi.
+
+Đối chứng độc lập cho B1 trên toàn bộ trường hợp cùng lớp khác nguồn. Dùng [bảng AP từng tên](../../../experiments/ext1_pair_replay/role_b1atoms.py) trên cùng gallery để so trực tiếp AP của hai tên khi mỗi tên đứng một mình, bao gồm cả khi chiếu tên sai lớp. Đo tỷ lệ so với cận trên cặp khi biết đúng lớp. Không diễn giải thành phương pháp hoặc bằng chứng ngoài mẫu.

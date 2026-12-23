@@ -1,0 +1,3 @@
+# Gắn đối thủ với dòng residual
+
+22/12/2026 · 4922e206 · Ext‑1. Dùng [Gandelsman et al., ICLR 2024](https://arxiv.org/abs/2310.05916) phân rã chính xác cosine ảnh theo CLS. Đối thủ sai của mỗi sketch q có trung bình đặc trưng F(q) lấy trọng số theo [phần mất AP](role_idloss.md). Với hai lần vẽ cùng nguồn i,j, đo ½(xᵢ−xⱼ)ᵀ(Fᵢ−Fⱼ) và tách F thành tâm lớp âm cùng phần dư. Đối chứng hữu ích là biên đúng trừ trung bình 24 lớp khác. Kiểm tra riêng ảnh nguồn trừ tâm lớp đúng. Dự báo attention cuối chiếm trên nửa tín hiệu đối thủ ở cả hai hệ và tỷ lệ lớn hơn ở biên hữu ích. Bác nếu một trong các CI95 theo lớp chứa 0. Không chọn layer theo AP. Chỉ chẩn đoán.

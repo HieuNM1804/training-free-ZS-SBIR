@@ -1,0 +1,5 @@
+# Khi ảnh hay gây nhầm lại là ảnh đúng
+
+[Kế hoạch](distractor_trade-plan.md) · [Mã GPU](../../../experiments/ext1_pair_replay/distractor_trade.py) · [Dữ liệu](distractor_trade.npz) · [CPU](../../../experiments/ext1_pair_replay/distractor_trade_report.py) · [Thống kê](distractor_trade.txt)
+
+Ext‑1 phát triển, Kaggle T4, `research/cross-class-distractor-audit` trên `e04f01ef40504c31c564b8cfdf6853175ac83488`. Tất cả 17.100 ảnh còn nguyên. Đánh dấu 1.405 chỉ mục từng đứng đầu nhóm sai ở lớp khác. Kể cả thêm mọi ảnh đồng điểm cao nhất, tập chỉ mục không đổi. So với ảnh không có cờ cùng lớp và cùng từ đầu của CLIP, xác suất ảnh có cờ xếp cao hơn là 58,250% [53,380, 63,107]. Tỷ lệ ảnh có cờ trong 100 ảnh đúng đầu cao hơn kỳ vọng 5,117 điểm phần trăm. Đóng góp AP của ảnh đúng có cờ chỉ cao hơn 0,084 điểm [−0,000064, 0,193], chưa đủ bằng chứng cho lợi thế trên cả hai phép đo. Bootstrap 25 lớp, 5.000 mẫu ghép seed 42, cố định cờ. Không lấy chênh này trừ [chi phí ở lớp sai](cross_distractor.md) để ước lượng mAP. Có rủi ro làm hỏng thứ hạng ảnh đúng nếu phạt trực tiếp các ảnh có cờ.

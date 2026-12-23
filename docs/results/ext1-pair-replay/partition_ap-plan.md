@@ -1,0 +1,3 @@
+# Phần sai giữa và trong lớp photo
+
+Sketchy Ext‑1 phát triển, chẩn đoán sau trích xuất, nhánh research/sketch-constant-response, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Theo [phân rã](flat_origin.md), với U là tham chiếu ngoài nguồn của phần đọc đều, F là mốc ô phẳng đơn ảnh. Trên cùng 17100 photo, chia thay đổi điểm từ fixed tới U, rồi từ U tới F, thành trung bình theo từng lớp photo và phần dư trong lớp. Xếp lại riêng từng thay đổi, chia đều tương tác. Báo tỷ lệ năng lượng sau trừ tâm. Chỉ giữ giả thuyết thành phần giữa lớp chi phối nếu chênh đóng góp có CI 95% tránh 0 cùng dấu với thay đổi tổng, bootstrap 25 lớp query có điều kiện 5000 lần seed 42. Không dùng nhãn khi trích xuất, không dùng phản thực khi truy hồi. Tất cả là phân tích, không phải mô hình.

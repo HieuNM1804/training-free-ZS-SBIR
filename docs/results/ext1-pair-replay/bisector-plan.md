@@ -1,0 +1,9 @@
+# Trung trực của hai cách đọc chính photo
+
+17/12/2026, `research/photo-moment-bisector`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, Kaggle Tesla T4, chỉ Sketchy Ext‑1 phát triển. [Phản ứng tự thân](mass_self.md) dự báo ưu tiên khi ghép cùng mức ban đầu, [phần chung tăng](mass_vote.md) dù mAP tăng. [Tách chuẩn](mass_norm.md) không cô lập được một đại lượng vô hướng để giải thích. Giả thuyết hình học là chính hướng thay đổi đầu đọc của photo tạo sự nhạy cảm này.
+
+Dùng [bilinear pooling của Lin et al., ICCV 2015](https://openaccess.thecvf.com/content_iccv_2015/html/Lin_Bilinear_CNN_Models_ICCV_2015_paper.html), [Nyström của Williams và Seeger, NIPS 2000](https://proceedings.neurips.cc/paper/2000/hash/19de10adbaa1b2ee13f77f679fa1483a-Abstract.html) và nguyên lý loại một hướng bằng chiếu trực giao của [Bolukbasi et al., NeurIPS 2016](https://arxiv.org/abs/1607.06520). Đề xuất riêng ở đây là yêu cầu photo cách đều hai biểu diễn của chính nó, mức điều chỉnh nhỏ nhất. Không dùng trục ước lượng từ kho ảnh. Chưa khẳng định đầu tiên.
+
+R là căn có dấu và chuẩn Frobenius. Giữ truy vấn Q=R(C_s) của moment. Mỗi photo có P=R(ffᵀ) và d=R(C_p)−R(B_p) với B_p=(C_pf)(C_pf)ᵀ/(fᵀC_pf). Thay P bằng chuẩn hóa của P−d〈P,d〉/||d||². Nếu d=0 giữ P. Chỉ một tích vô hướng Q với photo mới. Đây là nghiệm duy nhất gần P nhất trong mặt cầu đơn vị vuông góc d khi hình chiếu khác 0. Không lưu nhánh bổ sung, không tinh chỉnh hệ số.
+
+Ưu tiên mAP ≥71,39 với cận dưới dương so F, mốc lịch sử và moment không chiếu. Yêu cầu thêm tăng khả năng chọn nguồn và giảm xác suất chọn cùng ảnh trong lớp so moment. Đo cả mức ưu tiên ứng viên có h cao, h chỉ phân tích. Bootstrap ghép 25 lớp, seed 42, 5.000 mẫu. Kiểm từng ảnh, trực giao, đẳng thức nén tam giác, h khớp lượt cũ, giữ mọi bản trùng. Trượt thì dừng, không chỉnh liều chiếu.

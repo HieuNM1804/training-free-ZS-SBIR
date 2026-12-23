@@ -1,0 +1,3 @@
+# Đối chứng bỏ truy vấn trên đúng các mẫu mất AP
+
+19/12/2026 · `research/positional-null-quotient`, 4922e206, Ext‑1. Dùng cùng thuật toán lấy mẫu [theo mất AP](role_apmatch.md), cùng hai seed. Với m = s(q,p)−s(q,n), u = s(t,p)−s(t,n), đo tỷ lệ −u > 0 so với tỷ lệ m−u > 0, hòa tính nửa. Tách m<0, =0 và >0 cho trường hợp làm tròn khi xếp hạng, đồng thời đếm hòa trong evaluator. Nếu m≤0 thì đóng góp của q cho thắng ghép luôn không dương. Đối chứng này kiểm tra giới hạn suy luận chứ không phải cách truy hồi. Đo thêm tỷ lệ sketch khác cùng lớp q tự xếp đúng, loại nguồn q và p. Khi phần chứng cứ đến từ sketch t thì không phát triển một hướng thay t bằng prior chung từ chẩn đoán này. Không chạm gallery ngoài Ext‑1.

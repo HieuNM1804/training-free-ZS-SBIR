@@ -1,0 +1,5 @@
+# Tách lựa chọn từ CLS và đóng góp của một tên
+
+18/12/2026 · research/patch-tangent-readout · e04f01ef · Ext‑1 phát triển, T4. Chẩn đoán trên cùng 123.750 cặp nguồn như role_preference. Sau khi chấm, ở nhóm một tọa độ đứng đầu bốn tích và chiếm hơn nửa mỗi tích (role code_dominance), kiểm tra khi hai sketch chọn cùng photo bằng z thì cả hai cũng chọn chính photo đó bằng CLS bao nhiêu lần. Phân chia thành đồng ý, cùng chọn ảnh kia và tách lựa chọn. Nếu tỷ lệ đồng ý không vượt 50% qua CI95 thì chưa đủ bằng chứng đa số lựa chọn chung của z đã có ở CLS.
+
+Đối chứng toán học giữ nguyên các mẫu số, trừ đúng đóng góp tên chung khỏi cả bốn tích trên nhóm đã chọn. Đếm xác suất lựa chọn chung biến thành cả hai đúng trừ cả hai sai, và hiệu thắng nguồn vô điều kiện trong nhóm. Chỉ kết luận việc bỏ đóng góp này phục hồi phân biệt nếu cả hai qua CI dương. Dùng số thực double, hòa nửa phiếu. Đối chiếu với tổng mẫu cũ. Đây là chẩn đoán có biết cặp nguồn, tuyệt đối không thay điểm của hệ retrieval. Bootstrap ghép theo lớp với 5.000 lượt seed 42.

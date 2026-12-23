@@ -1,0 +1,7 @@
+# Khi hai hệ thống cùng gặp khó, lớp ảnh sai có giống nhau?
+
+17/12/2026, `research/sketch-gate-divergence` từ e04f01ef40504c31c564b8cfdf6853175ac83488. Phân tích hậu nghiệm trên Sketchy Ext‑1 phát triển. Tái lập W0 đúng theo [mã gốc](../../../experiments/fixed_prefix_routing/compare.py) với token đã khóa. CLIP ViT‑B/32, không ảnh tham chiếu ngoài ảnh đang mã hóa, giữ 17.100 photo gồm ảnh trùng. Chỉ chẩn đoán sau khi chấm.
+
+Tách từng khoản mất AP tại ảnh đúng hạng r thành 1/(Pr) cho mỗi ảnh sai đứng trước, P là số ảnh đúng. Ghi hai bit cho cặp ảnh sai và đúng, mỗi bit bằng một nếu từ argmax của ảnh bằng argmax sketch. So khoản mất sai trùng và đúng lệch với sai lệch và đúng trùng. Báo cả tỷ lệ mỗi tình huống trên mọi cặp chưa xét thứ hạng. So số từ hay gặp qua xác suất rút trùng từ trên lớp ảnh sai lấy đều, so với rút trùng theo khối lượng lỗi. Tính riêng phần AP mất ở ảnh sai cùng từ theo tần suất thấy từ đó trong các lớp khác. Không chọn ngưỡng phổ biến. Tần suất là thống kê chẩn đoán, phụ thuộc kích thước lớp.
+
+So phân bố chi phí AP theo 24 lớp ảnh sai của W0 và Gram qua tích vô hướng trừ kỳ vọng khi hoán vị bản vẽ cùng nguồn. Dùng mọi cặp, mỗi nguồn một phiếu. So tương quan giữa hai hồ sơ khi đã trừ trung bình nguồn. CI 95% bootstrap theo lớp truy vấn 5.000 lần seed 42. So AP theo truy vấn với tệp gốc, nếu sai số cực đại >0,001 hoặc chênh trung bình >0,00001 AP cần điều tra trước khi diễn giải. Mọi hiện tượng chỉ giới hạn ở nghiên cứu trên tập phát triển.

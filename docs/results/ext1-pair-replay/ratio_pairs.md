@@ -1,0 +1,7 @@
+# Phần chung và thiệt hại giữa hai bản vẽ cùng nguồn
+
+[Kế hoạch](ratio_pairs-plan.md) · [Tái lập](../../../experiments/ext1_pair_replay/ratio_pairs_report.py) · [Thống kê](ratio_pairs.txt) · [Đầu đọc chéo](cross_reader.md) · [Euclid](euclid.md)
+
+Ext‑1 phát triển, nhánh `research/sketch-crossed-readouts`, nền e04f01ef40504c31c564b8cfdf6853175ac83488, phân tích CPU từ dữ liệu T4. So 35.852 cặp, 2.499 nguồn có nhiều bản vẽ, mỗi nguồn một phiếu, một ảnh nguồn không có cặp vẫn nằm trong gallery. Cùng lớp và cùng nguồn nên phần chung S ngoài nguồn bằng nhau. Chênh chuẩn S tối đa 4,44 × 10⁻¹⁶. Tỷ lệ Euclid cao hơn tương đương chiếu mạnh hơn lên S nếu chuẩn q bằng nhau.
+
+Trên F/F, bản có tỷ lệ Euclid cao hơn đạt AP thấp hơn 11,162 [8,379, 14,106] điểm. Sau khi trừ S vẫn cách 7,382. Hiệu hai khoảng cách là 3,780 [3,022, 4,579], dương 25/25 lớp. Xếp cặp theo tỷ lệ của CLS gốc cũng cho 2,532 [1,839, 3,267]. Nếu giữ cả số ô phẳng giống nhau, 2.225 cặp từ 1.389 nguồn cho 4,096 [3,183, 5,121]. Theo tỷ lệ đo trên điểm, thu hẹp 2,966 [1,872, 4,107]. Ở N/N khoảng này chứa 0 cho cả hai thước đo. Đúng nguồn trong lớp tăng tương đối 0,486 [0,151, 0,796] điểm phần trăm ở F/F theo thứ tự Euclid nhưng không rõ khi giữ số ô phẳng. Các chênh này có thể do độ khó của hình vẽ và phụ thuộc toán học giữa hai phép đo. Đây là liên hệ, không khẳng định đã tìm ra nguyên nhân riêng của từng bản vẽ. Không lấy trung bình tham chiếu làm thuật toán.

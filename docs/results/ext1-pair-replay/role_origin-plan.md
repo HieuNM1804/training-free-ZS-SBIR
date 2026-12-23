@@ -1,0 +1,9 @@
+# Từ nào làm lệch log điểm và phần nào thực sự phụ thuộc bản vẽ?
+
+18/12/2026 · research/word-conditional-patch-response · e04f01ef · Ext‑1 phát triển · Tesla T4. Chi phí khi hai từ khác nhau chi phối nghiêng về phía sketch ở role_allpairs. Đối chứng dưới đây khóa nguyên thứ tự và mọi ảnh, không can thiệp vào z.
+
+Dùng trọng số mỗi đảo hạng 1/(m r). Đo chênh log tọa độ z của sketch giữa hai D như role_allpairs. Kiểm tra độ bền qua mọi từ bằng đẳng thức với pi_g = z_q z_g / K(q,g) theo từng tọa độ. Khi đó log K bằng kỳ vọng trên pi_g của log z_q cộng kỳ vọng log z_g và entropy của pi_g. Tách phần log z_q trên toàn bộ lỗi và riêng cặp D khác nhau thành nửa log prior và phần 100 q·t. Khi so photo đúng trừ photo sai, hằng số chuẩn hóa sketch triệt tiêu.
+
+Với mỗi truy vấn, tách q thành trung bình cân đều 24 lớp ngoài, trung bình 99 nguồn khác cùng lớp trừ mốc ngoài, trung bình bản khác cùng nguồn trừ mốc cùng lớp, cuối cùng là q trừ mốc cùng nguồn. Cân đều nguồn và đều sketch trong nguồn. Nếu không có bản thứ hai, dùng mốc cùng lớp cho mốc cùng nguồn và báo tỷ trọng. Kiểm tra đóng góp riêng đúng từng query. Không dùng các mốc này khi suy luận. Đối chứng không dữ liệu là CLS chỉ nhận chính nó, lan truyền 12 block với trọng số cố định, không pixel, không hình khác. Đo tương quan trên từ theo prior giữa vector này và trung bình ngoài lớp.
+
+Chỉ theo hướng bỏ lệch chung bằng CLS nếu phần ngoài lớp âm và lớn hơn nửa độ lệch âm tổng visual qua CI95 ở cả hai phép đo, và đối chứng CLS cũng dự đoán âm. Nếu ngược lại, xác định phần nào gây đảo dấu. Phân rã trên lỗi đã chọn không chứng minh nguyên nhân do phong cách nét. Bootstrap 25 lớp, 5.000 lần seed 42. Đối chứng tiếp theo cần xét cả cặp đã đúng. Kế thừa phép phân rã đóng góp của Gandelsman ICLR 2024, đối chiếu Wang CVPR 2024 Learn to Rectify the Bias of CLIP. Không dùng huấn luyện hay prompt phụ.

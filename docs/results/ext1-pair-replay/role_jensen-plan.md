@@ -1,0 +1,7 @@
+# Photo cạnh tranh giữa các từ hay tự chọn nghĩa cho sketch?
+
+18/12/2026 · research/patch-mlp-secant · e04f01ef40504c31c564b8cfdf6853175ac83488 · T4 · Ext‑1 phát triển · [Kết quả](role_link.txt). Phân tích sau khi trích xuất z chuẩn của [refine_measure](refine_measure.md). Giữ nguyên RGB, mọi ảnh trùng và trọng số. ID chỉ dùng sau khi có điểm, không học hệ số hay tạo điểm phối hợp để dùng làm phương pháp.
+
+p là posterior sketch, a là logit photo trừ trung bình theo μ, K là tích vô hướng z chia μmin. Đặt M=E_p a, C=log E_μ exp(a), J=log E_p exp(a)−M. Từ định nghĩa log K=M+J−C. Theo bất đẳng thức Jensen cả J và C đều không âm, J cũng là KL từ p tới posterior dùng chung. M cùng thứ hạng với ZL, M+J−C là ZZ. Chẩn đoán thay J và C theo hai thứ tự, lấy trung bình đóng góp biên của từng hạng vào AP và phân biệt nguồn. Hai bảng trung gian là chẩn đoán. Không cộng điểm giữa các phương pháp. Đối chiếu [đã tách tương tác](route_factor.md) trên hướng attention và [posterior từng cặp](role_holdout.md).
+
+Giả thuyết C giúp tăng AP nhờ phạt photo tự tin vào tên khác, nhưng cũng làm mất phân biệt nguồn. Kiểm tra C chiếm trên nửa mức tăng AP và trên nửa mức giảm phân biệt nguồn so với J ở cùng cặp truy vấn. Đòi hỏi hiệu C trừ J tương ứng dương, âm qua CI ghép 25 lớp 5.000 lần seed 42. Kiểm tra tính ổn định theo thứ tự. Chấm bảng log trong float32, thêm đối chứng ZL,ZZ theo thang điểm gốc và kiểm tra ảnh hưởng của hòa trước khi diễn giải. Không dùng kết quả làm tuning.

@@ -1,0 +1,9 @@
+# Biên phân biệt và độ dao động giữa các lần vẽ khi chưa chọn lỗi
+
+22/12/2026 · `research/inversion-conditioned-text-directions` trên 4922e206. Ext‑1 phát triển. Kết quả có chọn lỗi theo z cho hiệu đổi bản vẽ +2,169 trên logit của câu drawing, attention cuối chiếm 1,638. Do chính z chọn phần tử bất lợi để đo, chênh này có thể chỉ phản ánh nơi hình thành tín hiệu phân biệt. Chưa có cơ sở tắt attention.
+
+Chẩn đoán hậu nghiệm độc lập với thứ hạng từng sketch. Cố định CLIP, prompt, prior của z. Sau lần chấm đã hoàn thành, dùng 2.500 ảnh nguồn chia 50/50 trong mỗi lớp, hạt giống 42. Dùng trung bình posterior photo của một nửa nguồn trong từng lớp làm trọng số trên 33.121 vector câu văn bản tạo hướng đọc theo lớp. Đọc nửa còn lại rồi đổi vai. Không chọn tên benchmark. Đầu đọc chẩn đoán có nhãn, tuyệt đối không dùng để xếp hạng hay chọn tên khi suy luận. Thử lại với cả câu drawing và photo. ID khác nhau có thể là ảnh trùng, giữ nguyên.
+
+Tại mỗi một trong 25 vị trí CLS, cho từng lớp đối thủ d, xét logit theo lớp đúng c trừ logit theo d. Tính Δ là biên trung bình, tỷ lệ biên dương và V là trung bình phương sai mẫu giữa các sketch cùng nguồn. Tính cả biên photo nguồn khi đọc cùng câu. Cân đều lớp, ID ảnh nguồn trong lớp và đối thủ. Một nguồn chỉ có một sketch vẫn ở phép tính biên, chỉ thiếu ước lượng phương sai. Tỷ số bảo toàn tín hiệu là Δ / căn V. Dùng hiệu ghép block 12 sau so với trước attention (23 trừ 22) và so 24 trừ 23. Chỉ ủng hộ hướng giảm nhạy ở attention khi tỷ số giảm với cận CI95 dưới 0 ở cả hai câu, tỷ lệ biên dương không tăng qua CI. Báo mức thô V và hiệu tương ứng đối với photo. Bootstrap ghép 25 lớp 5.000 lần, seed 42. Không quy tỷ số này trực tiếp về mAP.
+
+Động cơ là tách biến thiên dọc miền khỏi chất lượng tín hiệu, một kiểm tra đối với [phân rã attention](https://arxiv.org/abs/2310.05916) và [các hiệu ứng gián tiếp](https://arxiv.org/abs/2406.04341). Không dùng SVD hay thay trọng số như [SITH](https://arxiv.org/abs/2603.24653).

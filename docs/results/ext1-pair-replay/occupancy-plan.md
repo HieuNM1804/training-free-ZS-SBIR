@@ -1,0 +1,5 @@
+# Ảnh hưởng của khối lượng attention đến bằng chứng ở cùng cosine
+
+Chẩn đoán Ext‑1. Cùng phép ghép như head_pairs. Với đóng góp z_hi của head h tại ô i, đặt c_i = Σ_h z_hi và b_i = Σ_h a_hi Σ_j z_hj. b giữ đúng đóng góp toàn cục của mọi head, thay value bằng trung bình theo attention của head. r = c − b có tổng 0. Tách tổng c² thành tổng b², tổng r² và hai lần tích chéo. Lấy p_i là xác suất chọn ô i nếu chọn đều một head rồi rút theo attention. Tổng c² là moment với hệ số p² nếu dùng trung bình thông điệp có điều kiện theo ô. V = Σ c²/p − (Σ c)² là phương sai của trung bình có điều kiện. Việc chia p chỉ dùng cho phép đo này. Cùng đối chứng B = Σ b²/p − (Σ b)².
+
+Chỉ thử nguyên lý lấy moment đúng xác suất nếu ở cả hai dung sai 0,001 và 0,0001 trên sketch, tỷ lệ phân biệt bằng V vượt T = Σ c² với cận dưới 95% dương, vượt B với cận dưới dương và lớn hơn khi đảo phía. Nếu trượt, không thử đổi số mũ. Chỉ xem xét dùng riêng phân bố của head khi thay bằng b vẫn thắng T với cận dưới dương cả hai dung sai và có chênh lệch trung bình cùng dấu. 5.000 bootstrap lớp seed 42, không thay điểm xếp hạng.

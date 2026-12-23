@@ -1,0 +1,3 @@
+# Photo được chọn khi cả hai sketch đã từng đúng
+
+17/12/2026. Ext‑1, T4, `research/conditional-patch-moment` nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Tiếp [tách moment](mass_schur.md). Xét đúng B và C có căn ở mọi hạng. Với từng chuyển từ B cả hai đúng sang C chọn cùng photo, đo tỷ lệ chọn photo thắng ở các sketch ngoài hai nguồn. Cân bằng 98 nguồn cùng lớp. Đối chứng riêng cân bằng 24 lớp khác. Tính cả tỷ lệ ở B và độ tăng khi sang C. Ghép theo 25 lớp, seed 42, 5.000 lần. Chỉ gọi có ưu tiên từ trước nếu cận dưới B trên 50%, chỉ gọi khuếch đại nếu cận dưới Δ dương. Báo chuyển ngược và kiểm tra tổng trên mọi cặp. Thống kê chỉ dùng sau xếp hạng.

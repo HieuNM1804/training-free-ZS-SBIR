@@ -1,0 +1,9 @@
+# Nón các tổng theo thứ tự attention có chứa hướng cần đọc?
+
+17/12/2026. Ext‑1 phát triển, phân tích có nhãn trên T4 và CPU Kaggle, `research/ordered-patch-cone`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. [Kumar et al., ICML 2013](https://proceedings.mlr.press/v28/kumar13b.html) dùng bình phương tối thiểu không âm để chiếu lên nón lồi. Ở đây không học từ điển. Sắp các ô có nét theo attention trung bình giảm dần, vẫn giữ m_i sau nhân trọng số riêng từng head. Mọi tổng Σ w_i m_i khi w_1 ≥ … ≥ w_L ≥ 0 đều là tổ hợp không âm của các tổng đầu P_k = Σ_{i≤k} m_i vì hệ số của P_k là w_k − w_{k+1} với w_{L+1}=0. Cho phép tách các hạng bằng điểm theo thứ tự ổn định. Có thể chuẩn hóa từng P_k mà không đổi nón.
+
+Giữ nguyên [đích](redraw_oracle.md) t là hướng cộng các ô có nét thắng 24 lớp, nhãn chỉ dùng phân tích. Đo cos tối đa với t bằng chiếu lên nón, kiểm KKT. Nếu chiếu bằng 0, lấy cos lớn nhất của từng tia. Đối chứng giữ đúng số lượng theo [đơn chứng cũ](count_only.md). Đo AP tại hướng đạt cos đó, không coi là trần AP.
+
+Kiểm riêng khả năng thắng 24 lớp. Gọi B_kj = cos(P_k,photo) trung bình trên lớp đúng bỏ ảnh nguồn trừ trung bình lớp sai j. Dùng bài toán tuyến tính max_{x thuộc simplex} min_j Σ x_k B_kj và nghiệm đối ngẫu. Nếu nghiệm đối ngẫu y có max_k B_k y < −1e−8, không cách nào trong nón làm lớp đúng dẫn đầu. Kiểm độc lập chứng chỉ và khoảng sai số đối ngẫu. Với t mọi biên phải dương. Báo tỷ lệ và phần mất AP của F ứng với chứng chỉ, cả khi một lớp đơn đủ thắng. Đây là giới hạn về biên lớp, không phải chặn AP.
+
+Chính là 1.345 sketch khó từ hai phiếu trở lên, bổ sung toàn bộ 13.402 có phiếu. Bootstrap theo 25 lớp, ghép, 5.000 mẫu seed 42, gallery cố định. Chỉ gọi trở ngại phần lớn nếu CI dưới tỷ lệ chứng chỉ >50% ở nhóm khó. Dù kết quả thế nào không dùng nhãn trong mô hình hay tối ưu theo mAP. Không xem giới hạn của phép nhân vô hướng ngoài attention là giới hạn của bộ biến đổi các head độc lập.

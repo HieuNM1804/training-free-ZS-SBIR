@@ -1,0 +1,3 @@
+# Đối chứng đảo chiều và phân rã đầy đủ
+
+22/12/2026 · `research/polar-text-transfer` trên `4922e206` · cùng giao thức [phép chiếu](role_polar.md). Chỉ thêm ô còn thiếu trong bảng 2 × 2. Áp dụng phân rã đóng góp biên trung bình trên hai thứ tự can thiệp như [phân tích thứ tự](role_spectrum.md). Gọi gốc A, đổi cả hai B, giữ hạng gốc C, giữ giá trị gốc D. Phần thứ tự bằng ((D−A)+(B−C))/2, phần độ lớn bằng ((C−A)+(B−D))/2. B1 chỉ thay sketch, giữ photo gốc. Không gọi là nguyên nhân tối hậu của lỗi. Bootstrap 5.000 lần theo 25 lớp. Thử nghiệm tách nguyên nhân, không chọn phương pháp mới theo điểm.

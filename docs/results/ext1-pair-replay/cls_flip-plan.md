@@ -1,0 +1,7 @@
+# Kiểm tra độ lệch chung mà không chọn chuẩn của vector
+
+Ext‑1 phát triển, `research/shared-token-gain`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Hậu kiểm [đối chứng cặp lớp](cls_vote-plan.md). Chỉ đọc vector đã lưu. Không thay điểm, không dùng gallery mẫu để truy hồi. Sau L2, ngay cả một dịch chuyển b cố định trước L2 có thể tạo phần dư tùy từng ảnh. Hai kiểm tra sau bất biến khi thay một hàng điểm bằng bội dương.
+
+1. Với hai vector đơn vị u_i và v_i trước và sau khi phục hồi một thành phần, nếu β_i v_i − α_i u_i = b với α_i, β_i > 0, b phải nằm trong mọi mặt phẳng span(u_i,v_i). Lấy giao gần nhất của các mặt phẳng trên 23 lớp còn lại bằng vector riêng lớn nhất của tổng projector. Đo phần năng lượng trực giao trên hai lớp giữ lại, đồng thời kiểm dấu hai hệ số. Đây là điều kiện cho một mô hình dịch chung trên đầu ra. Kiểm dương bằng bias LN cuối đã biết là hằng cộng. Không suy được phép biến đổi bên trong MLP chỉ từ đầu ra.
+
+2. Trên từng cặp photo a,b, nếu khác biệt chỉ là dịch chung trước chuẩn hóa, mọi lần đổi ưu tiên giữa a và b trên các sketch phải cùng chiều. Đếm số nhỏ hơn giữa số lần đổi theo hai chiều và chia cho tổng số lần đổi. Cân đều lớp và cặp photo. Chỉ đếm khi cả hai biên vượt 1e−6 và kiểm tra lại ở 1e−5. Bootstrap cụm lớp hai đầu như [kế hoạch gốc](cls_vote-plan.md). Nếu LN cuối vượt 0 hoặc hiệu ứng ở MLP không có cận dưới dương thì dừng diễn giải. Báo riêng tắt affine attention, tự đọc CLS và patch mực hoặc trắng. Xác nhận hai chiều bác bỏ mô hình dịch cố định, không cho biết có thể khôi phục bao nhiêu mAP.

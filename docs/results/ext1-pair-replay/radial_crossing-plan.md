@@ -1,0 +1,7 @@
+# Xác định chính xác ảnh âm gây thay đổi AP không phụ thuộc thang cosine
+
+18/12/2026. `research/radial-patch-moment` trên `e04f01ef`, Sketchy Ext‑1 phát triển, Tesla T4. Tiếp nối [đối chứng phân vị](radial_quantile.md) và [nhóm âm chung](gram_common.md). Chỉ hậu kiểm hạng F và R, giữ nguyên từng bản trùng.
+
+Xét ảnh đúng thứ j trong M ảnh đúng, hạng tương ứng fⱼ và rⱼ. Mỗi ảnh sai đứng trước j ở F và sau j ở R đóng góp +j/(M fⱼ rⱼ). Trường hợp đảo lại có dấu trừ. Ảnh không đi qua j đóng góp 0. Tổng theo ảnh sai và j khớp chính xác AP(R)−AP(F), bất kể điểm số. Đo riêng bốn phần bằng nhau của độ bao phủ và thành phần tăng/giảm. Dùng đối chứng gộp theo lớp âm và kiểm tra ảnh âm lặp lại trên nhiều lớp truy vấn.
+
+Với từng cặp lớp truy vấn a và lớp âm b, đo độ thường xuyên một ảnh của b xuất hiện trước ảnh đúng của các truy vấn nằm ngoài cả a,b. Đo theo trung bình đều giữa các lớp ngoài, trung bình F và R để tránh chọn theo một đầu. Dùng thứ hạng phần trăm bên trong b. Tách hai nửa của b tại trung vị, hòa chia đều theo tỷ lệ. Kiểm tra đóng góp ròng của nửa gây nhầm nhiều so nửa còn lại, chỉ giữ diễn giải nếu cận dưới chênh lệch dương. Dùng ảnh chỉ làm đơn vị phân tích, không đưa nhãn hoặc thống kê vào thuật toán. Khoảng 95% bootstrap 25 lớp truy vấn, seed 42, 5.000 lần, cố định gallery và độ thường xuyên của ảnh. Kiểm tra tính nhạy bằng chia lớp ngoài thành hai nhóm rời. Không dùng chênh lệch để chọn trọng số.

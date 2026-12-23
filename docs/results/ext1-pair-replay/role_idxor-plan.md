@@ -1,0 +1,5 @@
+# Đối chứng đảo chéo nghiêm ngặt trên từng cặp ảnh
+
+22/12/2026 · `research/redraw-error-identity` · 4922e206 · [Câu hỏi trước](role_idanchor.md) · Ext‑1. Giữ nguyên 16 trạng thái đã chấm. Với mỗi cặp đúng p và sai n của một truy vấn, cho hai bit thay đổi là thứ tự sketch và dãy giá trị photo. Ở bốn trạng thái 00, 01, 10, 11, đặt e=1 khi n vượt p. Nếu e=(0,1,1,0) hoặc (1,0,0,1) và không có hòa, không thể biểu diễn bốn dấu bằng ngưỡng trên biên cộng a+b·i+c·j. Hai tổng đường chéo sẽ phải bằng nhau nhưng trái dấu. Điều này mạnh hơn tương tác AP đơn thuần.
+
+Lấy 1/(P r) cho từng đảo với P số ảnh đúng và r hạng p. Tách tương tác AP thành phần chéo nghiêm ngặt, chéo có hòa và còn lại. Dấu dương là AP00+AP11−AP01−AP10. Kiểm tra cả phần dương và âm riêng để tránh triệt tiêu. Dự báo cơ chế ghép trực tiếp giải thích hơn nửa tương tác với CI95 theo 25 cụm lớp dương cho phần chéo nghiêm ngặt trừ phần còn lại. Bác nếu CI chạm 0. Không suy ra tính cộng từ phép bác. So AP từng truy vấn với bản 16 trạng thái. Đây là phân tích sau chấm, chỉ dùng nhãn ở bước kiểm kê. Không sửa mô hình hay evaluator.

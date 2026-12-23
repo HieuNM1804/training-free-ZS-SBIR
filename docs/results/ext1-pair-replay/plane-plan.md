@@ -1,0 +1,3 @@
+# Kiểm soát vai trò của mặt phẳng bị loại và ảnh dùng tính tâm
+
+Đối chứng cho span. Giữ nguyên các bộ bốn đã lấy. Bỏ cả nguồn query lẫn nguồn của sketch cùng lớp khác nguồn khi tính tâm. Đo trên hướng tâm còn lại trong bốn hệ tọa độ, gồm không loại mặt phẳng, loại mặt phẳng của query, của sketch khác nguồn hoặc của bản vẽ cùng nguồn. Cả bốn không gian patch trong một phép đo dùng cùng mặt phẳng. Nếu lợi thế đối chứng đảo khi đổi mặt phẳng bị loại, kiểm tra đối xứng, không diễn giải trực tiếp là mất semantic. Mỗi ma trận Gram phải xác định dương. Chỉ chẩn đoán bằng nhãn, không có kết quả mAP. Seed 42 và 5.000 lần bootstrap theo lớp.

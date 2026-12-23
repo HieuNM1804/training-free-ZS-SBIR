@@ -1,0 +1,5 @@
+# Kiểm tra độ nhạy khi bỏ từng lớp truy vấn
+
+18/12/2026 · 4922e206 · research/within-source-tradeoff · Ext‑1 phát triển · T4. Sau khi xem kết quả role_biflip, khoảng percentile của min hai phía lệch thấp do mẫu bootstrap mất một hoặc hai đầu của nhiều cặp. Giữ kết quả toàn tập, rút cách diễn giải khoảng tin cậy đó. Đo miền biến thiên khi bỏ mọi truy vấn của một lớp nhưng giữ nguyên gallery và mọi bản trùng. Dùng đúng z, R, h, W₀, evaluator và định nghĩa cũ. Đối chiếu tổng min bằng phép cộng trực tiếp không sắp tỷ số. Không dùng làm CI.
+
+Đo thêm hai phần tách rời của cận mất mAP trên z. P là tổng min hai chiều chỉ tính lỗi mà R cũng sai nghiêm trên đúng sketch và cặp photo đó. Q là tổng min hai chiều khi R đúng nghiêm. Phần còn lại bao gồm hòa và các mâu thuẫn giữa hai nhóm. Kiểm tra P+Q không vượt cận chung. Nếu P hơn Q khi bỏ từng lớp và P vượt 1,5 thì đào sâu lỗi lặp giữa hai đầu đọc, nếu Q hơn P tương tự thì tìm lỗi do đầu đọc từ, nếu không chưa quy lỗi cho một nguồn. Đo thêm cận cho từng đầu đọc với trọng số tính lại theo hạng riêng. Chỉ dùng chẩn đoán sau chấm, không truy hồi bằng hai nhánh.

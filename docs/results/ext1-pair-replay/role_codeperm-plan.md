@@ -1,0 +1,5 @@
+# Đổi tên nhất quán sửa được bao nhiêu độ lệch giữa hai miền?
+
+23/12/2026 · `research/source-excluded-kernel` trên `4922e206` · CPU, chỉ số đã lưu, Sketchy Ext‑1 phát triển. Theo [phân rã](role_codetransfer.md), mã tên có độ lệch còn lại R = √(AB) − C sau khi tách độ lớn. Nếu hai miền chỉ đặt tên khác nhau một cách nhất quán, một phép hoán vị toàn cục tên bên photo phải khôi phục phần lớn R. Đo trên B1 và Z riêng, dùng mã một và hai tên. A và B không đổi dưới hoán vị.
+
+Cận hậu nghiệm có nhãn. Tạo ma trận M của tương phản từng cặp tên, cùng lớp khác nguồn trừ khác lớp. Kiểm tra tổng đường chéo bằng C, sau đó giải bài toán gán song ánh cực đại để có C*. Báo (C*−C)/R. Chia ngẫu nhiên 50 nguồn mỗi lớp mỗi nửa, seed 42. Đánh giá hoán vị tối ưu của nửa này trên nửa còn lại rồi đảo chiều. Giữ nguyên các tên vắng ở cả hai miền nếu có thể. Kiểm tra chênh lệch qua bootstrap 25 lớp ghép giữ hoán vị cố định. Nếu ngay cả cận trong mẫu nhỏ hơn một nửa R, loại giả thuyết đổi tên giải thích đa số độ lệch theo thước đo này. Không lưu hay dùng ánh xạ cho truy hồi. Không suy ra cận mAP. Không chấm lại Ext‑2 hay TU.

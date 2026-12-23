@@ -1,0 +1,7 @@
+# Phân biệt nội dung đồng nhất với nội dung thay đổi giữa patch trước attention
+
+18/12/2026 · research/patch-head-dependence · e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4 · Ext‑1 phát triển · [Tương tác cùng vị trí](role_coaddress.md) · [R](radial.md) · [Phân rã theo head](https://arxiv.org/abs/2310.05916). Chẩn đoán sau trích xuất, RGB chuẩn, giữ trùng. Không đổi encoder, không sinh thêm view, không lập phương pháp phối hợp.
+
+Ký hiệu mᵢ = Σₕ aₕᵢ Wₕvₕᵢ. Tách mᵢ = uᵢ + dᵢ với uᵢ = Σₕ aₕᵢ Wₕ meanⱼ(vₕⱼ). Chỉ lấy trung bình trên 49 patch cùng ảnh trước nhân attention, khác với trừ trung bình thông điệp sau khi đã nhân. Đo R(u), R(d), R(m) bằng cùng quy tắc chuẩn hóa cho mỗi đầu vào. Đo tỷ lệ năng lượng trước gộp, kiểm tra đẳng thức ở mọi ảnh. Sau khi chấm, đo AP, P@100, phân biệt nguồn và hiệu ứng trừ trung bình tham chiếu 25 lớp như role_classmean. Không dùng tham chiếu khi suy luận. Đối chiếu R từng lớp cùng băm cache.
+
+Giả thuyết nội dung đồng nhất gây ưu tiên chung còn phần phụ thuộc vị trí giữ khả năng phân biệt. Giữ nếu R(d) hơn R(u) về thắng nguồn, tác dụng trừ trung bình ở d nhỏ hơn u và ít nhất giảm một nửa so với R, cả ba qua CI95. Nếu R(u) thắng R(d) về mAP và thắng nguồn qua CI, bỏ cách hiểu patch đồng nhất là nền. Không khẳng định vai trò pixel nền từ phép đo này. Loại ứng viên nếu không hơn R và CR qua CI hoặc dưới 71,39. Bootstrap ghép 25 lớp, 5.000 lượt seed 42, cố định gallery và tham chiếu.

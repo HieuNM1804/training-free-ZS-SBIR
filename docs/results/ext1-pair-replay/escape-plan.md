@@ -1,0 +1,3 @@
+# Giới hạn thông tin về ô xuất phát ở block 11
+
+Chỉ sketch Ext-1. Đo ảnh hưởng của phân bố xuất phát thật so với xuất phát đều trên ô phẳng, giữ cố định tổng attention trên ô phẳng của từng head. Dùng chênh lệch có dấu giữa hai phân bố. Đích cuối cùng là hỗn hợp của các hàng xác suất chạm nét ở bước trực tiếp, do đó nằm trong bao lồi các hàng đó. Không cần thay đổi attention hay vector CLIP. Báo cận TV từng head nhân khối lượng thực, trung bình trên head và cực đại head, bootstrap 25 lớp và theo tỷ trọng lỗi A. Đối chứng phụ là xuất phát gộp qua head. So độ rộng cận sau 8 và 32 bước chỉ để đánh giá sai số chặn. Không suy từ cận TV sang cận AP.

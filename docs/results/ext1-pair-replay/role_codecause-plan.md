@@ -1,0 +1,3 @@
+# Kiểm tra nguyên nhân chênh lệch giữa một tên và toàn bộ phân bố
+
+Ext‑1 phát triển, 23/12/2026. [Ghép nửa nguồn](role_codeshift-plan.md) cho thấy lợi ích của phân bố đầy đủ trên nhóm có tần suất lớp đúng cao hơn ở sketch. Hiệu AP đầy đủ − AP tên đầu có thể tăng chỉ vì tên đầu có AP thấp. Trên cùng nhóm, phân rã riêng AP của tên đầu H, của phần còn lại R, của phân bố gốc F và phần F−R. Đối chiếu phương sai trong lớp bằng hệ số dốc hồi quy đơn sau khi trừ trung bình lớp, chỉ như thống kê hậu nghiệm. Ghép cụm lớp như trước. Bác bỏ cách giải thích R mạnh hơn nếu liên hệ giữa chênh lệch tần suất và R không dương theo CI trên cả hai hệ. Kiểm tra trực tiếp liệu F luôn hơn cả H lẫn R trên nhóm này. Không dùng kết quả để ghép tầng điểm.

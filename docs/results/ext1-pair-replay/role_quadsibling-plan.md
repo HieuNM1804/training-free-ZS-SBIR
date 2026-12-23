@@ -1,0 +1,7 @@
+# Một cặp photo khó còn phân biệt được trên các bản vẽ cùng nguồn?
+
+18/12/2026 · research/within-source-tradeoff · 4922e206 · Tesla T4 dự kiến. Ext‑1 duy nhất. Không sửa đầu vào hay xếp hạng. Từ [phép ghép trước](role_quadpath.md) lấy lại cùng cặp photo và sketch gốc. Vẫn là 131.072 lượt, seed 42, không xóa photo. Chỉ bỏ lượt không có đủ hai sketch mỗi nguồn trong đối chứng cần thay sketch. Quan hệ nguồn chỉ sau chấm. Thay mỗi sketch bằng một bản vẽ khác cùng nguồn rút đều độc lập. Giữ đối chứng thứ hai bằng rút đều trong lớp ban đầu, không yêu cầu cùng nguồn. Đây là phép đánh giá, không dùng bản vẽ khác trong thuật toán.
+
+Đo tỷ lệ ghép đúng theo hiệu tổng điểm, hòa nửa, và tỷ lệ hai sketch cùng xếp đúng. Cố định đầu ra photo CLIP gốc. So ba trạng thái sketch trước MLP cuối, sau MLP, và dùng query fixed prefix trong attention cuối trước MLP (H0). Dùng cosine và log z. Tái lập mã role_bridge. Kiểm tra chênh MLP, chênh query và hiệu hai tác dụng giữa hai cách đọc. Đo thêm trên cùng cặp với sketch từ lớp rút đều. Báo hiệu khi bỏ từng lớp cả hai đầu. Không gọi đây là CI.
+
+Giữ hướng can thiệp nếu tăng tỷ lệ ghép đúng trên nhóm cùng nguồn ở cả 25 phép bỏ lớp, cùng chiều ở nhóm rút đều theo lớp và thu hồi ít nhất 1/4 chênh cùng trừ rút đều ban đầu. Chỉ dùng nhóm gốc để mô tả do thiên lệch chọn lỗi. Không chọn kết quả qua thử siêu tham số. Nếu không đạt, đo riêng xem độ nhạy biểu diễn với nguồn thay đổi ở cosine hay z.

@@ -1,0 +1,7 @@
+# Triệt tiêu dấu trong từng vị trí
+
+Chỉ chẩn đoán Sketchy Ext‑1. Với một sketch cố định, gọi sᵢ là vector 512 chiều đóng góp của vị trí i sau khi chia cho độ dài tổng 49 vector. Gọi p là vector photo đơn vị. Đặt aᵢ bằng tổng các tích tọa độ dương và bᵢ bằng trị tuyệt đối của tổng phần âm. Khi đó cᵢ = aᵢ − bᵢ và lᵢ = aᵢ + bᵢ = |sᵢ|·|p|. Tổng aᵢbᵢ đo phần hai dấu cùng tồn tại tại một vị trí. Giữ nguyên các cᵢ khi đổi cơ sở trực chuẩn chung cho cả hai miền. Mục đích là kiểm tra xem chiều gốc có chứa thông tin nhận diện bị tổng có dấu triệt tiêu.
+
+Dùng cùng ghép nội suy và hai dung sai theo cosine như head_pairs. Không lọc ảnh. Đối chứng xoay Hadamard 512 và trực chuẩn QR từ ma trận Gaussian seed 42. Cả hai đối chứng giữ nguyên cᵢ nên cũng giữ T = tổng cᵢ². So sánh chênh đúng trừ sai của tổng aᵢbᵢ và tỷ lệ thắng. So sánh tỷ lệ thắng của tổng aᵢ² với T và với cả hai cơ sở xoay. Đo thêm tổng bᵢ² để tránh gán hiệu ứng của độ lớn chung cho tính cùng dấu. Chỉ kiểm tra trên sketch, không thử lắp sang miền khác.
+
+Chỉ cân nhắc cơ chế biểu diễn tách cực tính nếu ở cả hai dung sai, chênh tổng aᵢbᵢ dương và vượt cả hai đối chứng, tỷ lệ thắng tổng aᵢ² vượt T, tổng bᵢ² và cả hai phép xoay với cận dưới bootstrap 95% dương cho từng hiệu. Nếu trượt thì bỏ, không điều chỉnh trọng số giữa hai dấu. Kiểm tra theo 25 lớp ghép cặp, 5.000 mẫu seed 42. Không tính các số này là mAP. Phép thử lấy cảm hứng từ kết quả phụ thuộc cơ sở của B-CNN và các nghiên cứu về tách pha trong biểu diễn, không thêm nhánh vào B-CNN.

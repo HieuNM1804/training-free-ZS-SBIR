@@ -1,0 +1,7 @@
+# Đổi tên đứng đầu và quyền giữ dự đoán cũ
+
+23/12/2026 · Ext‑1 phát triển · `research/source-excluded-kernel` trên `4922e206` · CPU trên [kết quả hai T4](role_exchangemass.md). Phân tích hậu nghiệm dùng quan hệ cùng ảnh nguồn, giữ 14.179 sketch và 17.100 photo. Chỉ dùng để chẩn đoán. AP chẩn đoán lệch tối đa 0,0029 điểm B1 và 0,0524 điểm Z so với AP chính thức.
+
+- [Kế hoạch](role_swapbudget-plan.md) · [Mã](../../../experiments/ext1_pair_replay/role_swapbudget_report.py) · [Số liệu](role_swapbudget.txt). Biết AP để chọn hoặc giữ nguyên cho cận +7,15 B1 và +7,25 Z trong các phép đã đo.
+- [Ghép chặt](role_swapmatched-plan.md) · [Mã](../../../experiments/ext1_pair_replay/role_swapmatched_report.py) · [Số liệu](role_swapmatched.txt). Khi ghép số lựa chọn và lượng xác suất, lợi thế so với cận đối chứng còn +4,16 và +6,43. Hai số đầu dòng plus minus là phần dương của thay đổi kỳ vọng theo sketch cho tên thật và đối chứng, hai số sau là phần âm.
+- [Tách lựa chọn](role_swapchoice-plan.md) · [Mã](../../../experiments/ext1_pair_replay/role_swapchoice_report.py) · [Số liệu](role_swapchoice.txt). Chỉ xét bản cho tự tin hơn và ít nhất hai lựa chọn. So với bốc đều, chọn theo xác suất bản nhận cho +0,29 [−0,62, 1,51] B1 và −0,13 [−0,70, 0,49] Z. Độ tự tin bản cho đạt +2,94 và +2,43. Khi biết AP trên toàn bộ tập sau lọc độ tự tin, lợi ích chọn tốt nhất so với bốc đều là +2,02 và +2,75. Quyền giữ nguyên tăng thêm +1,27 và +0,68. Bootstrap 25 lớp 5.000 lần seed 42. Chưa có quy tắc chọn đáng tin từ một sketch.

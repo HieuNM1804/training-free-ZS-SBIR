@@ -1,0 +1,3 @@
+# Đối chứng biến đổi đơn điệu, chỉ chẩn đoán
+
+Ext‑1, `research/radial-patch-moment` tại `e04f01ef`, 18/12/2026. Giữ nguyên hạng chính thức của đủ 17.100 ảnh. Thay hai thang cosine bằng cùng phân vị đều và phân vị chuẩn tính từ (hạng − 0,5)/17100. Tách ba phần theo [phép đo trước](radial_location.md) cho 14.179 truy vấn. Kiểm AP hai đầu. Nếu tâm lớp vẫn đóng góp nhiều hơn tổng phần dư với cận dưới dương ở cả hai thang, giữ kết luận ưu thế của tâm. Chỉ giữ nhận định phần dư làm mất điểm nếu cả hai thang có cận trên âm. Đo thêm độ lệch giữa hai phép phân rã để tránh nhầm hiệu ứng thang đo với thay đổi hạng. Không dùng làm phương pháp. Bootstrap 25 lớp, 5.000 lượt, seed 42.

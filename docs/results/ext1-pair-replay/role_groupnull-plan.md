@@ -1,0 +1,5 @@
+# Đối chứng kích thước nhóm cho chi phí đổi theo bản vẽ
+
+18/12/2026 · Ext‑1 phát triển · research/patch-tangent-readout trên e04f01ef · CPU từ kết quả T4. Sau kết quả 61,24%, cần kiểm tra tỷ lệ cao do bản thân nhóm chỉ có ít bản vẽ. Với N truy vấn của lớp thuộc S ảnh nguồn, tráo liên kết nguồn trong lớp giữ nguyên kích thước nhóm. Kỳ vọng phần trong nguồn là (N−S)/(N−1) lần phần đã trừ trung bình lớp. Chứng minh bằng tính đối xứng của phép chiếu trên không gian vuông góc vector hằng và kiểm lại trên ví dụ nhỏ bằng duyệt hết hoán vị. Không thay đổi bất kỳ đầu vào hay điểm số nào.
+
+Đo chi phí giảm so với kỳ vọng này ở z, B1, R và phần trăm giảm của từng phương pháp. Chỉ coi nhận dạng nguồn có thêm thông tin nếu khoảng bootstrap theo lớp 95% cho mức giảm dương. Đối chiếu riêng chênh R và z. Kiểm tra giả thuyết phụ rút từ kết quả phân rã, lợi thế của z so R có còn ở phần biến thiên giữa các sketch cùng nguồn khi chỉ xét thay đổi thứ tự ảnh sai đã trung bình hóa qua ảnh đúng. Kiểm tra riêng phần tương tác với chính ảnh đúng. Không diễn giải CI như p-value của kiểm định hoán vị.

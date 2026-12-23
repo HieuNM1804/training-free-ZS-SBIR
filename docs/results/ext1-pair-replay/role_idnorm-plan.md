@@ -1,0 +1,3 @@
+# Tách độ lớn và hướng thay đổi của hai phân bố tổn thất
+
+22/12/2026 · Ext‑1 · 4922e206 · `research/redraw-error-identity`. Đặt u là căn bậc hai của biên mất AP. Hiệu cùng sketch trừ ghép chéo giữa hai hệ trong [thí nghiệm đầu](role_idloss.md) đúng bằng nửa tích vô hướng giữa hai hiệu Δu của hai bản vẽ. Tính thêm ba tự tích, chuẩn hóa bằng căn tích của hai tổng bình phương sau cân đều nguồn. Đây là cosine giữa hai ma trận hiệu xếp phẳng, giữ được cặp không đổi. Giữ nguyên thứ tự cân và bootstrap. Dự báo chênh ảnh sai trừ ảnh đúng vẫn dương cả trên toàn cặp và cặp gần AP nhất, CI95 không chứa 0. Nếu đảo dấu, rút nhận định về mức đồng hướng tương đối. Dùng B1/W₀ và W₀/N làm đối chứng. Phần mở rộng đại số của phép tách tổn thất, không phải cách tính điểm truy hồi.

@@ -1,0 +1,7 @@
+# Cận trên của sửa một kiểu đảo hạng
+
+18/12/2026 · research/word-conditional-patch-response · e04f01ef40504c31c564b8cfdf6853175ac83488 · T4 · Ext‑1 phát triển. [Phân tích trước](role_tilt.md) thấy 2,61% chi phí lỗi khi từ đứng đầu w ở sketch chi phối cả ảnh đúng và ảnh sai. Tỷ trọng chi phí không trực tiếp cho cận cải thiện AP vì sửa thứ hạng làm đổi mẫu số. Giữ z và evaluator cũ. Chỉ xét trong phân tích sau khi xếp hạng, không dùng nhãn cho mô hình.
+
+Chia cặp đúng p và sai n theo hai cờ F báo cùng w đóng góp hơn nửa điểm. Với mỗi trong bốn nhóm, giả định có thể đảo tùy ý các cặp của nhóm nhưng phải bảo toàn các đảo hạng bên ngoài. Đặt u(p) là số ảnh sai trước p buộc giữ, tính theo thứ tự cũ. Ở thứ tự mới, ảnh đúng thứ j có ít nhất u_(j) ảnh sai đứng trên nó, với u_(j) là phần tử thứ j của dãy đã sắp tăng. Thật vậy, j ảnh đúng đầu đều có u không lớn hơn số ảnh sai ở trước ảnh thứ j. Vì thế trung bình j/(j+u_(j)) là cận trên lạc quan. Đo thêm mức đạt được bởi oracle giữ nguyên mọi quan hệ ngoài nhóm, sắp đúng trước sai trong từng đoạn liên tiếp chỉ chứa p,n của nhóm. Kiểm chứng bằng duyệt hoán vị nhỏ.
+
+Báo từng phần chi phí, cận trên và oracle cho bốn nhóm, bootstrap 25 lớp 5.000 lần seed 42. Nhóm hai cờ bật không đủ để tăng 1,5 mAP trên Ext‑1 nếu chính cận trên thực nghiệm thấp hơn 1,5. Không ngoại suy sang tập khác. Xác minh tổng AP từng truy vấn, nhóm hai cờ bật khớp role_tilt. Xem nhóm nào còn chi phí lớn để đề xuất giả thuyết cơ chế tiếp theo, không phải để chỉnh điểm.

@@ -1,0 +1,3 @@
+# Đóng góp của phép đọc đều và attention trên photo
+
+Chẩn đoán trên Sketchy Ext‑1, cùng nhánh, nền và thiết bị như [phân rã chuẩn](norm_partition.md). Cố định cách chia đều tương tác của tích. Vì tử số tuyến tính theo vector trước chuẩn hóa, tách vector làm hai phần, đọc đều 49 patch và phần còn lại do attention. Tách đóng góp của từng phần bằng hai thứ tự, sau đó chia đều giữa hai tình huống có hoặc chưa có hiệu ứng mẫu số. Hai số này phải cộng ra 1,8103 điểm của tử số. Dùng lại bốn đầu mút đã lưu, kiểm tra dấu vân tay và điểm. Chỉ gọi một phần chi phối nếu chênh lệch vượt 0 với CI 95% ở cả hai tình huống và bản thân đóng góp dương. Cố định U, số lớp 25, bootstrap 5000 lần seed 42. Các đối chứng dùng nhãn, không phải điểm phương pháp.

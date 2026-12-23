@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vì sao thứ hạng thay đổi? · Sketchy Ext-1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f5;color:#172e39;font:16px/1.5 system-ui,sans-serif}main{margin:auto;max-width:1060px;padding:38px 26px 56px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.16;letter-spacing:-.032em;margin:10px 0}p{margin:10px 0 18px;max-width:850px}small,.meta{color:#546671}.meta{letter-spacing:.11em;font-size:12px;font-weight:bold;text-transform:uppercase}
+section{background:white;border:1px solid #d8dfe1;border-radius:12px;padding:22px;margin-top:20px}h2{font-size:19px;line-height:1.3;margin:0 0 10px}label{font-size:14px;display:flex;flex-direction:column;gap:4px;color:#465c66}select{font:inherit;min-width:120px;border:1px solid #aec0c8;border-radius:6px;padding:9px 28px 9px 12px;background:white;color:#042f3f}
+nav,.row,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}nav{margin:20px 0}nav label:last-child{flex:1}
+output{font-size:30px;font-variant-numeric:tabular-nums;font-weight:700}.key{font-size:14px;gap:14px;margin:14px 0}.key span:before{display:inline-block;width:12px;height:12px;content:'';background:var(--color);border-radius:3px;vertical-align:middle;margin-right:7px}
+.grid{display:grid;grid-template-columns:150px minmax(80px,1fr) 92px;gap:14px 8px;align-items:center;font-variant-numeric:tabular-nums;font-size:15px}
+.track{height:21px;background:#eff3f4;position:relative;border-radius:3px;overflow:hidden}.track:after{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#8d9ea6;content:''}.bar{position:absolute;top:2px;height:17px;border-radius:2px}.value{text-align:right;font-weight:650}.gain{color:#006552}.loss{color:#a33c30}hr{border:none;border-top:1px solid #e0e6e7;margin:20px 0}.small{font-size:14px;color:#435b66}
+button{display:contents;cursor:pointer;color:inherit;font:inherit}button>span{padding:3px 0;text-align:left}button:focus-visible>span,button:hover>span{outline:2px solid #6e8998}button.active>span{font-weight:750;text-decoration:underline}
+#list{row-gap:2px}code{font-size:11px;overflow-wrap:anywhere;white-space:pre-wrap}summary{cursor:pointer}details{margin-top:20px}
+@media(max-width:620px){main{padding:22px 12px}section{padding:16px 12px}.grid{grid-template-columns:105px minmax(60px,1fr) 63px;gap:10px 5px;font-size:13px}select{min-width:95px}output{font-size:24px}body{font-size:15px}}
+</style>
+<main>
+<div class=meta>Sketchy Ext‑1 · Tập phát triển · 22/12/2026</div>
+<h1>Vì sao thứ hạng thay đổi?</h1>
+<p>Mỗi ảnh sai đứng trước một ảnh đúng làm giảm AP. Chọn hai hệ để xem đóng góp của từng nhóm lỗi. Đổi mốc phân nhóm để kiểm tra cùng một mức tăng theo hai cách xác định tên.</p>
+<nav>
+<label>Từ hệ<select id="old"></select></label>
+<label>Sang hệ<select id="next"></select></label>
+<label>Phân nhóm theo<select id="anchor"><option>W₀</option><option>B1</option></select></label>
+<label>Truy vấn<select id="cls"></select></label>
+</nav>
+<section aria-live="polite">
+<div class=row><div><h2 id=summary></h2><div id=base class=small></div></div><output id=delta></output></div>
+<hr><div class=grid id=why></div><hr>
+<div class=key><span style="--color:#bc5948">Giảm mAP</span><span style="--color:#047c70">Tăng mAP</span></div>
+<p class=small>Mỗi thanh là chênh lệch phần mAP mất của một nhóm. Ba số cộng lại bằng mức tăng tổng, có thể lệch do làm tròn. Thang đo tự đổi theo biểu đồ.</p>
+</section>
+<section><div class=row><h2 id=label>Hiệu quả trên 25 lớp</h2><strong id=count></strong></div>
+<p class=small>Chọn một lớp để xem phân rã ở trên. Mọi hàng giữ nguyên 17.100 photo.</p>
+<div class=grid id=list></div></section>
+<section><h2>Đọc ba nhóm lỗi</h2>
+<p>Với từng cặp lớp, chọn hai tên có ích nhất từ một nhóm photo khác nguồn. Phép đo này dùng nhãn sau khi đã truy hồi. Các hệ xếp hạng không được biết những tên nào đã được chọn.</p>
+<p><b>Sketch</b> đặt tên ứng với lớp đúng thấp hơn hoặc bằng tên đối thủ. <b>Photo</b> gồm các trường hợp sketch ưu tiên đúng, ít nhất một trong hai photo không ưu tiên tên ứng với lớp của mình. <b>Cả ba đúng</b> nghĩa là cả ba ưu tiên đúng trên hai tên, thứ tự toàn bộ từ điển vẫn sai.</p>
+<div class=small>B1, W₀ và mốc B1 × W₀ dùng 601 tên. U, h và z dùng 33.121 tên. U cho các tên trọng số đồng đều. h cùng hướng z, chuẩn L1. Kết quả thăm dò trên Ext‑1, mAP@all. Độ lớn của một nhóm chưa cho biết mức cải thiện có thể đạt khi can thiệp.</div>
+<p class=small>Nhóm lớp theo chính tả chỉ được xác định sau khi chấm. Nhiều từ khác vẫn có thể chỉ cùng vật thể. Một lớp vắng tên không đủ để ước lượng mức khái quát hóa.</p>
+<details><summary>Mã kiểm tra dữ liệu SHA‑256</summary><code id=source></code></details></section>
+</main>
+<script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id),names=['Mọi lớp',...data.names],num=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2}),signed=n=>(n>0?'+':'')+num(n),sum=a=>a.reduce((x,y)=>x+y,0);
+for(const id of ['old','next'])for(const name of Object.keys(data.cost['W₀']))el(id).add(new Option(name,name));
+names.push('18 lớp có tên gốc','6 lớp chỉ có tên trong phần mở rộng','1 lớp không có tên khớp');
+for(const i of [0,26,27,28,...Array.from({length:25},(_,i)=>i+1)])el('cls').add(new Option(names[i],i));
+el('old').value='B1 × W₀';el('next').value='z';el('source').textContent=Object.entries(data.hashes).map(x=>x.join('  ')).join('\n');
+function make(id,items,current){
+ const elem=el(id);elem.replaceChildren();const max=Math.max(.01,...items.map(x=>Math.abs(x.val)));
+ for(const {name,val,idx} of items){
+ const parent=id==='list'?document.createElement('button'):elem;
+ if(parent!==elem){parent.onclick=()=>{el('cls').value=idx;draw();el('summary').scrollIntoView({block:'start'})};parent.classList.toggle('active',idx===current);elem.appendChild(parent)}
+ const caption=document.createElement('span');caption.textContent=name;
+ const track=document.createElement('span');track.className='track';
+ const bar=document.createElement('i');bar.className='bar';bar.style.width=49*Math.abs(val)/max+'%';bar.style.background=val>=0?'#047c70':'#bc5948';bar.style[val>=0?'left':'right']='50%';track.appendChild(bar);
+ const value=document.createElement('span');value.className='value '+(val>=0?'gain':'loss');value.textContent=signed(val);
+ parent.append(caption,track,value)
+ }
+}
+function draw(){
+ const a=el('old').value,b=el('next').value,k=+el('cls').value,src=data.cost[el('anchor').value],A=src[a],B=src[b],z=A[k].map((x,i)=>x-B[k][i]);
+ const n=k>25?data.sizes[k-26]:k?data.q[k-1]:sum(data.q);
+ el('summary').textContent=names[k]+' · '+n.toLocaleString('vi-VN')+' sketch';
+ el('base').textContent=a+' '+num(100-sum(A[k]))+' → '+b+' '+num(100-sum(B[k]))+' mAP';
+ el('delta').textContent=signed(sum(z));el('delta').className=sum(z)>=0?'gain':'loss';
+ make('why',['Sketch','Photo','Cả ba đúng'].map((name,i)=>({name,val:z[i]})),k);
+ const rows=data.names.map((name,i)=>({name,val:sum(A[i+1])-sum(B[i+1]),idx:i+1})).sort((x,y)=>y.val-x.val);
+ const part=k>25?rows.filter(x=>data.groups[k-26][x.idx-1]):rows;
+ el('label').textContent='Hiệu quả trên '+part.length+' lớp';
+ el('count').textContent=part.filter(x=>x.val>0).length+'/'+part.length+' lớp tăng';make('list',part,k)
+}
+for(const id of ['old','next','cls','anchor'])el(id).onchange=draw;draw();
+</script></html>

@@ -1,0 +1,7 @@
+# Phép kiểm định trước khi cân nhắc MVP, Ext‑1
+
+[Vision Transformers Need Registers](https://arxiv.org/abs/2309.16588) ghi nhận một số patch ít chi tiết có thể mang thông tin toàn cục. Không đồng nhất mọi ô phẳng với register. Giả thuyết cần bác bỏ là thành phần chọn lọc của attention trong nhóm phẳng có thể đo độ lệch cùng chiều ở nhóm có biến thiên pixel trong chính sketch đó và dự báo hướng gây hại cho thứ hạng.
+
+F là các ô edge=0 theo bộ đo lưu sẵn, S là phần còn lại. Với mỗi head lấy chênh giữa trung bình theo attention có điều kiện trong từng nhóm và trung bình đều cùng nhóm. Nhân cả hai bằng khối lượng attention S của head, áp dụng phép chiếu đầu đọc. Đặt vector bằng 0 nếu thiếu nhóm hoặc chỉ có một ô trong nhóm đang xét. Dùng tất cả hàng ghép cặp của span. Không thay điểm retrieval.
+
+Trước khi chấp nhận, yêu cầu cosine giữa D_S và D_F sau khi bỏ chiều truy vấn dương, vượt đối chứng D_F của sketch vẽ lại cùng nguồn, cùng lớp khác nguồn, khác lớp, và hoán vị attention trong F giữ nhóm đối xứng lưới 7×7. Đo thêm cosine của −D_F với hướng sửa lỗi đã loại truy vấn, tương phản lớp và kỳ vọng nhãn ngẫu nhiên như vote. Trừ trung bình tám hoán vị nhãn rồi yêu cầu trị số dương, vượt cùng bốn đối chứng trên cả hai nửa gallery. Yêu cầu cận dưới bootstrap cụm lớp 95% của từng hiệu gộp dương, 5.000 lần seed 42. Một tiêu chí trượt là dừng. Không đảo dấu. Các nhãn chỉ để phân tích. Đây là phép sàng lọc trên tập phát triển.

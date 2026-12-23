@@ -1,0 +1,9 @@
+# Kiểm tra điều kiện tuyến tính theo độ dài thông điệp
+
+18/12/2026, `research/radial-patch-moment`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Chỉ Sketchy Ext‑1 phát triển, Kaggle Tesla T4, CLIP ViT‑B/32 cố định. [Phân rã](mass_energy.md) cho thấy thay phân bố độ lớn giúp nhưng đổi thứ tự hại. Dãy ‖mᵢ‖ chuẩn hóa gần dãy độ lớn C hơn Gram ở 99,94% photo theo Hellinger bình phương. Kiểm tra liệu phép chia bᵢ có cần thiết để đưa mức đóng góp từ bậc hai về bậc một không.
+
+Kế thừa tích ngoài và căn có dấu của [Lin et al., ICCV 2015](https://openaccess.thecvf.com/content_iccv_2015/html/Lin_Bilinear_CNN_Models_ICCV_2015_paper.html), phân rã đầu đọc theo head của [Gandelsman et al., ICLR 2024](https://arxiv.org/abs/2310.05916). [Lin et al., ECCV 2018](https://openaccess.thecvf.com/content_ECCV_2018/html/Tsung-Yu_Lin_Second-order_Democratic_Aggregation_ECCV_2018_paper.html) là đối chiếu về cân bằng đóng góp. Không dùng thuật toán cân bằng lặp. Không khẳng định mới về toán học.
+
+Thay duy nhất C bằng R = Σ mᵢmᵢᵀ/‖mᵢ‖, thông điệp 0 đóng góp 0. Với dạng mỗi hạng là tích ngoài của hướng đơn vị nhân hàm liên tục của độ dài, bất biến khi tách cùng hướng buộc hàm đó tuyến tính theo độ dài. Không cần lưu b. Đo RR đối xứng. CR là đối chứng chỉ thay photo. Kèm CC và CG để đo lựa chọn ảnh nguồn trong 99 so sánh nội lớp và tái lập. Đơn vị thống kê của chọn nguồn là trung bình các sketch mỗi nguồn sau đó trung bình đều mỗi lớp. Cùng cách xếp hạng chính thức, không dùng mã nguồn ảnh để tính đặc trưng hoặc điểm.
+
+Giữ hướng RR nếu mAP ≥71,39 và cận dưới bootstrap ghép lớp dương so cả 69,39 và F zero-data. Chỉ coi là bước tiến so CC nếu còn có cận dưới dương so CC và xác suất chọn đúng nguồn không giảm. Đối chứng CR đánh giá riêng tác dụng của mẫu số photo. Báo B1 và mọi ô, không chọn lại bản lai theo mAP. 5.000 lần lấy 25 lớp với hoàn lại, seed 42. Không tuning, không thêm nhánh.

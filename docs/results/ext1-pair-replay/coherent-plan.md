@@ -1,0 +1,9 @@
+# Khi cả 12 head nhận một dịch chuyển giống nhau
+
+17/12/2026. Sketchy Ext‑1 phát triển, OpenAI CLIP ViT‑B/32, đầu đọc F, 49 patch. Nhánh `research/shared-token-gain` nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Kaggle T4. Chỉ chẩn đoán, không sửa điểm. [Dịch query trong đối chứng nhiều ảnh](native_shift.md) thay đổi mAP 4,059 trong khi [ước lượng từ nền trắng](ink_axis.md) thất bại. Điểm cần giải quyết là vai trò của một thành phần có mặt trên mọi patch, khác với vật thể đắp lên một phần của ảnh.
+
+[Gentile et al., CVPR 2026](https://arxiv.org/abs/2603.24653) phân rã VO từng head. [Blankertz et al., NIPS 2007](https://proceedings.neurips.cc/paper/2007/file/6aab1270668d8cac7cef2566a1c5f569-Paper.pdf) dùng bài toán trị riêng tổng quát để phân biệt hai hiệp phương sai. Ở đây xét tương tác giữa 12 đường ghi khi đầu vào giống hệt nhau thay cho các quan sát từ dữ liệu. Với B_h từ không gian chuẩn hóa, đã gộp phép trừ trung bình, gain LN đầu vào, V, O, phép trừ trung bình và gain LN đầu ra, projection. Dịch như nhau trên tất cả patch sau chuẩn hóa trước affine không đổi attention do tính bất biến theo hằng cộng của softmax trên từng head.
+
+C = (ΣB_h)ᵀ(ΣB_h), N = ΣB_hᵀB_h. Chọn W sao cho WᵀNW = I và WᵀCW = diag(λ). Với vector x đo L(x) bằng trung bình λ trọng số (xW)². So dịch S ngoài nguồn với tín hiệu lớp trừ S cũng ngoài nguồn, có cùng trọng số cho mỗi nguồn và mỗi lớp. Đo thêm trên U là phần đọc đều trước chuẩn hóa chung. Đối chứng đổi dấu cân bằng 6 head, trung bình trên toàn bộ cách đổi. Không cập nhật backbone, không dùng text hoặc gradient.
+
+Chỉ chuyển sang MVP nếu L(S) lớn hơn L(lớp) với cận dưới 95% dương, và chênh dương cả trên U. Lấy mẫu 5.000 lần theo 25 lớp, seed 42, giữ cố định hướng tham chiếu. Nếu dấu đảo thì bỏ giả thuyết. Không chỉnh ngưỡng trị riêng, không đảo dấu để cứu phương pháp. Nhãn và các bản vẽ khác chỉ dùng đo lường. Không suy hiệu ứng retrieval từ khác biệt phổ.

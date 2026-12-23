@@ -1,0 +1,3 @@
+# Phần chung của dấu kết câu
+
+22/12/2026 · `research/causal-name-state` · đối chứng tiếp [phép đo theo cặp](role_nounstate.md), cùng Ext‑1 và giao thức. Thay trạng thái dấu kết câu bằng trung bình mọi tên trong cùng từ điển, và bằng hoán vị vòng ngẫu nhiên không điểm bất động seed 42. Chiếu vuông góc EOT và chuẩn hóa như cũ. Đo thêm phần vuông góc với cả EOT lẫn hướng chung. Xác minh AP H bất biến, đo chênh tuyệt đối H−B theo cặp và chênh khi chỉ tính phần dương. Đòi tín hiệu riêng vượt cả hai đối chứng theo CI95 ở @all và cùng dấu @200. Kiểm tra phần dương để phân biệt cơ hội cải thiện với việc giảm thiệt hại.

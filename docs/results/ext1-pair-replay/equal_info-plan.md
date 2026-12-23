@@ -1,0 +1,14 @@
+# Một ảnh, cùng mức thông tin tự trùng
+
+18/12/2026 · Ext‑1 phát triển · research/equal-semantic-information trên e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4. [Hoán đổi xác suất](refine_swap.md) xác định vai trò độ tập trung ở cả ảnh đúng và ảnh sai. [Đo trước MVP](information_state.txt) cho thấy trung vị B là 122,15 ở sketch và 412,28 ở photo. B chỉ ra phía có xác suất đầu thấp hơn trong 83,02% [76,78, 88,65] cặp đã ghép. Chỉ đổi độ dài bằng chuẩn L2 làm mất 3,762 mAP. Giả thuyết mới là cùng một lượng thông tin phân biệt cần được mã hóa ngay trong phân bố của từng ảnh, bằng cách chọn điểm trên đường từ prior đến đỉnh của từng ảnh.
+
+**Thay thế bằng một ánh xạ.** Giữ nguyên 33.121 tên, prior μ bằng nhau giữa hai nhóm và đều trong nhóm, một prompt mỗi miền, CLS gốc và cùng thang đầu vào. Với L là logit đóng băng, đặt
+
+$$p_t(w|x)=\frac{\mu_w e^{tL_w(x)}}{\sum_u\mu_u e^{tL_u(x)}},\qquad B_x(t)=\sum_w p_t(w|x)^2/\mu_w.$$
+$$B_x(t_x)=601,\qquad f_x(w)=\frac{p_{t_x}(w|x)}{\sqrt{601\,\mu_w}},\qquad K(q,g)=f_q^\top f_g.$$
+
+Giá trị 601 là hệ số trùng của việc biết đúng một trong 601 khái niệm đồng khả năng. Đây là giả định về độ phân giải ngữ nghĩa, không suy ra từ số lớp đánh giá. B là exp của phân kỳ Rényi bậc hai với prior. Nếu A(t) là log tổng có trọng số ở mẫu, log B(t) = A(2t) − 2A(t). Đạo hàm bằng 2(A′(2t) − A′(t)), dương khi t > 0 và logit không đồng nhất. Nếu ảnh có một tên đầu duy nhất thì giới hạn B ít nhất 1.202, suy ra có đúng một nghiệm. Trường hợp hòa kiểm tra trực tiếp khả năng đạt đích. Quy tắc không xác định nếu không thể đạt, phải báo lỗi thay vì bỏ ảnh. Bất biến khi nhân toàn bộ logit mỗi ảnh với số dương và thêm hằng số. Vector có chuẩn một. Không còn hệ số nhân theo từng photo, không ghép điểm hay học nhiệt độ. Chỉ giải phương trình đơn điệu theo từng ảnh. Không thử mức thông tin khác nếu giả thuyết trượt.
+
+Nguồn trực tiếp là [CLIP](https://proceedings.mlr.press/v139/radford21a.html), [positive-pair kernel](https://arxiv.org/pdf/2210.01883#page=19) và [Chopin và cộng sự, ICML 2024](https://arxiv.org/pdf/2310.11914#page=7) về bước trên họ phân bố mũ có phân kỳ χ² cố định và giải bằng chia đôi. Chuyển nguyên lý từ điều khiển mức thay đổi của phân bố sang ràng buộc độ tự trùng của descriptor truy hồi. Không lấy mẫu hay chạy chuỗi Markov.
+
+Cùng evaluator, đủ 14.179 sketch và 17.100 photo, cận đồng hạng. Kiểm tra nghiệm, bất biến, tách từng ảnh, chỉ số chọn ảnh nguồn trên 99 đối thủ khác cùng lớp. Bootstrap 25 lớp theo truy vấn, 5.000 lần seed 42, gallery cố định. Đối chứng trực tiếp là chuẩn L2 của biểu diễn cũ, bản 78,014 và các mốc B1, W0, tích. Phải đạt 75, vượt tích cùng split 1,5 mAP trở lên với CI dương, hơn cả bản L2 và bản 78,014 qua CI dương để giữ như phương pháp thay thế. Nếu không sẽ loại, không dò giá trị khác hoặc cộng thêm nhánh. Chưa kết luận tính mới nếu không vượt các đối chứng.

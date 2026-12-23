@@ -1,0 +1,3 @@
+# Hai đối chứng cùng góc trên từng photo
+
+17/12/2026, `research/photo-moment-bisector`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, Kaggle T4, chỉ Sketchy Ext‑1 phát triển. Sau [MVP](bisector-plan.md) dùng hai đối chứng. P là hạng một gốc, Z là photo được chiếu, W=R(C) là moment đầy đủ của photo, t=〈P,Z〉. M−=2tP−Z đảo chiều tiếp tuyến. M+=tP+√(1−t²) normalize(W−〈P,W〉P) kéo thẳng tới moment. Giữ nguyên Q, chuẩn hóa, thứ hạng toàn gallery và góc từng ảnh. Kiểm tra góc trước khi chuyển float32. Chỉ kết luận lợi thế riêng của hướng trung trực khi cả hai cận dưới 95% cho mAP và chọn đúng nguồn so với từng đối chứng dương. Nếu trượt, báo đúng điều kiện thất bại, không chọn đối chứng thắng làm phương pháp. Bootstrap ghép 5.000 lần 25 lớp, seed 42. Không chỉnh trọng số.

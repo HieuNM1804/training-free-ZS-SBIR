@@ -1,0 +1,5 @@
+# Biên lớp có tăng đơn thuần do độ phân tán tăng?
+
+18/12/2026, `research/radial-patch-moment` tại `e04f01ef`. Ext‑1 phát triển, CPU dùng lại [thí nghiệm T4](redraw_peak.md). Phân tích nối tiếp [so cặp](radial_pair.md). CLIP ViT‑B/32, dùng nhãn để đo đầu đọc chẩn đoán. Không thay đổi kết quả truy hồi.
+
+Trừ trung bình vector đáp ứng 25 lớp ở từng trạng thái, đặt A là chuẩn vector đã trừ trung bình và D là biên lớp đúng so với đối thủ mạnh nhất chia A. Tách chính xác thay đổi biên qua mỗi MLP bằng thay đổi A nhân trung bình D và thay đổi D nhân trung bình A. So đóng góp của hai số hạng qua hiệp phương sai trong cặp với hiệu AP của R và B1. Nếu cận dưới 95% của chênh phần hướng trừ phần độ lớn dương trong cả hai cách đọc, ưu tiên hướng. Nếu cận trên âm trong cả hai, ưu tiên độ lớn. Còn lại chưa phân biệt. Kiểm tra thay đổi hiệp phương sai khi bỏ độ lớn và thay đổi tỷ lệ lớp đúng đứng đầu. Đo cả đối chứng số ô phẳng bằng nhau. Bootstrap 25 lớp như phép đo trước. Không đồng nhất hướng đáp ứng theo lớp với hướng vector 512 chiều.

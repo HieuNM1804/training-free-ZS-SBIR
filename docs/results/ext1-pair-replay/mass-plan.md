@@ -1,0 +1,9 @@
+# Moment theo xác suất đọc một patch
+
+17/12/2026, `research/conditional-patch-moment`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Sketchy Ext‑1 phát triển, Kaggle Tesla T4. [Đối chứng độc lập](avnull.md) vẫn chọn đúng khi Gram hòa. [Thay đổi theo bản vẽ](redraw_change-plan.md) lớn. Xét giả thuyết cụ thể rằng moment Gram vô tình ưu tiên quá mức patch tập trung attention. Giữ nguyên mọi ảnh, 49 vị trí, 12 head, không thay CLIP, không thêm nhánh. Không chỉnh hệ số.
+
+[Lin et al., ICCV 2015](https://openaccess.thecvf.com/content_iccv_2015/html/Lin_Bilinear_CNN_Models_ICCV_2015_paper.html) gộp tích ngoài và căn có dấu. [Gandelsman et al., ICLR 2024](https://arxiv.org/abs/2310.05916) phân rã CLIP theo đóng góp head. Hai tiền lệ chưa xác lập việc chọn đơn vị xác suất của moment này. Chọn đều một head, sau đó vị trí i theo attention a_hi. Xác suất patch là b_i = Σ_h a_hi/H. Gọi m_i = Σ_h a_hi v_hi W_h. Đóng góp điều kiện tại i là m_i/b_i. Kỳ vọng bằng tổng m_i gốc, moment chưa trừ tâm là Σ_i m_i m_iᵀ/b_i. Với b_i bằng 0 bỏ số hạng không mang khối lượng. Đây là một cơ chế thay moment sketch. Giữ nguyên signed root, chuẩn Frobenius, photo g, và điểm toàn hạng của Gram.
+
+Nếu chia một phần tử có khối lượng b thành hai phần λ và 1−λ cùng nội dung điều kiện, Gram cũ nhân số hạng với λ²+(1−λ)². Moment mới bất biến. Với dạng Σ f(b_i) m_i m_iᵀ, tính cộng liên tục của b² f(b) buộc f(b)=C/b. Đây là tính chất đại số của bước gộp, không phải tuyên bố bất biến với thay đổi pixel hoặc patch ViT.
+
+MVP giữ nếu ≥71,39, cận dưới 95% dương so với F zero-data và mốc lịch sử. Báo thêm với Gram và B1. Đối chứng đọc đều ở cả 12 head, cùng căn và chuẩn, để kiểm liệu lợi ích do bỏ thông tin attention. Dự đoán lợi ích so với Gram lớn hơn khi b tập trung hơn trên cặp cùng nguồn. Nếu không qua ngưỡng dừng phương pháp, không đổi số mũ. Bootstrap 5.000 lần theo 25 lớp, seed 42. Kiểm mọi ảnh, AP và P@100 chính thức.

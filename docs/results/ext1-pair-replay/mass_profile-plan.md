@@ -1,0 +1,5 @@
+# Phân biệt thay đổi độ tập trung trong một ảnh và khớp phân bố với sketch
+
+18/12/2026. Phân tích nối tiếp [độ lớn](mass_energy.md) trên Sketchy Ext‑1 phát triển. `research/photo-moment-bisector`, nền `e04f01ef`. Áp dụng phép phân rã tự tương đồng từ Second-order Democratic Aggregation của Lin và cộng sự, ECCV 2018. Không thay thuật toán truy hồi.
+
+Chuẩn hóa hệ số e và t về tổng 1, sắp thứ tự để tách khỏi hướng patch. Với mỗi sketch C so sánh khoảng cách Hellinger bình phương tới ảnh nguồn, các ảnh đúng lớp còn lại và ảnh sai lớp khi chuyển photo từ G sang C. Nếu lợi ích nhờ khớp riêng từng cặp thì độ giảm khoảng cách tới ảnh nguồn phải lớn hơn tới ảnh cùng lớp khác nguồn. Nếu có khớp theo lớp thì ảnh đúng lớp phải tốt hơn sai lớp. Kiểm tra AP trên tập truy vấn mà khoảng cách tới lớp đúng tăng. Đo số patch hiệu dụng 1/Σwᵢ² và tách chuẩn bình phương moment chuẩn hóa theo trace thành phần tự thân Σwᵢ² và phần chéo Σᵢ≠ⱼ wᵢwⱼ(uᵢᵀuⱼ)². Bootstrap ghép 25 lớp truy vấn, 5.000 lượt seed 42. Các phép đo mô tả không định danh nguyên nhân pixel.

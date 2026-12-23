@@ -1,0 +1,5 @@
+# Đối chứng ảnh thu hút nhiều lớp
+
+Dùng đúng bốn góc V của lượt trước. Trên lớp c, tách các nguồn thành hai nửa bằng hoán vị seed 42. Kiểm tra cả hai chiều. So sánh lớp có mức tăng tổn thất lớn nhất từ các nguồn cùng lớp với lớp đối thủ có tăng trung bình cao nhất trên các lớp truy vấn khác. Khi đo đối thủ k khác c, đối chứng loại c và k khỏi 25 lớp truy vấn. Không để số sketch của một lớp chi phối. Chọn trực tiếp trên tổng biến thiên khi đổi V với K cuối, chỉ dùng nhãn cho chẩn đoán.
+
+Kiểm tra thêm toàn bộ ma trận, không cần argmax. Trừ trung bình hàng, so năng lượng hiệp phương sai giữa hai nửa trước và sau khi trừ cột ước lượng ngoài lớp. Ước lượng trung bình cột bằng các hàng khác đã trừ trung bình hàng và nhân 24/25 để bù vị trí đường chéo trống. Tính tương quan chuyển miền khi hai phía thay V dùng các nửa nguồn rời nhau. Cố định gallery, resample 25 hàng để mô tả độ nhạy, không diễn giải thành kiểm định độc lập vì dùng chung ước lượng cột. Đo trên AP và tỷ lệ cặp sai. Nếu mức tăng theo hàng không hơn theo cột thì dừng diễn giải đối thủ phụ thuộc lớp. Nếu hơn và năng lượng còn lớn, ưu tiên kiểm tra hướng dịch chuyển có điều kiện theo nội dung.

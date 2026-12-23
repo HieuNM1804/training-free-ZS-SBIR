@@ -1,0 +1,5 @@
+# Đổi chéo ba thành phần của đầu đọc R
+
+Ext‑1 phát triển, research/redraw-path-interchange trên e04f01ef, T4. Dùng [interchange intervention, NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/4f5c422f4d49a5a807eda27434231040-Abstract.html) cho phân tích. Không thay ảnh đầu vào, không tạo phương pháp truy hồi từ các cặp. Tách V thành trung bình U theo 49 ô và độ lệch D, A là attention 12 head. Trên mỗi cặp i,j cùng nguồn, thay từng tổ hợp U,D,A ở đầu đọc R. Hai phép ghép là cùng vị trí và Hungarian tối thiểu tổng bình phương khoảng cách D, dùng chung hoán vị cho 12 head. Đo đủ 17.100 ảnh. Tách đóng góp theo trung bình của cả sáu thứ tự thay.
+
+Đích chính là chỉ số phân vị của [lớp gây nhầm](paired_rivals.md), trên 8.749 cặp đã ghép AP và toàn bộ 35.852 cặp. Đích phụ là độ lệch AP tuyệt đối R theo chiều bản có AP cao hơn. Cân đều nguồn, bootstrap 5.000 mẫu 25 lớp seed 42. Chỉ kết luận một thành phần chiếm đa số nếu CI95 của phần đó trừ một nửa tổng dương ở cả hai cách ghép và hai nhóm. Kiểm tổng, tái lập hai đầu, báo độ nhạy khi đổi ghép và bất lợi của trạng thái lai. Không xem phép đo này là mức mAP có thể thu hồi.

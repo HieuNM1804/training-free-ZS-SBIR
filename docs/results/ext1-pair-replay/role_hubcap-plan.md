@@ -1,0 +1,3 @@
+# Cận chính xác cho sửa ảnh sai bị nhiều lớp chọn nhầm
+
+Sau [phép đo chi phí](role_crosshub-plan.md), quy chi phí ở thứ hạng gốc không phải cận trên. Đo lại AP nếu mọi ảnh sai từng được ít nhất một lớp khác chọn nhầm hạng nhất đều đứng sau toàn bộ ảnh đúng, giữ thứ tự của phần còn lại và không bỏ ảnh. Đối chứng bằng số ảnh âm ngẫu nhiên bằng nhau từng lớp, seed 42. Tách tập còn chặt hơn yêu cầu hai lớp khác. Đo cận sau khi khóa điểm gốc trên cả 14.179 sketch Ext‑1, bootstrap ghép theo 25 lớp cố định tập ảnh đã đánh dấu. Bác bỏ hướng chỉ hạ nhóm ảnh này nếu cận thực nghiệm dưới +1,50 mAP. Đây là oracle dùng nhãn sau chấm, không phải thuật toán suy luận.

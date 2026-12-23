@@ -1,0 +1,3 @@
+# Lợi thế sẵn có của ảnh nguồn
+
+23/12/2026, Ext‑1. Với cùng truy vấn đo số âm trước nguồn thật k0, trung bình trên 99 nguồn còn lại k1. Nếu mức giảm k của nguồn nhỏ hơn chỉ do đã có ít cặp sai từ đầu dưới cùng tỷ lệ xóa, tỉ số tổng k0/tổng k1 không thay đổi. Dự đoán tỉ số tăng ở W₀ và Z khi lấy tổng toàn bộ và khi cân đều lớp. Kiểm tra thêm sau khi chia cho số âm ở từng lớp. Dùng 5000 bootstrap lớp ghép, seed 42. Kiểm tra phụ bằng odds thất bại ở dấu âm đầu, không thêm hằng. Các kết quả chỉ nói về mô hình xóa theo tỉ lệ, không nhận diện nguyên nhân vật lý. Dùng theo dõi sau xếp hạng, giữ nguyên dữ liệu. Chỉ chấp nhận bác bỏ ổn định nếu hai cách cân khối lượng k có cận dưới dương ở cả W₀ và Z.

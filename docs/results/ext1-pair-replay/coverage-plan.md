@@ -1,0 +1,7 @@
+# Ghép sát hai phía đo được bao nhiêu mất mát AP?
+
+Phép thử độc lập về độ phủ chẩn đoán trên Ext‑1 sau [tách kênh](channel.md). Giữ nguyên quyết định loại hai ô chéo, không tính điểm mới cho chúng. Xét 11, so với điểm đối chứng đã lưu. Xem thêm fixed-prefix zero-data trên cùng danh sách. Dùng đúng hai dung sai của chẩn đoán, giữ thứ tự hòa của evaluator. Không dùng vị trí của nhãn khi tính biểu diễn.
+
+Gọi N số ảnh sai trên ảnh đúng, r thứ hạng, P số ảnh đúng trong lớp. Một ảnh đúng mang chi phí N/(Pr). Đo ba đại lượng, từng truy vấn rồi gộp và lấy tỷ số trên tổng thất thoát. (i) Phần chi phí thuộc các ảnh đúng đã được ghép hai phía, trừ ảnh nguồn khỏi tử. (ii) Phần chi phí của các cặp sai có biên không quá dung sai, kể cả ảnh nguồn, đo theo N_gần/(Pr). (iii) Mức AP tăng nếu sửa được mọi cặp gần mà không đổi cặp xa, kể cả nguồn. Mức tăng chính xác cho từng ảnh đúng là (r−N)/P nhân [1/(r−N_gần)−1/r]. Đây là oracle dùng nhãn để xác định giới hạn của việc chỉ sửa cặp gần, không phải cách truy hồi. Không dùng cận này cho một thay đổi biểu diễn có thể sửa cả cặp xa. Tách kiểm tra lại công thức theo thứ tự dương và phát lại phép dịch chung điểm tất cả ảnh đúng.
+
+Bootstrap ghép 25 lớp 5.000 lần seed 42. Kiểm tra xem cận trên 95% mức tăng ở dung sai lớn có nhỏ hơn 2 điểm trên fixed-prefix và trên 11 không. Báo riêng chi phí và oracle để không đồng nhất hai đại lượng. Không đổi dung sai sau khi xem kết quả.

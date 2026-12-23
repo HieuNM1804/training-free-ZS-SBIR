@@ -1,0 +1,1 @@
+Ext-1 paired analysis. Test whether positive AP and reduced source discrimination co-occur beyond their marginals by permutation within class and within source. Also measure centered continuous covariance. Controls B1 to W0, B1 to Z, Shapley photo levels. Source IDs used post-scoring only. Cluster resampling with seed 42.

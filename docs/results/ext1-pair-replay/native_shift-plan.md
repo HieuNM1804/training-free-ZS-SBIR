@@ -1,0 +1,7 @@
+# Phân biệt hiệu ứng có sẵn ở CLIP gốc và hiệu ứng do cách đọc 49 patch
+
+17/12/2026, Sketchy Ext‑1 phát triển, ViT‑B/32, Kaggle offline. Tái lập đối chứng [refshift](refshift-plan.md) bằng vector CLS nguyên bản, dùng chuỗi chuẩn từ [CLIP, ICML 2021](https://proceedings.mlr.press/v139/radford21a.html). Nhánh `research/sketch-ink-intercept`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Chẩn đoán trên toàn bộ 14.179 sketch, 17.100 photo và 25 lớp. Không chuyển bất cứ tâm dữ liệu nào sang thuật toán đơn ảnh.
+
+Cùng source, cùng evaluator. Với từng query q ước lượng S và P bằng trung bình sketch và photo nguồn, loại toàn bộ nguồn q, mỗi lớp cùng trọng lượng. So gốc, q−S, q−S+P. Phép thứ ba đưa tâm sketch về tâm photo. Đo cả khoảng cách hai tâm, thay đổi độ dài sau hiệu chỉnh và P@100. Kiểm tra tái tạo đầu đọc fixed-prefix cùng lượt với CLS. Tách hiệu ứng giả tạo do nhãn bằng đối chứng xóa đúng một truy vấn khỏi trung bình sketch đơn giản, các nguồn không cân bằng. Thao tác này chỉ phục vụ giải thích.
+
+Bằng chứng về thiên lệch có ở cả hai đầu đọc cần cả hai điều kiện. Đầu CLS và fixed đều có lợi khi trừ S, đồng thời trừ S phải thắng phép chuyển tâm sang P, cận dưới chênh AP dương qua bootstrap 25 lớp ghép cặp 5.000 lần seed 42, giữ các tham chiếu cố định. Kiểm tra tương tác giữa đầu đọc và hiệu chỉnh. Nếu không đạt, giới hạn phát biểu ở đầu đọc có hiệu ứng. Báo cả đối chứng không cân bằng và khoảng cách tâm. Không coi CI là kết quả độc lập. Không xếp hạng TU, Ext‑2 hoặc dùng ảnh seen.

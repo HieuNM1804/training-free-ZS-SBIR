@@ -1,0 +1,8 @@
+# Một tên có thể đảo được bao nhiêu lỗi?
+
+22/12/2026 · research/first-name-dominance · nền 4922e206. Thực nghiệm chẩn đoán sau [trần attention](role_placebound.md) và [xóa một từ trên hệ cũ](role_zwinner.md). Cùng CLIP B/32, chỉ Ext‑1, 14.179 sketch và 17.100 photo kể cả trùng. B1 GPU 0, Z thuần GPU 1 mỗi hệ một từ điển độc lập. Giữ nguyên gallery. Không tạo phương pháp truy hồi từ nhãn.
+
+Gọi i là tên có xác suất sketch cao nhất. Giữ tỷ lệ mọi tên khác, chỉ thay xác suất i. Trước chuẩn hóa chung không thay đổi thứ tự, điểm là đoạn thẳng giữa H (một tên) và R (bỏ tên và chuẩn hóa lại). Tính cả B (gốc), H, R. Không dùng ảnh đứng đầu để chọn tên. Đo trần lựa chọn ba điểm bằng nhãn sau khi chấm và cận trên liên tục nhờ các ảnh sai không thể vượt. Với mỗi ảnh đúng j, b_j là số ảnh sai có cả hai điểm đầu đoạn cao hơn j. Ở mọi điểm bên trong đoạn còn ít nhất b_j ảnh sai trên j. Khi sắp b tăng, ảnh đúng thứ k có ít nhất b_(k) ảnh sai phía trên theo tính đơn điệu thống kê thứ tự. Vì vậy AP không vượt trung bình k/(k+b_(k)). Tách đoạn tại B, lấy giá trị lớn hơn giữa hai cận. Đo trên thứ tự điểm thực trước làm tròn và kiểm tra sai số với evaluator chính thức. Khi có sai khác số học chỉ coi đây là cận mô hình tuyến tính. Dùng so sánh nghiêm, bỏ hòa trong đếm b. Kiểm tra đối chiếu trực tiếp với tập con.
+
+Nếu cận dưới đã lớn hơn 1,5 nhưng trần xóa thấp, kiểm tra vị trí mà H tốt hơn B trước khi đề xuất phương pháp. Nếu cận trên dưới 1,5 bỏ cả họ. Cùng báo rủi ro chọn nhầm, độ chênh khi tín hiệu từ phần còn lại đánh bại H và ngược lại, đối chiếu theo lớp 5.000 lần seed 42. Tránh diễn giải AP có nhãn như mAP của method. Trọng tâm là liệu có thể thay đổi đủ nhiều đảo hạng khi chỉ sửa một tên.
+

@@ -1,0 +1,3 @@
+# Độ nhạy tương đối dự đoán được giá trị truy hồi không?
+
+Phân tích sau suy luận trên 14.179 truy vấn Ext‑1. Trước khi xem kết quả, giữ toàn bộ các bộ ba hạng 2–32 với hai láng giềng. So độ nhạy với trung bình hai vị trí kề. Nếu độ nhạy của từ trung tâm lớn hơn trung bình hai bên, dự đoán xóa nó có hại hơn xóa từ bên cạnh trung bình. Kiểm tra dấu và độ lớn của chênh AP sau xóa. Lấy trung bình trên mỗi truy vấn trước khi bootstrap 25 lớp. Đối chứng hoán vị giữa truy vấn bằng kỳ vọng độc lập ở mỗi hạng, loại chính truy vấn. Kiểm tra riêng 2–10 và 11–32 cho cả hai bộ. Không chọn từ để truy hồi và không thay điểm. Nếu không cùng dấu dương, CI dương và lợi thế rõ qua hai bộ, không dùng tín hiệu để đề xuất phương pháp.

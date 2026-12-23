@@ -1,0 +1,5 @@
+# Đủ thông tin đến mức nào mới chọn được một ô?
+
+Phép chẩn đoán tiếp theo trên Ext‑1, sau khi đã xem kết quả cạnh tranh lớp. Dùng đúng 50 quyết định của omit. Với từng query, chọn bằng cosine tới ảnh nguồn thật. So với một ảnh ghép sai nguồn nhưng đúng lớp và một ảnh sai lớp được chọn đều trên các nguồn có sketch. Tính kỳ vọng theo mọi nguồn bằng tích ma trận, cho mỗi nguồn một phiếu. Cũng đo khi trừ đúng tâm tất cả photo sai như phép tương phản ở competition. Tách vai trò trung bình bằng cách so với một vector trung bình các nguồn khác trong lớp có sketch. Mọi photo vẫn được chấm, kể cả photo trùng. Không sử dụng phép chọn này để triển khai retrieval.
+
+Giả thuyết cần kiểm tra là biết đúng ảnh gốc đủ mạnh để chọn ô phục vụ AP theo lớp. Cần ít nhất 71,39 điểm trên đủ gallery, với cận dưới của lợi thế so với một nguồn khác cùng lớp lớn hơn 0. Nếu không đạt, dừng suy luận rằng chỉ cần khôi phục thông tin instance là đủ. Hai chênh lệch chính là nguồn thật trừ kỳ vọng một nguồn khác và tâm của các nguồn khác trừ nguồn thật. Bootstrap cùng 25 lớp như omit. Không gán mối quan hệ nhân quả từ khác biệt giữa hai proxy.

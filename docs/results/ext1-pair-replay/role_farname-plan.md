@@ -1,0 +1,3 @@
+# Tên nhận từ bản vẽ khác có ích khi vốn nằm sau hạng hai?
+
+23/12/2026 · Chẩn đoán có thông tin nguồn, CPU trên `research/source-excluded-kernel` từ `4922e206`, Ext‑1. Dùng lại [đối chứng đồng khối lượng](role_exchangemass.md). Giữ cách lấy cặp, chiều chuyển, ngưỡng ghép dưới 5% và trọng số như thí nghiệm gốc. Tách riêng trường hợp tên từ bản kia và tên đối chứng đều nằm sau hạng hai của bản nhận, dựa vào ID hai tên đầu và xác suất lưu sẵn. Báo gain AP so với gốc và so với đối chứng, bootstrap theo lớp 5.000 lần seed 42, độ phủ nguồn, số cặp. Nếu chỉ thắng đối chứng mà không thắng gốc thì chưa đủ căn cứ. Không dùng thông tin ảnh nguồn hay các bản vẽ khác để truy hồi, không suy rộng thành tăng mAP toàn gallery của một method hợp lệ.

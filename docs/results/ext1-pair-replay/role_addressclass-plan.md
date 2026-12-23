@@ -1,0 +1,7 @@
+# Liệu dấu của thay đổi nhận đúng nguồn có dự báo thay đổi mAP?
+
+19/12/2026 · `research/shared-competition-readout`, nền `4922e206`, Kaggle T4, chỉ Ext‑1 phát triển. Mở kiểm tra hậu nghiệm vì [đối chứng ghép cặp](role_addresspair-plan.md) ở seed 42 có dấu bất ngờ. Khi dùng cùng bảng hoán vị cố định theo head trong hai miền, một lần cho mỗi ảnh, tỷ lệ ghép đúng hai nguồn đạt 73,56% so với 71,82% ở R. Chưa chấm mAP của hai hoán vị. Một can thiệp trong tensor không phụ thuộc ảnh và không tạo thêm ảnh hay kết hợp điểm.
+
+Chấm đúng hai seed 42, 43 đã định, báo riêng, mỗi seed giữ nguyên một bảng cho toàn bộ sketch và photo. Chỉ khảo sát điều kiện đối xứng XX so OO của R trên 14.179 truy vấn và đủ 17.100 photo, mọi bản trùng giữ nguyên. Báo mAP@all, P@100, tỷ lệ thắng nguồn theo evaluator và mAP@200, P@200. Kiểm tra tỷ lệ thắng nguồn khớp phép đo khi lấy điểm thô trong vòng 0,02 điểm phần trăm toàn bộ. Dùng cùng bootstrap theo lớp truy vấn như [lần sắp theo attention](role_reindex-plan.md). Không chọn seed hoặc đề xuất dùng phép ngẫu nhiên này làm thuật toán.
+
+Nếu tín hiệu tăng ở nhận đúng nguồn không đi cùng tăng vững ở cả hai độ sâu mAP, không xem việc ghép nguồn tốt hơn là căn cứ để theo đuổi cơ chế này. Nếu mAP không suy giảm vững ở cả hai seed, thu hẹp kết luận về việc cần đúng địa chỉ patch trong phép gộp R. Chỉ so sánh các hoán vị định trước. Không ước lượng phân bố của toàn bộ hoán vị từ hai lần thử.

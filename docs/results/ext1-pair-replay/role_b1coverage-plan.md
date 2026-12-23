@@ -1,0 +1,7 @@
+# Mức tăng theo độ phủ của từ điển gốc
+
+22/12/2026 · `research/b1-fixed-risk-transfer` · Nền `4922e206` · Chỉ phân tích hậu nghiệm trên kết quả Ext‑1 đã lưu. [Kiểm tra mốc mạnh](role_b1strong.txt) cho ba lớp tăng lớn nhất theo đóng góp truy vấn là windmill, volcano và bell. Cả ba đều không có chuỗi khớp chính tả trong 601 tên. [Thử nghiệm cũ](role_orderbreadth.txt) đã ghi nhận 18 lớp có tên trong danh sách, 6 lớp có tên trùng chỉ trong phần bổ sung và 1 lớp không trùng. Đây là thông tin sau khi chấm, không dùng tên thật khi suy luận.
+
+Đối chiếu z trừ B1 × W₀ trên 18 lớp có tên, 7 lớp còn lại, trong đó tách 6 lớp có tên mới và 1 lớp vắng tên. Báo mAP@all, mAP@200, tỷ lệ lớp tăng, CI95 lấy lại toàn bộ lớp trong từng nhóm, 5.000 lần seed 42. Với 6 lớp, đọc cả 8 lần bỏ nhóm từ đã được phân ngẫu nhiên mà không biết nhãn vào 18/12 trên GPU. Cố định đúng trạng thái thứ tự và posterior cuối gốc, đối chiếu hạng của lần bỏ nhóm chứa tên thật với 7 lần bỏ nhóm khác. So với B1 × W₀ giữ nguyên từ điển, ghi chênh z gốc, chênh z sau bỏ nhóm chứa tên, và sau bỏ nhóm khác. Phép so đo độ nhạy với việc mất cả nhóm, không thể cô lập một từ hay từ đồng nghĩa. Kiểm tra với [phép thử từ dẫn đầu trên cặp nguồn](refine_pivotal.md) để tránh đồng nhất hai can thiệp.
+
+Dữ liệu đầu vào là AP từ T4, chỉ số chia nhóm đã lưu và tên lớp đã có sau chấm. Không chọn cấu hình hay đề xuất hệ thống dựa vào chính tả lớp. Cần xác minh hai đầu mút z và kết quả cũ cùng thứ tự lớp trước khi diễn giải.

@@ -1,0 +1,7 @@
+# Đối chứng chéo vị trí và head trên toàn gallery
+
+Ghi chú lưu trữ ngày 18/12/2026. Một thử nghiệm mới trùng tên đã ghi đè bản kế hoạch gốc trên máy local. Nội dung bên dưới được dựng lại từ [mã GPU gốc](../../../experiments/ext1_pair_replay/route_rank.py), [bảng gốc](route_rank.txt), [nhật ký](mlp-paths.md) và bản mã biên dịch của phép kiểm tra. Đây là mô tả hồi cứu của lượt 16/12, không dùng làm bằng chứng đăng ký trước. Dữ liệu NPZ và bảng gốc giữ nguyên. Mã GPU phục hồi từ gói có SHA trùng với lượt chạy. Mã báo cáo khớp bytecode, hằng số, tên và kết quả đã lưu. Thí nghiệm ngày 18/12 đã chuyển sang [tên riêng](route_mediated_ap-plan.md).
+
+Trên Sketchy Ext‑1, kiểm tra ảnh hưởng của việc mỗi head có bản đồ attention riêng trong đầu đọc fixed-prefix. Kế thừa ba phân bố trên 49 ô trong [đo tương phản lớp](route_site-plan.md). u là đều, m dùng bản đồ trung bình 12 head cho từng head, a dùng bản đồ riêng. Giữ nguyên value, phép chiếu và chuẩn hóa vector sau khi gộp. Dùng uu, mm, ma, am, aa với chữ đầu cho sketch và chữ sau cho photo. Kiểm tra a với cache zero-data.
+
+Chấm 14.179 sketch trên 17.100 photo giữ đủ bản trùng. Đo mAP@all, P@100 bằng evaluator gốc, tỷ lệ photo nguồn trong 10 kết quả đầu bằng thứ tự cosine ổn định và chênh cosine trung bình cùng lớp trừ khác lớp. Với từng chỉ số, tính aa trừ ma, aa trừ am, aa trừ mm và tương tác aa − am − ma + mm. Tổng hợp các chênh theo cụm 25 lớp, 5.000 lượt bootstrap ghép với seed 42. Đây là chẩn đoán có dùng nhãn ở bước đo. Phân biệt kết luận về hạng theo lớp với khả năng nhận diện ảnh nguồn.

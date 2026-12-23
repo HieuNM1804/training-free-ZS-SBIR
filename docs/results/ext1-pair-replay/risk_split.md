@@ -1,0 +1,5 @@
+# Chi phí lỗi mới có chuyển giữa hai nhóm đối thủ?
+
+[Kế hoạch](risk_split-plan.md) · [Mã T4](../../../experiments/ext1_pair_replay/risk_split.py) · [Dữ liệu](risk_split.npz) · [Kiểm tra CPU](../../../experiments/ext1_pair_replay/risk_split_report.py) · [Bootstrap](risk_split.txt)
+
+Ext‑1 phát triển, Kaggle T4, `research/held-out-patch-order`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Tính đủ gallery, sau đó tách hạng nội bộ cho chẩn đoán. F trung bình 70,975 trên hai nửa. So với F cùng nửa, lợi ích chọn theo nhãn trên nửa còn lại là +10,540 [8,320, 12,966] với lỗi mới, −14,983 [−23,895, −6,134] với lỗi cũ sửa được và +11,224 [8,908, 13,739] với tối đa AP. Lợi ích cùng nửa cao hơn khác nửa 2,073 điểm khi tối thiểu lỗi mới. Cả hai chiều cải thiện nhưng AP trực tiếp vẫn hơn 0,684 [0,404, 0,966]. 5.000 bootstrap ghép theo lớp, một lần chia seed 42. Nhóm ảnh đúng có thể có bản trùng ở hai phía. Cảnh báo API CuPy ExternalStream. Đây là phân tích nhãn trên một split. Không cộng các số này vào điểm phương pháp.

@@ -1,0 +1,3 @@
+# Tách sai thứ tự khỏi sai số lượng
+
+17/12/2026, Ext‑1 phát triển, chẩn đoán T4 trên `research/patch-write-agreement`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Dùng nhãn để biết số phiếu đúng thực n của từng sketch theo [chẩn đoán](redraw_oracle.md), chỉ đọc n ô có nét đứng đầu theo attention trung bình. Đối chiếu nhãn biết cả vị trí, F và đối chứng ngẫu nhiên cùng số ô. Dùng AP nguyên gallery và đủ 1.345 truy vấn khó, kiểm thêm tất cả truy vấn có phiếu. So mức tăng quy toàn tập, bootstrap 25 lớp ghép 5.000 lần seed 42. Nếu can thiệp đã biết n trên nhóm khó không vượt +2 với CI dương, không phát triển hướng chỉ ước lượng số lượng rồi giữ các ô đầu. Đây không phải chặn trên khi chọn n khác. Không đề xuất dùng nhãn khi truy hồi.

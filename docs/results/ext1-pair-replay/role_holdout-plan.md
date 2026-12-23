@@ -1,0 +1,9 @@
+# Đảo thứ tự và phản ứng của bản vẽ không dùng để chọn lỗi
+
+18/12/2026 · research/word-conditional-patch-response · e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4 · chỉ Ext‑1 phát triển. Chẩn đoán sau xếp hạng, không phải tập đánh giá độc lập. Không đưa bản vẽ khác vào mô tả hay điểm của một ảnh.
+
+Theo role_origin, trên các cặp đảo được chọn bởi q, phần q trừ trung bình các bản khác cùng nguồn là −2,169 đơn vị log. Nếu dùng cùng trọng số gốc của q và thay q bằng hai bản vẽ khác lấy đều, hiệu kỳ vọng bằng 0 theo đối xứng. Do đó không kiểm định giả thuyết bằng hiệu này. Cần phân biệt hiệu ứng chọn lỗi, ảnh hưởng của cùng nguồn và thay đổi tọa độ được đọc.
+
+Đặt L_i(g)=log K(i,g), π_i(g,w)=z_i(w)z_g(w)/K(i,g). Giữ nguyên thứ tự evaluator của q, tính cặp p đúng n sai khi n đứng trước p, trọng số 1/(m r_p). Với từng i, D_i là trung bình có trọng số L_i(p)−L_i(n) trên các đảo của q. So D_q, trung bình trên mọi i khác q cùng nguồn, và trung bình trên 99 nguồn khác cùng lớp cân đều nguồn. Không dùng nguồn khác để sửa điểm. Đo thêm phần thay đổi được dự báo bởi Δlog z_i trên π_q cố định. Phần còn lại là chênh KL(π_q || π_i) giữa p và n. Báo kiểm tra trên mẫu bằng posterior trực tiếp. Chỉ xét q có ít nhất một i khác cùng nguồn. Tất cả ảnh gallery kể cả trùng giữ nguyên.
+
+Nếu D của bản khác cùng nguồn dương qua CI95, không thể diễn giải −2,169 là lỗi lặp lại có cùng độ lớn ở bản vẽ mới. Nếu chênh cùng trừ khác nguồn âm qua CI, kiểm chứng khó khăn chung theo nguồn. Tách phần KL để xem giữ nguyên từ làm sai lệch phép đo bao nhiêu. Báo thêm phần mất AP của q mà bản khác vẫn có biên trung bình âm. Bootstrap 25 lớp, 5.000 lần seed 42. Áp dụng phép phân rã log bằng kỳ vọng và entropy trong [role_origin](role_origin-plan.md), kế thừa nhận xét về biến thiên nét vẽ của Koley và cộng sự tại CVPR 2024. Không quy nguyên nhân trực tiếp cho phong cách hay chất lượng bản vẽ.

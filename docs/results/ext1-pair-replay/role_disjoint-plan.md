@@ -1,0 +1,7 @@
+# Bao nhiêu mAP phải đến từ các cặp không chung tên đứng đầu?
+
+23/12/2026 · `research/source-excluded-kernel` trên `4922e206` · Ext‑1 phát triển · Chỉ dùng nhãn để phân tích kết quả gốc đã lưu. Với mỗi q và R photo đúng, có M photo đúng có chung ít nhất một trong k tên đầu với sketch. Đóng góp của chúng vào AP@all tối đa M/R do precision không quá 1. Vì vậy ít nhất max(0,AP−M/R) đến từ các cặp không chung tên. Đồng thời phần mất AP của các cặp không chung tên nằm giữa max(0,1−AP−M/R) và min(1−AP,1−M/R). Cận được tính trước khi lấy trung bình. Tính k=1,2 riêng cho B1 và Z, k=1 cho W₀, giữ tất cả bản trùng. Kiểm tra CI95 của tỷ lệ cận dưới trên mAP và trên tổng mất AP bằng bootstrap lớp 5.000 lần, seed 42. Chỉ kết luận đa số nếu cận dưới của CI vượt 50%. Không gán cho một nhánh hay một token riêng, không kết luận việc xóa tên đứng đầu có lợi. Đối chứng bằng duyệt hết các thứ hạng nhỏ.
+
+## Đối chứng tần suất trong từng truy vấn
+
+Bổ sung sau khi xem cận thô. Nếu vị trí các ảnh đúng được phân bổ ngẫu nhiên giữa hai nhóm trong một truy vấn, phần mất kỳ vọng trên nhóm không chung tên là (1−M/R)(1−AP). Lấy cận dưới mất thực trừ kỳ vọng rồi tổng hợp theo cùng trọng số. Cận tổng âm không bác bỏ được giả thuyết ngẫu nhiên. Không so với tỷ lệ gộp vì các truy vấn khác độ khó. Đo thêm tỷ lệ truy vấn không một ảnh đúng nào có tên trùng và phần mAP mất của chúng. Bổ sung đối chứng này trước khi tính số.

@@ -1,0 +1,5 @@
+# MVP hướng 2 sau đối chứng hai chiều
+
+Ngày 16/12/2026, research/sketch-first-hit, gốc e04f01ef40504c31c564b8cfdf6853175ac83488. Sketchy Ext‑1 duy nhất. Trong 2.225 cặp cùng nguồn cùng số ô phẳng, phía có nhiều attention ở ô phẳng hơn có biên lớp thấp hơn 0,0207. Chưa thể quy nguyên nhân cho vị trí xuất phát vì đích ít nhạy với địa chỉ. Phép can thiệp cần kiểm tra liệu toàn bộ khối lượng chuyển sang các ô có nét theo ngữ cảnh có cải thiện mAP và biên lớp hay không. Đây là thử nghiệm một lần trên tập phát triển, rủi ro cao. Không điều chỉnh sau khi xem kết quả.
+
+Dùng đúng [hướng 2](designs.md), không tham số. Tính phân bố đích bằng hệ tuyến tính từ QK block 11 của cùng sketch. Giữ reader frozen, photo gốc, cosine, 14.179 × 17.100. Giám sát tính bảo toàn xác suất, không đọc nhãn khi tạo vector. Nếu mAP dưới 71,39 hoặc cận dưới 95% của chênh lệch với một trong hai mốc không dương, loại ngay. Chỉ chạy ba đối chứng cơ chế đã định nếu qua ngưỡng. Lưu đầu ra vào thư mục báo cáo này. Không dùng thông tin từ báo cáo tách đôi để chấm điểm.

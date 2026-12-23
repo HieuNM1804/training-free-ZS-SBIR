@@ -1,0 +1,3 @@
+# Cặp bản vẽ cùng vật thể trước block cuối
+
+22/12/2026 · [Đối chiếu nguồn](role_mated.md). Chọn hai bản vẽ khác nhau cùng ảnh nguồn theo hiệu AP sketch–sketch ở trạng thái sau MLP 11, trước khi đọc block 12, không dùng AP photo hay B1/Z. Dùng mọi cặp phân biệt không hòa, lấy trung bình cặp trong nguồn, nguồn trong lớp, 25 lớp bằng nhau. Báo chênh dễ trừ khó của AP B1/Z chính thức, AP trên 2.499 vật thể đối chiếu, độ thay đổi theo attention và MLP cuối. Kiểm tra lặp bằng chọn trước đó một block (MLP 10). Nếu chênh AP chính thức cùng dấu dương, CI95 không qua 0 ở cả hai hệ và cả hai thời điểm chọn, có dấu hiệu độ khó thấy được từ chính sketch trước phép chiếu cuối. Chưa thể diễn giải là ngữ nghĩa bị mất. Không dùng vào suy luận. Bootstrap 5.000 lần seed 42 ghép lớp.

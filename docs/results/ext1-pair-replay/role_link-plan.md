@@ -1,0 +1,7 @@
+# Xác định điểm đổi dấu bằng tuyến tính hóa quanh phân bố từ chung
+
+18/12/2026 · research/patch-mlp-secant · e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4. Chẩn đoán [kết quả đổi dấu](role_bridge.txt) với [đầu đọc z](refine_measure.md) và [CLIP](https://proceedings.mlr.press/v139/radford21a.html). N trước/sau MLP ở cả hai miền, ảnh RGB, token, template, từ, độ đo và điểm ảnh lưu y nguyên. Chỉ Ext‑1 phát triển.
+
+Với logit ℓ=100 x Tᵀ, prior μ cố định, lấy Z=softmax(ℓ+log μ)√(μmin/μ). Đối chứng L=√(μmin μ)(1+ℓ−Eμℓ) là khai triển bậc nhất tại ℓ=0. Chấm tích vô hướng LL, ZL, LZ, ZZ cho hai trạng thái MLP cùng tắt và cùng bật. LL tương ứng hiệp phương sai hai dãy logits theo μ. ZL là hiệu logit photo lấy kỳ vọng theo posterior sketch thay vì prior, cộng hằng số. LZ có diễn giải đối xứng. Các đẳng thức tới hằng số μmin, kiểm tra số trên khối nhỏ. Giữ thang điểm cùng evaluator, không chọn hệ số. Tất cả cấu hình đều có từ. Kết quả là đối chứng chẩn đoán. So với cosine thuần ảnh từ role_bridge. Không dùng nhãn trước khi có điểm. Giữ mọi bản trùng.
+
+Giả thuyết chính là phép chiếu tuyến tính qua từ chưa đủ để đổi dấu tác dụng của MLP và cả hai phía đều cần phi tuyến. Bác bỏ yêu cầu hai phía nếu có một cấu hình LZ hoặc ZL với hiệu ứng MLP dương và CI95 nằm trên 0. Bác bỏ vế đầu nếu LL dương có CI trên 0. Báo chênh hai hiệu ứng, mAP, P@100, phân biệt nguồn theo cùng quy tắc role_bridge. Bootstrap ghép 25 lớp 5.000 lượt seed 42. Không công nhận cấu hình nào là phương pháp mới chỉ vì mAP cao.

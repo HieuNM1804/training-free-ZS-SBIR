@@ -1,0 +1,3 @@
+# Bỏ đóng góp trực tiếp của ô trắng tại phép đọc cuối
+
+Ext‑1 phát triển. `research/weight-moment-null` tại `e04f01ef`, Kaggle T4. Ablation của [R](radial.md) sau [kiểm tra dấu](paired_lift.md). Giữ nguyên mọi token qua attention và MLP, giữ nguyên hệ số attention. Chỉ đặt về 0 thông điệp tại vị trí có đủ 32×32×3 pixel bằng 255 ở phép gộp sketch cuối. Photo và evaluator không đổi. Phân rã theo [hai thứ hạng](weight_cross.md), đo nhóm 2.032 bản vẽ sai cả năm trạng thái, và trần theo từng ảnh âm. 5.000 bootstrap 25 lớp seed 42. Nếu cận trên trần thấp hơn 2 mAP thì ngừng hướng chọn giữa hai đầu đọc. Không suy rộng sang can thiệp bên trong mạng. Không sử dụng nhãn trong descriptor. Không chỉnh hệ số.

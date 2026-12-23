@@ -1,0 +1,5 @@
+# Kiểm tra key và value tại MLP11 với cùng thước đo quyết định
+
+Chẩn đoán trên Sketchy Ext‑1, sau paired_choice. Giữ cố định 50 quyết định và AP gốc của mỗi truy vấn. Chỉ thay vị trí đọc các nguồn tạo hướng dẫn. Dùng đúng cặp photo và trung bình các sketch của từng nguồn, trọng số bằng nhau, loại nguồn truy vấn. Chọn theo hiệu giữa tâm cùng lớp và tâm khác lớp, trên A chấm B và đảo lại. Đọc key và value ngay trước hoặc sau MLP11, bốn trạng thái 00,10,01,11. Xác minh 11 khớp paired_choice.
+
+Đặt g(k,v) là AP khi chọn bằng hướng từ photo trừ AP khi chọn bằng hướng từ sketch. Phân rã chính xác g(1,1) thành g(0,0), thay đổi khi chỉ bật K, thay đổi khi chỉ bật V và tương tác. Kiểm tra giả thuyết MLP11 làm xuất hiện phần lớn độ lệch hướng đã quan sát. Chỉ nhận nếu cận dưới 95% bootstrap của g(1,1) − 2g(0,0) dương, và g(1,1) lớn hơn g(0,0) ở cả hai chiều. Nếu không, không lấy MLP11 làm nguồn gốc chính. Xem cả mức thay đổi P và S theo từng đường. Tất cả các thay đổi này chỉ phản ánh sự hữu dụng khi chọn vị trí cho biểu diễn cuối cố định. Không tìm layer tốt nhất theo mAP. Không suy diễn nhân quả về quá trình pretraining từ can thiệp đầu đọc.

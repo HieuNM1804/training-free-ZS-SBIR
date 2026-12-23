@@ -1,0 +1,7 @@
+# Độ khuếch đại của phép đọc trên hai thành phần lớp
+
+Chỉ phân tích Sketchy Ext‑1. Tiếp theo domain_swap. Dùng đúng các nguồn như paired_choice, một phiếu mỗi nguồn, hai nửa A và B. Với mỗi miền P hoặc S lấy vector tương phản tâm một lớp trừ tâm của các lớp khác, theo số nguồn. Cộng hai tương phản rồi chia hai để đo phần chung H, lấy nửa hiệu để đo phần khác miền D. Đối chứng bỏ độ lớn từng tương phản trước khi cộng và trừ. Trừ cùng vector sau L2 khỏi mọi ảnh trong một miền không làm thay đổi tương phản.
+
+Gọi M là phép đọc tuyến tính một dịch chuyển token chung qua W_V, W_O, centering, gain, projection đúng như weight_diagnostic. C = MᵀM chia cho trung bình đường chéo. Đo độ khuếch đại tái lập bằng tổng x_Aᵀ C x_B chia tổng x_Aᵀ x_B trên lớp, với x là H hoặc D. Sử dụng tích chéo để tránh tính phương sai ước lượng mỗi nửa vào năng lượng. Không xử lý từng truy vấn bằng dữ liệu khác và không đổi score.
+
+Tiêu chí định trước là các mẫu số phải dương, cận dưới bootstrap 95% của gain(D) − gain(H) phải dương cả trước và sau khi chuẩn hóa tương phản, và lớn hơn ở phép đo M so với chỉ dùng ma trận visual.proj. Nếu trượt, không dùng lý do này để đề xuất phép đổi hình học theo M. Đối chứng thêm dùng C từ hệ số chiếu giá trị khi đầu vào đã qua W_V. Lấy 5.000 mẫu lớp seed 42. Thống kê có điều kiện trên các nguồn, các lớp còn lại và phép chia đã chọn. Không tuyên bố đây là độ nhạy với phân bố nhiễu thật.

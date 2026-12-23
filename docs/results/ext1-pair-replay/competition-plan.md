@@ -1,0 +1,9 @@
+# Phép kiểm tra tại sao một ô có thể đảo thứ hạng
+
+Dự đoán nếu ô gây hại chủ yếu kéo sketch xa các photo đúng thì chọn vị trí theo cosine trung bình với photo đúng phải thu hồi tối thiểu 2,231 điểm trên cùng gallery. Tách thành chọn theo trung bình photo đúng, theo tương phản lớp với photo sai, theo tương phản sketch cùng lớp khác nguồn. Bỏ photo nguồn khỏi trung bình, giữ nguyên khi chấm. Mỗi lần chọn có thể giữ nguyên. Đây là các đối chứng dùng nhãn, cấm dùng để truy hồi. Cùng một trần chỉ giới hạn đúng họ thao tác đang xét.
+
+Tách tiếp đối thủ. Mỗi lớp truy vấn có 24 lớp sai. Chia đều các lớp sai bằng seed 42 một lần, giữ nguyên tất cả photo đúng ở cả hai bên. Chọn bằng AP với một nửa đối thủ, kiểm tra trên nửa kia. Đo lượng chênh giữa trần trên đích và phần chuyển được. So với chia ngẫu nhiên theo photo, giả thuyết phụ thuộc vào danh tính đối thủ dự báo mức hụt tăng với cận dưới 95% dương. Hai phép chia thay đổi cả số dương, đo thêm đối chứng chia theo photo sai giữ nguyên photo đúng. Không dùng bất cứ phép chọn có nhãn nào làm MVP.
+
+## Kiểm tra bổ sung sau quan sát ban đầu
+
+Ghép đúng số ảnh sai cho từng lớp truy vấn và từng nửa. Giữ toàn bộ ảnh đúng. Mỗi điều kiện chia đôi bộ ảnh sai, lần lượt theo lớp hoặc lấy ngẫu nhiên đúng số ảnh sai đã có trong phép chia lớp. Lặp với seed 42, 43, 44, giữ 42 trùng cách chia theo lớp ban đầu. Mỗi cặp ghi hai đại lượng. Một là tổn thất do chọn trên phần kia. Hai là tổn thất tối thiểu khi buộc cùng một quyết định tối ưu cho cả hai, đo bằng trung bình hai cực đại trừ cực đại của trung bình. Đại lượng hai là cận dưới cho mọi quyết định cố định trên sketch trong họ bỏ tối đa một ô, khi hai tập đích được chọn đồng xác suất. Tính chênh giữa hai cách chia rồi bootstrap theo lớp trên trung bình ba lần, không nhân ba cỡ mẫu. Đây là kiểm tra độ nhạy hậu nghiệm.

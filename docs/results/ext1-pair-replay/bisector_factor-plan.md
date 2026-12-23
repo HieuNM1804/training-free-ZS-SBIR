@@ -1,0 +1,3 @@
+# Kiểm tra tương tác giữa hai miền
+
+17/12/2026, `research/photo-moment-bisector`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, T4. Ablation 2×2 duy nhất của [moment](mass-plan.md) trên Ext‑1. Ở mỗi miền dùng P=R(ffᵀ) hoặc C=R(Σ zᵢzᵢᵀ/bᵢ), R là căn có dấu và chuẩn Frobenius. Dùng lại PP từ mass_path, CP từ mass và CC từ bisector_full. Tính PC với y nguyên gallery, P luôn là hạng một. Đối chiếu thêm phương sai khi thay ở sketch và ở photo. Tương tác I=CC−CP−PC+PP. 5.000 bootstrap ghép 25 lớp truy vấn, seed 42. Nếu I có cận dưới dương cho cả AP và chọn đúng nguồn mới kết luận có bổ trợ ở cả hai. Kiểm tra riêng phần đóng góp của cách chia khối lượng trên cả hai miền so với Gram đối xứng đã lưu. Không dùng nhãn khi tính đặc trưng.

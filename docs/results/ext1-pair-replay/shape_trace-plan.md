@@ -1,0 +1,5 @@
+# Liên hệ với cấu trúc ảnh gốc ở Ext‑1
+
+Chẩn đoán song song với interchange, cùng nhánh và điều kiện. Trên ảnh 224 × 224 nguyên gốc, lấy độ lớn gradient trung tâm trong từng ô và hai tọa độ góc gấp đôi có trọng số độ lớn. Chuẩn hóa tổng độ lớn bằng 1. So vị trí L = phân bố khối lượng trừ đều, góc O = vector hướng toàn ảnh và tương tác J = hướng trong ô trừ khối lượng ô nhân O. Dùng cosine với trung bình đặc trưng mỗi lớp sai, một lần với sketch cân nguồn, một lần với photo giữ mọi hàng. Bỏ lớp đúng trong thống kê. Dùng phân vị trong 24 lớp sai như paired_rivals. Nhãn chỉ cho phân tích lỗi, không tạo descriptor truy hồi.
+
+Đích chính là đồng biến của thay đổi lớp gây mất AP của R với thay đổi phân vị hình học trong cặp nguồn, toàn bộ và khi chênh AP cả ba hệ tối đa 2,5 điểm. So J trừ L và J trừ O theo bootstrap ghép 25 lớp truy vấn, 5.000 mẫu seed 42, cân đều nguồn. Chỉ nói vai trò tương tác mạnh hơn nếu cận dưới cả hai hiệu dương ở cả hai nhóm và cả hai miền tham chiếu. Đối chứng âm dùng hoán vị chung cho cả cặp ở 24 lớp sai, 1.000 lần seed 42. Không suy diễn nhân quả từ liên hệ. Tâm lớp tham chiếu giữ cố định.

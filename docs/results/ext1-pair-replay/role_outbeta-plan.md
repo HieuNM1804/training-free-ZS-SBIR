@@ -1,0 +1,3 @@
+# Tác dụng của β photo có đi qua tên đứng đầu?
+
+23/12/2026 · research/last-affine-factors từ 4922e206 · chẩn đoán Ext‑1. Giữ β sketch. Đánh dấu M nếu photo có tên đầu giống sketch ở ít nhất một trong hai trạng thái photo. Giữ M cố định. Tách 1−AP thành chi phí do các cặp đảo hạng có cả hai ảnh ngoài M và phần còn lại. Mỗi ảnh đúng ở vị trí r cho trọng số 1/(rP) cho từng ảnh sai xếp trên. Chạy thêm AP của thứ tự con ngoài M để kiểm tra hiệu ứng mẫu số. Giữ đủ ảnh gốc để chấm điểm chính. Bootstrap ghép 25 lớp. Không dùng đầu ra chẩn đoán để xếp hạng.

@@ -1,0 +1,7 @@
+# Trùng cặp đảo hạng của ba đầu đọc trên cùng bản vẽ
+
+Sketchy Ext‑1 phát triển. `research/weight-moment-null` trên `e04f01ef`, Kaggle Tesla T4. Nối tiếp [biên độ chung](paired_overlap.md). Đóng băng R và đối chứng B1, W0 từ 601 từ với đúng hai prompt đã lưu. Nhãn chỉ dùng chẩn đoán sau khi xếp hạng. Không kết hợp điểm. Đối chiếu AP cả ba với bản lưu. Giữ mọi photo, kể cả bản trùng.
+
+Lấy hai lượt độc lập 2.048 cặp trên mỗi truy vấn, seed 42, 43. Xác suất tỷ lệ với chi phí mất AP của R là 1/(số ảnh đúng × hạng ảnh đúng) trên mỗi cặp ảnh sai đứng trước ảnh đúng. Đo tỷ lệ cả B1 và W0 cùng xếp sai chính cặp đó. Tách riêng hòa theo thang của evaluator. Thay riêng từng thành phần khi xét hai hệ đối chứng. Thay bản vẽ bằng bản vẽ khác cùng nguồn, bằng bản vẽ khác nguồn cùng lớp, thay photo đúng bằng ảnh khác cùng lớp, thay photo sai bằng ảnh khác cùng lớp âm. Đo thêm thay cả hai photo. Một truy vấn không có bản vẽ lại chỉ bỏ khỏi đối chiếu cần bản vẽ lại.
+
+Nếu chênh giữa trùng cả ba gốc và sau thay bản vẽ cùng nguồn có cận dưới dương và lớn hơn cả chênh khi thay một trong hai photo với cận dưới dương, ưu tiên nghiên cứu tín hiệu riêng của truy vấn. Nếu không, báo chưa phân biệt. Đo cả toàn tập và nhóm 2.032 bản vẽ sai cả năm trạng thái. Bootstrap ghép 25 lớp truy vấn, 5.000 lần seed 42, gallery cố định. Mọi phép thay chỉ tra thứ hạng có sẵn. Mức giảm trùng không phải mAP có thể phục hồi.

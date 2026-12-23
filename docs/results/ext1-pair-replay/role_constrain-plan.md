@@ -1,0 +1,7 @@
+# Giữ tỷ lệ giữa các nghĩa đã bị sketch giảm xác suất
+
+18/12/2026 · research/sketch-evidence-constraint · e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4 · Chỉ Ext‑1 phát triển. [Kế hoạch phân tích](role_chain-plan.md) và [số liệu](role_chain.txt) cho thấy chỉ V âm qua CI ở cả hai phép đo, phần dư dương giữa lớp. U không thỏa ưu tiên hai dấu âm, B dương trong lớp. Chỉ thử V. Tiền lệ là posterior regularization và positive pair kernel như trong kế hoạch phân tích. Chưa khẳng định tính mới.
+
+Với p là posterior sketch, μ là prior z, ℓ=log(p_photo/μ), B={w:p(w)≤μ(w)}, b=p(B). Dùng một phép suy luận có ràng buộc. Tối đa hóa E_rℓ−KL(r∥p) trên phân bố r thỏa r(·|B)=p(·|B). Nghiệm là log tổng của p(w) exp(ℓ(w)) trên phần bù B và b exp(E_{p|B}ℓ). Không cố định khối lượng nhóm. B phụ thuộc vào sketch, không cần gallery. Mỗi ảnh chỉ trích xuất một lần, giữ RGB gốc, CLIP đóng băng, không dùng hình tham chiếu, text bank và μ không đổi như z. Không dùng nhãn hoặc thống kê tập để trích xuất. Giữ trùng. Không đổi evaluator, không dùng điểm z để xây dựng đầu ra. Dùng μmin nhân hàm mũ của mục tiêu như z để giữ thang điểm.
+
+Kiểm tra cận dưới trung bình nhân và cận trên trung bình cộng, so sánh điểm chính thức với z, tính trên AP, P@100, thắng nguồn theo topk như role_bridge. Tái lập z, so B1×W0 công bằng. Bootstrap ghép 25 lớp, 5.000 lượt seed 42. Loại nếu không đạt 75 mAP, CI so z và tích chưa dương hoặc kém z về phân biệt nguồn. Kiểm tra thêm với thang log ở cả hai bên để chẩn đoán làm tròn. Không sửa sau khi xem điểm.

@@ -1,0 +1,1 @@
+Same predeclared role_poolrank study, branch research/photo-inclusion-probability, 4922e206, Ext-1. Original cumulative sum includes the item itself in two columns. Reconstruct rank by direct inverse permutation and count only strict wins. Check all seven columns per query vs first run after subtracting one from the inclusive win counts. No new model or selection.

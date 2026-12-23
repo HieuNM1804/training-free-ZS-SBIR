@@ -1,0 +1,5 @@
+# Tách hạng liên hệ giữa trục toàn ảnh và không gian trực giao
+
+Sketchy Ext‑1, tiếp theo photo_axis. Gọi p là vector toàn ảnh đã qua căn có dấu, F là ma trận cùng ảnh sau phép căn của B‑CNN, P = ppᵀ. Đặt c = pᵀFp, u = Fp − cp, T = (I−P)F(I−P). Có đúng F = cP + puᵀ + upᵀ + T. Phân rã đại số này khác B của photo_axis do B chứa thêm uuᵀ/c. Giữ cố định ma trận sketch. Trên photo đo F, D = cP + T, cP và P. Đối chứng giữ độ dài dùng D/||D||F và F. Không dò hệ số. Mọi bảng đều dùng 17.100 photo, kể cả bản trùng.
+
+Nếu các liên hệ gây hại mAP, cần cận dưới 95% của AP(D) trừ AP(F) và AP(D chuẩn hóa) trừ AP(F) đều dương, thay từng hạng theo đúng thứ tự D so với cP, cP so với P. Không gán nguyên nhân hình ảnh cho phép phân rã. Báo cáo cả P@100. Dùng bootstrap ghép theo 25 lớp 5.000 lần seed 42. Chỉ là chẩn đoán sau khi đã xem photo_axis, không xem một cột như phương pháp hay bổ sung vào MVP đã loại. Kiểm tra phép trừ bậc hai bằng công thức ma trận trực tiếp trên lô đầu. Kiểm lại AP(F) và P@100 với bản lưu. Nếu cấu hình chẩn đoán trùng cơ chế đã thử, không tính là hướng mới.

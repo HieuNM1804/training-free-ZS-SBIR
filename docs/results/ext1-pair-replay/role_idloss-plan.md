@@ -1,0 +1,7 @@
+# Cùng sai ở ảnh đúng hay cùng nhầm đối thủ?
+
+22/12/2026 · research/redraw-error-identity · 4922e206 · Chỉ Ext‑1. Chẩn đoán sau chấm. B1 chạy GPU 0, N (z một từ điển) GPU 1. Không đổi CLIP, từ điển hay evaluator. W0 là đối chứng cùng từ điển B1, cùng cách đọc N. Chỉ dùng nguồn và nhãn để phân tích sau khi xếp hạng. Không gộp bản trùng.
+
+Từ [TIDE, ECCV 2020](https://arxiv.org/abs/2008.08115) lấy nguyên tắc tách tổn thất theo lỗi. Tại mỗi ảnh đúng p ở hạng r có m ảnh sai đứng trước và P ảnh đúng toàn gallery, gán 1/(P r) cho từng cặp đảo (p,n). Tổng theo n hoặc p cho hai phân bố thiệt hại, mỗi bên có tổng 1−AP. Tính cả hai biên chính xác. Dùng tổng căn tích hai phân bố đã chuẩn hóa để đo trùng ID, báo riêng trường hợp tổng bằng 0. Cân đều 2.499 nguồn có nhiều bản vẽ. Trừ trung bình tất cả cặp chéo B1(q) với N(q′) khác sketch cùng nguồn khỏi so sánh cùng sketch. Chia thành lớp đối thủ và phần nhận dạng ID trong lớp bằng hiệu độ trùng sau và trước gộp theo lớp. Chỉ gộp sau chấm. Cả hai phía có cùng thước đo nhưng miền hỗ trợ khác nhau.
+
+Dự báo chính là phần vượt trội khi giữ cùng sketch lớn hơn bên ảnh sai so với ảnh đúng. Bác nếu CI95 theo 25 cụm lớp 5.000 lần seed 42 chạm 0 hoặc đổi dấu. Kiểm tra cùng chiều trên cặp sketch gần AP nhất theo tổng độ lệch hai hệ trong mỗi nguồn và ở B1/W0, W0/N. Phân tích không chứng minh cơ chế nội bộ, không suy ra điểm mAP có thể lấy lại. Nếu dương, kiểm tra xem chênh lệch tập trung ở nhầm lớp hay sai ID trong lớp và liệu giữ nguyên tên đầu ở cả hai hệ còn tái hiện được hay không.

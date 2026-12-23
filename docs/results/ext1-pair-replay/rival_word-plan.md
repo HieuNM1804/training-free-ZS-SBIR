@@ -1,0 +1,7 @@
+# Từ dự đoán lớp nhầm hay độ khó chung?
+
+17/12/2026, `research/shared-token-gain` tại e04f01ef40504c31c564b8cfdf6853175ac83488. Phân tích hậu nghiệm Sketchy Ext‑1 dựa trên [giả thuyết từ thiếu](no_anchor.md) và [phép tráo bản vẽ](word_collision.md). Tất cả ảnh chỉ tham gia đánh giá sau khi tính điểm đóng băng. Không giữ lại tên lớp hoặc áp dụng thống kê nhiều ảnh vào truy hồi.
+
+Trong 3.217 bản vẽ có từ đầu chỉ xuất hiện ngoài lớp, xét mọi cặp bản vẽ cùng nguồn đều có đặc điểm này, khác từ đứng đầu. Dùng phân phối của lớp photo mang từ đó làm dự báo độc lập với thứ hạng. So với chuyển dự báo cho bản khác cùng nguồn. Theo mỗi bản vẽ, chia chi phí lỗi của từng lớp cho tổng chi phí của phương pháp tương ứng để triệt độ khó vô hướng. D là trung bình của tích vô hướng đúng trừ tráo, lấy từng nguồn một phiếu. Báo theo 100D, đơn vị điểm phần trăm trùng lớp theo chi phí. Giá trị này khác mAP.
+
+Đối chứng bỏ các nhóm (lớp, từ) chỉ có một photo khỏi phân phối dự báo, loại khỏi phép thống kê các cặp không còn dự báo sau phép này. Không xóa photo khỏi truy hồi. Kiểm tra thêm bằng hai nửa gallery đánh số ngẫu nhiên trong mỗi lớp, seed 42, chỉ khi cả hai nửa cho dự báo. Kiểm tra F, Gram, W0. Chỉ coi là tín hiệu có hướng ở nhánh thị giác nếu cận dưới 95% dương cho Gram và F kể cả kiểm soát nhóm đơn. Lấy mẫu theo 25 lớp, seed 42, 5.000 lần, gallery cố định. Báo số nguồn và lớp đủ điều kiện. Không gán kết quả trên một tập con cho cả benchmark.

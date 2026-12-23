@@ -1,0 +1,5 @@
+# Phân rã khi đảo chiều hai bản vẽ cùng nguồn
+
+Ext‑1 phát triển, `research/weight-moment-null` trên `e04f01ef`, CPU dùng lại [dữ liệu ghép](paired_matched-plan.md) của T4. Chẩn đoán nối tiếp, không sửa biểu diễn hay ranking. Dᵢⱼ là giảm tỷ lệ cả B1 và W0 cùng đảo hạng khi thay i bởi j trên cặp photo lấy theo chi phí R tại i. Lᵢ = 1−APᵢ của R. Phân rã chính xác tổng LᵢDᵢⱼ + LⱼDⱼᵢ thành (Lᵢ+Lⱼ)(Dᵢⱼ+Dⱼᵢ)/2 và (Lᵢ−Lⱼ)(Dᵢⱼ−Dⱼᵢ)/2. Cân mỗi cặp không thứ tự theo 1/(số bản vẽ cùng nguồn − 1), chuẩn hóa bằng tổng trọng số nhân Lᵢ+Lⱼ. Đối chiếu cả khi chọn đều nguồn và đều cặp trong nguồn. Phần đối xứng khử một chênh khó cộng chung không phụ thuộc cặp photo. Phần còn lại là tương tác với chênh tổn thất, không thể diễn giải là tác động nhân quả của độ khó.
+
+Kiểm tra trên tất cả cặp đủ điều kiện và hai ngưỡng ghép cũ. Báo cả khi đổi hai photo cùng lớp. Kiểm định xem phần lệch do cân theo độ mất có lớn hơn phần đối xứng trên toàn bộ cặp không, và phần đối xứng còn dương không. Bootstrap 25 lớp ghép, 5.000 lần seed 42. Đo chênh lệch lấy mẫu giữa hai lượt và kiểm tra nhận dạng bằng số liệu gốc. Không đồng nhất với mAP phục hồi được.

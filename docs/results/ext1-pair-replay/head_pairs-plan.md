@@ -1,0 +1,7 @@
+# Tại cùng cosine, có cần nhiều head cùng chỉ vào một ô?
+
+Chẩn đoán trên Sketchy Ext‑1. Với mỗi photo dương, tìm hai photo âm kẹp trên dưới ở cosine gốc, cách tối đa 0,001 mỗi phía, nội suy cho cùng điểm. Nếu trùng điểm dùng một âm trùng. Đo thêm ở 0,0001. Chia theo 25 lớp, bootstrap cặp 5.000 lần seed 42. Cùng gallery, không điều chỉnh thứ hạng. Lặp lại khi cố định photo và tìm sketch. Các truy vấn có ít nhất một cặp được tính bằng nhau trong mỗi chiều.
+
+Gọi z_hi là đóng góp vô hướng tại head h và ô i vào cosine với đối tác, sau chuẩn hóa chung. Tách T = tổng theo i của (tổng theo h z_hi)² thành D = tổng z_hi² và X = T − D. D chỉ chứa bình phương từng thông điệp. X chỉ chứa tích hai head khác nhau cùng địa chỉ. Đối chứng O là kỳ vọng của X khi hoán vị độc lập địa chỉ từng head trong nhóm vị trí đối xứng lưới, giữ tổng tín hiệu từng head từng nhóm vị trí và D. Đo X − O để tách sự trùng địa chỉ khỏi ưu tiên trung tâm. Tách thêm các tích có dấu âm để đo đối kháng.
+
+Chỉ cân nhắc cơ chế đòi hỏi hai head cùng vị trí nếu chênh đúng trừ sai của X và X − O có cận dưới dương ở cả hai dung sai khi cố định sketch, hiệu X − O lớn hơn khi cố định photo với cận dưới dương, và bỏ D không làm giảm tỷ lệ cặp dương được phân biệt đúng so với T. Không giả định head độc lập hay gọi phép đo là ước lượng không chệch. Nếu tiêu chí trượt thì loại, không thử điều chỉnh ngưỡng. Phép chọn cặp sau khi chấm chỉ phản ánh miền chồng lấn.

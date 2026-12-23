@@ -1,0 +1,7 @@
+# Đối chứng hạng một trên ma trận sau căn có dấu
+
+Ext‑1, chỉ phân tích. Đối chứng 71,183 của nhánh sketch-bilinear-evidence kế thừa [Bilinear CNN](https://openaccess.thecvf.com/content_iccv_2015/html/Lin_Bilinear_CNN_Models_ICCV_2015_paper.html). Bản cũ đã bị loại. Phép phân rã trong direction.md trước đây chỉ áp dụng cho moment thô. Mục tiêu ở đây là kiểm tra riêng hiệu ứng của nhiều hướng sau biến đổi từng tọa độ.
+
+Với M là 49 thông điệp của sketch, h là căn có dấu từng phần tử, đặt A là h(MᵀM) chuẩn hóa Frobenius. Photo dùng p là vector toàn ảnh sau h và chuẩn hóa L2. So điểm pᵀAp với bình phương tích vô hướng của p và vector riêng có trị riêng đại số lớn nhất của A. Đây là xấp xỉ hạng một nửa xác định dương tốt nhất theo Frobenius, bỏ hệ số dương chỉ phụ thuộc sketch. Lấy thêm đối chứng bình phương tích vô hướng giữa hai ảnh toàn cục đã áp h. Không thử nhiều hạng hoặc chọn tham số. Ghi trị riêng nhỏ nhất để kiểm tra A còn là một Gram hay không. Đo cả tỷ lệ năng lượng bình phương ở hướng thứ nhất. Kiểm tra độ dư của vector riêng và đối chiếu AP từng dòng với bản lưu.
+
+Bootstrap ghép 25 lớp 5.000 lần seed 42. Giả thuyết đóng góp đa hướng đòi hỏi bản đủ hơn bản hạng một cả về mAP và chênh so với đối chứng toàn cục, với cận dưới dương của hiệu đủ trừ hạng một. Không suy ra lợi ích riêng của phổ âm từ thí nghiệm này. Dữ liệu 14.179 sketch, 17.100 photo giữ nguyên. Không thay đổi phương pháp sau khi thấy điểm, không dùng các nhãn trong trích xuất.

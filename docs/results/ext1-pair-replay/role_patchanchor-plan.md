@@ -1,0 +1,3 @@
+# Kiểm soát thiên lệch chọn cặp theo chính truy vấn
+
+Ext‑1 phát triển. Dùng lại [phép đổi dòng](role_patchswap-plan.md) sau khi đã chấm mọi ảnh độc lập. Chọn ba bản vẽ A,S,T cùng lớp, khác nguồn. Giữ A,S như lượt trước. Chọn T ngẫu nhiên đều giữa các sketch còn hợp lệ, seed 42. Giữ cặp photo kẹp theo thứ hạng A, S hoặc T. Đo tỷ lệ ưu tiên đúng của năng lượng A và S, trung bình các ảnh đúng có đủ hai phía, hòa nửa phiếu. Nếu chênh A−S đảo dấu khi đổi từ A sang S và CI95 khi T chọn nằm trong ±2 điểm thì bác bỏ cách hiểu S có thông tin tốt hơn nói chung. Kiểm tra cả mức tuyệt đối khi T chọn và cân bằng hai thứ tự A,S. 5.000 bootstrap ghép theo lớp, seed 42. Không dùng ở inference hay báo thành mAP. Giữ evaluator gốc, hai GPU hai từ điển độc lập.

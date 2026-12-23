@@ -1,0 +1,3 @@
+# Độ dịch β có cần ở cả hai miền?
+
+23/12/2026 · `research/last-affine-factors` từ 4922e206 · Ext‑1 phát triển, hai T4. Nối tiếp [tách LayerNorm](role_affine.md) và [đổi hạng](role_lnshift.md). Giữ γ và mọi chuẩn hóa nguyên bản. Bảng hai nhân tố có hoặc không β độc lập ở sketch và photo. Dự báo nếu độ đa dạng tên thắng giải thích được lợi ích, β ở photo W₀ phải có hiệu âm vì số tên hiệu dụng giảm. Kiểm chứng khi sketch có β và khi không có. Đo sai phân bậc hai AP, AUC ảnh nguồn trong lớp, cả hai thứ tự thay và bootstrap ghép theo lớp. Đối chứng đảo tác động theo danh tính tên ở mức logit đã đo riêng, không gộp điểm. Một bộ tên mỗi hệ, giữ bản trùng. So lại B1 với các lượt đã lưu và tính lại các đầu mút. Không dùng nhãn vào thuật toán.

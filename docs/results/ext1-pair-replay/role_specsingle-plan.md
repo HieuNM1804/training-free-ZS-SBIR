@@ -1,0 +1,5 @@
+# Bỏ riêng một tọa độ so với bỏ cả nhóm
+
+23/12/2026 · `research/visual-direction-calibration` từ `4922e206` · Ext‑1 phát triển. Đối chứng từ 16 ô và nhóm từ đã cho thấy chênh W₀−B1 cao hơn ở lớp khớp tên, nhưng vẫn dương khi bỏ nhóm. Kiểm tra trên cùng truy vấn bằng phép bỏ riêng một tọa độ trong đầu đọc cố định. Giữ nguyên ảnh, tên và encoder. Với S=qᵀg và từ t ở hạng 1–33 trên sketch của B1 (T4 0, đo W₀) hoặc Z (T4 1), tính lại điểm khi bỏ tích qₜgₜ và khi chia thêm cho 1−gₜ. Bỏ chuẩn hóa phía sketch là một hệ số chung dương. B1 đọc tuyến tính, dùng kết quả đã lưu ở cùng thứ hạng B1. Z dùng thứ hạng riêng. Nhãn chỉ để đo AP và tra lại tên trong 33 hạng đã chấm. Không chấm như một phương pháp. Đối chiếu lại các đầu mút bằng file `role_btailword` và `role_ntailword`, cùng phép đánh giá chẩn đoán sắp ổn định float64.
+
+Báo riêng mẫu khớp B1 và W₀ theo thứ tự B1, mẫu khớp cả ba, và cận không giả định về phần chọn mẫu thiếu. Đặc biệt so W₀ với B1 sau khi giữ cố định mẫu số của photo, rồi mới cho phép thay mẫu số. Với Z kiểm tra cả khi giữ đúng cùng tập truy vấn với hai hệ kia. Không lấy nhóm thiếu hạng làm gain. Bootstrap theo lớp 5.000 lần seed 42.

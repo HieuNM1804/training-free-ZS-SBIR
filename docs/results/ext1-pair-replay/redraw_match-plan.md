@@ -1,0 +1,7 @@
+# Hai quy ước ghép patch khi tách R
+
+Ext‑1 phát triển, 17/12/2026, `research/redraw-routing-factorial`, gốc `e04f01ef40504c31c564b8cfdf6853175ac83488`. Đây là đối chứng tiếp theo của [phân rã R](redraw_sort.md). Giữ nguyên 10.360 cặp, 1.501 nguồn, gallery đủ và bootstrap lớp của phép đo trước. Cơ chế [thay activation](redraw_sort-plan.md) và ghép một một bằng phép gán tuyến tính như [DETR, ECCV 2020](https://arxiv.org/abs/2005.12872). Đây là công cụ định vị, không phải đề xuất truy hồi.
+
+Tách R thành V là value đã trừ trung bình và K là hoán vị 49 vị trí theo ưu tiên của từng head. Với từng nền U,A, thay V trước hoặc K trước rồi lấy trung bình hai thứ tự. Trung bình kết quả theo xác suất các nền của R trong sáu hoán vị cũ, lần lượt 1/3, 1/6, 1/6, 1/3. V + K phải bằng đúng R. Hai đầu so sánh giữ nguyên như lần trước. Trường hợp V và K khác nguồn cần chọn song ánh giữa hai bảng patch.
+
+I giữ tọa độ. H dùng một hoán vị chung cho 12 head, tối thiểu hóa tổng bình phương khoảng cách giữa vector value 768 chiều đã trừ trung bình trên patch của hai bản vẽ. H ưu tiên làm nhỏ sai khác value trong metric đó, không đảm bảo trùng bộ phận thật hay cực trị AP. Hai quy ước không phải cận trên dưới. Chỉ ưu tiên V hay K nếu hiệu ứng trừ phần còn lại có CI 95% ghép lớp cùng dấu và không chứa 0 ở cả I lẫn H, không đổi dấu khi giữ số ô phẳng. Báo cả hai chiều thay riêng trên nền 00. Không cố giải thích khi không nhận diện được. Chỉ dùng thống kê cặp để chẩn đoán.

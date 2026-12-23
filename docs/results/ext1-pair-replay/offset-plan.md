@@ -1,0 +1,5 @@
+# Có cần nội dung cụ thể để tạo lỗi theo cặp lớp?
+
+Đối chứng cơ chế, chỉ Sketchy Ext‑1. K cuối cố định. Ở mỗi miền phân rã chuyển dịch V trong descriptor đã chuẩn hóa thành dịch chuyển trung bình miền, trung bình lớp trừ trung bình miền, sai lệch trong lớp. Không chuẩn hóa lại vì cần cộng chính xác các thay đổi cosine. Tính lại từ đầu cùng phân rã AP theo lớp đối thủ ở trạng thái cũ cộng dịch chuyển trung bình và trạng thái cũ cộng dịch chuyển trung bình lớp. Hai phép thay dùng oracle để chẩn đoán, không phải phương pháp. Dùng cùng nhãn, không lọc ảnh nào. Không dùng oracle đẩy mốc điểm.
+
+Kiểm tra phần thay đổi L thật dự đoán được bởi hai đối chứng trên cùng hai nửa nguồn của columns, so với độ lặp lại nội tại của L. So tích chéo có tâm theo hàng giữa dự đoán và thật với tích chéo thật trên hai nửa. Báo cả sai số bình phương còn lại giữa hai nửa và độ đồng hướng. Tách trường hợp thay sketch và photo. Nếu đối chứng chung đã tái tạo gần hết thay đổi, hạ ưu tiên cách giải thích dựa trên cặp lớp. Nếu cần đến tâm lớp, kiểm tra thông tin nguồn của thay đổi. Đây là kiểm tra tính đủ trên mẫu, không phải ước lượng ngoài mẫu.

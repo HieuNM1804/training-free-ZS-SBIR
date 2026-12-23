@@ -1,0 +1,7 @@
+# Tại sao thành phần trong lớp có chênh dương ở 25/25 lớp truy vấn?
+
+Ext‑1 phát triển, research/lexical-refinement-invariance trên e04f01ef, T4. [Phân rã hệ số](refine_scale.txt) quy +1,682 mAP cho phần lệch của log độ dài so với trung bình lớp photo. Tách tiếp đúng đại lượng đó. Có hai cơ chế dẫn đến tăng AP theo lớp. Thứ nhất, photo đúng trước đây có điểm thấp có thể được đẩy lên, trong khi một số photo đã đứng rất cao có thể giảm điểm mà ít hại AP. Thứ hai, việc đẩy bớt photo sai ra khỏi đầu bảng có thể giải thích mức tăng mà không cần cải thiện ảnh đúng.
+
+Sau khi đã tính descriptor cho tất cả ảnh, tách phần lệch D theo vai trò từng photo ở truy vấn đó. Tính thay đổi AP khi cho phép D tác động lên ảnh đúng P hay ảnh sai N trước, trung bình hai thứ tự này. Lặp khi không có và khi có hiệu ứng lớp M, rồi lấy trung bình đều để P + N bằng chính xác phần D của phép phân rã cũ. Dùng cùng số học với phép phân rã, xác minh lại bốn đầu cũ trên mọi truy vấn. Đây là phân rã hậu nghiệm có nhãn, không phải một phương pháp. Không dùng trạng thái trung gian cho truy hồi.
+
+Báo kết quả và CI ghép 25 lớp, 5.000 lần seed 42. Nếu cận dưới cho P − N dương thì ủng hộ cơ chế ảnh đúng chi phối. Nếu cận trên âm, cơ chế ảnh sai chi phối. Nếu không thì giữ cả hai. Muốn gọi là cứu ảnh khó cần kiểm tra thêm bằng vị trí ảnh đúng trước khi thay D. Đo số ảnh sai vượt ảnh đúng bằng thứ hạng theo h, tách nửa khó và nửa dễ theo số này trong mỗi truy vấn, so trung bình D giữa hai nửa. Tách tại trung vị và cho các ảnh hòa cùng tỷ lệ vào hai nửa để tránh dùng thứ tự lưu file.

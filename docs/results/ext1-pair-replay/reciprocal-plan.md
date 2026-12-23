@@ -1,0 +1,8 @@
+# Kế hoạch kiểm tra hai chiều trước khi chạy
+
+Phạm vi duy nhất là thứ hạng baseline cố định, zero-data Ext‑1. So từng cặp bản vẽ i,j khác nhau của cùng một nguồn s, xét riêng cặp p,n mà truy vấn bằng photo nguồn xếp đúng. Gọi I,J là tập ảnh sai n của cùng một lớp vượt p ở i và j. Hai chiều lỗi A có số phần tử |I trừ J| và |J trừ I|, mỗi phần tử mang 1/(P r) theo đúng bản vẽ bị sai. Mỗi chiều có trọng số 1/(k_s−1) lấy theo số sketch cùng nguồn. Kiểm tra lại từng query với bảng A gốc.
+
+- Nếu chỉ có một thứ tự độ khó giữa các sketch, hai tập lỗi phải lồng nhau. Đo hai lần khối lượng nhỏ hơn khi gộp theo cặp sketch. Tiếp tục buộc cùng p, rồi cùng cả p và lớp đối thủ. Lấy min trước khi cộng. Đây là lượng cân bằng, không phải mức AP có thể thu hồi. Báo thêm số phần tử với cùng trọng số cho cả hai phía để tách ảnh hưởng của r.
+- Đối chứng đồng nhất có điều kiện trên tổng số lỗi mỗi chiều trong mỗi ô. Nếu hai tập được rút độc lập đều trong K ảnh đủ điều kiện thì giao kỳ vọng là |I||J|/K. Dùng chênh lệch giữa giao thực và giao kỳ vọng, không xem đây là hoán vị tạo thứ hạng hợp lệ. Không dùng đối chứng này để kết luận về ngữ nghĩa.
+- Đánh giá khả năng chuyển thứ tự khó giữa các lớp đối thủ. Chia 24 đối thủ của từng lớp thành hai nửa bằng RNG 42. Đếm tất cả đảo hạng chưa lọc bằng photo ở một nửa để dự đoán chiều A có chi phí cao hơn tại nửa còn lại rồi đổi bên. Không dùng AP toàn gallery để dự đoán. Phép đo này dùng chung p và chỉ giữ độc lập danh sách lớp đối thủ.
+- Bootstrap cặp theo 25 cụm lớp, seed 42, 5.000 mẫu. Không tạo đặc trưng hoặc score mới. Thuật toán kiểm chứng phải dùng lại khối lượng A gốc và giữ nguyên gallery kể cả ảnh trùng.

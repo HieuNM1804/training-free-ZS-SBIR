@@ -1,0 +1,7 @@
+# Cận dùng ngân sách lỗi đã đo theo từng ảnh
+
+17/12/2026, `research/shared-token-gain`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. CPU phân tích kết quả T4 trên Sketchy Ext‑1. Giữ đúng cặp, trọng số và chuẩn hóa của [thử nghiệm lớp nhầm](rival_word-plan.md). Chỉ kiểm tra Gram. [Cận mỗi truy vấn](rival_bound-plan.md) lỏng vì một photo có thể đứng đầu ở mọi truy vấn trong phép chặn. [Bảng chi phí](hub-plan.md) cho tổng lỗi đã đo của mỗi photo trên mọi truy vấn thuộc một lớp. Xác minh tổng theo hai lớp khớp, số lớp và thứ tự. Không sửa thứ hạng hay loại ảnh nào.
+
+Với từng lớp sketch c, lớp nhầm l và từ w, tổng các chi phí trên truy vấn c quy cho photo thuộc (l,w) không vượt số truy vấn lớp c nhân chi phí trung bình đã lưu. Cho từng truy vấn, cận chi phí là min(chi phí lớp l, C(số photo thuộc l,w)) từ cận trước. Gom hệ số của cùng truy vấn trong các cặp đủ điều kiện, gồm cả hệ số âm. Chặn tổng đóng góp trực tiếp bằng cách cấp ngân sách lần lượt cho hệ số dương lớn nhất cho đến hết. Bỏ liên kết giữa các nhóm nên đây là cận trên bảo thủ. Lấy cận chặt hơn giữa cách này và cận cũ theo từng lớp truy vấn. Các tổng đều tuyến tính trong trọng số bootstrap vì truy vấn cùng c được nhân cùng hệ số. Lặp phép thử cho nhóm ghép AP và cho dự báo không có nhóm đơn, giữ tất cả photo trong chi phí.
+
+Nếu cận dưới 95% còn dương trên toàn mẫu mới kết luận trùng ảnh trực tiếp không đủ giải thích ở Gram. Giữ bootstrap 25 lớp, 5.000 lần seed 42, không chỉnh ngưỡng. Kiểm đối chiếu bằng liệt kê bài toán nhỏ. Đây là chẩn đoán hậu nghiệm, không suy nguyên nhân do nền.

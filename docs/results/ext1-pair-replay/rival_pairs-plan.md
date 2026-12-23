@@ -1,0 +1,5 @@
+# Phép đối chứng theo số cặp đảo thứ hạng
+
+Sketchy Ext‑1 phát triển, `research/shared-token-gain`, nền e04f01ef40504c31c564b8cfdf6853175ac83488. Dùng [cặp cùng nguồn](rival_word-plan.md) và bốn phép đổi V đã lưu từ [thí nghiệm hai miền](corners-plan.md). Với mỗi truy vấn, z_l là số cặp sai trước đúng của lớp l chia P×N, với P và N là số photo đúng và sai. Nếu lớp l có k ảnh mang một trong hai từ dự báo thì chính những ảnh này đóng góp không quá min(z_l,k/N). Tính cận dưới cho phần dương và cận trên cho phần âm trong hiệu đúng trừ tráo, giữ mẫu số cố định. Thử cả chuẩn hóa theo tổng lỗi và không chuẩn hóa. Kiểm chứng chính dùng cận dưới trên F đầy đủ. Không dùng số cặp thay mAP.
+
+So sự thay đổi khi bật đường V sau MLP ở sketch hoặc ở photo. Chỉ gán chênh cho một phía nếu cận dưới sau trừ cận trên trước có khoảng 95% dương trên cả hai trạng thái phía kia. Bootstrap lớp 5.000 lần seed 42. Đánh giá chính trên cả 2.830 cặp, phụ trên 537 cặp ghép theo AP. Không hiệu chỉnh đa kiểm định, kết quả thăm dò.

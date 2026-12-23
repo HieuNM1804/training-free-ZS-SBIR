@@ -1,0 +1,5 @@
+# Lợi ích có thể thu hồi khi CLIP đọc sai vị trí
+
+22/12/2026, `research/native-head-location-independence`, nền 4922e206. Chẩn đoán tiếp [thử nghiệm theo chiều](role_reverseplace.md) trên cùng Ext‑1, GPU 0 B1 601, GPU 1 Z thuần 32.875. Cố định gallery gốc và chấm đầy đủ ba biểu diễn sketch đã định A, C, U. Nhãn chỉ được đưa vào sau tính điểm. Không lấy lựa chọn dùng nhãn làm hệ thống truy hồi.
+
+Đo E[max(0, AP(C)−AP(A))], tương tự cho U và hợp C,U, cùng mặt đối diện là tổng lợi ích A so với từng can thiệp. Đây là trần cho mọi luật chọn giữa các trạng thái này trên sketch, không chặn được cơ chế bên ngoài ba trạng thái. Báo trần đồng thời tăng cả hai chỉ số bằng phần dương của giá trị nhỏ hơn giữa hai gain @all và @200 trước khi chọn trạng thái. Nếu trần dưới 1,5 thì không làm bộ chọn. Nếu vượt, kiểm tra xem cả hai cách đọc có cùng chỉ ra truy vấn bị hại bằng phần dương nhỏ hơn của hai lợi ích ứng với cùng can thiệp, so với hoán vị trong từng nhóm cùng nguồn. Chỉ làm phép hoán vị trên nguồn có ít nhất hai sketch, dùng kỳ vọng chính xác, không ghép dữ liệu khi suy luận. Cùng bootstrap cụm 25 lớp như trước. Việc so hai hệ chỉ để chẩn đoán.

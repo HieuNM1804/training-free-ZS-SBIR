@@ -1,0 +1,3 @@
+# Nếu chọn ngẫu nhiên một ảnh từng được vẽ trong lớp
+
+Chỉ Sketchy Ext‑1, dữ liệu GPU đã lưu trong role_entsource. Sau chấm điểm, lấy kỳ vọng chính xác khi thay nguồn chỉ định bằng một trong 100 ảnh đã vẽ của lớp, kể cả chính ảnh gốc, đồng xác suất. So với tỷ lệ thắng cùng lớp ban đầu. Mục tiêu là tách phần lợi thế liên quan đến việc chọn nhóm ảnh có bản vẽ khỏi tín hiệu ghép đúng nguồn. Kiểm tra độc lập bằng duyệt mẫu tổng hợp có hòa điểm. Báo cả W₀ và Z, chênh ghép trước và sau can thiệp, 5.000 lượt bootstrap lớp, seed 42. Giữ nguyên gallery gồm mọi bản trùng, không dùng nhãn trong thuật toán.

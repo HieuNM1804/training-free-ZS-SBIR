@@ -1,0 +1,3 @@
+# Lợi ích nào chỉ cần bỏ điểm chung của photo?
+
+23/12/2026 · research/last-affine-factors trên 4922e206 · Ext‑1 phát triển. Cùng xác suất sketch và cùng ma trận T như [đối chứng](role_sameatoms.md). Đặt L=Tg. So ba bước L, L−mean(L), softmax(100L) phía photo với và không có β trong LN. Hai GPU theo sketch B1 và W₀, giữ nguyên 601 tên. Giả thuyết phần lớn chênh lệch AP giữa L và softmax với β gốc do trừ trung bình. Đòi hiệu của bước đầu trừ bước hai dương qua CI95 theo 25 lớp ở cả hai sketch. Xác minh softmax bất biến với phép trừ và AP qua từng truy vấn so với kết quả trước. Mọi ảnh trùng nguyên vẹn. Chỉ dùng dữ liệu cùng ảnh khi tính trung bình theo tên. Không chọn hệ số. Mở rộng sang Z riêng sau nếu tín hiệu rõ.

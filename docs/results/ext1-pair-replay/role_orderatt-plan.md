@@ -1,0 +1,5 @@
+# Đổi thứ tự xác suất bằng hạng của các lần ghi attention
+
+22/12/2026 · research/attention-ordinal-reassignment · 4922e206 · [Cơ sở](role_exchangevote.md) · chỉ Ext‑1 phát triển, CLIP ViT-B/32 đóng băng, mỗi ảnh riêng. [Gandelsman et al., ICLR 2024](https://arxiv.org/abs/2310.05916) phân rã CLS theo attention. Dùng thứ hạng Borda của [Dwork et al., WWW 2001](https://www.wisdom.weizmann.ac.il/~/naor/PAPERS/rank_www10.html) để mở rộng bỏ phiếu giữa hai từ ra toàn bộ từ điển, một phép thay thứ tự giữ nguyên độ bất định. Không tuyên bố mới cho hai thành phần này.
+
+Với từ i và bốn lần ghi attention cuối của sketch, tính r_i là tổng hạng của bốn đóng góp logit, hạng nhỏ tốt hơn. Gán dãy xác suất CLIP đã sắp giảm cho thứ tự tăng của r, hòa theo logit. Không thêm siêu tham số. Giữ photo và phép đọc gốc. Đối chứng thay lần ghi attention bằng MLP. GPU 1 Z chính, GPU 0 B1 đối chứng chuyển giao. Tái hiện baseline, kiểm tra đa tập xác suất. Chấm 14.179 sketch 17.100 photo bằng evaluator gốc. Bác bỏ nếu Z không tăng ít nhất 1,5 mAP và cận dưới 95% ghép lớp không dương hoặc chỉ báo cáo là chẩn đoán nếu chỉ B1 cải thiện dưới 4 điểm. Không dò tầng hay trọng số.

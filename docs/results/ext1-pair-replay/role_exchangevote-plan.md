@@ -1,0 +1,5 @@
+# Tên được ủng hộ ở nhiều tầng có giúp AP khi hai điểm cuối gần nhau?
+
+22/12/2026 · 4922e206 · research/blind-relative-anchors. Ext‑1 phát triển. Chỉ chẩn đoán trên [cặp khớp](role_exchangemass.md). Kế thừa bốn khối attention cuối từ [Gandelsman et al., ICLR 2024](https://openreview.net/pdf/8570a395fcdad9f81c89c604044a2406efb7dc7b.pdf). Thay vì đặt nhãn cho từng head, phân rã hiệu logit hai từ có xác suất gần nhau theo từng lần ghi vào CLS. Dùng đúng hệ số LayerNorm của trạng thái cuối, bỏ bias trong hiệu ghi. B1 áp dụng các toán tử tuyến tính của nguồn trước chuẩn hóa. Kiểm tra tuyến tính bằng khôi phục logit cuối.
+
+Trong từng cặp, so từ được chuyển với từ đối chứng theo đa số dấu của bốn lần ghi attention trên bản nhận. Nếu hòa thì cho nửa điểm. MLP cùng độ sâu là đối chứng. Đo khả năng chọn từ chuyển và lợi thế AP so với chọn ngẫu nhiên giữa hai lựa chọn hoặc theo logit cuối. Các cặp đều phải khớp mức dịch chuyển dưới 5%. Bootstrap cụm 25 lớp ghép 5.000 lần seed 42, cân đều nguồn. Điều kiện cần là cận dưới dương trước cả ngẫu nhiên, logit, và MLP trên ít nhất một baseline. Không dùng bản vẽ khác khi suy luận. Đây là phép thử có đặc quyền biết hai ứng viên.

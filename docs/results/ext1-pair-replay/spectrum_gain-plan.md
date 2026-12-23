@@ -1,0 +1,5 @@
+# Hướng phụ có dự báo được lúc nào moment tốt hơn vector toàn ảnh?
+
+Dùng lại các số liệu đã lưu trên Ext‑1. Sau [phân rã độ lặp lại](repeat_gain.txt), xét h = AP(A) − AP(g) với A là moment sketch sau căn có dấu và g là vector toàn ảnh sau căn có dấu, cả hai dùng cùng photo. Đặc trưng duy nhất của sketch là E=1−λ₁² do A có chuẩn Frobenius 1. Giả thuyết nhiều năng lượng ngoài hướng chính làm A có lợi hơn g. Lời giải thích cạnh tranh là E chỉ báo hướng chính yếu đi.
+
+Dùng mọi cặp bản vẽ cùng nguồn, mỗi cặp có trọng số đều trong nguồn rồi đều theo nguồn trong lớp. Đo hiệu h của bản có E cao trừ bản có E thấp, tỷ lệ thuận dấu, hiệu tuyệt đối |h| và hiệu từng AP. Đối chứng h₁ = AP(A) − AP(e) với e là trục riêng chính. Bootstrap ghép cặp 25 lớp 5.000 lần seed 42. Không đưa E vào điểm truy hồi. Chỉ theo đuổi giả thuyết về độ lớn nếu hiệu h và tỷ lệ thuận dấu trừ 50% đều có cận dưới dương và hiệu AP(A) không âm ở ước lượng điểm. Chỉ diễn giải là dự báo mức phân kỳ nếu hiệu |h| dương và h không thỏa điều kiện. Không kết luận nhân quả.

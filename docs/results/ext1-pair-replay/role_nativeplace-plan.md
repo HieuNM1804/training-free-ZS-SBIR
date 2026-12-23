@@ -1,0 +1,9 @@
+# CLS gốc có cần từng head tìm đúng vị trí riêng ở block cuối?
+
+22/12/2026 · 4922e206 · `research/native-head-location-independence`. Chẩn đoán trước khi chọn cơ chế. Sketchy Ext‑1 đủ 14.179 sketch, 17.100 photo giữ cả trùng, không mở split khác. GPU 0 B1 k=601 β=30, GPU 1 Z thuần 32.875 token, một từ điển mỗi hệ. Ảnh RGB gốc, cùng OpenAI CLIP B/32, một lượt các token ảnh, không gradient. Nhãn chỉ cho đánh giá. Không chọn lớp hay hệ số.
+
+[Thử nghiệm trước](role_writebind.md) thay attention patch tới patch ở block 11 cho R. [Phân tích khác](role_readspread.md) đo độ tập trung của fixed-prefix. Ở đây kiểm tra chính CLS gốc trên B1 và Z, giữ đường self và tổng theo head. Tham chiếu phân rã head của Gandelsman et al., ICLR 2024, arXiv 2310.05916. Không diễn giải vị trí token như nhãn nền hoặc vật thể.
+
+Với phần A của hàng attention CLS trên 49 patch, đặt r=A1 và c=Aᵀ1. Tách A=U+(C−U)+(A−C) với U=r1ᵀ/49, C=rcᵀ/(1ᵀr). U xóa lựa chọn vị trí, C giữ nguyên tổng theo vị trí và head, chỉ xóa quan hệ riêng của mỗi head với vị trí. Truyền thay đổi qua đúng MLP, LayerNorm và phép chiếu gốc. Kiểm tra tổng biên, dựng lại CLS và lặp AP. Đo độ đổi cosine, tỷ lệ tên dẫn đầu đổi, và độ biến thiên attention. Từng phía thay riêng trên cùng thứ hạng tham chiếu gốc, luôn giữ phía kia. Chấm mới toàn gallery để kiểm tra hệ quả.
+
+Phỏng đoán có thể sai là lợi ích của vị trí chủ yếu do phân bố chung của các head ở ảnh thật và yếu hơn ở sketch. Kiểm tra (C−U)−(A−C) ở mỗi phía và độ chênh hai phía về C−U. Chỉ nhận khi CI95 ghép 25 lớp (5.000 lần, seed 42) dương ở @all và @200. Không biến ô đối chứng thành method. Nếu A tốt hơn C, phải bảo toàn liên hệ riêng, không làm phẳng attention. Chỉ chuyển MVP khi có lý do nhắm đến phần mất thứ hạng lớn, yêu cầu gain ≥1,5 trên chính baseline, đối chứng cơ chế và CI dương.

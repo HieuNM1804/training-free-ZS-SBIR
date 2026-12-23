@@ -1,0 +1,3 @@
+# Khối lượng attention ở từng miền
+
+17/12/2026, `research/photo-moment-bisector`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, T4. Kiểm tra đóng góp của phép chia bᵢ trong [moment](mass-plan.md) trong cùng code với Gram của Lin et al. ICCV 2015. Chỉ Ext‑1. G = Σ mᵢmᵢᵀ, C = Σ mᵢmᵢᵀ/bᵢ. Cùng căn có dấu, chuẩn Frobenius, nén tam giác, tích vô hướng. Chấm GG, CG, GC, CC, ký hiệu sketch trước. Chỉ thay phép chia cho bᵢ. Báo chênh mAP và P@100 từng phía, tương tác và so CC với GG đã lưu, F, mốc lịch sử và B1. Kiểm tra mAP sai khác dưới 0,01 điểm so hai lần khác mã. Chỉ kết luận có lợi riêng ở một miền nếu hai tác động điều kiện có cận dưới dương. Bootstrap ghép 25 lớp, 5.000 lượt, seed 42. Không chọn trọng số.

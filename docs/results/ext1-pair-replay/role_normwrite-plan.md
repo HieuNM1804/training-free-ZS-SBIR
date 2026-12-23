@@ -1,0 +1,7 @@
+# MLP photo làm mất AP khi đổi tử số hay mẫu số?
+
+18/12/2026 · research/photo-output-normalization · e04f01ef40504c31c564b8cfdf6853175ac83488 · Kaggle T4 · Ext‑1 phát triển · [Bằng chứng](role_bridge.md) · [CLIP](https://proceedings.mlr.press/v139/radford21a.html). Chỉ chẩn đoán. Giữ sketch ở CLS cuối, gallery đủ 17.100 photo RGB, không bỏ trùng. Không dùng ảnh khác hoặc nhãn để trích xuất. Không thêm phương pháp, không chọn hệ số.
+
+Với h trước và sau MLP cuối, s là độ lệch chuẩn có epsilon của LN cuối, γ và β là tham số LN, W là projection. Đặt y(h)=[γ⊙(h−mean h)+sβ]W và n=‖y‖. Khi ấy CLIP cho g=y/n. Tử số đã gộp ảnh hưởng của β thay đổi theo s. Chọn cách phân rã này vì nó tuyến tính theo phần ghi residual ngoài số hạng β. Đo đủ 4 trạng thái yᵢ/nⱼ (0 trước, 1 sau) cho cả cosine và z. Hai đường chéo phải khớp kết quả gốc. Chia điểm cosine của cả bốn cho 8 để giữ trong miền bộ chấm và kiểm tra lại hai đầu theo thang gốc. Không chuẩn hóa lại trạng thái chéo. Đo tỷ số n₁/n₀, sai số, đóng góp trung bình hai thứ tự và tương tác. Báo AP, P@100, phân biệt nguồn đúng quy tắc role_bridge. Bootstrap ghép 25 lớp 5.000 lần seed 42.
+
+Giả thuyết mẫu số giải thích phần lớn mất mAP cosine. Đòi hỏi hiệu ứng mẫu trừ hiệu ứng tử âm qua CI95, mẫu làm giảm ở cả hai tử và CI95 của cả hai dưới 0. Nếu cả hai hiệu ứng mẫu dương, bác bỏ và chuyển sang phân tích phần ghi. So cùng phân rã ở z để xem kết luận có phụ thuộc đầu đọc. Không khái quát cho các quy ước đổi tỷ lệ y khác. Không coi trạng thái chéo là phương pháp hoặc kết quả độc lập.

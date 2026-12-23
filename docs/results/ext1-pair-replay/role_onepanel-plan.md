@@ -1,0 +1,5 @@
+# Loại nhóm ở một phía
+
+22/12/2026 · Ext‑1 phát triển · 4922e206 · research/shared-token-competition. Đo lại [hậu kiểm](role_topblind.md) sau khi giữ mẫu số photo cố định. Cho p và q là hai phân bố, E là tập còn lại. D = tổng p_i q_i trên E, a = tổng p_i và b = tổng q_i trên E. Chỉ loại ở sketch cho thứ hạng D/a, tương đương D. Chỉ loại ở photo cho D/b, tương đương D/(ab) khi loại ở cả hai phía. Do vậy với Z và W₀ chỉ cần thêm một phép chấm D để phân biệt đường khớp và mẫu số photo. B1 không có chuẩn hóa photo theo từ điển nên dùng B1 đã chấm làm kiểm tra bất biến. Tái lập cùng hai hoán vị, nhóm và nhãn chỉ tra sau xếp hạng. Kiểm tra khớp từng truy vấn với kết quả cũ khi tái hiện D/b.
+
+Đo chênh mất AP giữa nhóm chứa tên đúng và nhóm đứng đầu sketch trên tập bất đồng. Nếu chênh dương và CI ghép 25 lớp loại 0 khi giữ mẫu số photo cố định thì sự cạnh tranh trong mẫu số không đủ giải thích tác dụng của nhóm tên đúng. Cũng báo cáo độ nhạy với tên riêng windmill và volcano. Hai can thiệp chỉ giúp tách cơ chế xếp hạng. Không phân biệt nguyên nhân học trong CLIP.

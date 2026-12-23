@@ -1,0 +1,7 @@
+# Từ đầu có thể gây hại đến mức nào?
+
+22/12/2026 · Ext‑1 phát triển · [Thí nghiệm dự báo](role_blindrel.md) · [Cận trước đó](role_axisbound.md) · [Tính lại theo nguồn](../../../experiments/ext1_pair_replay/role_blindredraw_report.py) · [Bảng nguồn](role_blindredraw.txt) · [Cận rời rạc](../../../experiments/ext1_pair_replay/role_blindlimit_report.py) · [Bảng cận](role_blindlimit.txt)
+
+Với mỗi sketch, đo AP gốc trừ AP sau khi bỏ nhóm đứng đầu. So sánh với bỏ nhóm đứng đầu do một sketch khác cùng nguồn chọn trên chính truy vấn đang xét, lấy trung bình mọi lựa chọn khác. Tính đều 2.499 nguồn có hơn một sketch. Đây là đối chứng sau chấm, hoàn toàn tách khỏi suy luận từng ảnh. Hiệu thuần ở Z là −0,729 [−1,349, −0,150], B1 là −0,377 [−1,039, 0,292], W₀ là +0,327 [−0,354, 1,037]. Trên Z, xác suất trúng nhóm quan trọng nhất tăng 2,40 điểm phần trăm nhưng giá trị trung bình giảm. Độ chính xác chọn nhóm chưa đủ để quyết định có nên can thiệp.
+
+Nếu biết AP thật và được chọn riêng cho mỗi truy vấn giữa giữ nguyên và bỏ đúng từ đầu ở sketch, cận rời rạc trên toàn bộ 14.179 sketch là +0,421 [0,341, 0,501] cho Z và +1,902 [1,280, 2,723] cho B1. Khoảng 95% ghép theo 25 lớp, 5.000 lần seed 42. Chọn thêm phương án chỉ giữ từ đầu cho +1,931 và +3,683, khớp cận cũ. Đây là lựa chọn dùng nhãn chỉ để tính cận. Bác bỏ giải pháp chỉ quyết định bỏ từ đứng đầu. Cận không áp dụng cho sửa nhiều tên đồng thời hoặc thay biểu diễn.

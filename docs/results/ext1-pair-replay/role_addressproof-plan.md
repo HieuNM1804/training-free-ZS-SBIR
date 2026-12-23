@@ -1,0 +1,7 @@
+# Đầu ra CLS thông thường có nhận biết được thay đổi địa chỉ giữa các head?
+
+19/12/2026 · `research/shared-competition-readout` trên `4922e206` · Chỉ kiểm chứng đẳng thức của block cuối trên các tensor thật của Ext‑1 sau [đối chứng thứ hạng](role_jointrank.md). Dùng RGB gốc, checkpoint khóa, Kaggle T4, không phép biến đổi ảnh. Không sử dụng nhãn hay điều chỉnh thuật toán.
+
+Với hoán vị $\Pi_h$ bất kỳ trên 49 vị trí sau mã hóa, cố định CLS, ta có $\mathrm{softmax}(q_h K_h^\top\Pi_h^\top)\Pi_h V_h=\mathrm{softmax}(q_h K_h^\top)V_h$. Hoán vị có thể khác nhau giữa head. Đổi thứ tự key và value cùng nhau theo logit giảm dần của từng head. Đo trực tiếp trước và sau chiếu, qua MLP, LayerNorm và đọc ảnh. Kiểm tra hai truy vấn nội tại là CLS native có cạnh tự chú ý và fixed-prefix không có cạnh tự chú ý như trong R. Kiểm tra dữ liệu tiền xử lý bằng cách đối chiếu đầu ra gốc từng ảnh với cache. Tái tính đường hoán vị ở double để kiểm tra đẳng thức, không chấm thứ hạng bằng đường này.
+
+Đo thêm tỷ lệ hai head có patch đứng đầu trùng nhau trước hoán vị, tỷ lệ này theo chỉ số trừu tượng sau sắp xếp là 1. Tính trung bình trên mọi cặp head rồi mọi ảnh. Mục tiêu xác minh sai số đầu ra do hoán vị nhỏ hơn $10^{-9}$ ở cả hai cách đọc và cả hai miền. Phân biệt tính bất biến ở giao diện attention với giả định hai ảnh tự nhiên có thể tạo ra hai bảng như thế, hay giả định CLIP không còn mã hóa vị trí trong value.

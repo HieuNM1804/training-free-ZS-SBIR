@@ -1,0 +1,5 @@
+# Tách đổi hướng và phần dư trực giao trong moment
+
+17/12/2026, `research/conditional-patch-moment`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`, Kaggle T4, Ext‑1 phát triển. Đây là ablation của [moment](mass_path.md) sau khi [loại giả thuyết dấu âm](mass_sign.md). Dùng [Nyström của Williams và Seeger, NIPS 2000](https://proceedings.neurips.cc/paper/2000/hash/19de10adbaa1b2ee13f77f679fa1483a-Abstract.html) với đúng một mốc f là F của chính sketch. Không lấy mốc từ tập ảnh.
+
+C là moment, v=Cf, B=vvᵀ/(fᵀCf), E=C−B. Khi đó E bán xác định dương và Ef=0. B là ma trận hạng một đối xứng duy nhất khớp Cf. So F² → B → C với cùng đầu đọc photo, cả trước và sau căn có dấu. Tính B qua hướng v rồi bình phương vì đã chuẩn hóa. Hai đầu dùng lại số liệu đã đối chiếu. Không trộn điểm. Kiểm tra đẳng thức, topk CPU và đủ 17.100 ảnh. Tách theo cả hai thứ tự chuẩn hóa, bootstrap ghép 25 lớp 5.000 lần seed 42. Dự báo phần dư chi phối đánh đổi. Chỉ giữ nếu C trừ B tăng AP và giảm tỷ lệ chọn nguồn với khoảng 95% không chứa 0 ở cả hai cách đọc. Nếu khác, kiểm tra bước F² → B theo cùng tiêu chí. Không coi B là method mới.

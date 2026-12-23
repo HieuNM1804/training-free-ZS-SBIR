@@ -1,0 +1,1 @@
+Ext-1 only. Cross B1 with W0 using only 601 names. GPU 0 B1 sketch, GPU 1 W0 sketch, same gallery under both photo readers. Reproduce role_b1spectrum AP, compare chance-corrected source rank and rank among 99 source peers. Average both paths. Paired bootstrap 25 classes 5000 seed42. No training. Labels only after scoring.

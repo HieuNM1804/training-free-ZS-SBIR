@@ -1,0 +1,5 @@
+# Tách khối lượng đã có ở từng ô khỏi ảnh hưởng của thứ tự
+
+17/12/2026. Ext‑1 phát triển, T4, `research/ordered-patch-cone`, nền `e04f01ef40504c31c564b8cfdf6853175ac83488`. Cùng cận, cùng từng sketch, giữ nguyên hạt giống và thứ tự ngẫu nhiên của [đối chứng](order_null.md). Chia từng m_i cho b_i là attention trung bình của ô. Đây là kỳ vọng điều kiện đã định nghĩa ở [phân tích moment](mass-plan.md). Chỉ thay tia sinh của họ được phân tích, không thay công thức truy hồi, không thử lại MVP cũ. Hướng từng ô giữ nguyên nên nón không ràng buộc thứ tự giống hệt. Với thứ tự attention, F thuộc nón mới do hệ số b_i giảm dần. Hơn nữa nón cũ nằm trong nón mới do tích của hai dãy không âm giảm dần cũng giảm dần. Không đòi tính chất này với thứ tự ngẫu nhiên.
+
+Đo lại cận sai cặp cho thứ tự attention và thứ tự ngẫu nhiên trên 49 ô và trên ô có nét. Nếu chênh mới vẫn có CI 95% dương ở 49 ô, coi là còn bằng chứng chống thứ tự sau khi tách khối lượng. Nếu giảm hoặc đảo dấu thì phải điều chỉnh kết luận ban đầu theo mức còn lại. Bootstrap 25 lớp seed 42, 5.000 lần. Chênh giữa cận không phải hiệu ứng trên AP thật.

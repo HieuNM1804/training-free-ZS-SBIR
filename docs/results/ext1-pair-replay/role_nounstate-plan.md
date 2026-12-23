@@ -1,0 +1,7 @@
+# Trạng thái tên trước EOT có chứng thực được tên CLIP chọn?
+
+22/12/2026 · research/causal-name-state trên 4922e206 · [Động cơ](role_axisbound.md). Một từ điển riêng cho B1 GPU 0 và Z GPU 1. Không dùng nhãn ở mã hóa hay xếp hạng. Chỉ Ext‑1. Đánh giá chẩn đoán ghép với các AP đã chấm. 14.179 sketch và 17.100 photo, không đụng vào hai split khác. Không tạo prompt hay ảnh bổ sung.
+
+CLIP (Radford và cộng sự, ICML 2021) đọc EOT của transformer nhân quả. Trong prompt gốc, trạng thái ký tự BPE cuối của tên chưa thể thấy dấu kết câu tách rời hay EOT. Nếu điểm cao chủ yếu do đọc kết thúc câu, ảnh có thể đồng ý với hướng EOT mà không đồng ý với phần riêng của trạng thái tên. Đây là giả thuyết, không mặc định rằng các token bên trong được huấn luyện để so trực tiếp với ảnh. Với dấu đóng đã gộp vào dấu chấm, lấy token ngay trước cụm dấu cuối.
+
+Với tên đầu i đã chọn bằng baseline, e là EOT chuẩn hóa, v là trạng thái tên qua LN và phép chiếu cuối. Dùng hướng đơn vị v trừ hình chiếu lên e, đo cosine với sketch. Đối chứng cùng công thức trên dấu chấm và trên token ngay trước tên. Kiểm tra khớp EOT và độ bất biến ở prefix. Cùng seed 42, mã và hash riêng. So chênh AP H trừ B và H trừ R trong từng cặp truy vấn cùng tên đầu, cùng lớp, liền hạng xác suất, ghép cặp rời từ nhỏ tới lớn. H chỉ giữ tên đầu, R chỉ giữ phần còn lại, B là gốc. Cân theo số cặp, CI95 ghép 25 lớp 5.000 lần. Chỉ xét khả năng xây MVP nếu phần riêng tên phân biệt H−B dương, vượt cả hai đối chứng ở @all, cùng chiều @200. Báo tỷ lệ ghép và mức dương gộp. Không đưa ghép cặp vào suy luận.

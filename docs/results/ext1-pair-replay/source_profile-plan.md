@@ -1,0 +1,3 @@
+# Tách vị trí ảnh nguồn và phân bố lớp trong xếp hạng
+
+Hậu kiểm source_order, Ext‑1. Gọi F_i(k) là tổng chi phí AP ở những đảo hạng s < n < p nếu s ở vị trí k trong 100 nguồn cùng lớp, trừ trung bình theo k. Thứ tự gallery không đổi. Tách hiệu giữa bản khó và dễ theo giá trị đối xứng của hai phép đổi k và F. Báo cả khi chia cho 1−AP để loại thay đổi đơn vị. Báo riêng cho 5.903 cặp và cho toàn bộ 35.852 cặp hướng theo AP của B1, hòa tính 0. Giữ 25 lớp 5.000 bootstrap seed 42, cân nguồn. Chỉ nói phân bố thứ hạng chiếm đa số khi CI95 của phần phân bố trừ phần k dương và tổng dương. Kiểm khác biệt giữa trước và sau chuẩn hóa. Không thay xếp hạng truy hồi.

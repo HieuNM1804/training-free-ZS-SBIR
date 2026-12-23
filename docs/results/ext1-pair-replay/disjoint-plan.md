@@ -1,0 +1,5 @@
+# Đối chứng sau khi xem kết quả hai chiều
+
+Độ chính xác 80,92% của dự đoán chiều A qua hai nửa lớp sai có thể bị ảnh hưởng vì chung ảnh đúng và mẫu số AP chứa cả hai nửa. Trên thứ hạng cố định, giữ cách chẻ lớp sai với seed 42. Chia ngẫu nhiên từng lớp đúng theo ID hàng với RNG khác seed 43, giữ mọi bản sao. So sánh số đảo hạng thô, không dùng mẫu số AP, giữa (nửa p thứ nhất, nửa lớp sai thứ nhất) và (nửa p còn lại, nửa lớp sai còn lại). Đổi ghép hai nửa p và lấy trung bình. Loại ảnh nguồn khỏi so sánh thống kê, giữ nguyên gallery khi tính thứ hạng. Các bản sao ở hai nửa có thể tương quan.
+
+Đo riêng mức thay đổi cosine trung bình về phía ảnh đúng và ảnh sai. Dùng dấu của chênh lệch từng đại lượng ở một nửa để dự đoán bản vẽ nào có nhiều đảo hạng thô hơn trên nửa kia. Đổi hai nửa cho nhau. Mục đích là kiểm tra khả năng tách tín hiệu mất giống ảnh đúng với tín hiệu tăng giống đối thủ. Ghép theo nguồn, bootstrap lớp như báo cáo hai chiều. Đây là phân tích sau quan sát. Mọi nhãn và số liệu này chỉ được dùng để chẩn đoán.

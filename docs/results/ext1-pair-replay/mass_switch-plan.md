@@ -1,0 +1,7 @@
+# Phần tăng của moment khi loại hiệu ứng chung trên photo
+
+17/12/2026. Phân tích tiếp trên `research/conditional-patch-moment` nền e04f01ef40504c31c564b8cfdf6853175ac83488. Sketchy Ext‑1 phát triển, Kaggle T4. [Moment điều kiện](mass.md), [Gram](gram_common.md), [phân rã theo hạng](routing_switch.md). Chỉ phân tích sau trích, không đổi phương pháp hay thực hiện tìm kiếm theo điểm đối chứng.
+
+Dùng mọi ảnh và phép tách theo hạng đã kiểm tra. Hai đối chứng F→moment và Gram→moment. Tại hai đầu giữ thứ hạng topk gốc, dùng âm thứ hạng làm thang đo thay đổi giữa hai đầu. Cách này bất biến với biến đổi điểm đơn điệu giữ hạng. Đối chiếu kết luận khi dùng thang cosine gốc của mỗi đầu. Cho mỗi cặp đúng sai, dùng thay đổi trung bình của biên trên 23 lớp ngoài cặp làm thành phần chung. Phân bổ phần đổi hạng theo trung bình hai thứ tự, tách riêng đổi thứ tự các ảnh đúng. Đo thay đổi tỷ lệ ảnh nguồn đứng trước các ảnh cùng lớp. Kiểm tra AP gốc của từng sketch với báo cáo đã lưu. Không chia hai chênh AP vì hai đầu ở đây là baseline và method, không phải hai chiều đối chứng.
+
+Chỉ xem có bằng chứng bổ sung tín hiệu riêng khi phần riêng dương ở cả hai thang đo và cận dưới 95% dương so cả F và Gram. Với ảnh nguồn, yêu cầu cận dưới dương riêng. Báo kết quả ngay cả nếu trái dấu. Bootstrap 5.000 mẫu ghép theo 25 lớp, seed 42, cố định gallery và đối chứng ngoài cặp. Thành phần riêng bao gồm cả hiệu ứng theo lớp, không tự suy ra thông tin instance.

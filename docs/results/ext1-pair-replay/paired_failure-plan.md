@@ -1,0 +1,5 @@
+# Mất tín hiệu riêng ở đầu đọc R hay chung với đường qua văn bản?
+
+Ext‑1 phát triển. CPU trên dữ liệu T4 đã có, `research/weight-moment-null`, `e04f01ef`. Chẩn đoán nối tiếp [năm trạng thái](radial_direction.md) sau khi [loại bỏ hướng cố định](weight_cross.md). Không thêm phương pháp, không hợp nhất điểm. Dùng hai đối chứng văn bản có sẵn theo [kiểm tra B1](baseline_draw.md).
+
+Chọn cặp vẽ cùng ảnh nguồn có đúng một bên sai suốt năm trạng thái. Bên còn lại phải đúng ở cuối. Đo AP của bên đúng cuối trừ bên luôn sai cho R, B1 và W0 trên cùng cặp, cân đều ảnh nguồn. Nếu cận dưới của chênh AP R dương và hai cận dưới của chênh AP văn bản trừ một nửa chênh AP R đều dương, giữ kết luận sự suy giảm lớn cũng hiện diện ở cả hai đường văn bản. Kiểm tra lại trên cặp cùng số ô phẳng và khi bên đối chứng đúng cả năm trạng thái. Báo tỷ lệ nguồn có cặp đủ tiêu chí, chênh W0 trừ R trên chính nhóm luôn sai và tổng phần mAP mất. Bootstrap ghép theo 25 lớp truy vấn, 5.000 lần seed 42. Đối chứng cùng nguồn giúp kiểm soát nội dung ảnh nhưng không khử sai lệch do định nghĩa khó bằng đầu đọc có liên hệ với R. Không diễn giải như giới hạn của CLIP hoặc hiệu ứng của loại bỏ chữ.

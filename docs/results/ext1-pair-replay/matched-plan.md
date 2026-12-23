@@ -1,0 +1,3 @@
+# Đối chứng theo lớp ảnh đối thủ và loại lỗi
+
+Phân tích bổ sung sau khi biết phép ghép cosine chung. Dùng đúng mẫu seed 46 với n, p, q và gán A–D như báo cáo phổ. Đặt m và h là hai ảnh sai cùng lớp n sát p nhất, nằm dưới và trên p. Đối chiếu D ban đầu trên đúng phần có thể ghép với D nội suy tại cosine p dùng h,m. Hạn chế tiếp cho cả hai phía cách p tối đa 0,001, báo độ phủ và kết quả từng phía. Ước lượng thêm D nội suy không hạn chế lớp của đối thủ trên chính mẫu này. Dương là dự đoán ban đầu. Thống kê theo 25 cụm lớp, có điều kiện trên lần lấy mẫu. Chỉ để kiểm định và giữ nguyên mọi điểm retrieval. Lớp lỗi được gán từ cặp n,p gốc. h,m không có nghĩa cùng nhóm lỗi với n.

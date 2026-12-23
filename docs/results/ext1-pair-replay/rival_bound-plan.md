@@ -1,0 +1,7 @@
+# Cận tác động trực tiếp của chính các photo dự báo
+
+Sketchy Ext‑1 phát triển, `research/shared-token-gain` tại e04f01ef40504c31c564b8cfdf6853175ac83488, CPU phân tích số liệu T4. Dùng cặp và phân phối dự báo của [thử nghiệm lớp nhầm](rival_word-plan.md). Đặt D như đã khóa và D* chỉ tính đóng góp của photo có từ đứng đầu khác cả hai từ dự báo. Giữ mẫu số tổng chi phí gốc để tránh chuẩn hóa lại. Không loại photo khỏi xếp hạng, không sửa điểm. Chỉ cô lập đóng góp trực tiếp, thứ hạng vẫn có thể phụ thuộc vào các photo dự báo.
+
+Với P photo đúng, tổng chi phí của k photo sai bất kỳ không quá C(k) = Σ từ j=1 tới P của k/[P(k+j)]. Thật vậy, trước photo đúng thứ j có t ≤ k ảnh trong tập, ở hạng r ≥ j+t nên t/r ≤ k/(j+k). Đạt dấu bằng khi k ảnh sai chiếm k hạng đầu và P ảnh đúng xếp kế tiếp. Với mỗi lớp, chặn phần đóng góp dương có thể mất bằng giá trị nhỏ hơn giữa C(k) và chi phí thật của lớp đó. Bỏ qua tác động ngược chiều. Cộng theo hệ số chênh dự báo, chia cho chi phí ban đầu. Lấy trung bình theo nguồn, 5.000 bootstrap 25 lớp seed 42.
+
+Báo mọi cặp, ghép chênh AP ≤ 0,05 đồng thời trên F và Gram, và đối chứng khi mỗi từ dự báo có đúng một photo mang từ đó trong gallery. Chỉ kết luận cơ chế trùng trực tiếp không đủ giải thích nếu cận dưới 95% của cận bảo thủ trên toàn mẫu dương. Cận không dương là chưa kết luận. Xác minh công thức bằng liệt kê tất cả trật tự nhỏ. Không dùng kết quả để thay đổi quy tắc.

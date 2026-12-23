@@ -1,0 +1,3 @@
+# Tách độ dịch của LayerNorm và kiểm tra chuẩn hóa lặp
+
+23/12/2026 · research/last-affine-factors từ 4922e206 · hai T4. Sau khi hoàn thành [thử nghiệm LayerNorm](role_affine-plan.md), dùng cùng dữ liệu Ext‑1, evaluator và chấm đủ ảnh trùng. Giữ γ, với và không β. Dùng hai ô chéo như [phân rã thứ tự](role_flip.md). B1 chỉ can thiệp sketch ở phần phân rã, đối chiếu riêng bỏ β phía photo. Tách phần đổi thứ tự khỏi độ lớn trên W₀ và Z ở cả hai miền. GPU 0 B1 và W₀, GPU 1 Z. Kiểm tra riêng cosine từ cache gốc và sau một lần chuẩn hóa nữa với cả hai bảng cũ trên từng truy vấn. Không thay ngưỡng kiểm tra. Không biến ablation thành phương pháp.
