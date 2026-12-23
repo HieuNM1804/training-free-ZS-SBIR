@@ -1,0 +1,7 @@
+# P06 — đọc ngày 23/12/2026
+
+Tra theo “contrastive visual decoding”, “shuffled patches CLIP global structure hallucination training free”, “patch shuffling token logits”.
+
+* [VCD, Leng et al., CVPR 2024](https://arxiv.org/abs/2311.16922). Tiền lệ và đối chứng. Đối chiếu dự đoán gốc với ảnh nhiễu để giảm ảo giác sinh chữ, không chứng minh gì về mức giảm AP sketch. Trong P06, `vcd` lấy 2 log p − log n, khác nguồn nhiễu và không cắt tập từ. Không gọi đây là kết quả chạy VCD gốc.
+* [MASED v2](https://arxiv.org/html/2601.03500v2), §3.1–3.3 và Phụ lục A. Từ kiểm tra bố cục đến điều chỉnh phân phối token: so phản ứng qua nhiều kích thước xáo trộn bằng JS, khi không đạt dùng Gaussian. Không kế thừa cổng JS hay nhánh Gaussian. Dùng hoán vị giữ patch như một phép thử chẩn đoán, đo sai thứ hạng. Nét cục bộ trong một patch vẫn có thể nhận ra lớp nên dự đoán suy giảm trọng số có thể sai. Thêm nhánh reverse để kiểm tra ngược. Không diễn giải tín hiệu còn lại là sai nếu chưa đo.
+* Mã nội bộ `branch-conditioned-query-readout/docs/QUERY_FRAGMENT_REFERENCE.md`: đã có đối chiếu hoán vị trên điểm photo. Giữ visual_diff để kiểm tra. Z, phản chiếu và hệ số 100 theo mã P05; tự thử hệ số p/(p+n) theo từ. Hệ số này chính là hậu nghiệm hai nguồn với prior bằng nhau, không phải tuyên bố mới. Dù điểm tăng cũng cần bác bỏ giải thích do tăng độ nhọn. P05 chỉ hơn co đều 0,0024 điểm khiến đối chứng hoán đổi trọng số giữa hai hạng kề nhau cần thiết.
