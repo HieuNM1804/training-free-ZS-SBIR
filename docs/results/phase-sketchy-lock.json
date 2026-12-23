@@ -1,0 +1,98 @@
+{
+  "revision": "1bd02a9ae257005e79a9069d76021a7184e1b34f",
+  "checkpoint_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "selection_splits": [
+    "sketchy_1",
+    "sketchy_2"
+  ],
+  "selection_metric": "equal mean precision, followed by equal mean mAP",
+  "tu_split_sha256": "64fa2e05b5ce359af89caf817c2a90d8d48b268280e2f4896283aaa2d58f8bcd",
+  "tu_classes": 30,
+  "sketchy_count": 47,
+  "ledger_sha256": "08f587768776d45b67a8cf46ce6b837ddd5b7c5d073b96a1ee8e70772cff30a1",
+  "winner_including_ablation": "phase-k192-r0.35-both-iso-rgb",
+  "phase_winner": "phase-k192-r0.35-both-iso-rgb",
+  "heldout": {
+    "phase-regions-rgb-graph": null,
+    "phase-k192-r0.35-both-iso-rgb": {
+      "config": {
+        "k": 192,
+        "region": 0.35,
+        "polarity": "both",
+        "iso": true,
+        "shuffled": false
+      },
+      "mode": "rgb"
+    },
+    "phase-k192-r0.35-both-iso-direct": {
+      "config": {
+        "k": 192,
+        "region": 0.35,
+        "polarity": "both",
+        "iso": true,
+        "shuffled": false
+      },
+      "mode": "direct"
+    },
+    "phase-k192-r0.35-both-iso-shuffled-rgb": {
+      "config": {
+        "k": 192,
+        "region": 0.35,
+        "polarity": "both",
+        "iso": true,
+        "shuffled": true
+      },
+      "mode": "rgb"
+    }
+  },
+  "selected_sketchy": {
+    "phase-regions-rgb-graph": {
+      "sketchy_1": {
+        "mAP": 0.6481555700302124,
+        "precision": 0.6058233976364136,
+        "parameters": {
+          "views": 5,
+          "gallery_k": 192,
+          "channels": "images"
+        }
+      },
+      "sketchy_2": {
+        "mAP": 0.5343703031539917,
+        "precision": 0.5368918776512146,
+        "parameters": {
+          "views": 5,
+          "gallery_k": 192,
+          "channels": "images"
+        }
+      }
+    },
+    "phase-k192-r0.35-both-iso-rgb": {
+      "sketchy_1": {
+        "mAP": 0.5907143354415894,
+        "precision": 0.6609747409820557,
+        "parameters": {
+          "k": 192,
+          "region": 0.35,
+          "polarity": "both",
+          "iso": true,
+          "shuffled": false,
+          "fusion": "rgb"
+        }
+      },
+      "sketchy_2": {
+        "mAP": 0.5995683073997498,
+        "precision": 0.5847101211547852,
+        "parameters": {
+          "k": 192,
+          "region": 0.35,
+          "polarity": "both",
+          "iso": true,
+          "shuffled": false,
+          "fusion": "rgb"
+        }
+      }
+    }
+  },
+  "utc": "2026-11-20T05:05:55.250094+00:00",
+  "freeze_sha256": "c19cf475b6bda1e87a297ebd170af91dd164cc5fce935faeb82177140d617a64"
+}

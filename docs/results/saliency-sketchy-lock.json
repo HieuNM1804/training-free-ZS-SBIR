@@ -1,0 +1,185 @@
+{
+  "revision": "5b0f2b4614d6a4bd9b0f251f13d03a95780dc2cb",
+  "checkpoint_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "selection_splits": [
+    "sketchy_1",
+    "sketchy_2"
+  ],
+  "rule": "equal mean Sketchy precision, followed by equal mean Sketchy mAP",
+  "tu_split_sha256": "64fa2e05b5ce359af89caf817c2a90d8d48b268280e2f4896283aaa2d58f8bcd",
+  "tu_classes": 30,
+  "tu_rows_before_first_lock": 0,
+  "ledger_sha256": "1f1edf955ce8fa5bdff6beb788d64cb270f4a357966a802441a366b1ff866431",
+  "coarse_count": 64,
+  "refine_count": 21,
+  "winners": {
+    "image": "sal-image-l1-r0.35-s0.35-n64-k256-c1-all-paired-separate",
+    "public": "sal-public-l0.75-r0.35-s0.35-n64-k256-c1-all-paired-joint"
+  },
+  "controls": {
+    "image_frame": "sal-image-l0-r0-s0.35-n64-k256-c1-full-paired-separate",
+    "public_frame": "sal-public-l0-r0-s0.35-n64-k256-c1-full-paired-joint",
+    "public_shuffle": "sal-public-l0.75-r0.35-s0.35-n64-k256-c1-all-shuffled-joint"
+  },
+  "selected_sketchy": {
+    "sal-image-l1-r0.35-s0.35-n64-k256-c1-all-paired-separate": {
+      "sketchy_1": {
+        "precision": 0.6783503890037537,
+        "mAP": 0.6508336067199707,
+        "parameters": {
+          "family": "image",
+          "layout": 1.0,
+          "region": 0.35,
+          "share": 0.35,
+          "support": 64,
+          "gallery_k": 256,
+          "carry": 1.0,
+          "penalty": 1.0,
+          "views": "all",
+          "paired": true,
+          "fusion": "separate",
+          "query_views": 7,
+          "uses_isoclip": false
+        }
+      },
+      "sketchy_2": {
+        "precision": 0.6403415203094482,
+        "mAP": 0.6524657607078552,
+        "parameters": {
+          "family": "image",
+          "layout": 1.0,
+          "region": 0.35,
+          "share": 0.35,
+          "support": 64,
+          "gallery_k": 256,
+          "carry": 1.0,
+          "penalty": 1.0,
+          "views": "all",
+          "paired": true,
+          "fusion": "separate",
+          "query_views": 7,
+          "uses_isoclip": false
+        }
+      }
+    },
+    "sal-public-l0.75-r0.35-s0.35-n64-k256-c1-all-paired-joint": {
+      "sketchy_1": {
+        "precision": 0.780548632144928,
+        "mAP": 0.7652002573013306,
+        "parameters": {
+          "family": "public",
+          "layout": 0.75,
+          "region": 0.35,
+          "share": 0.35,
+          "support": 64,
+          "gallery_k": 256,
+          "carry": 1.0,
+          "penalty": 1.0,
+          "views": "all",
+          "paired": true,
+          "fusion": "joint",
+          "query_views": 7,
+          "uses_isoclip": false
+        }
+      },
+      "sketchy_2": {
+        "precision": 0.7011757493019104,
+        "mAP": 0.7153204083442688,
+        "parameters": {
+          "family": "public",
+          "layout": 0.75,
+          "region": 0.35,
+          "share": 0.35,
+          "support": 64,
+          "gallery_k": 256,
+          "carry": 1.0,
+          "penalty": 1.0,
+          "views": "all",
+          "paired": true,
+          "fusion": "joint",
+          "query_views": 7,
+          "uses_isoclip": false
+        }
+      }
+    }
+  },
+  "heldout": {
+    "sal-image-l1-r0.35-s0.35-n64-k256-c1-all-paired-separate": {
+      "config": {
+        "family": "image",
+        "layout": 1.0,
+        "region": 0.35,
+        "share": 0.35,
+        "support": 64,
+        "gallery_k": 256,
+        "carry": 1.0,
+        "penalty": 1.0,
+        "views": "all",
+        "paired": true
+      },
+      "mode": "separate"
+    },
+    "sal-public-l0.75-r0.35-s0.35-n64-k256-c1-all-paired-joint": {
+      "config": {
+        "family": "public",
+        "layout": 0.75,
+        "region": 0.35,
+        "share": 0.35,
+        "support": 64,
+        "gallery_k": 256,
+        "carry": 1.0,
+        "penalty": 1.0,
+        "views": "all",
+        "paired": true
+      },
+      "mode": "joint"
+    },
+    "sal-image-l0-r0-s0.35-n64-k256-c1-full-paired-separate": {
+      "config": {
+        "family": "image",
+        "layout": 0.0,
+        "region": 0.0,
+        "share": 0.35,
+        "support": 64,
+        "gallery_k": 256,
+        "carry": 1.0,
+        "penalty": 1.0,
+        "views": "full",
+        "paired": true
+      },
+      "mode": "separate"
+    },
+    "sal-public-l0-r0-s0.35-n64-k256-c1-full-paired-joint": {
+      "config": {
+        "family": "public",
+        "layout": 0.0,
+        "region": 0.0,
+        "share": 0.35,
+        "support": 64,
+        "gallery_k": 256,
+        "carry": 1.0,
+        "penalty": 1.0,
+        "views": "full",
+        "paired": true
+      },
+      "mode": "joint"
+    },
+    "sal-public-l0.75-r0.35-s0.35-n64-k256-c1-all-shuffled-joint": {
+      "config": {
+        "family": "public",
+        "layout": 0.75,
+        "region": 0.35,
+        "share": 0.35,
+        "support": 64,
+        "gallery_k": 256,
+        "carry": 1.0,
+        "penalty": 1.0,
+        "views": "all",
+        "paired": false
+      },
+      "mode": "joint"
+    }
+  },
+  "utc": "2026-11-20T05:00:30.337732+00:00",
+  "freeze_sha256": "167cdff35a55b0116215212b2a55b7870b437c9793d369c3c9ff63543c4326a9"
+}
