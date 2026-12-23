@@ -1,0 +1,5 @@
+# Cận trên cho mọi cách chia liên tục khối lượng của hai tên đứng đầu
+
+Chỉ xét Ext-1 vì ở Ext-2 hai đầu mút đã đủ vượt +5 mAP nếu biết nhãn hậu nghiệm. Với mỗi sketch, giữ nguyên 599 tọa độ còn lại, cho t chạy liên tục từ 0 đến 1 để chia toàn bộ khối lượng top 2 giữa A và B. Mỗi ảnh có hàm điểm sᵢ(t) tuyến tính theo t. Tỷ lệ t được phép khác nhau cho mọi query.
+
+Trong đoạn [a,b], cho từng ảnh đúng nhận max(sᵢ(a),sᵢ(b)), từng ảnh sai nhận min(sᵢ(a),sᵢ(b)). Xếp hạng tổng hợp này đưa ảnh đúng lên sớm ít nhất bằng mọi giá trị t chung trong đoạn và tạo cận trên cho AP@all. Cận dưới dùng những t thực sự đã chấm, gồm điểm baseline. Chia đôi các đoạn có thể còn vượt nghiệm tốt nhất. Các lượt chia chỉ siết cận toán học của oracle. Chúng không chọn tham số cho một phương pháp triển khai. Xử lý riêng tập truy vấn để xác định khoảng toàn split có thể phân biệt được mục tiêu +4. Khi cần báo lại một thứ hạng đạt được, phát lại vector thứ hạng qua evaluator KD-SBIR đã dùng ở baseline, và kiểm tra sai số của AP tính từ thứ hạng với evaluator đó.

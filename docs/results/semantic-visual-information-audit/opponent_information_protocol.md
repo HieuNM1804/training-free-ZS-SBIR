@@ -1,0 +1,9 @@
+# Phần thông tin phụ thuộc đối thủ có cần thiết cho truy hồi?
+
+Chọn trước 32 tên trong mỗi nửa từ vựng, theo xác suất trung bình trên donor RGB của mỗi fold độc lập. Mỗi ảnh nhận một mã bộ phận trên 1.024 so sánh từ. Một so sánh được quan sát khi hai nửa donor láng giềng cùng ưu tiên một từ, và nhận 0 khi chúng không đồng thuận. Sketch cung cấp một chiều cho mỗi so sánh. Mỗi lượt dùng cùng bảng câu hỏi cho cả gallery của fold nên không phát sinh điểm riêng từ bước đề cử theo cặp.
+
+Gọi cᵢₑ thuộc {−1,0,1} là chiều photo i, aᵢₑ=|cᵢₑ| và yₑ là chiều sketch. Trên hai giả thuyết ảnh i và j, biên bằng tổng yₑ(cᵢₑaⱼₑ−aᵢₑcⱼₑ). Một điều kiện chỉ tác động khi cả hai ảnh có thông tin so sánh được. Toán tử này phản đối xứng. Trên mọi cặp trong một gallery, phép xấp xỉ bình phương nhỏ nhất bằng hiệu hai điểm cố định có nghiệm sᵢ = tổng yₑ(cᵢₑ trung bình(aₑ)−aᵢₑ trung bình(cₑ)). Đây là đối chứng chiếu chính xác, kiểm tra lại bằng cách liệt kê trên một panel nhỏ.
+
+Chia ảnh thành bốn phần bằng seed 42. Một phần làm donor bên ngoài để chọn 64 ảnh gần nhất và thiết lập mã. Ba phần còn lại tạo gallery ứng viên cho phép chiếu. Dùng mọi fold donor không chứa hai ứng viên và ảnh nguồn của sketch. Loại ảnh nguồn khỏi gallery dùng lấy trung bình. Các phép đọc từ sử dụng CLIP ViT-B/32 nguyên bản, cùng 601 tên công khai. So sánh trên toàn bộ các cặp kề hạng đủ điều kiện đã cố định trước, với trọng số đều cho những fold hợp lệ của từng sketch.
+
+Khóa trước quyết định. Đề xuất pilot truy hồi quan hệ chỉ khi phần phân biệt cặp trực tiếp vượt phép chiếu và chấm điểm từng ảnh từ cùng bộ câu hỏi trên cả hai split, với cận dưới bootstrap 95% theo lớp trên 0. Khi bỏ các lớp chung, mức tăng phải cùng chiều. Tìm thêm phản ví dụ thứ tự thực sự bằng các bộ ba ứng viên có vòng sở thích nghiêm ngặt; biên khác 0 sau phép chiếu tự nó chưa chứng minh không thể biểu diễn thứ tự bằng điểm. Chẩn đoán này không sinh bảng xếp hạng cho phương pháp mới.
