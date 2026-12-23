@@ -1,0 +1,74 @@
+"""SpLiCE objective transferred to the approved SBIR data and vocabulary."""
+import json
+import sys
+import time
+from pathlib import Path
+import numpy as np
+import torch
+from torch.nn.functional import normalize
+BASE=Path('/kaggle/working/clip-rank')
+OUT=BASE/'splice-sbir-transfer'
+sys.path.insert(0,str(BASE/'latent-subject-inversion'))
+from run import load,official_rows
+from splice_solver import decompose
+from admm import ADMM
+
+@torch.inference_mode()
+def main(split):
+    torch.set_num_threads(1)
+    torch.manual_seed(42)
+    started=time.monotonic()
+    classes=json.loads((BASE/'classes.json').read_text())[split]
+    g,_,gy,gi=load('photo',classes)
+    q,flip,qy,qi=load('sketch',classes)
+    draw,photo=[torch.load(BASE/f'{n}.pt',weights_only=True).cuda() for n in ('drawing','photo')]
+    dictionary=normalize(photo-photo.mean(0),dim=1)
+    image_mean=g.mean(0)
+    centered={k:normalize(v-image_mean,dim=1) for k,v in [('query',q),('flip',flip),('gallery',g)]}
+    equivalence=None
+    cutoff=200 if split=='sketchy_2' else len(g)
+    level=torch.linspace(.75,-.75,cutoff)
+    ordered=torch.stack((level,(1-level.square()).sqrt()),1)
+    unit=torch.tensor([[1.,0.]])
+    rows={}
+    diagnostics={}
+    def record(name,query,gallery):
+        chunks=[]
+        for start in range(0,len(query),128):
+            stop=min(start+128,len(query))
+            chunks.append(official_rows(query[start:stop]@gallery.T,gy,qy[start:stop],split,unit,ordered))
+        rows[name]=np.concatenate(chunks)
+        assert rows[name].shape==(len(q),2) and np.isfinite(rows[name]).all()
+        report=dict(split=split,queries=len(q),gallery=len(g),seed=42,
+                    scores_percent={k:(v.mean(0,dtype=np.float64)*100).tolist() for k,v in rows.items()},
+                    solver_checks=diagnostics,upstream_max_difference=equivalence,
+                    seconds=time.monotonic()-started,complete=False)
+        (OUT/f'semantic-reconstruction-{split}.json').write_text(json.dumps(report,indent=2))
+        np.savez_compressed(OUT/f'semantic-reconstruction-rows-{split}.npz',query_ids=qi,**rows)
+        print(name,report['scores_percent'][name],flush=True)
+    for penalty in (.025,.05,.1,.25):
+        weights={}
+        for role,features in centered.items():
+            cache=OUT/f'{split}-{penalty}-{role}.pt'
+            if cache.exists():
+                saved=torch.load(cache,weights_only=True)
+                weights[role]=saved['weights'].cuda()
+                trace=saved['trace']
+            else:
+                weights[role],trace=decompose(features,dictionary,penalty)
+                temporary=cache.with_suffix('.partial')
+                torch.save(dict(weights=weights[role].cpu(),trace=trace),temporary)
+                temporary.replace(cache)
+            diagnostics[f'{penalty}-{role}']=trace
+            print('decomposed',penalty,role,max(t['kkt'] for t in trace),flush=True)
+        reconstructed={role:normalize(normalize(w@dictionary,dim=1)+image_mean,dim=1)
+                       for role,w in weights.items()}
+        qprob=((100*(reconstructed['query']@draw.T)).softmax(1)+(100*(reconstructed['flip']@draw.T)).softmax(1))/2
+        gprob=(100*(reconstructed['gallery']@photo.T)).softmax(1)
+        record(f'semantic_reconstruction_{penalty}',qprob,gprob)
+    report=json.loads((OUT/f'semantic-reconstruction-{split}.json').read_text())
+    report['complete']=True
+    report['seconds']=time.monotonic()-started
+    (OUT/f'semantic-reconstruction-{split}.json').write_text(json.dumps(report,indent=2))
+
+if __name__=='__main__':main(sys.argv[1])
