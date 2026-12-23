@@ -1,0 +1,7 @@
+# P04: phản chiếu hai phía và lỗi thứ hạng (chẩn đoán, không coi là novelty)
+
+P03: với 500 sketch, ghép điểm ngang vượt cả hai bản riêng cho 25 truy vấn, kém cả hai ở 3. Tăng AP 267, giảm 233. Tác động có thể do tính nhạy với phía trình bày của photo hoặc chỉ do làm trơn descriptor trên sketch. Phép thử này dùng lại 500 sketch để chẩn đoán, không độc lập. Không dùng TU. Hình phản chiếu không chứng minh vật thể trong ảnh thực sự cùng hướng; cùng hướng ở đây chỉ nói về biến đổi ảnh.
+
+Đặt Z(q,p) là tích vô hướng hai phân bố từ gốc; a,b,c,d lần lượt là điểm khi không lật, lật sketch, lật photo, lật cả hai. Same=(a+d)/2; cross=(b+c)/2. So với query=(a+b)/2, photo=(a+c)/2 và sym=(same+cross)/2. Nếu phần tương tác của phép lật mang tín hiệu phù hợp riêng với từng cặp thì chọn best=max(same,cross) phải thắng sym và query về mAP@all và ảnh đúng@200, hơn worst=min(same,cross), KTC 95% ghép lớp của chênh AP so với sym phải dương. Nếu không thì bỏ cách giải thích này. best=sym+abs(a+d-b-c)/4: đây là phép gộp theo nhóm đối xứng, không nhận phép max là đóng góp mới. Không dùng quy tắc chọn theo lớp. Không suy ra tư thế thực của vật thể.
+
+Ghi ID ảnh đúng ra/vào top 200 cho query so với Z; báo trường hợp lợi, hại. So lại chỉ số Z và query theo từng sketch với P03. Trước khi dùng cho phương pháp chính cần kiểm tra thứ tự điểm giữ lại khi thay gallery, kiểm tra khởi động sạch trên vector điểm và tìm tiền lệ trực tiếp. Không dùng sự thay đổi AP sau chấm để chọn phương án lúc truy hồi.
