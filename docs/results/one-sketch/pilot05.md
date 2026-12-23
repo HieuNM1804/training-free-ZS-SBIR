@@ -1,0 +1,7 @@
+# P05 | Từ nào còn giữ được thay đổi khi đổi miền prompt?
+
+Đăng ký trước khi chạy; chẩn đoán trên cùng 500 sketch Ext‑1 của P04; seed 42, 17.100 photo. P04: lật trung bình thắng Z, nhưng max tương tác với photo chỉ hơn 0,045 điểm so sym (KTC gồm 0), mất 0,01 ảnh. 3247 lượt ảnh đúng rời top 200 của query, chỉ 220 thuộc photo rời ít nhất ba lần. Thử sửa lỗi mất ảnh khi q và q lật dùng tên gọi khác nhau, không tìm hình phạt cố định theo ID ảnh.
+
+Xét hai view của q. Gọi u và v là nửa chênh logit 100×cos của hai view với cùng từ lần lượt trong prompt drawing và prompt photo. Trừ trung bình theo từ trong từng vector để loại biến thiên toàn cục. Mục tiêu là gạt bỏ cú tăng do riêng cách mô tả nét vẽ. Với từng từ lấy phần biến thiên cùng dấu và biên nhỏ hơn: h = max(0,sign(u)v)*sign(u), chặn trong [−|u|,|u|]. Đặt M là logit drawing trung bình hai view, thử Q=mean softmax(M±h) rồi lấy tích với phân bố photo trung bình hai hướng. Không dùng thông tin từ sketch nào khác. Cặp từ ở hai miền được ghép bằng cùng token ID.
+
+Dự đoán: thắng sym, mean logits, phần bất đồng u−h, hoán vị v, co cùng chuẩn L2, hard view theo entropy trên cả mAP@all và hits@200. Bootstrap ghép lớp 10000 seed 42: cận dưới chênh AP so với sym phải dương. Nếu lợi ích không vượt co cùng chuẩn, không quy cho tương ứng từ vựng. Nếu không đạt, loại cách giữ phần biến thiên này, không dò tỷ lệ. Mới là chẩn đoán, không nhận novelty. Không xem TU. Mọi phép tính trên từng cặp, chỉ bộ chấm thấy nhãn. Đối chiếu ảnh đúng được khôi phục ở P04 vs những ảnh cần khôi phục mà sym cũng bỏ lỡ.
