@@ -1,0 +1,41 @@
+"""Save and validate a completed bridge export; no local inference."""
+from pathlib import Path
+import hashlib,json,sys,csv
+
+def main(result_path):
+    root=Path(__file__).resolve().parents[2]
+    result=json.loads(Path(result_path).read_text(encoding='utf-8-sig'))
+    texts=[i.get('data','') for o in result.get('outputs',[]) for i in o.get('items',[]) if i.get('encoding')=='utf8']
+    line=next(line for text in texts for line in text.splitlines() if line.startswith('ARCHIVE_JSON '))
+    archive=json.loads(line.removeprefix('ARCHIVE_JSON '))
+    out=root/'docs/results/softmax-topk-sweep-v1';out.mkdir(parents=True,exist_ok=True)
+    for name,text in archive['files'].items():
+        assert Path(name).name==name
+        assert hashlib.sha256(text.encode()).hexdigest()==archive['sha256'][name]
+        (out/name).write_bytes(text.encode())
+    (out/'manifest.json').write_text(json.dumps(archive['sha256'],indent=2))
+    ks=[2,4,8,16,32,64,128];splits=['sketchy_1','sketchy_2','tuberlin']
+    refs={r['split']:r for r in json.loads((root/'baselines/text601_k8_sum/reference-results.json').read_text())}
+    rows=[]
+    for k in ks:
+        row={'k':k}
+        for split in splits:
+            r=json.loads((out/f'{split}-k{k}.json').read_text())
+            assert r['k']==k and r['split']==split and r['full_benchmark']
+            assert r['beta']==1 and r['weight_sum']==1 and r['baseline_replay_error']==0
+            assert r['batch_error']<1e-6 and r['source_sha256']==archive['sha256']['run.py']
+            for key in ['coverage','queries','gallery','protocol','map_k','p_k']:
+                assert r[key]==refs[split][key],(split,key)
+            assert 0<=r['mAP']<=1
+            row[split]=r['mAP']*100
+        rows.append(row)
+    with (out/'table.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=['k']+splits);writer.writeheader();writer.writerows(rows)
+    table='| k | Sketchy Ext1 mAP (%) | Sketchy Ext2 mAP@200 (%) | TU-Berlin mAP (%) |\n|---:|---:|---:|---:|\n'
+    table+='\n'.join('| '+str(r['k'])+' | '+' | '.join(f'{r[s]:.4f}' for s in splits)+' |' for r in rows)
+    report='Full benchmark; softmax(cosine) over selected top-k, beta=1.\n\n'+table+'\n\nOriginal 601-word baseline pipeline retained, including 0.9 text + 0.1 transport. Softmax weights sum to one, not k; relative transport strength therefore changes. No WordNet, final sketch residual, training, or augmentation. Official KD-SBIR splits and evaluator. User-requested unseen sweep, not untouched-test selection.\n'
+    (out/'report.md').write_text(report)
+    print(report)
+    print('VALIDATED',len(rows)*len(splits),'full evaluations')
+
+if __name__=='__main__':main(sys.argv[1])

@@ -1,0 +1,60 @@
+{
+  "split": "sketchy_2",
+  "mAP": 0.6710024476051331,
+  "precision": 0.648749828338623,
+  "map_k": 200,
+  "p_k": 200,
+  "baseline_mAP": 0.6742901802062988,
+  "delta_mAP": -0.0032877326011657715,
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "full_benchmark": true,
+  "official_evaluator": true,
+  "control_exact": true,
+  "vocabulary_size": 601,
+  "k": 8,
+  "wordnet": false,
+  "softmax": false,
+  "residual": 0,
+  "transport_weight": 0.1,
+  "coefficient_mass": 8,
+  "selection": "remove fixed white-reference direction",
+  "construction": {
+    "reference": "constant white RGB image at native 224x224 size",
+    "checkpoint_parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "training": false,
+    "gradients": false,
+    "blank_sha256": "daa5d615b856043b5c08c3f55a743af292236ee90740c8b08e6cb575f5757ceb"
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "parameters_fixed_before_evaluation": true,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "query_batch_independent": true,
+  "query_order_independent": true,
+  "diagnostic_names": [
+    "blank_alignment",
+    "original_top8_overlap"
+  ],
+  "diagnostic_means": [
+    0.7374713831624423,
+    0.7161257286907201
+  ],
+  "seconds": 47.60591769218445
+}

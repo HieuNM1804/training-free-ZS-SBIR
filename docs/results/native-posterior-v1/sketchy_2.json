@@ -1,0 +1,66 @@
+{
+  "split": "sketchy_2",
+  "mAP": 0.6786208748817444,
+  "precision": 0.6618788838386536,
+  "map_k": 200,
+  "p_k": 200,
+  "baseline_mAP": 0.6742901802062988,
+  "delta_mAP": 0.004330694675445557,
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "full_benchmark": true,
+  "official_evaluator": true,
+  "control_exact": true,
+  "vocabulary_size": 601,
+  "k": 8,
+  "wordnet": false,
+  "softmax": true,
+  "residual": 0,
+  "transport_weight": 0.1,
+  "coefficient_mass": 8,
+  "selection": "native cosine with frozen CLIP posterior on the same top8",
+  "construction": {
+    "words_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+    "source_sha256": "b26a80cd3fe3862eed587aa9f05497ce22462b94a7f9ee57e0542074b65a9050",
+    "logit_scale": 100.0,
+    "scale_source": "frozen_checkpoint",
+    "words": 601,
+    "template": "a sketch of a {word}.",
+    "training": false,
+    "gradients": false,
+    "wordnet": false
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "parameters_fixed_before_evaluation": true,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "query_batch_independent": true,
+  "query_order_independent": true,
+  "diagnostic_names": [
+    "effective_concepts",
+    "top1_probability",
+    "top1_top2_cosine_margin"
+  ],
+  "diagnostic_means": [
+    4.970634195398951,
+    0.4658935383322028,
+    0.010589404451495726
+  ],
+  "seconds": 48.94101071357727
+}

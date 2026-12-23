@@ -1,0 +1,38 @@
+{
+  "id": "text-only-softmax-sweep-v1",
+  "request": "Correct previous sweep by removing transport entirely; rerun all 21 full evaluations.",
+  "ks": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "splits": [
+    "sketchy_1",
+    "sketchy_2",
+    "tuberlin"
+  ],
+  "beta": 1.0,
+  "softmax_scope": "top-k only",
+  "weight_sum": 1.0,
+  "baseline": "baselines/text601_k8_sum",
+  "preserved": [
+    "601-word bank",
+    "semantic projection and normalized text atoms",
+    "target text vectors",
+    "output transform",
+    "original frozen CLIP ViT-B/32 features",
+    "official KD-SBIR split and evaluator"
+  ],
+  "scale_note": "Without transport or residual, multiplying all weights by k leaves normalized query unchanged.",
+  "training": false,
+  "augmentation": false,
+  "wordnet": false,
+  "sketch_residual": 0,
+  "selection_note": "User-requested unseen sweep; results are not an untouched-test model-selection claim.",
+  "transport_weight": 0.0,
+  "text_weight": 1.0
+}

@@ -1,0 +1,50 @@
+{
+  "method": "text-only601-softmax-cosine",
+  "split": "sketchy_2",
+  "k": 32,
+  "beta": 1.0,
+  "softmax_scope": "selected top-k",
+  "weight_sum": 1.0,
+  "multiply_weights_by_k": false,
+  "cosine_space": "unchanged baseline semantic projection versus normalized atoms",
+  "text_weight": 1.0,
+  "transport_weight": 0.0,
+  "sketch_residual_weight": 0.0,
+  "wordnet": false,
+  "full_benchmark": true,
+  "queries": 12694,
+  "gallery": 12552,
+  "coverage": {
+    "sketch": {
+      "count": 12694,
+      "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+    },
+    "photo": {
+      "count": 12552,
+      "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+    }
+  },
+  "mAP": 0.640290379524231,
+  "precision": 0.6067193150520325,
+  "map_k": 200,
+  "p_k": 200,
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "batch_error": 0.0,
+  "text_only": true,
+  "source_sha256": "5bb185eeda41b70fa0c897873c769c4d48ac0109551d7644d027f41ad7dc82c9",
+  "assets": {
+    "constants.pt": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+    "raw-text-bank.pt": "c7ef4b484b47cac539b3127a4f19c7eda3ea48efd7892f4e7e761d43950a0b1e",
+    "words.json": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+    "reference-results.json": "fe39fedb7e6bae49b6973986129416ff34f0c12aa73d5449a5bcec20e08630f3"
+  },
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "inductive": true,
+  "unseen_sweep": true,
+  "seconds": 23.323031187057495
+}

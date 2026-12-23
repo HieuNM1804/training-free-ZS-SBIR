@@ -1,0 +1,66 @@
+{
+  "split": "sketchy_1",
+  "queries": 14179,
+  "gallery": 17100,
+  "covered_queries": 10214,
+  "covered_classes": 18,
+  "results": [
+    {
+      "selection": "predicted_top8",
+      "output": "baseline_geometry",
+      "mAP": 0.6224220395088196,
+      "precision": 0.6677876114845276,
+      "covered_mAP": 0.666681170463562,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "selection": "predicted_top8",
+      "output": "raw_text",
+      "mAP": 0.43339094519615173,
+      "precision": 0.5407193899154663,
+      "covered_mAP": 0.48079755902290344,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "selection": "label_oracle",
+      "output": "baseline_geometry",
+      "mAP": 0.8483232259750366,
+      "precision": 0.8817427754402161,
+      "covered_mAP": 0.9802755117416382,
+      "map_k": 0,
+      "p_k": 100
+    },
+    {
+      "selection": "label_oracle",
+      "output": "raw_text",
+      "mAP": 0.7775694727897644,
+      "precision": 0.8375258445739746,
+      "covered_mAP": 0.9585837721824646,
+      "map_k": 0,
+      "p_k": 100
+    }
+  ],
+  "full_benchmark": true,
+  "diagnostic_only": true,
+  "oracle_not_deployable": true,
+  "labels_used_for_analysis_only": true,
+  "inference_configuration_modified": false,
+  "training": false,
+  "gradients": false,
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  }
+}

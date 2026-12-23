@@ -1,0 +1,53 @@
+{
+  "id": "text-only-beta-sweep-v1",
+  "request": "User confirmed fixed k=8 and 20 evenly spaced beta values from 2 to 100 inclusive.",
+  "ks": [
+    8
+  ],
+  "splits": [
+    "sketchy_1",
+    "sketchy_2",
+    "tuberlin"
+  ],
+  "beta": [
+    2.0,
+    7.157894736842105,
+    12.31578947368421,
+    17.473684210526315,
+    22.63157894736842,
+    27.789473684210527,
+    32.94736842105263,
+    38.10526315789474,
+    43.26315789473684,
+    48.421052631578945,
+    53.578947368421055,
+    58.73684210526316,
+    63.89473684210526,
+    69.05263157894737,
+    74.21052631578948,
+    79.36842105263158,
+    84.52631578947368,
+    89.6842105263158,
+    94.84210526315789,
+    100.0
+  ],
+  "softmax_scope": "top-k only",
+  "weight_sum": 1.0,
+  "baseline": "baselines/text601_k8_sum",
+  "preserved": [
+    "601-word bank",
+    "semantic projection and normalized text atoms",
+    "target text vectors",
+    "output transform",
+    "original frozen CLIP ViT-B/32 features",
+    "official KD-SBIR split and evaluator"
+  ],
+  "scale_note": "Without transport or residual, multiplying all weights by k leaves normalized query unchanged.",
+  "training": false,
+  "augmentation": false,
+  "wordnet": false,
+  "sketch_residual": 0,
+  "selection_note": "User-requested unseen sweep; results are not an untouched-test model-selection claim.",
+  "transport_weight": 0.0,
+  "text_weight": 1.0
+}
