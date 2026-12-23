@@ -1,0 +1,10 @@
+# Hồ sơ đọc và thay đổi giả thuyết • 23/12/2026
+
+Phạm vi đã tra: noise stroke selection, gap closure, CLIP test-time augmentation, training-free domain conversion, 2026 category ZS-SBIR. Đây là nhật ký thăm dò, chưa phải chứng nhận novelty.
+
+* [Yelamarthi et al., ECCV 2018](https://arxiv.org/abs/1807.11724), động cơ trong abstract: nét vẽ không mang hết thông tin từ ảnh. P01 thử một hệ quả cụ thể trên Z. Việc bỏ ảnh hưởng của từ nổi bật không chung làm mất 1,336 điểm. Không đồng nhất từ ngoài top 32 với chi tiết không liên quan.
+* [FreeDom, WACV 2025](https://openaccess.thecvf.com/content/WACV2025/papers/Efthymiadis_Composed_Image_Retrieval_for_Training-Free_Domain_Conversion_WACV_2025_paper.pdf), Hình 2, Bảng 3: truy hồi proxy rồi chọn từ thường gặp; đối chiếu. Không dùng proxy hoặc thông tin từ sketch khác. Không coi ánh xạ sang từ là đóng góp mới.
+* [SketchGAN, CVPR 2019](https://openaccess.thecvf.com/content_CVPR_2019/papers/Liu_SketchGAN_Joint_Sketch_Completion_and_Recognition_With_Generative_Adversarial_Network_CVPR_2019_paper.pdf), phần mở đầu: phục hồi nét thiếu và nhận diện có tiền lệ. P02 là can thiệp hình thái học để chẩn đoán, không dùng GAN. Giảm số thành phần liên thông không bảo đảm tăng AP.
+* [Bhunia et al., CVPR 2022](https://arxiv.org/abs/2203.14817), pilot về ảnh hưởng thêm nét lên thứ hạng instance: lý do không coi nét nối luôn có ích. Tránh giả định có chuỗi vector hoặc thứ tự bút trong ảnh raster. Không dùng huấn luyện RL.
+* [Shanmugam et al., ICCV 2021](https://arxiv.org/abs/2011.11156), phân tích lỗi do augmentation: biến thể trung bình điểm có thể giúp và hại các mẫu khác nhau. Sau P02, kiểm tra lời giải thích cạnh tranh bằng P03: bản dịch 2 pixel và lật cũng có hai lần gọi CLIP. Không nhận phép lấy trung bình làm cơ chế mới.
+* [SeCo-SBIR, arXiv 2608.03120](https://arxiv.org/pdf/2608.03120), mục triển khai và bảng 1: cùng ViT-B/32 nhưng SGD 10 epoch, prompt và adapter. Mốc tham khảo của tác giả (80,6/80,0/78,7), không thể lấy để kết luận đạt SOTA từ mẫu pilot. Chưa dùng dữ liệu TU trong goal này.
