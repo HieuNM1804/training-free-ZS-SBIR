@@ -1,0 +1,3 @@
+# Đối chứng láng giềng chung cho chiều truyền phiếu
+
+Ngày 23/12/2026. Sau khi cố định vote-lock, chỉ Ext‑1. Đọc lại ICFRR (3–6) cùng Image Retrieval with Reciprocal and Shared Nearest Neighbors (VISAPP 2014). Phép đảo chiều chính là tích giữa tập top 256 của sketch trong không gian Z và hàng 256 láng giềng thị giác của ứng viên. Trọng số ICFRR chỉ trải từ 0,985 đến 1 trên Ext‑1. Dự đoán bỏ trọng số hầu như không thay đổi AP. Nếu vậy thì không coi phạt theo hạng là đóng góp. Đổi láng giềng photo từ CLS sang cùng không gian Z (cosine) để định lượng sự cần thiết của việc tách hai không gian. Thêm phép xáo địa chỉ giữ kích thước tập. Đo phần đóng góp AP đến hạng 200, số ảnh đúng thêm và mất, trên đúng cấu hình đã khóa. Không sửa khóa.
