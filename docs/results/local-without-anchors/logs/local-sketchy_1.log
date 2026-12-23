@@ -1,0 +1,24 @@
+sketch 0
+sketch 96
+sketch 192
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/local-without-anchors/experiments/local_without_anchors/study.py", line 91, in <module>
+    run(args.split,args.commit)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/local-without-anchors/experiments/local_without_anchors/study.py", line 44, in run
+    errors[role] = independent.verify_batch(model,paths[role][:len(batch)],role,expected)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/local-without-anchors/experiments/layernorm_fiber/independent.py", line 37, in verify_batch
+    torch.testing.assert_close(repeated[k][1], repeated[k][2], atol=1e-6, rtol=0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 2 / 601 (0.3%)
+Greatest absolute difference: 1.1622905731201172e-06 at index (2,) (up to 1e-06 allowed)
+Greatest relative difference: 3.1250965548679233e-06 at index (2,) (up to 0 allowed)
