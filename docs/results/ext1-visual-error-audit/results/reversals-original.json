@@ -1,0 +1,315 @@
+{
+  "branch": "research/affine-invariant-write",
+  "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+  "seen": 0,
+  "seed": 42,
+  "role": "original",
+  "split": "sketchy_1",
+  "gpu": "Tesla T4",
+  "checked_tiles": [
+    [
+      16,
+      64
+    ],
+    [
+      8,
+      128
+    ]
+  ],
+  "triton": "3.6.0",
+  "coverage": {
+    "sketch": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576",
+    "photo": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+  },
+  "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "inputs": [
+    {
+      "role": "sketch",
+      "n": 14179,
+      "source": "c5006a130ec14c26dac3d7454faa32434596500e840de420088038f5d33ea71c",
+      "plan": "b42adbd314a14092b51d79b2a00b465df4ea79c5babf9e00883dd84690db2e83",
+      "branch": "research/broadcast-sources",
+      "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+      "reference": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd",
+      "original": {
+        "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+        "seed": 42,
+        "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+        "stages": [
+          "input",
+          "attention1",
+          "mlp1",
+          "attention2",
+          "mlp2",
+          "attention3",
+          "mlp3",
+          "attention4",
+          "mlp4",
+          "attention5",
+          "mlp5",
+          "attention6",
+          "mlp6",
+          "attention7",
+          "mlp7",
+          "attention8",
+          "mlp8",
+          "attention9",
+          "mlp9",
+          "attention10",
+          "mlp10",
+          "attention11",
+          "mlp11",
+          "attention12",
+          "mlp12"
+        ],
+        "role": "sketch",
+        "count": 14179,
+        "split": "sketchy_1",
+        "seen": 0,
+        "sha256": "429deb5f908f9eaf0622b59abbf0072dbc9bb8461244e86ae329bcb5663a774d",
+        "maximum_patch_error": 0.0,
+        "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+        "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+        "input": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd"
+      },
+      "errors": {
+        "000": 0.0,
+        "111": 0.0
+      },
+      "prior": "c300e69239f32e76797042f89c27211a6ba7ebfbf3b98f40342800527f7227b8",
+      "changes": [
+        0.8645756669722083,
+        6.114513081935839,
+        0.40202813279364935,
+        1.0743040803720874,
+        0.40202818954742287,
+        0.513342697507816,
+        26.142907908089825,
+        0.8116906915962105
+      ],
+      "sha256": "0655ae0421c5aacee5569c68d62d924fb322e10e090e04ac15108d462e2d42a8"
+    },
+    {
+      "role": "photo",
+      "n": 17100,
+      "source": "c5006a130ec14c26dac3d7454faa32434596500e840de420088038f5d33ea71c",
+      "plan": "b42adbd314a14092b51d79b2a00b465df4ea79c5babf9e00883dd84690db2e83",
+      "branch": "research/broadcast-sources",
+      "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+      "reference": "7235c28dcbaa4d2ff6565a90fe082664e0fc00cefdaff4335a44c430c39304ed",
+      "original": {
+        "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+        "seed": 42,
+        "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+        "stages": [
+          "input",
+          "attention1",
+          "mlp1",
+          "attention2",
+          "mlp2",
+          "attention3",
+          "mlp3",
+          "attention4",
+          "mlp4",
+          "attention5",
+          "mlp5",
+          "attention6",
+          "mlp6",
+          "attention7",
+          "mlp7",
+          "attention8",
+          "mlp8",
+          "attention9",
+          "mlp9",
+          "attention10",
+          "mlp10",
+          "attention11",
+          "mlp11",
+          "attention12",
+          "mlp12"
+        ],
+        "role": "photo",
+        "count": 17100,
+        "split": "sketchy_1",
+        "seen": 0,
+        "sha256": "ac429ca82ca7dcbf55525fa9e4a825472d01fcd108d8bd44181502c51c96beb3",
+        "maximum_patch_error": 0.0,
+        "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+        "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+        "input": "7235c28dcbaa4d2ff6565a90fe082664e0fc00cefdaff4335a44c430c39304ed"
+      },
+      "errors": {
+        "000": 0.0,
+        "111": 0.0
+      },
+      "prior": "3defe831b6e1d9acf40ecfa7097f4bd9ffb6941e6d77a7706cd07300f42d413e",
+      "changes": [
+        0.7124145884252469,
+        6.6532730790557455,
+        0.40381186238145106,
+        1.0133944050111527,
+        0.4038432433683294,
+        0.5671833798306727,
+        29.901997454295334,
+        0.7179674392864008
+      ],
+      "sha256": "404c1e539f048a8a8d9501a55a27e79a5a47edb21d5d53f4f2eeb90abd881a1e"
+    },
+    {
+      "role": "sketch",
+      "n": 14179,
+      "source": "cc1be6582e8f48e47b963461b0f4dc5a626b00535e2e0a6d19fa5d09592d42dd",
+      "plan": "a83cded32e731f6951ae5731c1a500a4572f7b1ba8a8b2dd596805b9078760dd",
+      "branch": "research/broadcast-sources",
+      "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+      "reference": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd",
+      "original": {
+        "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+        "seed": 42,
+        "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+        "stages": [
+          "input",
+          "attention1",
+          "mlp1",
+          "attention2",
+          "mlp2",
+          "attention3",
+          "mlp3",
+          "attention4",
+          "mlp4",
+          "attention5",
+          "mlp5",
+          "attention6",
+          "mlp6",
+          "attention7",
+          "mlp7",
+          "attention8",
+          "mlp8",
+          "attention9",
+          "mlp9",
+          "attention10",
+          "mlp10",
+          "attention11",
+          "mlp11",
+          "attention12",
+          "mlp12"
+        ],
+        "role": "sketch",
+        "count": 14179,
+        "split": "sketchy_1",
+        "seen": 0,
+        "sha256": "429deb5f908f9eaf0622b59abbf0072dbc9bb8461244e86ae329bcb5663a774d",
+        "maximum_patch_error": 0.0,
+        "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+        "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+        "input": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd"
+      },
+      "errors": {
+        "000": 0.0,
+        "111": 0.0
+      },
+      "prior": "0655ae0421c5aacee5569c68d62d924fb322e10e090e04ac15108d462e2d42a8",
+      "changes": [
+        1.5977268553211685,
+        2.206132069178928,
+        -0.9105251423778107,
+        -0.6580988152705384,
+        1.6580988152705383,
+        5.159257967370535e-07
+      ],
+      "sha256": "f8b4246eaefbb18f56f9a3022478fd4b6fc247fbd8a99c97318463def0d7f3aa"
+    },
+    {
+      "role": "sketch",
+      "n": 14179,
+      "source": "5ae1271494193a0da8c77a56271c798c04785e02c50496cb172f20ec9952cd82",
+      "plan": "519bf93b991ba58619eee4fc4f141472081d610e60371620211e160bb4b55d86",
+      "branch": "research/affine-invariant-write",
+      "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+      "reference": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd",
+      "original": {
+        "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+        "seed": 42,
+        "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+        "stages": [
+          "input",
+          "attention1",
+          "mlp1",
+          "attention2",
+          "mlp2",
+          "attention3",
+          "mlp3",
+          "attention4",
+          "mlp4",
+          "attention5",
+          "mlp5",
+          "attention6",
+          "mlp6",
+          "attention7",
+          "mlp7",
+          "attention8",
+          "mlp8",
+          "attention9",
+          "mlp9",
+          "attention10",
+          "mlp10",
+          "attention11",
+          "mlp11",
+          "attention12",
+          "mlp12"
+        ],
+        "role": "sketch",
+        "count": 14179,
+        "split": "sketchy_1",
+        "seen": 0,
+        "sha256": "429deb5f908f9eaf0622b59abbf0072dbc9bb8461244e86ae329bcb5663a774d",
+        "maximum_patch_error": 0.0,
+        "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+        "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+        "input": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd"
+      },
+      "errors": {
+        "uniform": 0.0,
+        "fixed": 0.0
+      },
+      "prior": "0655ae0421c5aacee5569c68d62d924fb322e10e090e04ac15108d462e2d42a8",
+      "changes": [
+        0.17601715593684206,
+        0.9870477119333099,
+        0.9189789251531066,
+        0.9405752316498663
+      ],
+      "sha256": "eac02ea1c33b44e66a79d61630ee0e502e13abe2b81e1934fb877e31409e388b"
+    }
+  ],
+  "order": [
+    [
+      "native",
+      "B11",
+      "111"
+    ],
+    [
+      "constant",
+      "000",
+      "B00"
+    ]
+  ],
+  "keys": [
+    "B11",
+    "111",
+    "000",
+    "B00"
+  ],
+  "gallery": "111",
+  "sources": {
+    "experiments/ext1_visual_error_audit/flips.py": "54fe9231245fa19bf7df6d38a9c4d7a4bd441be28a7d6d7fff891f297b0edde8",
+    "docs/results/ext1-visual-error-audit/flips-protocol.md": "95c7cee52d1c11b3576cb94f254931f4234f1bd40656950cc0b2857656fdc8e6",
+    "experiments/ext1_visual_error_audit/capture.py": "2eb2625e0e7188ee32b387d1276b3beb304adcffecd008a2556a6685076a9eca",
+    "experiments/ext1_visual_error_audit/audit.py": "185da9489943a6f107c800b40f054969515f6e051a33be72f995c546978797bc",
+    "experiments/ext1_visual_error_audit/gain.py": "d355751029772a2be505f8ee5ad83117dcd4ce4392c7a3f48efc93eb8b6d5eb8",
+    "experiments/ext1_visual_error_audit/mvp/broadcast_eval.py": "ff253800d4ceb780a99da4639a80e7666c43204637dce1ee10f7d395b2066952",
+    "experiments/ext1_visual_error_audit/mvp/broadcast_bias_eval.py": "a0bf2ed6e623040da707d9712dacd493ea9deb38520c33bb73ebb885a31d7154",
+    "experiments/ext1_visual_error_audit/mvp/affine_eval.py": "81ea7a977c6d852ec9c00200ab08f9f6f50c580ded8243639dd203f408a05ab4"
+  },
+  "sha256": "4e6462e111f4a710456c4bd932881340924e58e805b6ae9e0fa8825d68443ed2"
+}

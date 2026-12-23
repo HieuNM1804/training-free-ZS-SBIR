@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lệch hướng và nhầm lớp · Sketchy Ext‑1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#142b34;font:16px/1.54 "Segoe UI",Arial,sans-serif}
+main{max-width:1110px;margin:auto;padding:24px 32px 36px}
+header{border-top:4px solid #153b49;padding-top:16px}
+small,.meta{font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;color:#406878}
+h1{font:700 clamp(26px,3.5vw,38px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px;max-width:100%;margin:13px 0}
+p{margin:6px 0 12px}header p{font-size:17px;max-width:880px;color:#3e575c}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 15px}button{font:inherit;font-size:14px;cursor:pointer;color:#194452;border:1px solid #abc1c2;border-radius:7px;background:#fff;padding:7px 15px}
+button[aria-pressed=true]{color:white;background:#153b49;border-color:#153b49}
+button:focus-visible,input:focus-visible{outline:3px solid #d8764b;outline-offset:2px}
+label{margin-left:auto;font-weight:600}
+section{background:#fff;border:1px solid #d2dedd;border-radius:12px;padding:20px 25px 15px}
+h2{font-size:18px;margin:0 0 4px}article{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;align-items:center}
+article+article{border-top:1px solid #dce6e2;padding-top:14px;margin-top:5px}
+aside{color:#38505b;font-size:14px}aside div{padding:7px 0;border-bottom:1px solid #e0e8e5}
+aside div:last-child{border:0}strong{color:#142b34}output,b{font-variant-numeric:tabular-nums}
+b.num{font-size:22px;float:right;line-height:1.05}
+b.big{display:block;font-size:33px;margin-bottom:4px;color:#a24223}
+svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}svg text{font:12px "Segoe UI",sans-serif;fill:#506972}
+.track{margin:16px 0 6px;display:flex;align-items:center;gap:12px}
+input{width:100%;accent-color:#153b49;cursor:pointer}
+#readout{min-width:142px;display:inline-block;color:#185361}
+p.note{font-size:14px;color:#49616a}footer{margin:18px 2px;color:#415964;font-size:14px}
+a{color:#125774;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:775px){main{padding:20px 12px}section{padding:15px 12px}article{display:block}aside{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:8px}aside div{border:0}b.num{display:block;float:none}label{width:100%;margin:0}article+article{margin-top:12px}.track{gap:6px}button{padding:6px 10px}.meta{font-size:11px}h2{font-size:16px}header p{font-size:15px}header{padding-top:10px}}
+</style></head><body>
+<main>
+<header><div class="meta">Sketchy Ext‑1 &nbsp; · &nbsp; 25 lớp &nbsp; · &nbsp; CLIP ViT‑B/32</div>
+<h1>Hai miền gần nhau hơn, vì sao vẫn nhầm lớp?</h1>
+<p>Qua các tầng cuối, hướng trung bình của sketch và photo cùng lớp gần nhau hơn. Phần lệch còn lại giúp giải thích lớp nào chiếm chỗ của ảnh đúng trong danh sách truy hồi.</p></header>
+<nav aria-label="Đầu đọc"><button id="patch" aria-pressed="true">49 patch · fixed-prefix</button><button id="cls" aria-pressed="false">Token CLS</button>
+<label for="stage">Đang xem <output id="readout"></output></label></nav>
+<section>
+<article><div><h2>1 &nbsp; Hai nhóm nguồn có cùng hướng lớp đến đâu?</h2>
+<p class="note">Cosine giữa các trung bình lớp đã định tâm. Giá trị cao hơn nghĩa là gần hướng hơn.</p>
+<svg id="alignment" role="img" aria-label="Các giá trị cosine theo từng bước của ViT"></svg></div>
+<aside id="alignnums"></aside></article>
+<article><div><h2>2 &nbsp; Độ lệch liên quan thế nào đến lớp bị nhầm?</h2>
+<p class="note">Tương quan hạng riêng phần với mức mất AP theo lớp sai của fixed-prefix cuối. Vùng cam là khoảng bootstrap 95%.</p>
+<svg id="error" role="img" aria-label="Tương quan giữa chênh lệch theo miền và chi phí AP"></svg></div><aside id="errornums"></aside></article>
+<div class="track"><button id="prev" aria-label="Trạng thái trước">←</button><input type="range" id="stage" min="0" step="1" aria-label="Trạng thái transformer"><button id="next" aria-label="Trạng thái sau">→</button></div>
+<p class="note">Chọn điểm trên đồ thị hoặc kéo thanh để xem từng bước. Số trên trục ngang chỉ đầu ra MLP của mỗi block. Điểm ngay trước đó là sau attention.</p>
+</section>
+<footer>
+<p><strong>Cách đọc.</strong> Một nửa trong 100 nguồn mỗi lớp dùng để đo thay đổi cosine khi chuyển từ photo sang sketch. Nửa kia dùng để đo tổn thất AP do từng lớp sai. Sau đó đổi vai hai nhóm. Đã kiểm soát thứ hạng theo độ giống giữa các lớp photo. Cả hai đầu đọc luôn dùng lỗi của fixed-prefix cuối làm đích.</p>
+<p><strong>Giới hạn.</strong> Giá trị áp dụng cho trung bình lớp trên tập phát triển. Tương quan không đo mức tăng mAP khi can thiệp. Không dùng nhãn và trung bình lớp để tạo embedding truy hồi. Bootstrap 5.000 lần theo lớp, seed 42. Bỏ điểm CLS đầu vào vì mọi ảnh có cùng token.</p>
+<p><a href="disjoint.md">Giải thích và đối chứng</a> &nbsp; · &nbsp; <a href="disjoint-stages.csv">Cosine từng tầng</a> &nbsp; · &nbsp; <a href="relations-stages.csv">Tương quan từng tầng</a></p>
+</footer></main>
+<script>
+const data={"patch":[["input",0.7362755668,0.8513321495,-0.0117611907,0.0305209402,-0.0254605753,0.0897298599],["attention1",0.7962833876,0.8577493337,0.018852147,0.04633411,-0.0018108993,0.0950797263],["mlp1",0.9031585387,0.8678553955,0.1019026731,0.0340512833,-0.036118072,0.1007336707],["attention2",0.9236958665,0.878719147,0.1382452707,0.070449918,0.0049400903,0.134728563],["mlp2",0.9094357544,0.8901033122,0.2021220566,0.0332869074,-0.0646843584,0.1283831456],["attention3",0.9110225603,0.8921677483,0.2159752312,0.0227907524,-0.0768964569,0.1217813525],["mlp3",0.9431527208,0.9039351397,0.1809251605,-0.0098438029,-0.0969487684,0.0792129009],["attention4",0.9488918748,0.903644278,0.2152592453,0.0090817808,-0.0744610201,0.0963218005],["mlp4",0.9620862917,0.9067250321,0.2276862251,0.0527880608,-0.0212547927,0.1331324606],["attention5",0.966840416,0.9078579708,0.2548094428,0.0788282015,-0.0052162682,0.159792469],["mlp5",0.9746220349,0.9158552609,0.2973989542,0.1207389186,0.0415596597,0.1990346357],["attention6",0.9753014641,0.9287156429,0.3436535877,0.1704747217,0.087963108,0.2513690125],["mlp6",0.9835987889,0.9284932407,0.3603859364,0.1990544986,0.118985664,0.2774478317],["attention7",0.9850654596,0.9449408451,0.395902226,0.1979745452,0.1122258326,0.2887871926],["mlp7",0.9868951518,0.9435297715,0.4292391873,0.2296348395,0.1622971845,0.2987932023],["attention8",0.9875765311,0.958807062,0.450049267,0.2293608745,0.1487705393,0.3090163104],["mlp8",0.9887390294,0.9547673729,0.4824554516,0.2406866654,0.1716484009,0.3053933434],["attention9",0.9897669404,0.9594603335,0.5231268295,0.251163806,0.1843039857,0.3181494904],["mlp9",0.990775708,0.9696725045,0.6068393384,0.2727915071,0.2058124061,0.3394555929],["attention10",0.990724619,0.9656797704,0.6089445679,0.2602881749,0.1798191896,0.3405252168],["mlp10",0.9927248852,0.9821921384,0.755157806,0.3235024491,0.2397767835,0.4078605893],["attention11",0.9923126572,0.9772270407,0.708344887,0.3308506933,0.2354609164,0.4242548377],["mlp11",0.9931662347,0.9837659804,0.7768822001,0.3610409236,0.2870446141,0.4332501344]],"cls":[["attention1",0.8223264025,0.8812008912,-0.068598848,0.0074623758,-0.0766708005,0.0911842263],["mlp1",0.8225839118,0.8655677364,-0.0554878613,0.0071058171,-0.0762017977,0.0914062932],["attention2",0.9520396802,0.8850854017,0.0107471758,0.0235973665,-0.0551027253,0.100523023],["mlp2",0.9516581633,0.8774198741,0.0092196073,0.0405381449,-0.0449231059,0.1272660577],["attention3",0.9548375034,0.9070556675,0.0883997274,0.0414207477,-0.0509382608,0.1366652557],["mlp3",0.9518608189,0.9102321762,0.1000800355,0.054633961,-0.0405848253,0.1523302715],["attention4",0.9657876558,0.9322012176,0.1419589841,0.0310180693,-0.0491203273,0.1087468192],["mlp4",0.9658978346,0.9345977811,0.1435773635,0.0195647119,-0.0563230307,0.0949313942],["attention5",0.9711371116,0.9198519882,0.1388204645,0.0434427192,-0.0498243523,0.1286097114],["mlp5",0.971904826,0.9206271339,0.1340721579,0.0253265162,-0.0611905586,0.1064281471],["attention6",0.9755657648,0.9080595269,0.1804201887,0.1193022275,0.0316901816,0.1980348365],["mlp6",0.9770269185,0.9060103214,0.1809934106,0.0872641729,0.000295812,0.1732913052],["attention7",0.9777318081,0.8980336962,0.1638269506,0.1648597891,0.0718651104,0.2508592259],["mlp7",0.9787139715,0.899207398,0.1694509517,0.1357839013,0.0586367006,0.2114127836],["attention8",0.9815703695,0.9099764731,0.1901097461,0.2491185605,0.1624001488,0.3243641339],["mlp8",0.980384551,0.9076768775,0.167120025,0.1697138704,0.0765954839,0.2577568288],["attention9",0.9809965899,0.9420418221,0.200088732,0.2735966877,0.1950739068,0.3483604008],["mlp9",0.9791725841,0.9425073745,0.1925113481,0.2506470244,0.1738430698,0.3274154609],["attention10",0.985786404,0.9647714151,0.3778996341,0.2942440285,0.1839734569,0.3984164764],["mlp10",0.984401477,0.9624987654,0.3155266203,0.2677406282,0.1555478629,0.3752852787],["attention11",0.9903920945,0.9781665357,0.5873901428,0.3291720642,0.2137573414,0.4358862325],["mlp11",0.988918698,0.9775130778,0.4958039263,0.3221471518,0.2147585142,0.4209567819],["attention12",0.9927255883,0.9800950784,0.6655556623,0.3810028464,0.2701008553,0.4731486375],["mlp12",0.9919619192,0.9780243614,0.636336661,0.3616694458,0.2560146607,0.4593897076]]}, el=id=>document.getElementById(id), slider=el("stage")
+let kind="patch", rows=data[kind], pos=rows.length-1
+const colors=["","#4863a1","#526b54","#007a75","#ac421e"]
+const fmt=x=>x.toFixed(3).replace(".",",").replace("-","−")
+const num=x=>x.toFixed(1).replace(".",",").replace("-","−")
+function label(s){return s==="input"?"Đầu vào":s.replace("attention","Attention ").replace("mlp","MLP ")}
+function plot(id,idx,lo,hi,ticks){
+ const target=el(id), width=Math.max(260,Math.round(target.getBoundingClientRect().width)), h=182
+ const x=i=>40+(width-56)*i/(rows.length-1), y=v=>12+((hi-v)/(hi-lo))*(h-43)
+ const point=(i,k)=>x(i)+","+y(rows[i][k])
+ let out=""
+ for(const t of ticks){
+  out+='<line x1="35" x2="'+(width-10)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+(t===0?"#97b0b4":"#dde7e4")+'"/><text x="31" text-anchor="end" y="'+(y(t)+4)+'">'+num(t)+'</text>'
+ }
+ for(let j=0;j<rows.length;j++){
+  const t=rows[j][0]
+  if(t.startsWith("mlp")&&(width>480||Number(t.slice(3))%2===(rows.length%2))){
+   out+='<text text-anchor="middle" x="'+x(j)+'" y="'+(h-8)+'">'+t.slice(3)+'</text>'
+  }
+ }
+ if(id==="error"){
+  const area=rows.map((_,j)=>point(j,5)).concat(rows.map((_,j)=>point(j,6)).reverse()).join(" ")
+  out+='<polygon points="'+area+'" fill="#fae6d9" fill-opacity=".77"/>'
+ }
+ out+='<line x1="'+x(pos)+'" x2="'+x(pos)+'" y1="6" y2="'+(h-27)+'" stroke="#6d8290" stroke-dasharray="3 3"/>'
+ for(const k of idx){
+  out+='<polyline fill="none" stroke="'+colors[k]+'" stroke-linejoin="round" stroke-width="'+(k>2?2.5:1.8)+'" points="'+rows.map((_,j)=>point(j,k)).join(" ")+'" '+(k===2?'stroke-dasharray="5 3"':'')+'/>'
+  out+='<circle cx="'+x(pos)+'" cy="'+y(rows[pos][k])+'" r="4.5" fill="'+colors[k]+'" stroke="#fff" stroke-width="1.5"/>'
+ }
+ target.setAttribute("viewBox","0 0 "+width+" "+h)
+ target.innerHTML=out
+ target.onpointerdown=e=>select(Math.round((e.clientX-target.getBoundingClientRect().left-40)*(rows.length-1)/(width-56)))
+}
+function select(i){
+ pos=Math.max(0,Math.min(rows.length-1,i));slider.max=rows.length-1;slider.value=pos
+ const v=rows[pos]
+ el("readout").textContent=label(v[0]);slider.setAttribute("aria-valuetext",label(v[0]))
+ el("prev").disabled=pos===0;el("next").disabled=pos===rows.length-1
+ el("alignnums").innerHTML=["Sketch – sketch","Photo – photo","Sketch – photo"].map((t,j)=>'<div style="color:'+colors[j+1]+'">'+t+' <b class="num">'+fmt(v[j+1])+'</b></div>').join("")
+ el("errornums").innerHTML='<div>Tương quan<b class="big">'+fmt(v[4])+'</b></div><div>Khoảng 95%<br><strong>['+fmt(v[5])+', '+fmt(v[6])+']</strong></div>'
+ plot("alignment",[1,2,3],-.15,1,[0,.2,.4,.6,.8,1])
+ plot("error",[4],-.2,.5,[-.2,0,.2,.4])
+}
+for(const k of ["patch","cls"])el(k).onclick=()=>{
+ kind=k;rows=data[k]
+ for(const key of ["patch","cls"])el(key).setAttribute("aria-pressed",String(k===key))
+ select(rows.length-1)
+}
+slider.oninput=()=>select(+slider.value);el("prev").onclick=()=>select(pos-1);el("next").onclick=()=>select(pos+1)
+window.addEventListener("resize",()=>select(pos));select(pos)
+</script></body></html>

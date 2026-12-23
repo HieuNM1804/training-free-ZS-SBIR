@@ -1,0 +1,12 @@
+# Các trục đầu ra CLIP có ảnh hưởng riêng tới phép căn có dấu?
+
+Chẩn đoán về đối chứng của [thử nghiệm thứ 13](bilinear-results.md). Không khôi phục ứng viên đã loại, không dùng biến đổi tọa độ làm phương pháp, không lấy trung bình điểm. Dùng cùng 512 chiều, một lượt CLIP, 14.179 sketch, 17.100 photo gồm bản trùng. Mọi thay đổi hệ tọa độ đều định trước cho cả hai miền, không phụ thuộc bất kỳ ảnh hay điểm nào. Chỉ sử dụng Ext‑1.
+
+Động cơ từ [nghiên cứu trục biểu diễn](https://mcdermottlab.mit.edu/papers/Khosla_etal_2026_privileged_axes.pdf) và việc [APE, ICCV 2023](https://arxiv.org/abs/2304.01195) xét từng chiều trong CLIP. Ở đây không chọn chiều theo dữ liệu hay nhãn. Cơ chế chuẩn hóa theo phần tử đã có trong [B-CNN](https://arxiv.org/pdf/1504.07889). Để kiểm tra phần nào xuất phát từ trục tọa độ do CLIP cung cấp, dùng hai hệ trực chuẩn đối chứng thay cho cơ sở gốc.
+
+Gọi U là ma trận trực giao. Thay mọi hàng m bằng mU và mọi vector g bằng gU. Cosine và tổng bình phương tích vô hướng bất biến. Phép căn có dấu trên từng phần tử ma trận nói chung không giao hoán với $C\mapsto U^\top C U$. Khi U chỉ hoán vị hoặc đổi dấu trục, cả hai phép đều bất biến. Kiểm tra số học trực tiếp các đẳng thức này.
+
+- Cơ sở H là ma trận Sylvester–Hadamard 512 × 512 chuẩn hóa. Cơ sở Q từ QR của ma trận Gauss chuẩn 512 × 512, CPU float64, seed 42, sửa dấu đường chéo R dương. Mỗi cơ sở dùng đúng một lần. Không tìm chiều tốt hoặc seed tốt. Lưu SHA-256 của ma trận. Hai phép thử chỉ có giá trị trên các cơ sở đã xác định.
+- Trong mỗi cơ sở đo hai mô tả sau căn có dấu và chuẩn hóa L2. Một mô tả dùng tích ngoài toàn ảnh cả hai bên. Mô tả còn lại dùng moment theo vị trí chỉ ở sketch. Đưa mô tả toàn ảnh về dạng tích vô hướng của hai vector đã lấy căn có dấu rồi bình phương. Giữ nguyên điểm đã ghi của trường hợp moment ở trục gốc.
+- Hai hiệu chính là mAP của mô tả moment ở trục gốc trừ mAP cùng công thức ở H và Q. Hai hiệu tương tác là mức hơn kém này trừ phần tương ứng khi dùng toàn ảnh. Báo 50.000 bootstrap ghép cặp theo 25 lớp, seed 42, khoảng đồng thời 95% Bonferroni cho bốn hiệu.
+- Chỉ kết luận trục gốc có lợi nhất quán nếu cả hai hiệu chính có cận dưới dương. Nếu hiệu chính không cùng dấu hoặc bất định, không chọn hệ mới. Chỉ kết luận lợi ích gắn riêng với gộp theo vùng nếu cả hai hiệu tương tác có cận dưới dương. Kiểm tra P@100 và ảnh nguồn top 10 ở vai trò mô tả. Không coi các đối chứng này là lượt thử ứng viên.

@@ -1,6 +1,66 @@
 # Sketchy Ext‑1 · Mất AP ở đâu khi chỉ dùng thị giác?
 
-**Kết quả ngày 16/12/2026.** Đã thử độc lập sáu cơ chế thuần thị giác. Không cơ chế nào đạt ngưỡng 71,39. Điểm cao nhất là **70,022**. Chênh lệch giữa hai hướng có điểm cao nhất là 0,033 [−0,693, +0,743] mAP khi bootstrap ghép cặp theo lớp. Không có căn cứ để chọn một hướng thắng. Xem [kết quả từng phép thử](trials.csv), [AP từng lớp](class-ap.csv) và [biểu đồ theo lớp](source.html).
+**Cập nhật 16/12/2026.** Chưa ứng viên nào trong [19 phép thử thuần thị giác](candidates-19.csv) đạt ngưỡng 71,39. [Thử nghiệm thứ 13](bilinear-results.md) đạt **70,330 mAP**, tăng 1,171 [−0,149, +2,504] điểm so với zero-data. Đối chứng giữ chuẩn hóa gốc của B-CNN và chỉ gộp theo vị trí ở sketch đạt **71,183**. Tăng 1,634 [+0,790, +2,515] điểm so với phép gộp đối xứng cùng chuẩn hóa. Vẫn dưới ngưỡng, không chọn lại đối chứng. Chỉ dùng Sketchy Ext‑1 để phát triển.
+
+**Thử nghiệm 19.** [Đảo chiều tương tác giữa CLS và patch](repel-results.md) giảm mAP xuống 28,682. Đảo dấu value CLS quanh gốc vẫn đạt 68,682. Khi giữ cách đảo dấu này và thêm hai lần phần của patch nhận, mAP giảm 40,001 [33,980, 45,330] điểm. Dấu âm của tương quan theo lớp chưa đủ để lựa chọn thao tác trên từng head. [Tái lập](reproduce-repel.md).
+
+**CLS và patch truyền thông tin khác nhau.** [Đo năm trạng thái ở block 11](sign.md) cho thấy cosine thô trong ảnh đổi dấu ở LayerNorm, còn độ khớp theo lớp giữa CLS của sketch và patch của photo đã âm ở đầu vào. Phép chiếu value làm độ khớp giảm thêm 0,0447 [0,0270, 0,0612]. Các cặp cùng loại token có độ khớp dương ở đầu ra. [Cách kiểm tra](reproduce-sign.md).
+
+**Ngữ cảnh ở ô phẳng.** [Tách riêng những ô có cùng màu và vị trí](canvas.md) cho thấy sau 10 block, đặc trưng của chúng vẫn có độ đồng thuận 0,1083 [0,0796, 0,1345] với photo cùng lớp khác nguồn. Khi cân bằng số ô, chúng kém nhóm còn lại 0,3099 [0,2541, 0,3554]. Loại giả thuyết chỉ đọc ô phẳng. [Tái lập](reproduce-canvas.md).
+
+**Thay đổi lặp lại ở nguồn khác cùng lớp.** [Đo độ lớn của dịch chuyển biên](shift-size.md) cho thấy khi khôi phục Z trong cách đọc gốc, chuyển dịch trung bình từ nguồn khác cùng lớp vượt ngưỡng cho 97,19% chi phí sửa đúng và 20,43% chi phí lỗi mới. Trung bình từ các lớp khác đạt 72,79% và 62,46%. Đây là chẩn đoán có nhãn sau chấm, chưa có đặc trưng tương đương tính được từ một ảnh. [Tái lập và kiểm tra](reproduce-shift-size.md).
+
+**Một hằng số có thể tạo ra phản ứng khác nhau theo lớp.** [Đối chiếu trên các cặp photo](gain.md) cho thấy ngay cả cùng một vector thêm trước đầu đọc cũng có thể sửa thứ tự cùng cặp ảnh theo cả hai chiều tùy sketch. Cận dưới của phần chi phí sửa đúng cần hai hướng chỉ từ 0,28% đến 0,70% tùy phép đo. Chưa thể quy phần lớn mức tăng AP cho thông tin riêng từng ảnh. [Quy trình kiểm tra](reproduce-gain.md).
+
+**Thử nghiệm 18.** [Chiếu thông điệp vuông góc với hướng bias cố định](affine-results.md) đạt 69,653 mAP, thấp hơn phép đọc đều 0,538 [0,209, 0,871] điểm. Xét từng phía, bỏ hướng này làm sketch mất 0,610 [0,133, 1,075] điểm. Một hướng cố định vẫn có thể có hệ số phụ thuộc ảnh hữu ích cho truy hồi. [Kiểm tra và tái lập](reproduce-affine.md).
+
+**Thông điệp của CLS.** [Tách theo nguồn và đảo vai hai miền](broadcast-results.md) cho thấy CLS nhận khoảng 40% attention ở cả sketch và photo. Phần ưu tiên CLS vượt mức chia đều làm sketch mất 1,211 [0,494, 2,041] điểm mAP. Ở photo, khoảng vẫn chứa 0. Giữ phần phụ thuộc ảnh trong phép đọc đều quan trọng hơn cho sketch. Cấu hình đối chứng đạt 70,887 mAP, hơn fixed-prefix 1,728 [−0,267, +3,598]. Không đưa các đối chứng vào sổ ứng viên. [Kiểm tra và tái lập](reproduce-broadcast.md).
+
+**Thử nghiệm 17.** [Tách đường trực tiếp và đường qua MLP](paths-results.md) cho thấy khi bật đường trực tiếp, lợi ích trên sketch lớn hơn trên photo 1,725 [+0,286, +3,247] điểm mAP. Bỏ riêng đường này ở photo đạt 70,326 mAP. Chênh lệch so với bỏ cả hai đường ở photo là +0,168 [−0,875, +1,064]. [Sơ đồ tương tác](paths.html) · [Kiểm tra và tái lập](reproduce-paths.md).
+
+**Thử nghiệm 16.** [Giữ MLP 11 và bỏ attention 11](bypass-results.md) đạt 69,147 mAP, chênh lệch −0,012 [−1,254, +1,281] so với fixed-prefix. Khi chưa chạy MLP, bỏ attention giúp tăng 4,966 điểm. Tương tác giữa hai nhánh là +4,978 [2,731, 7,502] điểm mAP. Vì vậy mức giảm tại đầu ra trung gian chưa đủ để quyết định loại một nhánh.
+
+**Đổi miền đích làm đảo lợi thế.** [Một sketch riêng](individual.md) có hệ số đồng thuận 0,757 với thứ tự gây lỗi trên nguồn khác, so với 0,975 của đối chứng biết lớp và chi phí AP. Khi đổi miền đích, cả hai miền đều có lợi thế khi dự báo chính miền đó. Phần lệch riêng theo lớp chiếm 66,35% năng lượng lặp lại của chênh lệch trên các cặp ảnh sai được xét. [Quy trình tái lập](reproduce-bypass.md).
+
+**Thứ tự gây lỗi phụ thuộc lớp truy vấn.** [Phân tích photo](photo-response.md) cho thấy trong các cặp cùng lớp khớp về độ dài vector và lượng cạnh, trung bình 89,25% cặp đổi thứ tự gây lỗi khi đổi lớp truy vấn. Cận đồng thuận có trọng số cho một thứ tự chung là 0,770. Đối chứng có nhãn ở nguồn khác cùng lớp đạt 0,975. Chỉ số này không phải mAP. [Ứng viên thứ 15](correspondence-results.md) chuẩn hóa mức khớp tại từng tọa độ, đạt 66,510 mAP và bị loại. [Cách tái lập](reproduce-correspondence.md).
+
+**Kết quả sau khi tách nguồn.** [Chuẩn cột tĩnh](crossed.md) tăng AP ở 22/25 lớp và làm tăng độ phân biệt trong từng miền. Khoảng cách bình phương tới ảnh nguồn cũng tăng từ 1,016 lên 1,030. Khi dùng cùng chuẩn hóa căn có dấu, chuyển sang gộp theo vị trí chỉ ở sketch tăng 0,988 mAP. [Phân tích theo thứ hạng](cohort.md) cho thấy 10% photo sai thường gây lỗi theo từng cặp lớp ở nửa nguồn kia đóng góp +1,637 điểm vào thay đổi này. Các photo sai còn lại đóng góp −0,649 điểm, với khoảng chứa 0. Đây là phân tích sau khi truy hồi.
+
+**Lần thử 14.** [Chuẩn hóa trọng số theo attention từng ảnh](routed-results.md) đạt 70,193 mAP. Đối chứng chuẩn cột tĩnh đạt 70,241. Mức thay đổi do tính riêng theo ảnh là −0,048 [−0,087, −0,010] điểm. [Kiểm tra trục tọa độ](coordinates.md) cho thấy những chiều có chuẩn cột lớn ở đầu đọc CLIP đóng góp tương đối nhiều hơn vào lỗi. Điều chỉnh động theo độ tập trung từng head không cải thiện kết quả.
+
+**Một hướng biểu diễn có đủ không?** [Tách theo hạng một](direction.md) giải thích khoảng 83% chênh lệch tổng bình phương ở những cặp gần bằng điểm. Tuy nhiên, chỉ giữ hướng đó làm mất 0,864 [0,383, 1,357] mAP. Tín hiệu về độ tập trung đo trên từng sketch riêng lẻ không dự báo được khác biệt giữa các lớp. [Tái lập đợt này](reproduce-direction.md).
+
+**Một phát hiện cần giữ.** [Khi cosine gần bằng nhau](support.md), photo đúng thường khớp với ít ô hiệu dụng trên sketch hơn photo sai. Tỷ lệ này ở một nửa số ảnh nguồn có tương quan hạng **0,868 [0,660, 0,942]** với thay đổi AP ở nửa còn lại khi dùng ứng viên chính, tính theo 25 lớp và hoán đổi hai nửa. Chưa có phép đo thay thế ở cấp một sketch không nhãn. Các phép đo có đối tác đúng và sai chỉ tham gia phân tích sau truy hồi.
+
+[Biểu đồ tương tác](support.html) · [Cách thử và nguồn phương pháp](bilinear-protocol.md) · [Số liệu theo lớp](support-class-gain.csv) · [Kiểm chứng trên Kaggle và CPU](reproduce-bilinear.md)
+
+**Vì sao một số ảnh sai làm mất nhiều AP?** [Đo trên hai nhóm ảnh nguồn độc lập theo chỉ số](burden.md) cho thấy 10% photo sai gây nhầm nhiều nhất theo từng cặp lớp ở nửa này chiếm 35,64% chi phí mất AP ở nửa kia. Cũng các photo đó chỉ chiếm 20,98% số cặp xếp ngược đã chuẩn hóa. Đây là phép phân tích có nhãn sau truy hồi. [Trung bình hướng từng lần đọc patch](angular-results.md) đạt 69,105 mAP, chênh lệch −0,054 [−0,127, +0,018] so với zero-data. Cosine trung bình giữa đặc trưng mới và cũ vượt 0,9998 ở cả hai miền.
+
+[Tái lập chẩn đoán và ứng viên thứ 12](reproduce-angular.md) · [Đối chứng theo ảnh và theo lớp](burden-cross.csv) · [Kết quả từng cấu hình](angular.csv)
+
+**Bộ nhớ thị giác từ trọng số CLIP.** [Thử nghiệm thứ 11](writer-results.md) đạt 47,332 mAP, giảm 21,827 điểm [−27,617, −16,322] so với fixed-prefix. Dù chênh lệch cosine trung bình giữa photo đúng và sai tăng, 6.845 sketch có biên tăng nhưng AP giảm. [Phân rã các cặp đảo](selection.md) cho thấy khi ảnh đúng và truy vấn chọn hai mục khác nhau, các cặp này chiếm 65,79% số cặp và 84,89% phần AP mất thêm. [Phân rã từ đầu vào](origins.md) cho thấy MLP mang cả thông tin nhận dạng và sai lệch giữa hai miền. Không nhóm nào đủ điều kiện để xóa.
+
+[Kiểm chứng phép đo và bộ nhớ](reproduce-origins.md) · [Phân bố chi phí theo cặp](loss-change.csv) · [Cận do hòa điểm](ties.csv)
+
+| Ứng viên 9 và 10 | mAP | Δ với zero-data [95%] | Δ với 69,389 [95%] | Kết luận |
+|---|---:|---:|---:|---|
+| [Giữ phần đọc đều theo mức chọn lọc của head trên sketch](dc-results.md) | **70,109** | +0,950 [+0,458, +1,455] | +0,719 [−2,106, +3,829] | Loại |
+| [Chọn vị trí trước MLP 11, lấy nội dung sau MLP 11](kv-results.md) | 65,590 | −3,569 [−4,709, −2,451] | −3,799 [−7,334, +0,015] | Loại |
+
+**Phát hiện ở đầu đọc.** [Phần đọc đều trên 49 patch](readout.md) ở sketch chiếm 32,31% biên phân lớp và 60,18% biên ở cặp xếp ngược. Giảm nó giúp tăng mAP nhưng điều chỉnh từng head chưa vượt điều chỉnh chung. Ở [lần ghi MLP 11](kv-results.md), cả đường key và value đều có đóng góp dương vào mAP. Không đủ bằng chứng bỏ một đường hoặc khẳng định key tốt hơn value.
+
+[Kiểm tra hai ứng viên mới](reproduce-readout.md) · [Khảo sát cơ chế CLIP](literature.md) · [Phân tích theo tầng](trajectory.md) · [Kiểm tra đợt trước](reproduce-transfer.md).
+
+**Tách riêng nguồn để kiểm chứng.** [Biểu đồ 47 trạng thái](geometry.html) · [Phân tích và khoảng tin cậy](disjoint.md). Tại cùng lớp nhưng nguồn khác nhau, cosine của hướng trung bình đạt 0,993 giữa sketch, 0,984 giữa photo và 0,777 giữa hai miền. Với 14.600 photo ngoài danh sách ảnh nguồn làm tham chiếu phân tích, phần hướng chiếm 66,82% [56,31, 82,73] suy giảm của thành phần biên riêng theo lớp. Tương quan hạng riêng phần với lớp bị nhầm là 0,361 [0,287, 0,433]. Mọi chỉ số AP dùng đủ gallery.
+
+**Phát hiện mới.** [Độ lệch riêng từng lớp](gap.md) ảnh hưởng rõ đến khả năng phân biệt photo đúng lớp và sai lớp. Trong mức suy giảm của thành phần biên này, 66,31% [55,68, 81,96] gắn với hướng của vector trung bình lớp. Dịch chuyển chung chỉ chiếm 9,16% bình phương khoảng cách sketch–nguồn. Đây là hai mẫu số khác nhau. [Phép kiểm tra MLP](covariance.md) không ủng hộ việc loại bỏ biến thiên của cổng kích hoạt giữa các patch.
+
+| Ứng viên bổ sung | mAP | Δ với zero-data [95%] | Δ với 69,389 [95%] | Kết luận |
+|---|---:|---:|---:|---|
+| [CSA khớp moment trong từng ảnh](csa-results.md) | 68,743 | −0,416 [−0,907, +0,073] | −0,646 [−3,689, +2,516] | Loại |
+| [GMP theo khối lượng attention](gmp-results.md) | 18,321 | −50,838 [−55,551, −45,387] | −51,068 [−56,792, −44,373] | Loại |
+
+**Sáu ứng viên đầu.** Đã thử độc lập sáu cơ chế thuần thị giác. Không cơ chế nào đạt ngưỡng 71,39. Điểm cao nhất là **70,022**. Chênh lệch giữa hai hướng có điểm cao nhất là 0,033 [−0,693, +0,743] mAP khi bootstrap ghép cặp theo lớp. Không có căn cứ để chọn một hướng thắng. Xem [kết quả từng phép thử](trials.csv), [AP từng lớp](class-ap.csv) và [biểu đồ theo lớp](source.html).
 
 | Cơ chế | mAP | Δ với zero-data [95%] | Δ với 69,389 [95%] | Kết luận |
 |---|---:|---:|---:|---|

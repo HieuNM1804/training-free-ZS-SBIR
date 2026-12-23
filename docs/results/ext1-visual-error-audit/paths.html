@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hai đường attention · Sketchy Ext‑1</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f5f1;color:#172936;margin:0 auto;padding:32px 20px 42px;max-width:942px;font:16px/1.52 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#456064}
+b,a{color:#006b61}a{font-weight:600}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.035em;line-height:1.14;margin:18px 0 10px}p{margin:10px 0 19px}
+section{border:1px solid #d2dcd8;background:white;border-radius:16px;padding:19px}
+.controls,.group,.buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.controls{justify-content:space-between}
+button,label{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+button{border:1px solid #b2c2bc;background:white;color:inherit;padding:7px 16px;border-radius:25px}
+button[aria-pressed=true]{background:#163e49;color:white;border-color:#163e49}
+input{width:18px;height:18px;accent-color:#00766e;vertical-align:text-bottom}
+svg{width:100%;max-height:214px;display:block;margin:12px auto 4px}
+text{font-size:20px;font-weight:600;fill:#172936;text-anchor:middle}.off{stroke:#b9c4c6;stroke-dasharray:7 7;marker-end:none}
+#expr{display:block;text-align:center;font:600 18px/1.5 monospace;color:#28454d}
+.grid{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #d3ded9;padding:15px 0;gap:12px}
+small,.note{color:#445b66;font-size:14px}.value{font-weight:680;font-size:27px;display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+#map{color:#006b61}#tag{padding:3px 10px;background:#f9e8dc;color:#924716;border-radius:6px;font-size:14px;font-weight:680}
+#explain{margin:12px 0 0}.note{margin:12px 0}footer{font-size:14px}
+@media(max-width:690px){body{padding:20px 12px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.value{font-size:24px}header{font-size:11px}.group{gap:6px}text{font-size:23px}.note{font-size:13px}}
+</style></head>
+<body>
+<header><span>Sketchy Ext‑1 · CLIP B/32</span><span>Thử nghiệm 17</span></header>
+<h1>Attention đi vào patch theo hai đường</h1>
+<p>Chọn phía cần thay đổi ở block 11. Phía còn lại giữ nguyên cả hai đường. Tám cấu hình dưới đây đều đã chạy trên cùng 14.179 sketch và 17.100 photo.</p>
+<section>
+<div class="controls">
+<div class="buttons" role="group" aria-label="Miền được thay đổi"><button id="photo" aria-pressed="true">Photo</button><button id="sketch" aria-pressed="false">Sketch</button></div>
+<div class="group"><label><input type="checkbox" id="d"> Cộng trực tiếp</label><label><input type="checkbox" checked id="m"> Đưa vào MLP</label></div>
+</div>
+<svg viewBox="0 0 640 193" role="img" aria-label="Trạng thái X đi thẳng đến phép cộng. Attention A có thể đi thẳng hoặc thay đổi đầu vào MLP.">
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="context-stroke" d="M0 0L8 4 0 8Z"/></marker></defs>
+<g stroke="#425866" stroke-width="2.8" marker-end="url(#end)" fill="none">
+<path d="M63 152H555"/><path d="M46 135V43H115"/><path d="M300 152V93H376"/><path d="M472 93H571V135"/><path d="M589 152H633"/>
+<path d="M263 43H604V125L585 142" id="direct" stroke="#00766e"/>
+<path d="M189 68V93H282" id="mlp" stroke="#00766e"/></g>
+<g fill="#eaf2ee" stroke="#60847f"><circle cx="46" cy="152" r="18"/><rect x="116" y="18" width="147" height="50" rx="10"/><circle cx="300" cy="93" r="17"/><rect x="377" y="69" width="95" height="48" rx="10"/><circle cx="572" cy="152" r="17"/></g>
+<text x="46" y="159">X</text><text x="189" y="50">Attention A</text><text x="300" y="100">+</text><text x="425" y="100">MLP</text><text x="572" y="159">+</text>
+<text x="430" y="29" id="tagd"></text><text x="184" y="122" id="tagm"></text></svg>
+<div aria-live="polite">
+<output id="expr"></output>
+<div class="grid"><div><small>mAP</small><span class="value" id="map"></span></div><div><small>Δ so với gốc</small><span class="value" id="delta"></span></div><div><small>P@100</small><span class="value" id="prec"></span></div><div><small>Nguồn ở top 10</small><span class="value" id="source"></span></div></div>
+<p class="note" id="extra"></p>
+<span id="tag"></span>
+<p id="explain"></p></div></section>
+<p class="note">L là biên phân lớp chéo nguồn. H đo mức bất đồng về thứ tự hai ảnh sai còn lại sau khi trừ xu hướng chung giữa các lớp truy vấn. Chỉ dùng hai đại lượng này để phân tích sau khi chấm. Nét đứt chỉ đường đã tắt.</p>
+<footer><a href="paths-results.md">Báo cáo và khoảng tin cậy</a> · <a href="paths.csv">Điểm đã đo</a> · <a href="paths-geometry.csv">Hình học</a></footer>
+<script>
+const data={"photo_00":[70.1586336894,77.7215601957,4.3797164821,0.3688818891,0.801697587,0.0007388694],"photo_01":[70.326160078,78.1374569638,4.1046618238,0.3519783566,0.7949695835,0.0007332639],"photo_10":[69.2999999695,76.7894070069,4.0059242542,0.3586556806,0.7929690366,0.0007590508],"photo_11":[69.1589828036,76.8542211649,3.7590803301,0.3395244512,0.7881759492,0.0007401913],"sketch_00":[67.8800643543,75.4165316505,3.2512871147,0.3331739608,0.7543331881,0.0008451567],"sketch_01":[68.317941253,76.2631357767,3.4981310389,0.3283870649,0.7613410966,0.0008108947],"sketch_10":[68.4641207161,75.7882785705,3.2653924818,0.3401829399,0.7755838173,0.0007868894],"sketch_11":[69.1589828036,76.8542211649,3.7590803301,0.3395244512,0.7881759492,0.0007401913]}
+const $=id=>document.getElementById(id)
+let side="photo"
+const fmt=(v,p=3)=>v.toFixed(p).replace(".",",").replace("-","−")
+function draw(){
+for (const name of ["sketch","photo"]) $(name).setAttribute("aria-pressed",name===side)
+const d=$("d").checked,m=$("m").checked,key=Number(d)+String(Number(m))
+$("direct").classList.toggle("off",!d)
+$("mlp").classList.toggle("off",!m)
+$("tagd").textContent=d?"Trực tiếp":"Đã tắt"
+$("tagm").textContent=m?"Qua MLP":"Đã tắt"
+$("expr").textContent=key+"   X + "+(d?"A + ":"")+"M(X"+(m?" + A":"")+")"
+const [ap,prec,src,L,r,H]=data[side+"_"+key],delta=ap-data.photo_11[0]
+$("map").textContent=fmt(ap)
+$("delta").textContent=(delta>0?"+":"")+fmt(delta)
+$("prec").textContent=fmt(prec)
+$("source").textContent=fmt(src)+"%"
+$("extra").textContent="Biên L = "+fmt(L,4)+"　·　Độ khớp tương đối = "+fmt(r,4)+"　·　H × 10⁶ = "+fmt(1e6*H,1)
+const candidate=side==="photo"&&key==="01"
+$("tag").textContent=candidate?"Ứng viên bị loại":key==="11"?"Mốc gốc":"Đối chứng"
+$("explain").textContent=candidate?"Còn thiếu 1,064 điểm để đạt 71,39. Giữ đường qua MLP chỉ thêm 0,168 điểm so với bỏ cả hai đường ở photo. Khoảng 95% từ −0,875 tới +1,064.":key==="11"?"Cả hai phía đều giữ block 11 của CLIP và dùng đầu đọc cố định ở block 12.":key==="10"?"MLP chỉ nhận X. Attention và MLP cùng cộng kết quả vào trạng thái patch.":key==="00"?"MLP vẫn xử lý X. Đóng góp của attention ở block 11 bị loại hoàn toàn.":"MLP nhận X + A. Kết quả được cộng vào X. Cùng thao tác này trên photo có tác động ngược chiều lên mAP."
+}
+for (const name of ["sketch","photo"]) $(name).onclick=()=>{side=name;draw()}
+for (const id of ["d","m"]) $(id).onchange=draw
+draw()
+</script></body></html>

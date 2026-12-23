@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lệch hướng và nhầm lớp · Sketchy Ext‑1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#142b34;font:16px/1.54 "Segoe UI",Arial,sans-serif}
+main{max-width:1110px;margin:auto;padding:24px 32px 36px}
+header{border-top:4px solid #153b49;padding-top:16px}
+small,.meta{font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;color:#406878}
+h1{font:700 clamp(26px,3.5vw,38px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px;max-width:100%;margin:13px 0}
+p{margin:6px 0 12px}header p{font-size:17px;max-width:880px;color:#3e575c}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 15px}button{font:inherit;font-size:14px;cursor:pointer;color:#194452;border:1px solid #abc1c2;border-radius:7px;background:#fff;padding:7px 15px}
+button[aria-pressed=true]{color:white;background:#153b49;border-color:#153b49}
+button:focus-visible,input:focus-visible{outline:3px solid #d8764b;outline-offset:2px}
+label{margin-left:auto;font-weight:600}
+section{background:#fff;border:1px solid #d2dedd;border-radius:12px;padding:20px 25px 15px}
+h2{font-size:18px;margin:0 0 4px}article{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;align-items:center}
+article+article{border-top:1px solid #dce6e2;padding-top:14px;margin-top:5px}
+aside{color:#38505b;font-size:14px}aside div{padding:7px 0;border-bottom:1px solid #e0e8e5}
+aside div:last-child{border:0}strong{color:#142b34}output,b{font-variant-numeric:tabular-nums}
+b.num{font-size:22px;float:right;line-height:1.05}
+b.big{display:block;font-size:33px;margin-bottom:4px;color:#a24223}
+svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}svg text{font:12px "Segoe UI",sans-serif;fill:#506972}
+.track{margin:16px 0 6px;display:flex;align-items:center;gap:12px}
+input{width:100%;accent-color:#153b49;cursor:pointer}
+#readout{min-width:142px;display:inline-block;color:#185361}
+p.note{font-size:14px;color:#49616a}footer{margin:18px 2px;color:#415964;font-size:14px}
+a{color:#125774;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:775px){main{padding:20px 12px}section{padding:15px 12px}article{display:block}aside{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:8px}aside div{border:0}b.num{display:block;float:none}label{width:100%;margin:0}article+article{margin-top:12px}.track{gap:6px}button{padding:6px 10px}.meta{font-size:11px}h2{font-size:16px}header p{font-size:15px}header{padding-top:10px}}
+</style></head><body>
+<main>
+<header><div class="meta">Sketchy Ext‑1 &nbsp; · &nbsp; 25 lớp &nbsp; · &nbsp; CLIP ViT‑B/32</div>
+<h1>Hai miền gần nhau hơn, vì sao vẫn nhầm lớp?</h1>
+<p>Qua các tầng cuối, hướng trung bình của sketch và photo cùng lớp gần nhau hơn. Phần lệch còn lại giúp giải thích lớp nào chiếm chỗ của ảnh đúng trong danh sách truy hồi.</p></header>
+<nav aria-label="Đầu đọc"><button id="patch" aria-pressed="true">49 patch · fixed-prefix</button><button id="cls" aria-pressed="false">Token CLS</button>
+<label for="stage">Đang xem <output id="readout"></output></label></nav>
+<section>
+<article><div><h2>1 &nbsp; Hai nhóm nguồn có cùng hướng lớp đến đâu?</h2>
+<p class="note">Cosine giữa các trung bình lớp đã định tâm. Giá trị cao hơn nghĩa là gần hướng hơn.</p>
+<svg id="alignment" role="img" aria-label="Các giá trị cosine theo từng bước của ViT"></svg></div>
+<aside id="alignnums"></aside></article>
+<article><div><h2>2 &nbsp; Độ lệch liên quan thế nào đến lớp bị nhầm?</h2>
+<p class="note">Tương quan hạng riêng phần với mức mất AP theo lớp sai của fixed-prefix cuối. Vùng cam là khoảng bootstrap 95%.</p>
+<svg id="error" role="img" aria-label="Tương quan giữa chênh lệch theo miền và chi phí AP"></svg></div><aside id="errornums"></aside></article>
+<div class="track"><button id="prev" aria-label="Trạng thái trước">←</button><input type="range" id="stage" min="0" step="1" aria-label="Trạng thái transformer"><button id="next" aria-label="Trạng thái sau">→</button></div>
+<p class="note">Chọn điểm trên đồ thị hoặc kéo thanh để xem từng bước. Số trên trục ngang chỉ đầu ra MLP của mỗi block. Điểm ngay trước đó là sau attention.</p>
+</section>
+<footer>
+<p><strong>Cách đọc.</strong> Một nửa trong 100 nguồn mỗi lớp dùng để đo thay đổi cosine khi chuyển từ photo sang sketch. Nửa kia dùng để đo tổn thất AP do từng lớp sai. Sau đó đổi vai hai nhóm. Đã kiểm soát thứ hạng theo độ giống giữa các lớp photo. Cả hai đầu đọc luôn dùng lỗi của fixed-prefix cuối làm đích.</p>
+<p><strong>Giới hạn.</strong> Giá trị áp dụng cho trung bình lớp trên tập phát triển. Tương quan không đo mức tăng mAP khi can thiệp. Không dùng nhãn và trung bình lớp để tạo embedding truy hồi. Bootstrap 5.000 lần theo lớp, seed 42. Bỏ điểm CLS đầu vào vì mọi ảnh có cùng token.</p>
+<p><a href="disjoint.md">Giải thích và đối chứng</a> &nbsp; · &nbsp; <a href="disjoint-stages.csv">Cosine từng tầng</a> &nbsp; · &nbsp; <a href="relations-stages.csv">Tương quan từng tầng</a></p>
+</footer></main>
+<script>
+const data=@@DATA@@, el=id=>document.getElementById(id), slider=el("stage")
+let kind="patch", rows=data[kind], pos=rows.length-1
+const colors=["","#4863a1","#526b54","#007a75","#ac421e"]
+const fmt=x=>x.toFixed(3).replace(".",",").replace("-","−")
+const num=x=>x.toFixed(1).replace(".",",").replace("-","−")
+function label(s){return s==="input"?"Đầu vào":s.replace("attention","Attention ").replace("mlp","MLP ")}
+function plot(id,idx,lo,hi,ticks){
+ const target=el(id), width=Math.max(260,Math.round(target.getBoundingClientRect().width)), h=182
+ const x=i=>40+(width-56)*i/(rows.length-1), y=v=>12+((hi-v)/(hi-lo))*(h-43)
+ const point=(i,k)=>x(i)+","+y(rows[i][k])
+ let out=""
+ for(const t of ticks){
+  out+='<line x1="35" x2="'+(width-10)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+(t===0?"#97b0b4":"#dde7e4")+'"/><text x="31" text-anchor="end" y="'+(y(t)+4)+'">'+num(t)+'</text>'
+ }
+ for(let j=0;j<rows.length;j++){
+  const t=rows[j][0]
+  if(t.startsWith("mlp")&&(width>480||Number(t.slice(3))%2===(rows.length%2))){
+   out+='<text text-anchor="middle" x="'+x(j)+'" y="'+(h-8)+'">'+t.slice(3)+'</text>'
+  }
+ }
+ if(id==="error"){
+  const area=rows.map((_,j)=>point(j,5)).concat(rows.map((_,j)=>point(j,6)).reverse()).join(" ")
+  out+='<polygon points="'+area+'" fill="#fae6d9" fill-opacity=".77"/>'
+ }
+ out+='<line x1="'+x(pos)+'" x2="'+x(pos)+'" y1="6" y2="'+(h-27)+'" stroke="#6d8290" stroke-dasharray="3 3"/>'
+ for(const k of idx){
+  out+='<polyline fill="none" stroke="'+colors[k]+'" stroke-linejoin="round" stroke-width="'+(k>2?2.5:1.8)+'" points="'+rows.map((_,j)=>point(j,k)).join(" ")+'" '+(k===2?'stroke-dasharray="5 3"':'')+'/>'
+  out+='<circle cx="'+x(pos)+'" cy="'+y(rows[pos][k])+'" r="4.5" fill="'+colors[k]+'" stroke="#fff" stroke-width="1.5"/>'
+ }
+ target.setAttribute("viewBox","0 0 "+width+" "+h)
+ target.innerHTML=out
+ target.onpointerdown=e=>select(Math.round((e.clientX-target.getBoundingClientRect().left-40)*(rows.length-1)/(width-56)))
+}
+function select(i){
+ pos=Math.max(0,Math.min(rows.length-1,i));slider.max=rows.length-1;slider.value=pos
+ const v=rows[pos]
+ el("readout").textContent=label(v[0]);slider.setAttribute("aria-valuetext",label(v[0]))
+ el("prev").disabled=pos===0;el("next").disabled=pos===rows.length-1
+ el("alignnums").innerHTML=["Sketch – sketch","Photo – photo","Sketch – photo"].map((t,j)=>'<div style="color:'+colors[j+1]+'">'+t+' <b class="num">'+fmt(v[j+1])+'</b></div>').join("")
+ el("errornums").innerHTML='<div>Tương quan<b class="big">'+fmt(v[4])+'</b></div><div>Khoảng 95%<br><strong>['+fmt(v[5])+', '+fmt(v[6])+']</strong></div>'
+ plot("alignment",[1,2,3],-.15,1,[0,.2,.4,.6,.8,1])
+ plot("error",[4],-.2,.5,[-.2,0,.2,.4])
+}
+for(const k of ["patch","cls"])el(k).onclick=()=>{
+ kind=k;rows=data[k]
+ for(const key of ["patch","cls"])el(key).setAttribute("aria-pressed",String(k===key))
+ select(rows.length-1)
+}
+slider.oninput=()=>select(+slider.value);el("prev").onclick=()=>select(pos-1);el("next").onclick=()=>select(pos+1)
+window.addEventListener("resize",()=>select(pos));select(pos)
+</script></body></html>

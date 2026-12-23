@@ -1,0 +1,118 @@
+{
+  "branch": "research/sbir-gate-covariance",
+  "base_commit": "e04f01ef40504c31c564b8cfdf6853175ac83488",
+  "split": "sketchy_1",
+  "seen": 0,
+  "seed": 42,
+  "kind": "cls",
+  "inputs": [
+    {
+      "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+      "seed": 42,
+      "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+      "stages": [
+        "input",
+        "attention1",
+        "mlp1",
+        "attention2",
+        "mlp2",
+        "attention3",
+        "mlp3",
+        "attention4",
+        "mlp4",
+        "attention5",
+        "mlp5",
+        "attention6",
+        "mlp6",
+        "attention7",
+        "mlp7",
+        "attention8",
+        "mlp8",
+        "attention9",
+        "mlp9",
+        "attention10",
+        "mlp10",
+        "attention11",
+        "mlp11",
+        "attention12",
+        "mlp12"
+      ],
+      "role": "sketch",
+      "count": 14179,
+      "split": "sketchy_1",
+      "seen": 0,
+      "sha256": "429deb5f908f9eaf0622b59abbf0072dbc9bb8461244e86ae329bcb5663a774d",
+      "maximum_patch_error": 0.0,
+      "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+      "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "input": "3541f98a00d639c9d6125f80e2a25c59e1919a11e686344473c285ef0fa924bd"
+    },
+    {
+      "commit": "fed4f27c90b77c10b4a7eb015e2345153b00fa40",
+      "seed": 42,
+      "plan": "Read CLS through the same final normalization and projection at every stage. Read patches via the original fixed prefix at every stage through block 11. Contrast class and source evidence after subtracting other photos in the same class. Decompose each change exactly into sketch and photo changes using midpoint bilinearity. These are diagnostic readouts, not new retrieval baselines or an ensemble.",
+      "stages": [
+        "input",
+        "attention1",
+        "mlp1",
+        "attention2",
+        "mlp2",
+        "attention3",
+        "mlp3",
+        "attention4",
+        "mlp4",
+        "attention5",
+        "mlp5",
+        "attention6",
+        "mlp6",
+        "attention7",
+        "mlp7",
+        "attention8",
+        "mlp8",
+        "attention9",
+        "mlp9",
+        "attention10",
+        "mlp10",
+        "attention11",
+        "mlp11",
+        "attention12",
+        "mlp12"
+      ],
+      "role": "photo",
+      "count": 17100,
+      "split": "sketchy_1",
+      "seen": 0,
+      "sha256": "ac429ca82ca7dcbf55525fa9e4a825472d01fcd108d8bd44181502c51c96beb3",
+      "maximum_patch_error": 0.0,
+      "source": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+      "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "input": "7235c28dcbaa4d2ff6565a90fe082664e0fc00cefdaff4335a44c430c39304ed"
+    }
+  ],
+  "sha256": "7c7131a9d184d99524f037d9fe2d95c02a555cb06e015212bd412aa440c87da8",
+  "coverage": {
+    "sketch": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576",
+    "photo": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+  },
+  "stages": [
+    "mlp12"
+  ],
+  "plan": "At the patch readout before block 11, after attention, and after the MLP, plus final CLS, decompose loss of class margin into changes in centered class-mean length and direction. Photographic reference is the source weighted once per query. Use exactly the non-source positive vs wrong contrast. Repeat with equal weight per source. No encoder or rank changes.",
+  "gpu": "Tesla T4",
+  "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "keys": [
+    "sketch",
+    "source",
+    "class_margin"
+  ],
+  "weights": [
+    "query",
+    "source"
+  ],
+  "sources": {
+    "experiments/ext1_visual_error_audit/orientation.py": "e6f0bd3f5edb2c4c56b0caf151ff2329c3563267fa9f130a11479d566ef8d160",
+    "experiments/ext1_visual_error_audit/capture.py": "2eb2625e0e7188ee32b387d1276b3beb304adcffecd008a2556a6685076a9eca",
+    "experiments/ext1_visual_error_audit/trajectory.py": "6fa88266f5b1165aafbf490bcad30b852975ed2d9067696eeb794f09c4da0970",
+    "experiments/ext1_visual_error_audit/mvp/freeze.py": "725fc0013b57b600e93eb062c2f6a26550cd206cb28c8ccfefe1d871edcc2ffb"
+  }
+}

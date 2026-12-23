@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vị trí nét có dự báo thay đổi AP? · Sketchy Ext‑1</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122a34;--muted:#4c6670;--line:#cedad8;--up:#096a63;--down:#ae451f;--base:#f4f6f1}
+body{font:16px/1.5 "Segoe UI",Arial,sans-serif;background:var(--base);color:var(--ink);margin:0}
+main{width:min(1080px,94%);margin:26px auto}
+header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.08em;font-weight:650;color:var(--up)}
+h1{font:normal clamp(1.65rem,3.6vw,2.6rem)/1.15 Georgia,serif;margin:.5em 0 .4em}
+p{margin:0 0 .65em}
+.lead{max-width:89ch;color:var(--muted);font-size:1.015rem}
+.controls{display:flex;flex-wrap:wrap;gap:18px;margin:19px 0}
+label{font-size:.84rem;font-weight:650;color:var(--muted)}
+select{font:inherit;display:block;max-width:100%;color:var(--ink);background:white;border:1px solid #a3b6b7;padding:.51rem .66rem;border-radius:5px;margin-top:4px}
+figure{background:white;border:1px solid var(--line);border-radius:12px;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 264px;overflow:hidden}
+.plot{padding:15px 16px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;color:var(--muted);font-size:.85rem;justify-content:space-between;align-items:center}
+.legend b{font-size:1rem;color:var(--ink)}
+#chart{position:relative;line-height:0}
+svg{width:100%;display:block}
+text{fill:var(--muted);font-size:14px}
+line{stroke:#e3e9e8}
+.zero{stroke:#739496;stroke-width:1.5}
+circle{cursor:pointer;stroke:#fff;stroke-width:1.3;outline:0;transition:r .1s}
+circle.sel,circle:focus{stroke:#142e38;stroke-width:2.5px}
+#xlabel{text-align:center;font-size:.875rem;font-weight:600}
+aside{background:#ecf2ee;border-left:1px solid var(--line);padding:21px}
+#name{font-size:1.45rem;font-weight:700;margin-bottom:12px;overflow-wrap:anywhere}
+.mini,.note{font-size:.84rem;color:var(--muted)}
+.row{margin:8px 0 16px}
+.row strong{display:block;font-size:1.7rem;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#detail{font-size:.9rem;padding-top:11px;border-top:1px solid #bfd2cc;margin-top:12px}
+.plus{color:var(--up)}
+.minus{color:var(--down)}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:17px;font-size:.92rem}
+.bottom strong{display:block;margin-bottom:4px}
+a{color:var(--up);text-underline-offset:3px}
+@media(max-width:780px){figure,.bottom{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:14px 16px}.row{display:inline-block;width:49%;vertical-align:top}.row strong{font-size:1.34rem}.controls{gap:10px}.bottom{gap:8px}.plot{padding:13px 9px}main{margin-top:16px}#name{margin-bottom:2px}.lead{font-size:.92rem}}
+</style>
+<main>
+<header><span>SKETCHY EXT‑1 · 25 LỚP · TẬP PHÁT TRIỂN</span><span>CLIP ViT-B/32 · ZERO-DATA</span></header>
+<h1>Tập trung vào ít vùng hơn có giúp tìm đúng lớp?</h1>
+<p class="lead">Mỗi chấm là một lớp. Trục ngang đo tín hiệu trên 50 ảnh nguồn của lớp đó. Trục dọc đo mức thay đổi AP trên 50 nguồn còn lại khi thay đầu đọc sketch bằng moment bậc hai. Chọn chấm để xem số liệu hoặc đảo hai nửa để kiểm tra.</p>
+<div class="controls">
+<label>Tín hiệu trên sketch<select id="metric"><option value="concentration">Ít ô ủng hộ hơn</option><option value="opposition">Nhiều đóng góp trái dấu hơn</option></select></label>
+<label>Chia nguồn<select id="fold"><option value="A">Đo ở A, kiểm tra ở B</option><option value="B">Đo ở B, kiểm tra ở A</option></select></label>
+<label>Lớp được chọn<select id="pick"></select></label>
+</div>
+<figure>
+<div class="plot">
+<div class="legend"><b id="ylabel"></b><span><span class="plus">● Tăng</span> &nbsp; <span class="minus">● Giảm</span></span><b id="rho"></b></div>
+<div id="chart"></div>
+<div id="xlabel"></div>
+</div>
+<aside aria-live="polite">
+<div class="mini">Lớp đang xem</div>
+<div id="name"></div>
+<div class="row"><span id="metricname" class="mini"></span><strong id="xval"></strong></div>
+<div class="row"><span id="gainname" class="mini"></span><strong id="yval"></strong></div>
+<div id="detail"></div>
+<p class="mini">Biểu đồ cân bằng theo nguồn. Đoạn trên lấy trung bình theo truy vấn trên cả hai nửa.</p>
+</aside>
+</figure>
+<div class="bottom">
+<div><strong id="aggregate"></strong><p id="cue"></p></div>
+<div><strong>Giới hạn của phép đo</strong><p>Đây là phân tích sau chấm điểm. Hai nửa có chung gallery và cùng 25 lớp. Không dùng tín hiệu có nhãn để chọn phương pháp cho từng sketch. Biểu đồ chỉ đo ứng viên chính 70,330 mAP.</p></div>
+</div>
+<p class="note"><a href="support-class-gain.csv">Dữ liệu 25 lớp</a> · <a href="support-link.csv">Tương quan</a> · <a href="support.md">Cách đo</a> · <a href="bilinear-results.md">Đối chứng và kết luận</a></p>
+</main>
+<script>
+const data=[{"label": "airplane", "queries": 659.0, "fixed": 63.7129508072, "trial": 67.7813235441, "delta": 4.0683727369, "concentrated": 79.9128136633, "opposition": 76.5000862674, "bound": 63.8506019265, "concentration_A": 78.9978421789, "opposition_A": 76.3827507331, "delta_A": 4.04124854, "concentration_B": 81.5980252601, "opposition_B": 77.996799661, "delta_B": 3.7108984783}, {"label": "bell", "queries": 536.0, "fixed": 50.6436979113, "trial": 47.978845614, "delta": -2.6648522973, "concentrated": 39.159579753, "opposition": 43.4273223768, "bound": 50.9587725184, "concentration_A": 39.2728582247, "opposition_A": 43.2051146776, "delta_A": -2.6493294727, "concentration_B": 38.9893786938, "opposition_B": 43.7316159522, "delta_B": -2.5407190306}, {"label": "butterfly", "queries": 562.0, "fixed": 53.2648364559, "trial": 61.6553925581, "delta": 8.3905561022, "concentrated": 87.1836476289, "opposition": 76.6279406566, "bound": 53.3983567314, "concentration_A": 87.7242846853, "opposition_A": 75.21282998, "delta_A": 9.4185522905, "concentration_B": 87.6798164256, "opposition_B": 78.5052697855, "delta_B": 7.7237120075}, {"label": "camel", "queries": 640.0, "fixed": 49.2125515023, "trial": 46.9536873791, "delta": -2.2588641231, "concentrated": 49.1532165487, "opposition": 76.1084573192, "bound": 49.5033700396, "concentration_A": 48.2262013983, "opposition_A": 75.9765984958, "delta_A": -2.4533183548, "concentration_B": 49.9770967171, "opposition_B": 76.1654103694, "delta_B": -2.2622229553}, {"label": "chicken", "queries": 624.0, "fixed": 75.357743572, "trial": 74.8384899866, "delta": -0.5192535855, "concentrated": 42.8641260419, "opposition": 45.0523572425, "bound": 75.5184329733, "concentration_A": 41.2377636467, "opposition_A": 45.2872387995, "delta_A": -0.804804257, "concentration_B": 44.0842400582, "opposition_B": 44.643460282, "delta_B": -0.4160224958}, {"label": "cup", "queries": 647.0, "fixed": 80.2195959896, "trial": 81.4176683431, "delta": 1.1980723535, "concentrated": 60.1803116371, "opposition": 58.9218095135, "bound": 80.3258512799, "concentration_A": 59.1166671337, "opposition_A": 58.5638377644, "delta_A": 1.043783476, "concentration_B": 62.1551328685, "opposition_B": 59.0105111257, "delta_B": 1.5169771386}, {"label": "deer", "queries": 518.0, "fixed": 81.3842286029, "trial": 81.7049174422, "delta": 0.3206888394, "concentrated": 58.4669248596, "opposition": 65.9242283776, "bound": 81.5011637932, "concentration_A": 58.3845244828, "opposition_A": 65.848857934, "delta_A": 0.6521847593, "concentration_B": 58.1871996411, "opposition_B": 66.1280320799, "delta_B": 0.0496147003}, {"label": "harp", "queries": 534.0, "fixed": 61.912697915, "trial": 67.3010404441, "delta": 5.3883425291, "concentrated": 73.3774404547, "opposition": 61.7293062951, "bound": 62.1654748624, "concentration_A": 73.259145209, "opposition_A": 61.8620176433, "delta_A": 5.5468255711, "concentration_B": 73.6164330434, "opposition_B": 61.8963202053, "delta_B": 5.1489652416}, {"label": "horse", "queries": 688.0, "fixed": 89.7897722459, "trial": 90.1139710672, "delta": 0.3241988213, "concentrated": 63.7817213278, "opposition": 32.1455879548, "bound": 89.8977652236, "concentration_A": 63.4810805004, "opposition_A": 32.5258052611, "delta_A": 0.497091584, "concentration_B": 63.6844770207, "opposition_B": 31.8905169325, "delta_B": 0.1372506086}, {"label": "parrot", "queries": 552.0, "fixed": 63.2861649989, "trial": 64.2125938547, "delta": 0.9264288558, "concentrated": 59.0167677371, "opposition": 64.5013576333, "bound": 63.571932608, "concentration_A": 61.1716864015, "opposition_A": 65.2336469947, "delta_A": 1.7200785441, "concentration_B": 56.0102801294, "opposition_B": 63.848431187, "delta_B": 0.0320371848}, {"label": "pineapple", "queries": 555.0, "fixed": 81.523974414, "trial": 83.0147322858, "delta": 1.4907578718, "concentrated": 63.7065209698, "opposition": 65.7823765775, "bound": 81.6643254747, "concentration_A": 65.3214942471, "opposition_A": 67.0333012871, "delta_A": 2.2073451607, "concentration_B": 62.5618992399, "opposition_B": 65.8035733957, "delta_B": 1.0460310305}, {"label": "ray", "queries": 468.0, "fixed": 46.8636894686, "trial": 38.7306723919, "delta": -8.1330170767, "concentrated": 46.0475002264, "opposition": 56.7804966106, "bound": 47.2713773328, "concentration_A": 46.2556122077, "opposition_A": 57.4749178336, "delta_A": -7.673666597, "concentration_B": 45.8117593035, "opposition_B": 56.025307851, "delta_B": -8.7039521356}, {"label": "rifle", "queries": 571.0, "fixed": 64.9856062113, "trial": 67.9876036401, "delta": 3.0019974287, "concentrated": 64.2769801846, "opposition": 66.7491355614, "bound": 65.1470380785, "concentration_A": 62.3491915965, "opposition_A": 65.496438295, "delta_A": 2.6512618676, "concentration_B": 65.0581936754, "opposition_B": 67.0766625938, "delta_B": 3.1106065462}, {"label": "scissors", "queries": 558.0, "fixed": 81.6416658721, "trial": 77.8515717222, "delta": -3.79009415, "concentrated": 51.9314254577, "opposition": 57.2132093505, "bound": 81.811987886, "concentration_A": 52.2090927777, "opposition_A": 57.1714947347, "delta_A": -3.8233937022, "concentration_B": 51.4706263427, "opposition_B": 57.1440939133, "delta_B": -3.8208148214}, {"label": "snail", "queries": 590.0, "fixed": 59.4972281802, "trial": 60.1429630399, "delta": 0.6457348597, "concentrated": 58.8448044506, "opposition": 51.8182703082, "bound": 59.7769823012, "concentration_A": 57.1303721943, "opposition_A": 50.8199660851, "delta_A": 0.2156826051, "concentration_B": 59.5403470156, "opposition_B": 52.3964063905, "delta_B": 0.9053786701}, {"label": "squirrel", "queries": 638.0, "fixed": 53.3429838965, "trial": 49.9446789737, "delta": -3.3983049228, "concentrated": 46.5160292588, "opposition": 55.9493229821, "bound": 53.6099815409, "concentration_A": 46.1894913079, "opposition_A": 54.70273523, "delta_A": -3.4656170321, "concentration_B": 46.7425344546, "opposition_B": 57.1001535111, "delta_B": -3.222923925}, {"label": "swan", "queries": 536.0, "fixed": 83.3099623593, "trial": 85.6102056384, "delta": 2.3002432791, "concentrated": 71.9871502021, "opposition": 67.518847818, "bound": 83.4491867074, "concentration_A": 72.3374990009, "opposition_A": 68.0612727115, "delta_A": 2.1847799502, "concentration_B": 72.0887550146, "opposition_B": 67.4107993153, "delta_B": 2.6026079739}, {"label": "tank", "queries": 556.0, "fixed": 75.0677409367, "trial": 77.7387418164, "delta": 2.6710008797, "concentrated": 55.3893675107, "opposition": 64.4495418137, "bound": 75.1511584442, "concentration_A": 54.3541303365, "opposition_A": 64.6018633675, "delta_A": 2.2452340563, "concentration_B": 55.8775058542, "opposition_B": 64.5994845416, "delta_B": 3.0329605944}, {"label": "teddy_bear", "queries": 521.0, "fixed": 92.3058353951, "trial": 91.35442111, "delta": -0.951414285, "concentrated": 39.6062783296, "opposition": 55.6639602941, "bound": 92.389173417, "concentration_A": 39.8137416605, "opposition_A": 54.7579471704, "delta_A": -0.5604470267, "concentration_B": 39.7229877928, "opposition_B": 56.6142610513, "delta_B": -1.4086012255}, {"label": "tree", "queries": 533.0, "fixed": 60.9298343849, "trial": 62.2585829805, "delta": 1.3287485956, "concentrated": 60.9053844102, "opposition": 50.9532514484, "bound": 61.138104289, "concentration_A": 59.8136424629, "opposition_A": 49.9265105697, "delta_A": 1.1771921109, "concentration_B": 61.7916771168, "opposition_B": 51.5693805765, "delta_B": 1.3471834325}, {"label": "umbrella", "queries": 496.0, "fixed": 58.6619498088, "trial": 59.7404285387, "delta": 1.0784787299, "concentrated": 51.6343685626, "opposition": 51.3604032927, "bound": 58.830234289, "concentration_A": 50.2789278209, "opposition_A": 50.430882958, "delta_A": 1.0435458456, "concentration_B": 52.6095093746, "opposition_B": 51.7253189166, "delta_B": 1.0360129948}, {"label": "volcano", "queries": 504.0, "fixed": 77.1196779082, "trial": 80.375461858, "delta": 3.2557839498, "concentrated": 72.4918132282, "opposition": 78.1997751452, "bound": 77.2764774188, "concentration_A": 74.4974959607, "opposition_A": 78.8020780611, "delta_A": 3.8726276919, "concentration_B": 70.8260494861, "opposition_B": 77.9050390381, "delta_B": 2.6937320017}, {"label": "wheelchair", "queries": 542.0, "fixed": 79.3703938773, "trial": 83.3439777207, "delta": 3.9735838434, "concentrated": 73.7524161364, "opposition": 75.4355734769, "bound": 79.4780461788, "concentration_A": 72.638765579, "opposition_A": 74.6810104965, "delta_A": 4.1116595932, "concentration_B": 74.4363478546, "opposition_B": 76.2369643941, "delta_B": 3.8213749138}, {"label": "windmill", "queries": 598.0, "fixed": 58.9596904861, "trial": 66.5707573544, "delta": 7.6110668683, "concentrated": 81.7628133033, "opposition": 75.6160550919, "bound": 59.1823520419, "concentration_A": 81.6251764169, "opposition_A": 75.9946746398, "delta_A": 7.5497409454, "concentration_B": 81.0901191042, "opposition_B": 75.4342135228, "delta_B": 7.4387120836}, {"label": "wine_bottle", "queries": 553.0, "fixed": 85.0133289975, "trial": 87.1977696492, "delta": 2.1844406516, "concentrated": 64.8616649945, "opposition": 69.1834521566, "bound": 85.1084143002, "concentration_A": 63.8219868783, "opposition_A": 68.6038544625, "delta_A": 1.9637368584, "concentration_B": 65.029936993, "opposition_B": 69.228812938, "delta_B": 1.9492435566}], tests=[{"measure": "concentration", "first_second": 0.85, "second_first": 0.8853846154, "mean": 0.8676923077, "low_bonf2": 0.6598204295, "high_bonf2": 0.9422708098, "positive": 1.0}, {"measure": "opposition", "first_second": 0.5761538462, "second_first": 0.6815384615, "mean": 0.6288461538, "low_bonf2": 0.2594876947, "high_bonf2": 0.833655706, "positive": 1.0}];
+const $=s=>document.getElementById(s), fmt=(v,d=2)=>Number(v).toFixed(d).replace('.',','), signed=v=>(v>0?'+':'')+fmt(v);
+data.forEach((d,i)=>$('pick').add(new Option(d.label,i)));
+$('pick').value=String(data.findIndex(d=>d.label==='butterfly'));
+function choose(index){
+  const d=data[index], m=$('metric').value, a=$('fold').value, b=a==='A'?'B':'A';
+  $('pick').value=String(index);
+  $('name').textContent=d.label;
+  $('metricname').textContent="Tỷ lệ ở nửa "+a;
+  $('gainname').textContent="ΔAP ở nửa "+b;
+  $('xval').textContent=fmt(d[m+'_'+a])+'%';
+  $('yval').textContent=signed(d['delta_'+b]);
+  $('yval').className=d['delta_'+b]>0?'plus':'minus';
+  $('detail').textContent='Trên cả '+d.queries+' truy vấn của lớp này, AP trung bình từ '+fmt(d.fixed)+' lên '+fmt(d.trial)+' ('+signed(d.delta)+' điểm).';
+  if(d.delta<0)$('detail').textContent=$('detail').textContent.replace(' lên ',' xuống ');
+  document.querySelectorAll('circle').forEach((e,i)=>{e.classList.toggle('sel',i===index);e.setAttribute('r',i===index?9:6)});
+}
+function render(){
+ const m=$('metric').value, a=$('fold').value, b=a==='A'?'B':'A', t=tests.find(r=>r.measure===m);
+ $('ylabel').textContent='ΔAP trên nửa '+b+' (điểm)';
+ $('rho').textContent='ρ = '+fmt(a==='A'?t.first_second:t.second_first,3);
+ $('xlabel').textContent='Tỷ lệ ở nửa '+a+' (%) · '+$('metric').selectedOptions[0].textContent;
+ $('aggregate').textContent='ρ trung bình '+fmt(t.mean,3)+'  ['+fmt(t.low_bonf2,3)+', '+fmt(t.high_bonf2,3)+']';
+ $('cue').textContent='Khi cosine gần bằng nhau, tỷ lệ photo đúng có '+(m==='concentration'?'ít patch hiệu dụng ủng hộ hơn':'tổng đóng góp trái dấu lớn hơn')+' photo sai. Hòa tính một nửa. Khoảng đồng thời 95% cho hai phép đo, lấy mẫu lại theo lớp.';
+ const w=Math.max(290,$('chart').clientWidth), h=w<=500?316:355;
+ const X=x=>40+(x-30)*(w-60)/60,Y=y=>15+(10-y)*(h-49)/20;
+ let s='<svg role="group" aria-label="Thay đổi AP theo từng lớp" viewBox="0 0 '+w+' '+h+'">';
+ for(let x=30;x<=90;x+=10) s+='<line x1="'+X(x)+'" y1="15" x2="'+X(x)+'" y2="'+Y(-10)+'"/><text x="'+X(x)+'" y="'+(h-9)+'" text-anchor="middle">'+x+'</text>';
+ for(let y=-10;y<=10;y+=5) s+='<line class="'+(y===0?'zero':'')+'" x1="40" x2="'+X(90)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/><text x="32" y="'+(Y(y)+5)+'" text-anchor="end">'+(y>0?'+':'')+y+'</text>';
+ data.forEach(d=>{const x=d[m+'_'+a],y=d['delta_'+b],tit=d.label+' · '+fmt(x)+'% · ΔAP '+signed(y);
+ s+='<circle fill="'+(y>0?'#097b72':'#c2552e')+'" r="6" tabindex="0" role="button" aria-label="'+tit+'" cx="'+X(x)+'" cy="'+Y(y)+'"><title>'+tit+'</title></circle>'});
+ $('chart').innerHTML=s+'</svg>';
+ document.querySelectorAll('circle').forEach((el,i)=>{
+ ['focus','click','pointerenter'].forEach(e=>el.addEventListener(e,()=>choose(i)));
+ el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}};
+ });choose(+$('pick').value)
+}
+$('pick').onchange=()=>choose(+$('pick').value);
+$('metric').onchange=$('fold').onchange=render;
+window.addEventListener('resize',render);render()
+</script>
+</html>
