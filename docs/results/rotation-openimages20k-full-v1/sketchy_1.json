@@ -1,0 +1,76 @@
+{
+  "method": "openimages20k_rotation128_top32_residual0",
+  "split": "sketchy_1",
+  "mAP": 0.6686179637908936,
+  "precision": 0.7167952656745911,
+  "map_k": 0,
+  "p_k": 100,
+  "queries": 14179,
+  "gallery": 17100,
+  "control_mAP": 0.686969518661499,
+  "control_precision": 0.7389153242111206,
+  "delta_mAP": -0.01835155487060547,
+  "construction": {
+    "vocabulary": {
+      "source": "https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions.csv",
+      "catalog_sha256": "84a4373a0efb7fd6d93fe19b0e7ceb6c1b855c233d13b9b78a9a33655c9fdce3",
+      "catalog_rows": 20932,
+      "catalog_unique_names": 20932,
+      "non_ascii_names_excluded": 373,
+      "ascii_candidate_count": 19958,
+      "base_size": 601,
+      "added_size": 19399,
+      "size": 20000,
+      "vocabulary_sha256": "9f9e92d2baf7a3d3f239b81f3718994c8a4d7c24d0a4552cd940d8b30c573ae9",
+      "selection": "preserve original 601; ASCII names sorted by SHA256(openimages20k-v1 + NUL + name); take 19399",
+      "normalization": "Unicode NFKC, casefold, collapse whitespace",
+      "wordnet_used": false,
+      "benchmark_labels_used": false,
+      "images_used": false,
+      "performance_selection": false
+    },
+    "checkpoint": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+    "geometry_601_parity_error": 0.0,
+    "constants_sha256": "576bdb4f80fde5be7376fb6025bf1113943948bd08c313de721bd26849bf463d",
+    "vocabulary_size": 20000,
+    "wordnet_used": false,
+    "all_geometry_recomputed": true,
+    "posterior_k": 32,
+    "temperature": 30,
+    "transport_rank": 128,
+    "transport_weight": 0.1,
+    "sketch_residual_weight": 0.0,
+    "hyperparameters_retuned": false,
+    "training": false,
+    "gradient": false,
+    "gallery_used": false,
+    "benchmark_classes_used": false,
+    "seconds": 90.94000935554504
+  },
+  "coverage": {
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    },
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    }
+  },
+  "protocol": {
+    "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+    "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+  },
+  "source_bundle_sha256": "50867fc76e699c4217fb3d52fe6898d60e6459f3491edc4f7696d3b778857073",
+  "full_benchmark": true,
+  "control_metrics_exact": true,
+  "query_batch_independent": true,
+  "query_order_independent": true,
+  "gallery_input_to_method": false,
+  "labels_input_to_method": false,
+  "training": false,
+  "gradient": false,
+  "augmentation": false,
+  "prompt_ensemble": false,
+  "seconds": 106.34520101547241
+}

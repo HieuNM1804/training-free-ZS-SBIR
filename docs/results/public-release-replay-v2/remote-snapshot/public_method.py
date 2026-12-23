@@ -1,0 +1,40 @@
+"""Public-only text-mediated retrieval with an explicit, frozen configuration."""
+from dataclasses import dataclass,field,asdict
+import torch
+from best_index import Configuration,PublicRetrieval
+from selected_text import SelectedTextRetrieval
+from description_index import PublicDescriptionRetrieval
+from relation_index import RelationalPhotoRetrieval
+
+@dataclass(frozen=True)
+class MethodConfiguration:
+    retrieval:Configuration=field(default_factory=Configuration)
+    select_public_synonym:bool=False
+    description_family:str='identity'
+    relation_depth:int=0
+    relation_style:str='kind'
+
+class PublicTextMethod:
+    @torch.inference_mode()
+    def __init__(self,gallery,public_words,drawing_bank,photo_bank,encoder,configuration):
+        assert len(public_words)==len(drawing_bank)==len(photo_bank)
+        assert gallery.ndim==drawing_bank.ndim==photo_bank.ndim==2
+        assert gallery.shape[1]==drawing_bank.shape[1]==photo_bank.shape[1]
+        base=PublicRetrieval(gallery,public_words,drawing_bank,photo_bank,encoder,configuration.retrieval)
+        self.retrieval=SelectedTextRetrieval(base,gallery,encoder,'aliases') if configuration.select_public_synonym else base
+        names=base.index.words
+        if configuration.select_public_synonym:
+            prefix,suffix=configuration.retrieval.source_prompt.split('{}')
+            names=[r['selected'][len(prefix):-len(suffix)] for r in self.retrieval.metadata['source_choices']]
+        if configuration.relation_depth:
+            self.retrieval=RelationalPhotoRetrieval(self.retrieval,gallery,encoder,configuration.retrieval,configuration.relation_depth,configuration.relation_style)
+        if configuration.description_family!='identity':
+            described=PublicDescriptionRetrieval(self.retrieval,gallery,encoder,configuration.retrieval,names)
+            described.mode=configuration.description_family
+            self.retrieval=described
+        self.metadata={'configuration':asdict(configuration),'retrieval':self.retrieval.metadata,
+                       'public_word_count':len(public_words),'uses_query_batch_statistics':False}
+
+    @torch.inference_mode()
+    def score(self,query):
+        return self.retrieval.score(query)

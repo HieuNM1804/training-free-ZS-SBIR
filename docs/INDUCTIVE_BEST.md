@@ -1,3 +1,8 @@
+# Latest correction: no photo-to-vocabulary scoring
+
+The user explicitly excludes measuring gallery photos against vocabulary words, even when the computation is independent per photo. This is stronger than ordinary gallery independence. The previous permission for fixed per-photo text comparisons is superseded. Do not construct a photo-text score table, a photo semantic posterior, or a gallery word distribution. Text may inform a sketch-only transformation. Gallery items retain their original frozen image embeddings and are compared only with the resulting query representation. No gallery statistics, no query population statistics, no target class names in inference, no training or gradients. All numerical work stays on offline Kaggle. No augmentation or prompt averaging.
+
+Earlier strict-fixed, strict-shape and other photo-vocabulary methods are excluded from the latest eligible register. Their results remain historical evidence. The old 73.39 / 70.57 / 73.44 maximum is not eligible under this correction. Use the globally class-disjoint seen-development-v2 data for development and freeze a single configuration before full unseen evaluation. Repeated benchmark exposure remains exploratory research and cannot be described as an untouched test.
 # Protocol superseded: strict gallery-independent results
 
 The current user requirement excludes gallery-dependent vocabulary construction, calibration, pseudo labels, coarsening, and neighbors. Historical scores below, including 82.80 and v23, are not eligible under this requirement. They remain archived for analysis only. The previously inspected fixed-wide, zero-bias numbers were chosen from benchmark sweeps and must not be advertised as untouched zero-shot test performance.

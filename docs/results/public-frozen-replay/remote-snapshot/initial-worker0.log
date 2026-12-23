@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/public-frozen-replay/replay_run.py", line 26, in <module>
+    for split in sys.argv[1:]:run(split)
+                              ~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/public-frozen-replay/replay_run.py", line 21, in run
+    replay=float((ap-ref[key+'_ap']).abs().max());assert replay<2e-6
+                                                         ^^^^^^^^^^^
+AssertionError

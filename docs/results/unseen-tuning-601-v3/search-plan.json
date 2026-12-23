@@ -1,0 +1,44 @@
+{
+  "k_values": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "coarse_beta_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    30,
+    48,
+    64,
+    96,
+    128
+  ],
+  "refinement_rounds": 2,
+  "refinement": "geometric midpoint on either side of best beta per split and k; halve or double at boundary",
+  "beta_limits": [
+    0.25,
+    512
+  ],
+  "search_evaluator": "matrix cosine plus GPU sort; final candidates scored by original evaluator",
+  "exact_replay_top_candidates": 3,
+  "exact_replay_map_margin": 0.0002,
+  "objective": "KD-SBIR mean AP per split",
+  "tie_break": "precision, lower k, closer beta to 30, lower beta",
+  "all_queries": true,
+  "all_gallery": true,
+  "vocabulary": 601,
+  "wordnet": false,
+  "residual": 0,
+  "training": false,
+  "gradients": false,
+  "unseen_labels_used_for_selection": true,
+  "strict_zero_shot": false
+}

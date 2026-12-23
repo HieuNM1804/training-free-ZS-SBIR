@@ -1,0 +1,40 @@
+{
+  "research_family": "Independent sketch-to-text query reconstruction",
+  "branch": "research/query-only-text-erasure",
+  "base_commit": "cca8706992066e49d85f76d0a6b008b76306e10b",
+  "novelty": "Low; exploratory adaptations, not exact reproductions or published SOTA claims.",
+  "direct_mechanisms": [
+    {
+      "paper": "Interpreting CLIP with Sparse Linear Concept Embeddings (SpLiCE)",
+      "venue": "NeurIPS 2024",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/996bef37d8a638f37bdfcac2789e835d-Abstract.html",
+      "mechanism": "Represent an image embedding using a frozen vocabulary of text concepts.",
+      "adaptation": "Independent sketch query reconstruction; several posterior and sparse reconstruction ablations; unchanged RGB gallery. No claim of reproducing the SpLiCE solver, vocabulary, or results."
+    },
+    {
+      "paper": "All-but-the-Top: Simple and Effective Postprocessing for Word Representations",
+      "venue": "ICLR 2018",
+      "url": "https://openreview.net/pdf?id=HkuGJ3kCb",
+      "mechanism": "Remove shared dominant directions in embedding representations.",
+      "adaptation": "Directions are computed only from fixed public CLIP text banks, including paired sketch/photo wording. No image population statistics."
+    },
+    {
+      "paper": "Generalizing and Improving Bilingual Word Embedding Mappings with a Multi-Step Framework of Linear Transformations",
+      "venue": "AAAI 2018",
+      "url": "https://doi.org/10.1609/aaai.v32i1.11992",
+      "mechanism": "Spectral normalization, orthogonal mapping, and dimensional reweighting.",
+      "adaptation": "Two fixed CLIP text banks replace bilingual embedding sets. All transforms are computed from public text alone; no image-pair mapping is learned."
+    }
+  ],
+  "evaluation_source": "https://github.com/HieuNM1804/KD-SBIR",
+  "hyperparameter_source": "Globally class-disjoint seen-development-v2; one configuration frozen before all three unseen splits.",
+  "benchmark_exposure": "Previously inspected benchmarks. Results are exploratory development, not an untouched generalization test.",
+  "published_sota_reproduction": false,
+  "inference_inputs": ["one sketch embedding", "fixed public text assets"],
+  "gallery": "Original frozen RGB embeddings; cosine only against the final query vector.",
+  "training": false,
+  "gradients": false,
+  "augmentation": false,
+  "prompt_averaging": false,
+  "execution": "Offline Kaggle GPU; local workspace for source and archived evidence only."
+}

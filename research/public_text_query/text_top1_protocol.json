@@ -1,0 +1,33 @@
+{
+  "method": "TextTop1",
+  "registered_before_current_full_evaluation": true,
+  "backbone": "Original OpenAI CLIP ViT-B/32",
+  "parameter_sha256": "0a3e740da052f17eecc5516b852a053d5debb58d34b2b3ad95015d836c36bfa0",
+  "vocabulary": "601 Open Images V7 boxable display names",
+  "vocabulary_sha256": "040a40ea2822acfdc9a6d7af26203bf0c12677df1c362f74e518ecdd1bc52fd3",
+  "source_prompt": "a sketch of a {word}.",
+  "target_prompt": "a photo of a {word}.",
+  "query_rule": "Select the single source text embedding with maximum cosine to this sketch; return its corresponding target text embedding.",
+  "gallery_rule": "Keep every original frozen RGB embedding unchanged.",
+  "score": "Cosine between the selected target text embedding and each RGB embedding.",
+  "selection": "No learned coefficients and no hyperparameter search.",
+  "training": false,
+  "gradients": false,
+  "image_augmentation": false,
+  "prompt_averaging": false,
+  "photo_vocabulary_table": false,
+  "gallery_population_statistics": false,
+  "query_population_statistics": false,
+  "target_annotations_during_inference": false,
+  "evaluator": "Unmodified KD-SBIR _retrieval_metrics, checked by AST comparison to official src/model.py",
+  "splits": {
+    "sketchy_1": {"unseen_classes": 25, "mAP": "all gallery", "precision_k": 100},
+    "sketchy_2": {"unseen_classes": 21, "mAP_k": 200, "precision_k": 200},
+    "tuberlin": {"unseen_classes": 30, "mAP": "all gallery", "precision_k": 100}
+  },
+  "limitations": [
+    "This is a deliberately literal discrete text bottleneck, not a new method or a published SOTA claim.",
+    "The benchmarks have prior research exposure; strict annotation-free construction does not erase that history.",
+    "Earlier gallery-dependent or unseen-tuned project maxima are not eligible strict zero-shot comparators."
+  ]
+}

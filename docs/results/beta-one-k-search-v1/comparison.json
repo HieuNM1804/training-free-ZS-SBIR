@@ -1,0 +1,951 @@
+{
+  "method": "601 concepts, no WordNet, final residual zero, softmax of cosine without multiplier",
+  "beta": 1,
+  "k_values": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "results": [
+    {
+      "split": "sketchy_1",
+      "best": {
+        "k": 4,
+        "beta": 1,
+        "mAP": 0.6401546001434326,
+        "precision": 0.6857719421386719,
+        "map_k": 0,
+        "p_k": 100,
+        "search_mAP": 0.6401545405387878,
+        "original_evaluator": true
+      },
+      "exact_candidates": [
+        {
+          "k": 4,
+          "beta": 1,
+          "mAP": 0.6401546001434326,
+          "precision": 0.6857719421386719,
+          "map_k": 0,
+          "p_k": 100,
+          "search_mAP": 0.6401545405387878,
+          "original_evaluator": true
+        },
+        {
+          "k": 8,
+          "beta": 1,
+          "mAP": 0.6346504092216492,
+          "precision": 0.6849305033683777,
+          "map_k": 0,
+          "p_k": 100,
+          "search_mAP": 0.6346504092216492,
+          "original_evaluator": true
+        }
+      ],
+      "search_rows": [
+        {
+          "id": "s0-sketchy_1-k4-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 4,
+          "beta": 1,
+          "mAP": 0.6401545405387878,
+          "precision": 0.6857719421386719,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.8060612678527832
+        },
+        {
+          "id": "s0-sketchy_1-k8-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 8,
+          "beta": 1,
+          "mAP": 0.6346504092216492,
+          "precision": 0.6849305033683777,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.8129963874816895
+        },
+        {
+          "id": "s0-sketchy_1-k16-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 16,
+          "beta": 1,
+          "mAP": 0.6276687979698181,
+          "precision": 0.6885527968406677,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.8253953456878662
+        },
+        {
+          "id": "s0-sketchy_1-k32-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 32,
+          "beta": 1,
+          "mAP": 0.62176114320755,
+          "precision": 0.6992171406745911,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.8486008644104004
+        },
+        {
+          "id": "s0-sketchy_1-k2-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 2,
+          "beta": 1,
+          "mAP": 0.6216331720352173,
+          "precision": 0.6664927005767822,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.7934925556182861
+        },
+        {
+          "id": "s0-sketchy_1-k64-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 64,
+          "beta": 1,
+          "mAP": 0.6145479679107666,
+          "precision": 0.7094950079917908,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.8881545066833496
+        },
+        {
+          "id": "s0-sketchy_1-k128-b1",
+          "stage": 0,
+          "split": "sketchy_1",
+          "k": 128,
+          "beta": 1,
+          "mAP": 0.6042616963386536,
+          "precision": 0.7158607244491577,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 14179,
+          "gallery": 17100,
+          "coverage": {
+            "sketch": {
+              "count": 14179,
+              "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+            },
+            "photo": {
+              "count": 17100,
+              "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.9568591117858887
+        }
+      ],
+      "queries": 14179,
+      "gallery": 17100,
+      "coverage": {
+        "sketch": {
+          "count": 14179,
+          "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+        },
+        "photo": {
+          "count": 17100,
+          "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "source_bundle_sha256": "9dd691bc4b377669436941d19d780fabe9a141e6829fa274899cdc401e6782f6",
+      "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+      "vocabulary_size": 601,
+      "wordnet_used": false,
+      "sketch_residual_weight": 0.0,
+      "transport_weight": 0.1,
+      "full_benchmark": true,
+      "training": false,
+      "gradient": false,
+      "unseen_labels_used_for_selection": true,
+      "strict_zero_shot": false,
+      "gallery_input_to_method": false,
+      "labels_input_to_method": false
+    },
+    {
+      "split": "sketchy_2",
+      "best": {
+        "k": 8,
+        "beta": 1,
+        "mAP": 0.6818297505378723,
+        "precision": 0.6583499908447266,
+        "map_k": 200,
+        "p_k": 200,
+        "search_mAP": 0.681829571723938,
+        "original_evaluator": true
+      },
+      "exact_candidates": [
+        {
+          "k": 8,
+          "beta": 1,
+          "mAP": 0.6818297505378723,
+          "precision": 0.6583499908447266,
+          "map_k": 200,
+          "p_k": 200,
+          "search_mAP": 0.681829571723938,
+          "original_evaluator": true
+        },
+        {
+          "k": 16,
+          "beta": 1,
+          "mAP": 0.6764115691184998,
+          "precision": 0.6460643410682678,
+          "map_k": 200,
+          "p_k": 200,
+          "search_mAP": 0.6764116287231445,
+          "original_evaluator": true
+        }
+      ],
+      "search_rows": [
+        {
+          "id": "s0-sketchy_2-k8-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 8,
+          "beta": 1,
+          "mAP": 0.681829571723938,
+          "precision": 0.6583499908447266,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.35751986503601074
+        },
+        {
+          "id": "s0-sketchy_2-k16-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 16,
+          "beta": 1,
+          "mAP": 0.6764116287231445,
+          "precision": 0.6460638642311096,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.36577630043029785
+        },
+        {
+          "id": "s0-sketchy_2-k4-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 4,
+          "beta": 1,
+          "mAP": 0.6687241196632385,
+          "precision": 0.6486524939537048,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.3558349609375
+        },
+        {
+          "id": "s0-sketchy_2-k32-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 32,
+          "beta": 1,
+          "mAP": 0.6535748243331909,
+          "precision": 0.6198164224624634,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.3798229694366455
+        },
+        {
+          "id": "s0-sketchy_2-k2-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 2,
+          "beta": 1,
+          "mAP": 0.6444594860076904,
+          "precision": 0.625899612903595,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.33852362632751465
+        },
+        {
+          "id": "s0-sketchy_2-k64-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 64,
+          "beta": 1,
+          "mAP": 0.6394571661949158,
+          "precision": 0.6005128622055054,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.41187119483947754
+        },
+        {
+          "id": "s0-sketchy_2-k128-b1",
+          "stage": 0,
+          "split": "sketchy_2",
+          "k": 128,
+          "beta": 1,
+          "mAP": 0.6360957622528076,
+          "precision": 0.5933948755264282,
+          "map_k": 200,
+          "p_k": 200,
+          "queries": 12694,
+          "gallery": 12552,
+          "coverage": {
+            "sketch": {
+              "count": 12694,
+              "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+            },
+            "photo": {
+              "count": 12552,
+              "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.4781653881072998
+        }
+      ],
+      "queries": 12694,
+      "gallery": 12552,
+      "coverage": {
+        "sketch": {
+          "count": 12694,
+          "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+        },
+        "photo": {
+          "count": 12552,
+          "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "source_bundle_sha256": "9dd691bc4b377669436941d19d780fabe9a141e6829fa274899cdc401e6782f6",
+      "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+      "vocabulary_size": 601,
+      "wordnet_used": false,
+      "sketch_residual_weight": 0.0,
+      "transport_weight": 0.1,
+      "full_benchmark": true,
+      "training": false,
+      "gradient": false,
+      "unseen_labels_used_for_selection": true,
+      "strict_zero_shot": false,
+      "gallery_input_to_method": false,
+      "labels_input_to_method": false
+    },
+    {
+      "split": "tuberlin",
+      "best": {
+        "k": 2,
+        "beta": 1,
+        "mAP": 0.6526992917060852,
+        "precision": 0.7066854238510132,
+        "map_k": 0,
+        "p_k": 100,
+        "search_mAP": 0.6526952981948853,
+        "original_evaluator": true
+      },
+      "exact_candidates": [
+        {
+          "k": 2,
+          "beta": 1,
+          "mAP": 0.6526992917060852,
+          "precision": 0.7066854238510132,
+          "map_k": 0,
+          "p_k": 100,
+          "search_mAP": 0.6526952981948853,
+          "original_evaluator": true
+        },
+        {
+          "k": 4,
+          "beta": 1,
+          "mAP": 0.6454824805259705,
+          "precision": 0.6998591423034668,
+          "map_k": 0,
+          "p_k": 100,
+          "search_mAP": 0.6454760432243347,
+          "original_evaluator": true
+        }
+      ],
+      "search_rows": [
+        {
+          "id": "s0-tuberlin-k2-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 2,
+          "beta": 1,
+          "mAP": 0.6526952981948853,
+          "precision": 0.706638514995575,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 1.509260892868042
+        },
+        {
+          "id": "s0-tuberlin-k4-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 4,
+          "beta": 1,
+          "mAP": 0.6454760432243347,
+          "precision": 0.699863851070404,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.17943525314331055
+        },
+        {
+          "id": "s0-tuberlin-k8-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 8,
+          "beta": 1,
+          "mAP": 0.6370423436164856,
+          "precision": 0.6966572403907776,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.17821073532104492
+        },
+        {
+          "id": "s0-tuberlin-k16-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 16,
+          "beta": 1,
+          "mAP": 0.6307723522186279,
+          "precision": 0.6968919634819031,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.18200421333312988
+        },
+        {
+          "id": "s0-tuberlin-k32-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 32,
+          "beta": 1,
+          "mAP": 0.6190141439437866,
+          "precision": 0.6934835314750671,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.18178772926330566
+        },
+        {
+          "id": "s0-tuberlin-k64-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 64,
+          "beta": 1,
+          "mAP": 0.6135782599449158,
+          "precision": 0.6995680332183838,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.18795061111450195
+        },
+        {
+          "id": "s0-tuberlin-k128-b1",
+          "stage": 0,
+          "split": "tuberlin",
+          "k": 128,
+          "beta": 1,
+          "mAP": 0.6012376546859741,
+          "precision": 0.6991689205169678,
+          "map_k": 0,
+          "p_k": 100,
+          "queries": 2130,
+          "gallery": 27262,
+          "coverage": {
+            "sketch": {
+              "count": 2130,
+              "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+            },
+            "photo": {
+              "count": 27262,
+              "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+            }
+          },
+          "protocol": {
+            "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+            "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+          },
+          "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+          "full_benchmark": true,
+          "search_evaluator": "matrix_cosine_gpu_sort_floating_point_approximation",
+          "unseen_labels_used_for_selection": true,
+          "strict_zero_shot": false,
+          "training": false,
+          "gradient": false,
+          "seconds": 0.19927406311035156
+        }
+      ],
+      "queries": 2130,
+      "gallery": 27262,
+      "coverage": {
+        "sketch": {
+          "count": 2130,
+          "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+        },
+        "photo": {
+          "count": 27262,
+          "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+        }
+      },
+      "protocol": {
+        "model.py": "4e68173e81bbfb1021b240e6adf170f9ec7e03edcfdfcf67fa686921927990ab",
+        "data_config.py": "1fff8cb3842eab8fd725dc493af0aa24c51bf78c0693eedc972ed6259ab81dca"
+      },
+      "source_bundle_sha256": "9dd691bc4b377669436941d19d780fabe9a141e6829fa274899cdc401e6782f6",
+      "constants_sha256": "99a2b9a85fa78dc4892fcfcb4a13dc312b89f073e52a3afaeeb81469d8fcb7e1",
+      "vocabulary_size": 601,
+      "wordnet_used": false,
+      "sketch_residual_weight": 0.0,
+      "transport_weight": 0.1,
+      "full_benchmark": true,
+      "training": false,
+      "gradient": false,
+      "unseen_labels_used_for_selection": true,
+      "strict_zero_shot": false,
+      "gallery_input_to_method": false,
+      "labels_input_to_method": false
+    }
+  ],
+  "selection_uses_unseen_labels": true,
+  "strict_zero_shot": false,
+  "published_sota_reproduction": null
+}

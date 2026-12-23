@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/kaggle/working/clip-rank/public-selected-text/selected_run.py", line 33, in <module>
+    for s in sys.argv[1:]:run(s)
+                          ~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/public-selected-text/selected_run.py", line 19, in run
+    index=SelectedTextRetrieval(base,g,enc,mode)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/clip-rank/public-selected-text/selected_text.py", line 34, in __init__
+    ranks = scores.argsort(0,stable=True).argsort(0,stable=True).float()+1
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+ * (*, bool stable, int dim = -1, bool descending = False)
+ * (int dim = -1, bool descending = False)
+      didn't match because some of the keywords were incorrect: stable
+ * (name dim, bool descending = False)
+      didn't match because some of the keywords were incorrect: stable
+

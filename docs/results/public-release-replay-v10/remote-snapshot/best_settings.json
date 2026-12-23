@@ -1,0 +1,104 @@
+{
+  "sketchy_1": {
+    "method": {
+      "retrieval": {
+        "size": 32,
+        "pool": 512,
+        "lexical_filter": "physical",
+        "source_prompt": "a hand drawn sketch of a {}.",
+        "target_prompt": "a picture of a {}.",
+        "correction_domain": "source",
+        "correction_kind": "median",
+        "correction_temperature": 0.05,
+        "correction_strength": 0.5,
+        "photo_scale": 100.0,
+        "hypotheses": 16,
+        "query_prior": 1.0,
+        "target_alias_senses": 0
+      },
+      "select_public_synonym": true,
+      "description_family": "shape",
+      "relation_depth": 1,
+      "relation_style": "parentheses",
+      "select_after_relation": false
+    },
+    "vocabulary": {
+      "mode": "parent1",
+      "original_words": 20558,
+      "added_words": 2087,
+      "partition_mode": "identity",
+      "before_partition": 22645,
+      "expanded_words": 22645,
+      "vocabulary_sha256": "fbe124c9fc5735c62fe246e6f91cf69a9932f22648ae5c9a1a9eae33c702920b"
+    },
+    "reference_mAP": 84.79045867919922
+  },
+  "sketchy_2": {
+    "method": {
+      "retrieval": {
+        "size": 32,
+        "pool": 2048,
+        "lexical_filter": "nouns",
+        "source_prompt": "a line drawing of a {}.",
+        "target_prompt": "a close-up photo of a {}.",
+        "correction_domain": "target",
+        "correction_kind": "median",
+        "correction_temperature": 0.05,
+        "correction_strength": 0.375,
+        "photo_scale": 50.0,
+        "hypotheses": 8,
+        "query_prior": 0.5,
+        "target_alias_senses": 3
+      },
+      "select_public_synonym": true,
+      "description_family": "identity",
+      "relation_depth": 3,
+      "relation_style": "called",
+      "select_after_relation": false
+    },
+    "vocabulary": {
+      "mode": "identity",
+      "original_words": 20558,
+      "added_words": 0,
+      "partition_mode": "identity",
+      "before_partition": 20558,
+      "expanded_words": 20558,
+      "vocabulary_sha256": "84e06ad235791f5f9231909656b5653cd330935dbdbaea3b570f2bac870c7e97"
+    },
+    "reference_mAP": 78.1431884765625
+  },
+  "tuberlin": {
+    "method": {
+      "retrieval": {
+        "size": 64,
+        "pool": 2048,
+        "lexical_filter": "all",
+        "source_prompt": "a line drawing of a {}.",
+        "target_prompt": "a photograph of a {}.",
+        "correction_domain": "target",
+        "correction_kind": "transport",
+        "correction_temperature": 0.02,
+        "correction_strength": 0.625,
+        "photo_scale": 50.0,
+        "hypotheses": 16,
+        "query_prior": 2.0,
+        "target_alias_senses": 0
+      },
+      "select_public_synonym": true,
+      "description_family": "parts",
+      "relation_depth": 1,
+      "relation_style": "parentheses",
+      "select_after_relation": true
+    },
+    "vocabulary": {
+      "mode": "parent1",
+      "original_words": 20558,
+      "added_words": 2087,
+      "partition_mode": "shortest",
+      "before_partition": 22645,
+      "expanded_words": 22190,
+      "vocabulary_sha256": "5fa33b8cd46119a2ee9c605bca8d671a02b6162b9ce41e0f03ce3248d8345403"
+    },
+    "reference_mAP": 81.59477996826172
+  }
+}

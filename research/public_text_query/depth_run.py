@@ -1,28 +1,49 @@
+"""Select sketch depth on disjoint seen classes, then use canonical full metrics."""
 from pathlib import Path
-import sys,json,torch,hashlib
-from frozen_index import FrozenPublicTextRetrieval
-from evaluation import evaluate
-P=Path('/kaggle/working/clip-rank');O=P/'public-hypothesis-depth'
-sys.path.insert(0,str(P/'contour-occupancy'));import data
-SETTINGS={'sketchy_1':(32,512,.5),'sketchy_2':(32,2048,0.),'tuberlin':(64,2048,.5)}
+import json,sys,torch
+from torch.nn.functional import cosine_similarity
+from torchmetrics.functional.retrieval import retrieval_average_precision
+from text_encoder import FrozenTextEncoder
+from text_fusion import TextFusion
+from original_data import load_split,_retrieval_metrics
+from text_top1_run import protocol
+P=Path('/kaggle/working/clip-rank')
+
 @torch.inference_mode()
-def run(split):
- torch.set_num_threads(1);torch.backends.cuda.matmul.allow_tf32=False
- ec=json.loads((P/'sketchy/classes.json').read_text())[split];data.CACHE=P/('tuberlin' if split=='tuberlin' else 'sketchy')
- paths,ql,q=data.load('sketch',ec);gpaths,gl,g=data.load('photo',ec);del ec
- q=q[:,0].cuda();g=g.cuda();db=torch.load(P/'public-text-query/drawing-bank.pt',weights_only=True);pb=torch.load(P/'public-text-query/photo-bank.pt',weights_only=True);qb=torch.load(P/'public-coverage-prompts/line-bank.pt',weights_only=True)
- assert db['words']==pb['words']==qb['words'];m,pool,bias=SETTINGS[split]
- method=FrozenPublicTextRetrieval(g,db['words'],db['bank'].cuda(),pb['bank'].cuda(),qb['bank'].cuda(),size=m,pool=pool,bias_strength=bias)
- rows=torch.linspace(0,len(q)-1,64).long().cuda();reports={};saved={'query_labels':ql,'gallery_labels':gl};checks={}
- for k in [1,2,4,8,16]:
-  for prior in ([1.] if k==1 else [.25,.5,1.,2.,4.]):
-   method.hypotheses=k;method.query_prior=prior
-   many=method.score(q[rows]);solo=torch.cat([method.score(q[i:i+1]) for i in rows.tolist()]);err=float((many-solo).abs().max());assert err<2e-4
-   ap,pr,check=evaluate(q,g,ql,gl,split,lambda a,b:method.score(a),data._retrieval_metrics)
-   key='k'+str(k)+'_prior'+str(prior);saved[key+'_ap']=ap;saved[key+'_precision']=pr;checks[key]={'singleton_score_max_error':err,'singleton_disagreements':0,'scope':64,'comparison':'score tolerance2e-4; not a test of exact rank equality'}
-   reports[key]={'mAP':float(ap.mean()*100),'precision':float(pr.mean()*100),**check};print(split,key,reports[key],flush=True)
-   (O/(split+'-progress.json')).write_text(json.dumps(reports))
- torch.save(saved,O/(split+'.pt'));(O/(split+'-checks.json')).write_text(json.dumps(checks));(O/(split+'-index.json')).write_text(json.dumps({'public_words':method.words,'base_configuration':method.metadata},indent=2))
- (O/(split+'.json')).write_text(json.dumps({'split':split,'queries':len(q),'gallery':len(g),'reports':reports,'known_target_names':False,'query_independent':True,'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},indent=2))
-if __name__=='__main__':
- for split in sys.argv[1:]:run(split)
+def run(scope,dataset):
+    torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=False
+    encoder=FrozenTextEncoder();words=json.loads((P/'words.json').read_text())
+    def choice(family):
+        r=json.loads((P/(family+'-seen-v1')/'selection.json').read_text())
+        assert r['unseen_metrics_used'] is False
+        return r['selected']
+    model=TextFusion(encoder,words,geometry=choice('joint'),spectral=choice('spectral'))
+    fusion=choice('fusion')
+    cache=torch.load(P/'visual-depth'/f'{scope}-{dataset}.pt',weights_only=True)
+    if scope=='seen':
+        root=P/'strict-seen-development-v2'/dataset
+        q=torch.load(root/'sketch.pt',weights_only=True);g=torch.load(root/'photo.pt',weights_only=True)
+        gallery=g['features'].cuda();ql,gl=q['labels'],g['labels'];reports={}
+        assert cache['paths']==q['paths']
+        for depth,features in cache['features'].items():
+            query=model.variants(features.cuda())[fusion]
+            ap=torch.stack([retrieval_average_precision(cosine_similarity(row[None],gallery).cpu(),ql[i]==gl) for i,row in enumerate(query)])
+            reports[depth]=float(torch.stack([ap[ql==c].mean() for c in ql.unique()]).mean())
+            print('DEPTH',dataset,depth,reports[depth],flush=True)
+        out=P/'depth-seen-v1';out.mkdir(exist_ok=True)
+        result=dict(reports=reports,dataset=dataset,development_only=True)
+    else:
+        depth=choice('depth');_,gallery,ql,gl,coverage=load_split(dataset)
+        features=cache['features'][depth].cuda();query=model.variants(features)[fusion]
+        alone=torch.cat([model.variants(row[None])[fusion] for row in features[:17]])
+        assert torch.allclose(query[:17],alone,atol=1e-6,rtol=1e-6)
+        ap,precision,k,p=_retrieval_metrics(query,gallery,ql,gl,dataset)
+        out=P/'text-depth-full-v1';out.mkdir(exist_ok=True)
+        result=dict(method='depth_'+depth,split=dataset,mAP=float(ap),precision=float(precision),map_k=k,p_k=p,
+            queries=len(query),gallery=len(gallery),full_benchmark=True,official_evaluator=True,
+            gallery_unchanged=True,gradient=False,training=False,augmentation=False,coverage=coverage,
+            protocol_sha256=protocol(),query_batch_independent=True)
+    encoder.verify();(out/(dataset+'.json')).write_text(json.dumps(result,indent=2))
+    print(json.dumps(result),flush=True)
+
+if __name__=='__main__':run(sys.argv[1],sys.argv[2])
