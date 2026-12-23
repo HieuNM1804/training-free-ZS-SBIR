@@ -1,0 +1,62 @@
+{
+  "base": "4922e206",
+  "branch": "research/photo-posterior-pooling",
+  "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "coverage": {
+    "sketchy_2": {
+      "photo": {
+        "count": 12552,
+        "path_sha256": "00452f5c52a388250d3552bb387a03612ab52b7334fe156a8300af4138ee0ad6"
+      },
+      "sketch": {
+        "count": 12694,
+        "path_sha256": "3a0efe5ca25ca4f76d25ae22da001f110b39ee09c6e3c72e4e203254525fdf8d"
+      }
+    },
+    "tuberlin": {
+      "photo": {
+        "count": 27262,
+        "path_sha256": "14120d6ad380f52425a4f1c01f88ef661d10cc6ce67f8dcf8b25db79f5301b91"
+      },
+      "sketch": {
+        "count": 2130,
+        "path_sha256": "30080bf08c7794269d0f267330b62d8db92cd1f97ac7b24389d4fc83a8169a96"
+      }
+    }
+  },
+  "cutoffs": {
+    "sketchy_2": [
+      200,
+      200
+    ],
+    "tuberlin": [
+      0,
+      100
+    ]
+  },
+  "descriptor": "Z native 32875; 20 nearest CLS neighbors, half self; no other queries",
+  "files": {
+    "baselines/text601_k8_sum/native_clip.py": "68ce278b4886fe416413b3a8c26e5968ef482e1e2c020d47a9d69aa8cde6c384",
+    "experiments/ext1_pair_replay/native_ids.npy": "d2dd8ee0a356e15508aefda8614d0f7ea5b34a4cab2d8b91d4727fcfb7dedb66",
+    "experiments/ext1_pair_replay/refine_descriptor.py": "0ed4ed9adb71af9b5ad4a09b09a48b6cb1f56fa481cda63052a64615cb456d71",
+    "experiments/ext1_pair_replay/rgb_inference.py": "98a841bf306a079757f05d631426dab88435d5f6344a42c8f4ed57437639d56a",
+    "experiments/ext1_pair_replay/role_zsingle.py": "2ed5555eafd036ea05e4d42e4c9821e0019d5c741e8d7f986485c5d3f91e25ef",
+    "experiments/fixed_prefix_routing/tokens.json": "9be56b19c167517729e9445c31ff8a3379ef49d1af52447b86647fb4b82cc8b4",
+    "experiments/paired_prompt/pooling.py": "4dddd103ca49322f4f64e2b354479b84a73a7546493dc2c46ba74b58e41f607f",
+    "experiments/paired_prompt/transfer.py": "a43332b41355b7b86ee32ccce61de6a3a99ad58c3c0d0779f206268dfc171567",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "experiments/z_transfer/transfer.py": "04dab333ed00a1bbf9a13f9bf8a4c4a5d004561aac1aefd41d811e5b99abb6be",
+    "tf_sbir/data.py": "30f2068cede81dcf629c4bbf67a95144c2fd7b6eb25ecc14d0711a9e85bd18fb",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f",
+    "tf_sbir/text_visual_fusion.py": "f333eb02e313fbb74c09d6800752a0b560c25ba9a02333fe0f78130c49773416"
+  },
+  "modes": [
+    "Z",
+    "arithmetic",
+    "unit",
+    "logpool"
+  ],
+  "rgb_batch": 64,
+  "seed": 42,
+  "selection": "arithmetic, selected on Ext-1. No changes after lock. Other modes are controls."
+}

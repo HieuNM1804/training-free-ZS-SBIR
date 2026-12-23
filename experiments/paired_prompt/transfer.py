@@ -1,0 +1,52 @@
+"""Frozen CLIP, no gradient. Evaluation only uses labels once descriptors have been computed."""
+from pathlib import Path
+import json,sys,time,hashlib
+import torch as t
+from torch.nn.functional import normalize
+from experiments.z_transfer.transfer import Files,inputs,sha,data,metrics,batched_metrics
+from experiments.ext1_pair_replay.role_zsingle import text_bank
+from baselines.text601_k8_sum.native_clip import build_model
+from .pooling import prepare
+ROOT=Path(__file__).resolve().parents[2]
+@t.inference_mode()
+def run(split,expected):
+    start=time.monotonic();file=Path(__file__).with_name('transfer-lock.json');assert sha(file)==expected
+    lock=json.loads(file.read_bytes());assert split in ('sketchy_2','tuberlin')
+    for k,h in lock['files'].items():assert sha(ROOT/k)==h,k
+    dest=ROOT/'results'/('photo23_'+split+'.json');assert not dest.exists()
+    t.manual_seed(42);t.set_num_threads(1);t.backends.cuda.matmul.allow_tf32=False;t.backends.cudnn.allow_tf32=False
+    paths=inputs(split,lock);ck,=Path('/kaggle/input/datasets/nguynminhhiuu/clipvit32').rglob('ViT-B-32.pt');assert sha(ck)==lock['checkpoint']
+    clip=build_model(t.jit.load(str(ck),map_location='cpu').state_dict()).float().eval().requires_grad_(False).cuda()
+    mean,std=[t.tensor(v,device='cuda')[:,None,None] for v in [data.CLIP_MEAN,data.CLIP_STD]]
+    T=text_bank(clip);print('bank',T.shape,flush=True)
+    def encode(role):
+        result=[]
+        for i,b in enumerate(data.threaded_batches(Files(paths[role]),64,12,True)):
+            v=b.cuda().permute(0,3,1,2).contiguous().float()/255
+            result.append(normalize(clip.encode_image((v-mean)/std).float(),dim=1))
+            if i%64==0:print(role,i,round(time.monotonic()-start),flush=True)
+        return t.cat(result)
+    q,g=encode('sketch'),encode('photo');del clip
+    mk,pk=lock['cutoffs'][split];all_rows=[];err=0.
+    for mode in lock['modes']:
+        Q,G=prepare(q,g,T,mode)
+        assert len(Q)==len(paths['sketch']) and len(G)==len(paths['photo'])
+        scores=t.cat([(batch@G.T).cpu() for batch in Q.split(64)]);del Q,G
+        assert scores.isfinite().all() and scores.min()>=0 and scores.max()<1.0001
+        names=sorted(data.UNSEEN_CLASSES[split]);y,l=[t.tensor([names.index(x.parent.name) for x in paths[k]]) for k in ('sketch','photo')]
+        rows=[]
+        for i,a in enumerate(scores.split(64)):
+            b=y[64*i:64*i+len(a)]
+            ref=metrics.evaluate_batch(list(zip(a,b,strict=True)),l,mk,pk);fast=batched_metrics(a,b,l,mk,pk)
+            err=max(err,float((ref-fast).abs().max()));rows.append(ref)
+        assert err<1.e-6;del scores
+        all_rows.append(t.cat(rows).double());print('evaluated',mode,round(time.monotonic()-start),flush=True)
+    values=t.stack(all_rows);assert len(names)==(30 if split=='tuberlin' else 21)
+    counts=t.bincount(y);draw=t.randint(len(names),(5000,len(names)),generator=t.Generator().manual_seed(42))
+    def diff(i,j):
+        v=values[i,:,0]-values[j,:,0];s=t.zeros(len(names),dtype=t.double).scatter_add_(0,y,v)
+        return [v.mean().item(),*t.quantile(s[draw].sum(1)/counts[draw].sum(1),t.tensor([.025,.975],dtype=t.double)).tolist(),int((s>0).sum())]
+    result=dict(lock=expected,split=split,seed=42,coverage=lock['coverage'][split],modes=lock['modes'],scores=values.mean(1).tolist(),deltas=[diff(1,i) for i in range(len(values))],seconds=time.monotonic()-start,max_error=err,device=t.cuda.get_device_name(),peak=t.cuda.max_memory_allocated(),version=str(t.__version__))
+    with dest.open('x') as f:json.dump(result,f,sort_keys=True)
+    print('done',sha(dest),flush=True)
+if __name__=='__main__':run(*sys.argv[1:])

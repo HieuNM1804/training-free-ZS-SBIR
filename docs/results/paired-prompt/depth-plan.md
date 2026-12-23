@@ -1,0 +1,3 @@
+# Đo phần tăng sau vị trí 200 trên Ext‑1
+
+Chỉ dùng ảnh và sketch của Ext‑1. Sau khi biết arithmetic đạt 79,21 và unit đạt 78,87, kiểm tra lợi thế của trung bình xác suất ở phần sâu bảng xếp hạng. Dùng đúng thứ hạng đầy đủ của KD-SBIR. Cộng các số hạng AP ở vị trí 1–200 và sau 200 với cùng mẫu số là tổng ảnh đúng. Đo thêm số ảnh đúng trong top 200, số ảnh từ ngoài lọt vào và số ảnh bị mất. Kiểm tra đẳng thức giữa gộp xác suất và lan truyền điểm một bước, cùng tác động của sai số float32. Đối chứng xáo địa chỉ chỉ riêng phần trung bình xác suất, dùng cùng hoán vị seed 42. Chốt trước đo đạc. Không chọn tham số từ phép thử này.
