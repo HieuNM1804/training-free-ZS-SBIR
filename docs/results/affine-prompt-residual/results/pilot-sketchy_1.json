@@ -1,0 +1,195 @@
+{
+  "anchors": 4096,
+  "bank": "97bc0d4bc1b79c2783c03ff8cb3fa078eacce0954a5c4029b43245a7a587762b",
+  "branch": "research/affine-prompt-residual",
+  "classes": [
+    "airplane",
+    "bell",
+    "butterfly",
+    "camel",
+    "chicken",
+    "cup",
+    "deer",
+    "harp",
+    "horse",
+    "parrot",
+    "pineapple",
+    "ray",
+    "rifle",
+    "scissors",
+    "snail",
+    "squirrel",
+    "swan",
+    "tank",
+    "teddy_bear",
+    "tree",
+    "umbrella",
+    "volcano",
+    "wheelchair",
+    "windmill",
+    "wine_bottle"
+  ],
+  "commit": "9c40788c81279e60a81fb632fc7d52f2b003a4d2",
+  "coverage": {
+    "photo": {
+      "count": 17100,
+      "path_sha256": "a8bfe6933994e7b704d35af7386959246d271f5cc21db81676f0bb7d93548c2a"
+    },
+    "sketch": {
+      "count": 14179,
+      "path_sha256": "ca726b9f1c001f13af5c58035cf7b1ec996f15cae2b38f7007a4c892c5115576"
+    }
+  },
+  "device": "Tesla T4",
+  "endpoint_error": 2.821042331541509e-07,
+  "keys": [
+    "canonical",
+    "specific",
+    "shared",
+    "shuffle",
+    "only_b1",
+    "only_lexical"
+  ],
+  "npz_sha256": "ee5fde51d694f2096e330c66c70d1871efa50dd931dcb2dec083cfa26b983a9c",
+  "photos": 17100,
+  "plan": "After the role audit, remove only the common D to P displacement in the text EOT state before LayerNorm, symmetrically preserving the midpoint for each word. Rebuild the 601-name B1 geometry and both lexical paths. One candidate, specific. Cross replacement of the B1 geometry vs both lexical readouts, include a shared-only control and fixed-word-length shuffle. Use the same fixed positions of the 32-query-per-class panel. Require both APs >75, gain over the unmodified system on equal-split AP, average source wins no lower and total class misses no greater, AP above both controls. Do not select a different variant. No TU.",
+  "queries": 14179,
+  "results": {
+    "canonical": {
+      "ap_p": [
+        77.4163117161952,
+        81.94750007241964
+      ],
+      "misses": 54,
+      "source": 20,
+      "win": 0.6413373750448227,
+      "within": 37
+    },
+    "only_b1": {
+      "ap_p": [
+        77.46853546076454,
+        82.02000006544404
+      ],
+      "misses": 54,
+      "source": 21,
+      "win": 0.641683388799429,
+      "within": 40
+    },
+    "only_lexical": {
+      "ap_p": [
+        77.46871374803595,
+        81.94000008027069
+      ],
+      "misses": 53,
+      "source": 20,
+      "win": 0.6415295545756817,
+      "within": 37
+    },
+    "shared": {
+      "ap_p": [
+        76.45703101647086,
+        81.84625010681339
+      ],
+      "misses": 62,
+      "source": 24,
+      "win": 0.627592587172985,
+      "within": 36
+    },
+    "shuffle": {
+      "ap_p": [
+        76.61918791942298,
+        81.65625007124618
+      ],
+      "misses": 60,
+      "source": 22,
+      "win": 0.6258909972757101,
+      "within": 36
+    },
+    "specific": {
+      "ap_p": [
+        77.51821033866145,
+        82.05375008191913
+      ],
+      "misses": 53,
+      "source": 20,
+      "win": 0.6418977281451226,
+      "within": 37
+    }
+  },
+  "seed": 42,
+  "sources": {
+    "baselines/text601_k8_sum/native_clip.py": "68ce278b4886fe416413b3a8c26e5968ef482e1e2c020d47a9d69aa8cde6c384",
+    "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "docs/results/beta30-text-baseline-v1/reference_query.py": "ba204e4a4303d870e7a6e44e78fd69bf1a69ea303db8e6a5b4872e9470fc8b19",
+    "experiments/affine_prompt_residual/pilot.py": "8c568a25aee35c9fa89026cad4e322846a27681e57ed8fb84861ec742f9331ab",
+    "experiments/affine_prompt_residual/study.py": "de229e788b6553255a676fa8e8717d1480d5a6b0a8785c1b9c6b2a562842241e",
+    "experiments/cls_redistribution_control/study.py": "db49cf7341f8c3b8728e1bff20d67b3c1901c15b668d8b1bc708c3a157da93f4",
+    "experiments/conditional_name_residual/replay.py": "6f212311ab0dcafd21ae062581f7ede4a91a475cdb3610a8c5191f1574e8664e",
+    "experiments/conditional_name_residual/study.py": "b686f91dde7935e6c584979f2edd6e579500956e42c81b0eecebe9688b9cce71",
+    "experiments/conditional_patch_response/study.py": "cb5ab48c3f5b38235421d37b254e66927b36a72e441d0ec1825c007ae42a7edb",
+    "experiments/conditional_photo_offset/study.py": "02f6f62ab9f34f4652ea405d680a585f6c3152b8a658cbf3e7342598576182fb",
+    "experiments/depiction_cross_moments/gaussian.py": "85b2ce0a900846b5b9717adb334f577dac9add43a9cddab954f4cdb4fb325c2e",
+    "experiments/fixed_photo_reference/bank.py": "78681e6e9d1d6416c2671a9642e88389ad0c28ef7b6055711ad6fa3199bb907a",
+    "experiments/fixed_prefix_routing/replay.py": "0fcb8c021ee06bbe382ed22f60cefb6d506f508d991730d38f77d5ac6aa24a65",
+    "experiments/fixed_prefix_routing/study.py": "2e75c1b8989c2837534a94ccc47382a47e8e8bd5dab247a52b488c29b70a6343",
+    "experiments/fixed_prefix_routing/tokens.json": "9be56b19c167517729e9445c31ff8a3379ef49d1af52447b86647fb4b82cc8b4",
+    "experiments/last_query_specificity/study.py": "95dba111f814704b2284de623f70b43a7d9d3a4cfb33bc1d762988c45b32c1a5",
+    "experiments/layernorm_fiber/capture.py": "411bb1b979c8738580b9e7e26e709c4707297a8387a6bdc335cfc405b69804b4",
+    "experiments/layernorm_fiber/common.py": "c9cb090d8621859a04663fa9641e11afcca728d324ed4358e2b15b860780151a",
+    "experiments/layernorm_fiber/confirm.py": "97b646748652e62f153485ec0b5e7ccabc5291498784cfd8c3cd4102b18e134b",
+    "experiments/layernorm_fiber/independent.py": "5bf4665ba17a6cc038b5eebd47ad6cff40330e0a4b549a88d75b0159d0e6e8c8",
+    "experiments/layernorm_fiber/reflection.py": "a1aa69cf76cbfedff044bfa736a8ddb7291f116edbab4edc2c89b48fea054cae",
+    "experiments/layernorm_fiber/routes.py": "17ee8f0d0d44688c24cd4788db0ccde3d90ff4b8a50d77db45ae78bfc20587a7",
+    "experiments/layernorm_fiber/study.py": "8f93c2af56ec88a9709e4695ef67389f87080451598de02d6bcf888bfdabb46f",
+    "experiments/lexical_rank_calibration/common.py": "35b8d3dcd8a99c22db004b882243203240d316a60a7d0a7e708d8639643f22f3",
+    "experiments/local_lexical_agreement/full.py": "f744169e723b956f5d7c50262a3276b149782dee15551eed82b2543d46fdcf23",
+    "experiments/local_lexical_agreement/study.py": "b99685f2193dfaec6e3cc12b462b72d3e4c26cc02062efd8af619a098a766295",
+    "experiments/paired_domain_geometry/capture.py": "4257ac14e8aecb57c8a4c81356ae7298bda0f8db235eacb91102148d79909a38",
+    "experiments/paired_domain_geometry/intervene.py": "bd78b1bfa63bf3c1b99da796155941f3fd01136309c24fd47bf02e630d2b1644",
+    "experiments/paired_domain_geometry/probe.py": "32acf23343232cedd254497cc1e52e2b9e85452083bc27e667bb09d060bae3a2",
+    "experiments/paired_domain_geometry/reference.py": "79df1f950a81ff50381cc0d1bb968860eb467d796d41edab39bbb3427d7dcd4c",
+    "experiments/paired_domain_geometry/study.py": "b839fe3adf4946c40e7faaedea0422f1d2b8b070e7a0fe9fc5e80955a7fd173e",
+    "experiments/patch_evidence_cancellation/capture.py": "8de66dcac1014fb16d070ab325e96ad59771c9e8b06b893a8dcfc388fe6d4579",
+    "experiments/patch_relation_geometry/capture.py": "1e7f412a3d52e8b3311d45b7aab6fbd0305766c25436a81f2ce65c59a4c86390",
+    "experiments/patch_relation_geometry/cross.py": "1489b69c3149e22f3610ba7644e087013e2b2fa561dd10e7f7abf825b19ee866",
+    "experiments/patch_relation_geometry/study.py": "9a0d3b33992313f2f79162f8adb6acbfeead4619963c55878b8a499f0dca75cb",
+    "experiments/query_cue_dependence/study.py": "ee39f3561662846edd3c59f541dc6d6952d7fd0d3e079cd397651c95a951aaf4",
+    "experiments/relation_origin/capture.py": "95369df0b5b5f46e5663a5119d287d5d6808a61773f9990345720920f9d3d9f2",
+    "experiments/relation_origin/study.py": "962d8bbe7a3500ef6f1cc79514510e0f4c3dff43d0a0a6b315d41b9883e4e262",
+    "experiments/static_patch_read/replay.py": "c94fef1cecf8087ffba077211746bdf2b54250cfcea3db5442f5216d21196c08",
+    "experiments/static_patch_read/study.py": "038719fc25ca50cddb565ca35818b0e56ab7816218504893aa4204f2a8a176b0",
+    "experiments/text_visual_fusion/encode.py": "359228ec6ef7e2d8c8f7a2fb8fdc5870cfc2614c5970a824958224427bff32ea",
+    "experiments/text_visual_fusion/evaluate.py": "cddfd0be502b6f2ff5081a392863105cfc80c91ac5235d394190f6edbdcf5b3e",
+    "tf_sbir/affine_prompt_residual.py": "f03be53157c9e3f7c12abdbf2c2233ca17fb5e486d777e2b352e4fa3a9be9f4f",
+    "tf_sbir/centered_mlp_response.py": "881d02dd921f750113c99381fd040341c2b25b90d87b917ee6ba8ac9ccdbad0d",
+    "tf_sbir/cls_redistribution_control.py": "18bb54d3b93ef9e2a24b5d1b767e128c2386319c41d53b7a438ddeb7b738bf3c",
+    "tf_sbir/conditional_name_residual.py": "03f28b45fb85d1b20ee9cca6ea9666ebe110b4408e5f8cc56ebc3f02b0139d5e",
+    "tf_sbir/conditional_name_retrieval.py": "2103e3764d3f0750197cdf48148d094c4105f0bbbbbaee6db754042e0befaf35",
+    "tf_sbir/conditional_patch_response.py": "3dd0143d8bcb2ad8227939585174790d5f652696d213381296b744f8f4a1bcce",
+    "tf_sbir/conditional_photo_offset.py": "00f6a942828652f874e6655a79e47b43e7bfc9c504f9053ee4bcf5fe68eaec56",
+    "tf_sbir/data.py": "30f2068cede81dcf629c4bbf67a95144c2fd7b6eb25ecc14d0711a9e85bd18fb",
+    "tf_sbir/depiction_cross_moments.py": "d84be1f34276935e9e463c684dfd59358c01c30124918b0602c1c2543a265a5a",
+    "tf_sbir/explicit_prompt_geometry.py": "8e671e48c02d46cf3030ecb16724691f816f0e2bf5f8d7f04d946bf578a78d98",
+    "tf_sbir/last_query_specificity.py": "9666d9af01f8cf53c77e0aa77818a8d2327afe4d5e12c2ad045bfb73ac2e8425",
+    "tf_sbir/layernorm_fiber.py": "590f8c44d7e3c1ce3d5032d2ded5ae200fe57a42bb7026b32983db775a398f8f",
+    "tf_sbir/local_agreement_retrieval.py": "66f7e7f5dedf45c5ef9fd4fe890d14a1ce7b3c427c281480e17771ddefd92ac0",
+    "tf_sbir/local_lexical_agreement.py": "b71a60ac1e8ed9297c61b995e62e77e8f186eb504e8abdc02bb33c3c611ce30d",
+    "tf_sbir/metrics.py": "7cf08d4a191d8ec400dd483a581924814986b8609c1cc061e42268278ac09d0f",
+    "tf_sbir/paired_domain_geometry.py": "0190bedc1bf856ee1b4cb09d3f4171e8495c6bcc36734bc1de28652548b64afa",
+    "tf_sbir/patch_input_domain.py": "3f6226f93efaaf20de016355d765a57adeab71702679e510f5d084c1f948078a",
+    "tf_sbir/patch_logit_evidence.py": "6879e0094d355f276907f540ddd1c1e740f43d431f6b9df6e7ff69df51215a70",
+    "tf_sbir/patch_relation_geometry.py": "f74bc9cb2ad9a180b73ae924894b261bbe5c3e8ae5712d0de79c0a06007e1ee9",
+    "tf_sbir/ranking_anova.py": "a7b30b702a0f951be4471c2d2a9f29d60c382db55ab560a5acf01f5b6d27e71c",
+    "tf_sbir/reflected_retrieval.py": "0fe7c6d764699f34a0e6d9406327e4cbf0365323ed730616abd76b5878a5e255",
+    "tf_sbir/relation_origin.py": "856202a052875b040773cc68296bec95b0f643e6ad812f2ea518ea98967fbb10",
+    "tf_sbir/residual_word_exchange.py": "ba51400ee86dedde4221eea2c1bccb4dc8ffbcdbb36148146d42caab361f479d",
+    "tf_sbir/single_noun.py": "801757ec98d11c6e7912be3359e09e7b13888243fb2b9f75cd4d62dcb7d395bd",
+    "tf_sbir/static_patch_read.py": "caa7f762f987036e8841fcb4ee332661bf3bc4f84018f68a6bb4524c9afb6b3c",
+    "tf_sbir/static_patch_retrieval.py": "c302f260086b4b4ec36574e2c7996c7123ffdfbb9472bfa457ed7eebe0448db3",
+    "tf_sbir/successive_patch_writes.py": "0e879c6868049ebaf7e5de9dcae5928c6acc243fd965e069332c064c33940567",
+    "tf_sbir/text_visual_fusion.py": "f333eb02e313fbb74c09d6800752a0b560c25ba9a02333fe0f78130c49773416",
+    "tf_sbir/visual_patch_nullspace.py": "11feee3b9ef83999ab16c82df0420056cce1b860e88115e367b1afa3d0c17033"
+  },
+  "split": "sketchy_1",
+  "text": "7ab62ab18360a0f57f101f8f08c8f8f68c50db6c4461e69b345b2c0d2f8bb633"
+}
