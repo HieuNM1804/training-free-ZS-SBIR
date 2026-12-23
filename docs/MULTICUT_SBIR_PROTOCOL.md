@@ -1,0 +1,13 @@
+# Multicut transfer on frozen computational atoms
+
+This is a low-novelty prior-art control, not a proposed contribution. Source: Prasse et al., I Spy With My Little Eye, WACV2025, repository e8e589acba73f673e9a0c8b53a914728cb97ee18. The published CLIP B/32 calibration is0.5, selected using labeled ImageNette/ImageWoof experiments. It is reused as a public default without further calibration. No benchmark labels enter this construction.
+
+Use the existing FINCH atoms from the first level with at most128 groups per domain. Each atom is represented by its normalized mean native CLIP vector. For sketches, first normalize the mean of the two views. Build complete cosine graphs, map off-diagonal similarities to[0,1] by their own min/max, and convert to costs log(max(.001,p)/max(.001,1-p)); cal0.5 adds zero log-odds bias. Match the released six-decimal serialization and float32 cost calculation. Each atom has equal graph weight. This coarsening is an explicit adaptation; it is not the original all-image graph.
+
+Greedy additive edge contraction repeatedly merges the pair of current components with largest positive summed edge cost. Stop when no positive merge exists. This matches the family used by the released executable, which disables Kernighan-Lin refinement. It is a heuristic, not a certificate of global multicut optimality. Implement the deterministic small-graph version and verify objective changes and final merge optimality.
+
+Conditions: previous atoms; previous independent Bayesian tree cut; multicut separately in each domain; multicut jointly on all atoms. Compare the shared native graph under identical calibration and construction. Use the same semantic group-mean readout and native semantic tie-break as preceding partition controls. The joint condition also gets an identity-priority readout. Do not stack donor64 or other correction. Report every condition on768 fixed pilot queries/full galleries. Compare joint to independent multicut and each to the existing tree cut, rather than assigning all gains over semantic to a new contribution.
+
+All arithmetic, graph construction and evaluation run on offline Kaggle without gradients, training, fitting or encoder updates. No new image inference. Verify source-equivalent edge costs, signed-clique fixtures, summed merge gains versus direct cut energy, final positive-merge absence, exact old baseline/tree AP and independent metrics. Retain costs, partitions, traces and AP. No calibration, atom-budget or geometry sweep after results.
+
+Sources: https://arxiv.org/abs/2412.01296 and https://github.com/KathPra/MP4VisualFrameDetection .
