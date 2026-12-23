@@ -11,3 +11,5 @@ Compare 601 baseline and full public vocabulary on exactly the same subset. Repo
 Top-k vocabulary selection is a low-novelty control, not an asserted new research method. Do not compare the pilot values directly with previously reported full-query 84.404/77.509/82.268.
 
 User amendment: run original-only and original-plus-horizontal-flip for ALL seven vocabulary conditions, with independent top-k selection per mode. Photo views remain original only. Current runtime lacks the original ViT-B/32 checkpoint; the attached DFN ViT-H/14 is not a matched replacement. No retrieval result has been produced in this session.
+
+Superseding user correction: FULL queries and FULL gallery, all 42 conditions. Stop the subset workers and retain partial outputs separately; new results go to query-vocabulary-topk-full. Full query counts 14179/12694/2130. Public vocabulary is exactly 20558 terms. Checkpoint now attached and caches restored with exact baseline parameter hash.

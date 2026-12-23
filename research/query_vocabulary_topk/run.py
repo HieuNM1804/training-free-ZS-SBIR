@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys,json,time,hashlib
 import torch
-P=Path('/kaggle/working/clip-rank');O=P/'query-vocabulary-topk'
+P=Path('/kaggle/working/clip-rank');O=P/'query-vocabulary-topk-full'
 sys.path.insert(0,str(P/'contour-occupancy'))
 import data
 KS=[16,64,256,1024,4096]
@@ -11,7 +11,7 @@ def main(split,mode):
  start=time.time();classes=json.loads((P/'sketchy/classes.json').read_text())[split]
  data.CACHE=P/('tuberlin' if split=='tuberlin' else 'sketchy')
  paths,ql,q=data.load('sketch',classes);gps,gl,g=data.load('photo',classes)
- selected=torch.load(P/'coupled-tree-inference-control'/(split+'.pt'),weights_only=True)['selected']
+ selected=torch.arange(len(ql))
  labels=ql[selected];q=q.cuda();g=g.cuda()
  if mode=='original':q=q[:,:1,:]
  tag=split+'-'+mode
