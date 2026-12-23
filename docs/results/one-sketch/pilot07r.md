@@ -1,0 +1,4 @@
+# P07 | Chẩn đoán cặp lân cận, chưa phải ứng viên
+P06 có 32/500 AP thị giác cao hơn sym, chọn nhờ nhãn chỉ được thêm tối đa 0,516 điểm. Kiểm tra cặp bất đồng nhãn ở vị trí kề nhau (1–2,3–4,...), vùng 1–180,181–220,221–1000, phần sau. Dự đoán: trừ trung bình 4 sketch xáo thay vì nền trắng sửa ròng nhiều cặp hơn trên 1–1000, CI ghép 25 lớp 95% phải dương so với trắng, phải hơn raw, trừ trung bình photo, trừ vector lệch tọa độ. So thêm một hướng xáo. Nếu không thì loại giải thích bố cục. P06 cùng 500, không TU. Mốc WORD_CONDITIONAL_VISUAL_VERIFICATION và QUERY_FRAGMENT_REFERENCE đã xét thị giác có điều kiện, không nhận mới. Không thay điểm bằng nhãn.
+
+P07r: chỉ sửa phép đếm. Cố định lại cùng dự đoán, worker và mẫu. Dùng điểm sau biến đổi của KD cho cả xếp và so. Báo riêng cặp hòa, kiểm tra sym tự so không đảo, truy ngược 4520 cặp lệch. Chỉ xét cặp strict cho giả thuyết chính. Không dùng để chọn hệ số.
