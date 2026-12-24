@@ -1,7 +1,7 @@
 import numpy as np, pathlib, hashlib,json
 out=[]
 for dev in (0,1):
- f=pathlib.Path('/kaggle/working/visual113')/str(dev)/'image/full'
+ f=pathlib.Path('/kaggle/working/visual113b')/str(dev)/'image/full'
  meta=json.loads((f/'summary.json').read_bytes()); archive=f/'paired.npz'
  assert hashlib.sha256(archive.read_bytes()).hexdigest()==meta['paired_sha256']
  parts=sorted((f/'segments').glob('*.npz'))

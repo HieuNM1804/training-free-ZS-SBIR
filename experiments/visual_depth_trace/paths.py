@@ -58,7 +58,7 @@ def encode(v,rgb,perm):
     dn=F.linear(original+bv,W,att.out_proj.bias)
     df=F.linear(fp+bv,W,att.out_proj.bias)
     raw=linear(u[0])
-    n,f=linear(dn),linear(df)
+    # Keep the integer batch size used by values().
     unit=lambda x:F.normalize(x,dim=-1)
     base=message(fp)
     proj,sham=isolate(base,raw)

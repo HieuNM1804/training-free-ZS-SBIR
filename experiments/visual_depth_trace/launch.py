@@ -1,7 +1,7 @@
 """Split a pre-registered image-only diagnostic by query ID in the evaluator."""
 from pathlib import Path
 import json,hashlib,tarfile,gzip,io,sys,datetime,base64,ast
-D=Path('ket-qua/anh-anh/P113')
+D=Path('ket-qua/anh-anh/P113b')
 source=Path('ket-qua/anh-anh/P112/visual.tgz')
 sys.path.insert(0,'.review')
 from kaggle_resume import submit,collect
@@ -57,16 +57,16 @@ if __name__=='__main__':
     if '--start' not in sys.argv:sys.exit()
     assert not (D/'launch.key').exists()
     code=f"""import io,hashlib,base64,os,sys,subprocess as sp113,tarfile,json
-from pathlib import Path as P113
-def visual113(b):
- root=P113('/kaggle/working/visual113')
- assert not root.exists() and 'jobs113' not in globals()
+from pathlib import Path as P113b
+def visual113b(b):
+ root=P113b('/kaggle/working/visual113b')
+ assert not root.exists() and 'jobs113b' not in globals()
  assert hashlib.sha256(b).hexdigest()=={sha(blob)!r}
  assert not sp113.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
  gpu=sp113.check_output(['nvidia-smi','--query-gpu=index,uuid,name,memory.used','--format=csv,noheader,nounits'],text=True).splitlines()
  assert len(gpu)==2 and all('Tesla T4' in r and int(r.split(', ')[-1])<500 for r in gpu)
- assert P113('/kaggle/input/datasets/b20dccn616nguynhutun/sketchy/Sketchy').is_dir()
- assert P113('/kaggle/input/datasets/nguynminhhiuu/clipvit32').is_dir()
+ assert P113b('/kaggle/input/datasets/b20dccn616nguynhutun/sketchy/Sketchy').is_dir()
+ assert P113b('/kaggle/input/datasets/nguynminhhiuu/clipvit32').is_dir()
  jobs=[]
  for dev in [0,1]:
   d=root/str(dev)
@@ -75,9 +75,9 @@ def visual113(b):
    jobs.append(sp113.Popen([sys.executable,'-Bu','../run92.py'],cwd=d/'image',env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(dev),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'),stdin=sp113.DEVNULL,stdout=sink,stderr=sp113.STDOUT,start_new_session=True))
  print(json.dumps(dict(kernel=os.getpid(),gpu=gpu,jobs=[p.pid for p in jobs],sha=hashlib.sha256(b).hexdigest())))
  return jobs
-jobs113=visual113(base64.b64decode({base64.b64encode(blob)!r}))"""
-    compile(code,'visual113','exec')
-    key=submit(code,'visual113_start',timeout=45)
+jobs113b=visual113b(base64.b64decode({base64.b64encode(blob)!r}))"""
+    compile(code,'visual113b','exec')
+    key=submit(code,'visual113b_start',timeout=45)
     (D/'launch.key').write_text(key)
     result=json.loads(collect(key,wait=50))
     assert sha(blob)==result['sha']
