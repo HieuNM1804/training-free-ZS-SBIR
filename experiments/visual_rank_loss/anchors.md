@@ -1,0 +1,5 @@
+# P115b · Đổi cách chọn các cặp sai
+
+Ghi thêm 2026-12-25T01:30:38.425634 khi P115 đang chạy, trước khi đọc giá trị phân rã. Đây là kiểm tra độ nhạy bổ sung trên cùng Ext-1, không thay tiêu chí của P115. Không có dữ liệu kiểm định độc lập. CLIP gốc không dùng FP và Qproj, còn Qproj có dùng FP. Cả ba dựa cùng encoder.
+
+Đo B00 − FP trên đúng các cặp ảnh sai xếp trên ảnh đúng, lần lượt chốt hạng và 1/(Rr) bằng FP, CLIP, Qproj. So với mọi cặp cùng truy vấn. Nếu có một đặc điểm chung ở đối thủ sai, cả ba dấu dương đã nêu ở P115 cần còn trên hai tập cặp bổ sung, khi chuẩn hóa lẫn khi dùng điểm thô. Nếu đổi dấu hay khoảng chứa 0, không tuyên bố bottleneck chung. Tách P00, Q00, phần chéo, P01 và Psham để hiểu tác động. Không gọi số liệu chuẩn hóa là cosine, không dùng khi xếp hạng. Bằng đồng nhất thức tuyến tính lấy trường đã trừ mốc của can thiệp trừ trường tương ứng của FP. Phần chéo chỉ có diễn giải song tuyến trên dữ liệu thô. Kiểm tra tổng và khoảng bỏ từng lớp. Không suy nhân quả chỉ từ các sai khác có điều kiện.
