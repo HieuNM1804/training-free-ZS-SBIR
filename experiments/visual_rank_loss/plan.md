@@ -1,0 +1,7 @@
+# P115 · Biên tăng ở cặp nào?
+
+Đăng ký 25/12/2026 trước khi thu sổ mới. Ext-1 đã dùng phát triển. Chỉ dùng lại worker P114, kiểm SHA và chấm lại KD vì sổ cũ chỉ có một đối thủ mỗi photo đúng. Không đổi điểm, đưa nhãn hoặc thống kê vào truy hồi. 14.179 sketch riêng và 17.100 photo RGB, hai T4, 25 lớp, 10.000 bootstrap ghép lớp seed 42.
+
+Bỏ attention 11 cả hai phía (B00) tăng biên cosine lớp 0,04676 nhưng mAP giảm 0,012 so FP. 35% truy vấn biên tăng AP giảm. Trên cùng cặp ảnh đúng i và sai j bị FP đảo, gán 1/(R r_i) cho mỗi j trước i. Tổng W = 1−AP. Do điểm cộng được theo từng hàng, hai tổng tiền tố cho biết chính xác trung bình thay đổi biên trên toàn bộ cặp sai. So với trung bình mọi cặp trong cùng sketch, dùng cùng trọng số W. Đo riêng photo đúng và đối thủ, tách P00, Q00, B00 và tương tác chéo giữa hai cập nhật. Lặp với hạng CLIP và Qproj. Các phép trừ chỉ ở evaluator.
+
+Dự đoán chính trên hạng FP, biên B00 trừ FP ở lỗi thấp hơn trên toàn bộ cặp. Sự khác biệt do đối thủ sai được tăng cosine nhiều hơn ảnh sai thông thường, lớn hơn phần mất do photo đúng khó. Nếu tác động chỉ do khuếch đại mọi cosine, kiểm tra sau khi trừ tâm và chia độ lệch chuẩn từng hàng sẽ xóa chênh. Loại giải thích thiên về đối thủ nếu cận dưới không dương cho bất kỳ kiểm tra nào trong ba tương phản này. Phân rã chính xác W thay đổi do sửa, làm hỏng, hạng đổi ở cặp cùng sai trên toàn bảng. Đây là chẩn đoán, không xét chuyển tập. Không dùng trọng số AP để sửa điểm hoặc suy luận.
