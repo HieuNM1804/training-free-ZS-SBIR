@@ -1,0 +1,111 @@
+"""P113. Matched readouts from one frozen pass."""
+import torch as t
+import torch.nn.functional as F
+def center(x):return x-x.mean(-1,keepdim=True)
+
+@t.inference_mode()
+def encode(v,rgb,perm):
+    seq=v.conv1(rgb).flatten(2).transpose(1,2)
+    seq=t.cat((v.class_embedding.expand(len(seq),1,-1),seq),1)
+    seq=v.ln_pre(seq+v.positional_embedding).permute(1,0,2)
+    blocks=v.transformer.resblocks
+    assert len(blocks)==12 and seq.shape[0]==50
+    for i in range(10):
+        seq=blocks[i](seq)
+        if i==7: e8=seq
+        if i==8: e9=seq
+    b=blocks[10]
+    prev=seq+b.attention(b.ln_1(seq))
+    update=b.mlp(b.ln_2(prev))
+    u=prev+update
+    b=blocks[11]
+    norm=b.ln_1(u)
+    first=u+b.attention(norm)
+    native=first+b.mlp(b.ln_2(first))
+    def read(x):
+        return F.normalize(v.ln_post(x)@v.proj,dim=-1)
+    def final(x):
+        return read(x+b.mlp(b.ln_2(x)))
+    x=u[1:].transpose(0,1)
+    z=norm[1:].transpose(0,1)
+    att=b.attn
+    wq,wk,wv=att.in_proj_weight.chunk(3)
+    bq,_,bv=att.in_proj_bias.chunk(3)
+    W=att.out_proj.weight
+    n=len(z)
+    init=v.ln_pre(v.class_embedding+v.positional_embedding[0])
+    q0=F.linear(b.ln_1(init),wq,bq).reshape(12,64)
+    bank=t.einsum('hc,hcw->hw',q0,wk.view(12,64,768))/8
+    def route(x):
+        return F.linear(x,bank).transpose(1,2)
+    def values(x):
+        return F.linear(x,wv).reshape(n,49,12,64).transpose(1,2)
+    def pool(logit,table):
+        return (logit.softmax(-1).unsqueeze(-2)@table).squeeze(-2).flatten(-2)
+    def message(x):
+        return F.normalize((center(F.linear(x,W))*v.ln_post.weight)@v.proj,dim=-1)
+    def ar(x):
+        return final(u[0]+F.linear(x+bv,W,att.out_proj.bias))
+    q=F.linear(norm[0],wq,bq).reshape(n,12,64)
+    key=F.linear(z,wk).reshape(n,49,12,64).transpose(1,2)
+    natural=(q.unsqueeze(-2)@key.transpose(-1,-2)).squeeze(-2)/8
+    base=route(z)
+    table=values(z)
+    original=pool(natural,table)
+    fp=pool(base,table)
+    def linear(y):
+        return (center(y)*v.ln_post.weight)@v.proj
+    dn=F.linear(original+bv,W,att.out_proj.bias)
+    df=F.linear(fp+bv,W,att.out_proj.bias)
+    raw=linear(u[0])
+    n,f=linear(dn),linear(df)
+    unit=lambda x:F.normalize(x,dim=-1)
+    base=message(fp)
+    proj,sham=isolate(base,raw)
+    h=blocks[10]
+    att=h.attn
+    inp=h.ln_1(seq).transpose(0,1)
+    q,k,val=F.linear(inp,att.in_proj_weight,att.in_proj_bias).reshape(len(inp),50,3,12,64).permute(2,0,3,1,4).unbind(0)
+    logits=(q[:,:,1:]/8)@k.transpose(-1,-2)
+    g=logits.softmax(-1)[...,:1]
+    local=logits[...,1:].softmax(-1)@val[:,:,1:]
+    def mean_gate(w):
+        return (w*local).sum(2,True)/w.sum(2,True).clamp_min(1e-30)
+    bar=mean_gate(g)
+    info=g*(val[:,:,:1]-bar)
+    mix=g*(bar-local)
+    def via(w):return w*(mean_gate(w)-local)
+    altered=t.stack([-info,-info-mix,-mix,via(g[:,:,perm])-mix-info,
+                     via(g.mean(2,True).expand_as(g))-mix-info])
+    change=F.linear(altered.transpose(2,3).flatten(-2),att.out_proj.weight)
+    after=prev[1:].transpose(0,1)+change
+    fresh=b.ln_1(after+h.mlp(h.ln_2(after))).flatten(0,1)
+    vt=F.linear(fresh,wv).reshape(-1,49,12,64).transpose(1,2)
+    m,t0,i,sh,eq=message(pool(route(fresh),vt)).reshape(5,len(inp),512).unbind(0)
+    c=(base*m).sum(-1,True)
+    fake=unit(c*base+(m-c*base).norm(dim=1,keepdim=True)*rotate(base))
+    def patch(x):return b.ln_1(x)[1:].transpose(0,1)
+    def at(x):return message(pool(route(x),values(x)))
+    early=patch(seq)
+    k10=message(pool(route(early),table))
+    v10=message(pool(route(z),values(early)))
+    return t.stack([read(native[0]),base,proj,m,at(patch(e9)),at(early),at(patch(prev)),k10,v10,at(patch(e8))],1)
+
+def rotate(x):
+    return t.stack((-x[:,1::2],x[:,::2]),-1).flatten(1)
+
+def isolate(f,r):
+    unit=lambda x:F.normalize(x,dim=-1)
+    dot=lambda x,y:(x*y).sum(-1,keepdim=True)
+    x=unit(r)
+    perp=f-dot(f,x)*x
+    p=t.where(perp.norm(dim=-1,keepdim=True)>1e-6,unit(perp),f)
+    j=rotate(x)
+    y=j-dot(f,j)*f
+    alt=t.where(y.norm(dim=-1,keepdim=True)>1e-6,unit(y),rotate(f))
+    c=dot(p,f)
+    return p,unit(c*f+(p-c*f).norm(dim=-1,keepdim=True)*alt)
+
+def compare(photos,q):
+    pairs=((0,0),(1,1),(2,1),(4,4),(5,5),(6,6),(3,1),(5,1),(1,5),(6,1),(1,6),(7,1),(8,1),(1,7),(1,8),(9,9))
+    return t.stack([(photos[:,j]*q[i]).sum(-1) for i,j in pairs])
