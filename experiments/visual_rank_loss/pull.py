@@ -33,7 +33,13 @@ def get(code):
     key = submit(src,'vis115get',timeout=30)
     with (D/'transfers.jsonl').open('a') as log:
         print(json.dumps(dict(at=now(),id=key,src=sha(src.encode()))), file=log)
-    return json.loads(collect(key,wait=40).strip())
+    # A reader can observe a Windows bridge result before the writer closes it.
+    for attempt in range(7):
+        try:
+            return json.loads(collect(key,wait=40).strip())
+        except (PermissionError,json.JSONDecodeError):
+            if attempt==6:raise
+            time.sleep(.125*2**attempt)
 
 def status():
     rec = get("""state=[]
@@ -129,7 +135,7 @@ def watch():
                     if n in s['saved']:pull(i,n)
             if '--watch' not in sys.argv or all(s['rc'] is not None for s in states):break
             failures=0
-        except (RuntimeError,TimeoutError,json.JSONDecodeError) as exc:
+        except (RuntimeError,TimeoutError,PermissionError,json.JSONDecodeError) as exc:
             failures+=1
             print(now(),type(exc).__name__,str(exc)[-500:],flush=True)
             if failures>=3 or '--watch' not in sys.argv:raise
