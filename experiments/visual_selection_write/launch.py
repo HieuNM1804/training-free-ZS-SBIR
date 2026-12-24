@@ -1,7 +1,7 @@
 """Split a pre-registered image-only diagnostic by query ID in the evaluator."""
 from pathlib import Path
 import json,hashlib,tarfile,gzip,io,sys,datetime,base64,ast
-D=Path('ket-qua/anh-anh/P116')
+D=Path('ket-qua/anh-anh/P116b')
 source=Path('ket-qua/anh-anh/P115/visual.tgz')
 sys.path.insert(0,'.review')
 from kaggle_resume import submit,collect
@@ -19,6 +19,11 @@ def build():
     for rel in ('paths.py','path_pairs.py','diagnostics.py'):
         files[base+rel]=(this/rel).read_bytes()
     assert (this/'plan.md').read_bytes()==(D/'plan.md').read_bytes()
+    import re,diagnostics
+    assert tuple(MODES)==tuple(diagnostics.MODES)
+    key=base+'worker.py'
+    files[key],count=re.subn(b'^MODES=.*$',b'MODES='+repr(list(MODES)).encode(),files[key],flags=re.M)
+    assert count==1
     for k in lock:
         raw=files['image/'+k]
         ast.parse(raw)
@@ -42,28 +47,28 @@ if __name__=='__main__':
     print('bundle',len(blob),sha(blob),flush=True)
     if '--start' not in sys.argv:sys.exit()
     assert not (D/'launch.key').exists()
-    code=f"""import io,hashlib,base64,os,sys,subprocess as sp116,tarfile,json
-from pathlib import Path as P116
-def visual116(b):
- root=P116('/kaggle/working/visual116')
- assert not root.exists() and 'jobs116' not in globals()
+    code=f"""import io,hashlib,base64,os,sys,subprocess as sp116b,tarfile,json
+from pathlib import Path as P116b
+def visual116b(b):
+ root=P116b('/kaggle/working/visual116b')
+ assert not root.exists() and 'jobs116b' not in globals()
  assert hashlib.sha256(b).hexdigest()=={sha(blob)!r}
- assert not sp116.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
- gpu=sp116.check_output(['nvidia-smi','--query-gpu=index,uuid,name,memory.used','--format=csv,noheader,nounits'],text=True).splitlines()
+ assert not sp116b.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
+ gpu=sp116b.check_output(['nvidia-smi','--query-gpu=index,uuid,name,memory.used','--format=csv,noheader,nounits'],text=True).splitlines()
  assert len(gpu)==2 and all('Tesla T4' in r and int(r.split(', ')[-1])<500 for r in gpu)
- assert P116('/kaggle/input/datasets/b20dccn616nguynhutun/sketchy/Sketchy').is_dir()
- assert P116('/kaggle/input/datasets/nguynminhhiuu/clipvit32').is_dir()
+ assert P116b('/kaggle/input/datasets/b20dccn616nguynhutun/sketchy/Sketchy').is_dir()
+ assert P116b('/kaggle/input/datasets/nguynminhhiuu/clipvit32').is_dir()
  jobs=[]
  for dev in [0,1]:
   d=root/str(dev)
   with tarfile.open(fileobj=io.BytesIO(b)) as z:z.extractall(d,filter='data')
   with (d/'run.log').open('xb') as sink:
-   jobs.append(sp116.Popen([sys.executable,'-Bu','../run92.py'],cwd=d/'image',env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(dev),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'),stdin=sp116.DEVNULL,stdout=sink,stderr=sp116.STDOUT,start_new_session=True))
+   jobs.append(sp116b.Popen([sys.executable,'-Bu','../run92.py'],cwd=d/'image',env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(dev),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'),stdin=sp116b.DEVNULL,stdout=sink,stderr=sp116b.STDOUT,start_new_session=True))
  print(json.dumps(dict(kernel=os.getpid(),gpu=gpu,jobs=[p.pid for p in jobs],sha=hashlib.sha256(b).hexdigest())))
  return jobs
-jobs116=visual116(base64.b64decode({base64.b64encode(blob)!r}))"""
-    compile(code,'visual116','exec')
-    key=submit(code,'visual116_start',timeout=45)
+jobs116b=visual116b(base64.b64decode({base64.b64encode(blob)!r}))"""
+    compile(code,'visual116b','exec')
+    key=submit(code,'visual116b_start',timeout=45)
     (D/'launch.key').write_text(key)
     result=json.loads(collect(key,wait=50))
     assert sha(blob)==result['sha']

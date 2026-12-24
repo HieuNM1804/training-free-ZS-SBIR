@@ -5,8 +5,8 @@ import numpy as np
 sys.path.insert(0, '.review')
 from kaggle_resume import submit, collect
 
-D = Path('ket-qua/anh-anh/P116')
-ROOT = '/kaggle/working/visual116'
+D = Path('ket-qua/anh-anh/P116b')
+ROOT = '/kaggle/working/visual116b'
 read = lambda f: json.loads(f.read_bytes())
 sha = lambda b: hashlib.sha256(b).hexdigest()
 now = lambda: datetime.datetime.now().isoformat()
@@ -21,16 +21,16 @@ with tarfile.open(D/'visual.tgz') as z:
 with np.load(D.parents[1]/'P91/results/g0/full/paired.npz') as z:
     IDS = z['sketches']
 assert sha('\n'.join(IDS).encode())=='2ceb483d56e3367320ce7c4df566fa72fc73595c260dd4e963d4ef4f7b175b12'
-HEADER = f"""def fetch116():
+HEADER = f"""def fetch116b():
  import json, base64, io, os, pathlib, hashlib, zipfile, subprocess
- assert [p.pid for p in jobs116]=={START['jobs']} and os.getpid()=={START['kernel']}
+ assert [p.pid for p in jobs116b]=={START['jobs']} and os.getpid()=={START['kernel']}
  h=pathlib.Path({ROOT!r})
 """
 
 def get(code):
-    src = HEADER + ''.join(' '+s+'\n' for s in code.splitlines()) + 'fetch116()'
-    compile(src, 'fetch116', 'exec')
-    key = submit(src,'vis116get',timeout=30)
+    src = HEADER + ''.join(' '+s+'\n' for s in code.splitlines()) + 'fetch116b()'
+    compile(src, 'fetch116b', 'exec')
+    key = submit(src,'vis116bget',timeout=30)
     with (D/'transfers.jsonl').open('a') as log:
         print(json.dumps(dict(at=now(),id=key,src=sha(src.encode()))), file=log)
     # A reader can observe a Windows bridge result before the writer closes it.
@@ -43,7 +43,7 @@ def get(code):
 
 def status():
     rec = get("""state=[]
-for i,job in enumerate(jobs116):
+for i,job in enumerate(jobs116b):
  d=h/str(i)
  f=d/'image/full'
  state.append(dict(pid=job.pid,rc=job.poll(),probe=len(list((d/'image/probe').glob('*-[0-9].json'))),

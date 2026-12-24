@@ -18,7 +18,7 @@ for dtype in [t.float64,t.float32]:
     assert r.sum(-1).abs().max()<1e-6
     kl=((a.double()-1/49)*(x.double().log_softmax(-1)+math.log(49))).sum(-1)
     t.testing.assert_close(kl,(a*l).sum(-1),atol=5e-6,rtol=1e-5)
-with tarfile.open('ket-qua/anh-anh/P116/visual.tgz') as z:
+with tarfile.open('ket-qua/anh-anh/P116b/visual.tgz') as z:
  ns={};exec(z.extractfile('image/experiments/one_sketch/visual.py').read(),ns)
  v=ns['VisionTransformer'](224,32,768,12,12,512).eval().requires_grad_(False)
  u=t.randn(2,3,224,224);perm=t.randperm(49)
