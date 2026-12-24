@@ -1,5 +1,5 @@
 """Take receipt-checked snapshots of the running Ext-1 evaluator, read only."""
-import base64, datetime, hashlib, io, json, sys, tarfile, time, zipfile
+import base64, binascii, datetime, hashlib, io, json, sys, tarfile, time, zipfile
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, '.review')
@@ -80,11 +80,11 @@ def pull(dev,n):
     cmd=f"""f=h/'{dev}/image/full/segments/{n:05d}.npz'
 b=f.read_bytes()
 """
-    rec,size,data=get(cmd+"""print(json.dumps([json.loads(f.with_suffix('.json').read_bytes()),len(b),base64.b64encode(b[:210000]).decode()]))""")
+    rec,size,data=get(cmd+"""print(json.dumps([json.loads(f.with_suffix('.json').read_bytes()),len(b),b[:120001].hex()]))""")
     assert 0<size<6000000
-    parts=[base64.b64decode(data,validate=True)]
-    for i in range(210000,size,210000):
-        parts.append(base64.b64decode(get(cmd+f"print(json.dumps(base64.b64encode(b[{i}:{i+210000}]).decode()))"),validate=True))
+    parts=[bytes.fromhex(data)]
+    for i in range(120001,size,120001):
+        parts.append(bytes.fromhex(get(cmd+f"print(json.dumps(b[{i}:{i+120001}].hex()))")))
     blob=b''.join(parts)
     assert len(blob)==size
     validate(dev,n,rec,blob)
@@ -104,9 +104,9 @@ with zipfile.ZipFile(q,'w',compression=zipfile.ZIP_DEFLATED) as z:
   z.filelist[-1].date_time=(2026,12,24,0,0,0)
 b=q.getvalue()
 paired=f/'paired.npz'
-print(json.dumps([hashlib.sha256(b).hexdigest(),base64.b64encode(b).decode(),hashlib.sha256(paired.read_bytes()).hexdigest() if paired.exists() else None]))"""
+print(json.dumps([hashlib.sha256(b).hexdigest(),b.hex(),hashlib.sha256(paired.read_bytes()).hexdigest() if paired.exists() else None]))"""
     sig,body,full=get(cmd)
-    blob=base64.b64decode(body,validate=True)
+    blob=bytes.fromhex(body)
     assert sig==sha(blob)
     dest.mkdir(parents=True,exist_ok=True)
     (dest/'evidence.zip').write_bytes(blob)
@@ -135,7 +135,7 @@ def watch():
                     if n in s['saved']:pull(i,n)
             if '--watch' not in sys.argv or all(s['rc'] is not None for s in states):break
             failures=0
-        except (RuntimeError,TimeoutError,PermissionError,json.JSONDecodeError) as exc:
+        except (RuntimeError,TimeoutError,PermissionError,json.JSONDecodeError,binascii.Error) as exc:
             failures+=1
             print(now(),type(exc).__name__,str(exc)[-500:],flush=True)
             if failures>=3 or '--watch' not in sys.argv:raise
