@@ -201,7 +201,7 @@ def run(out):
                 scores,latency[i]=request(worker,path,(len(modes),len(photos)))
                 assert scores.abs().max()<=1.000001
                 labels[i]=names.index(path.parent.name)
-                values[i],pairs,_=measure(scores,int(labels[i]),gallery,counter)
+                values[i],pairs=measure(scores,int(labels[i]),gallery,counter)
                 errors.append(pairs)
                 if i%200==199:print(i+1,len(ids),flush=True)
             worker.stdin.close()
