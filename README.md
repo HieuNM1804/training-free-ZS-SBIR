@@ -1,171 +1,43 @@
-# Training-free zero-shot sketch-based image retrieval
+# CLIP ảnh–ảnh · P107 đến P131
 
-Frozen OpenAI CLIP ViT-B/32 for category-level sketch-to-photo retrieval. The methods estimate gallery statistics or similarity scores without fitting a model. The two Sketchy unseen splits are the defaults. TU-Berlin and QuickDraw can be selected explicitly.
+[Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
-## Setup
+| Cấu hình | Ext‑1 @all | Ext‑2 @200 | TU @all | Trung bình |
+|---|---:|---:|---:|---:|
+| CLIP | 30.161 | 36.176 | 29.087 | 31.808 |
+| FP | 69.159 | 64.692 | 65.640 | 66.497 |
+| Qproj | 70.186 | 65.504 | 67.037 | 67.576 |
+| P01 | 70.326 | 66.157 | 68.338 | 68.273 |
+| Psham | 70.353 | 66.234 | 68.737 | 68.441 |
 
-Install a matching PyTorch and torchvision build for your machine, then install the remaining dependencies.
+Psham là đối chứng tráo vị trí. P01 không vượt đối chứng này. P117 là kiểm tra chuyển giao thăm dò. P131 bị loại trên Ext‑1.
 
-```powershell
-python -m pip install -r requirements.txt
-```
+Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng ảnh và các gói chạy cục bộ được nhắc tới trong báo cáo nằm ngoài bản công khai. Mỗi liên kết mã trỏ tới một commit cố định.
 
-Supply a dataset root with this layout.
-
-```text
-Sketchy/
-  photo/<class>/<image>
-  sketch/<class>/<image>
-```
-
-## Reproduce the experiments
-
-```powershell
-python -m tf_sbir.benchmark --root <Sketchy> --output runs/global
-python -m tf_sbir.patch_benchmark --root <Sketchy> --output runs/patch-fixed
-```
-
-The default runs evaluate both complete Sketchy splits. Use `--splits sketchy_1`,
-`--splits sketchy_2`, `--splits tuberlin`, or `--splits quickdraw` with the
-matching dataset root to run one split. Options for batch sizes, workers, device, and
-cache location are available through `--help`. For an explicit local OpenAI CLIP
-checkpoint, pass `--clip-checkpoint <ViT-B-32.pt>`. Models otherwise resolve through
-OpenCLIP. `--encode-only` in the patch runner prepares spatial CLIP patch
-caches for subsequent scoring. Each method writes a standalone JSON result. All encoders run under
-inference mode with frozen weights. Batched cosine scoring uses the same
-operation as the reference, and the patch sweeps reuse cached cosine rows.
-
-| Global method | Score |
-| --- | --- |
-| `rgb` | Frozen CLIP cosine on the original inputs |
-| `contour` | Sketch to the mean of two Canny views of each photo |
-| `rrf` | Reciprocal rank fusion of RGB and contour |
-| `centered` | Subtract the contour mean from the sketch side and the RGB mean from the photo side |
-| `query_expansion` | Expand the centered query with RGB features of its eight nearest contour anchors |
-| `local_residual` | Shift the centered query by paired RGB-minus-contour offsets from the same anchors |
-| `procrustes` | Align centered contour features to their corresponding RGB features with an orthogonal map |
-
-The patch runner uses `centered` to create a common shortlist. It evaluates uniform
-query patches, ink-supported patches against RGB or contour, independent averaging
-of RGB and contour matches, agreement at the same gallery patch, and agreement
-after changing sketch line thickness. A contrast-weighted variant downweights
-sketch patches that match the candidate pool uniformly. The centered patch
-variants estimate one feature mean per gallery view and test whether removing
-those offsets improves RGB matching or cross-view agreement. All variants use spatial tokens from the same frozen CLIP
-visual encoder and the same gallery support positions. The reranker permutes the existing
-scores within the shortlist and evaluates the complete gallery.
-
-The fixed patch comparison uses a shortlist of 200 and a local score weight of
-0.5. The following sweeps are exploratory because the configurations are
-compared and selected using the official unseen splits. Labels are only
-used in evaluation, and model weights stay frozen.
-
-```powershell
-python -m tf_sbir.benchmark --root <Sketchy> --output runs/global-exploratory --methods query_expansion local_residual --weights 0.25 0.75 1 --exploratory-unseen
-python -m tf_sbir.benchmark --root <Sketchy> --output runs/global-exploratory --methods procrustes --weights 0.25 0.5 --exploratory-unseen
-python -m tf_sbir.patch_benchmark --root <Sketchy> --output runs/patch-exploratory --methods patch_centered_ink patch_independent --top-k 100 400 --weights 0.25 0.75 --exploratory-unseen
-python -m tf_sbir.patch_benchmark --root <Sketchy> --output runs/combined-exploratory --methods patch_centered_ink --shortlist-method local_residual --top-k 200 400 --weights 0.25 0.5 --exploratory-unseen
-```
-
-CUDA uses FP16 model inference and batched float32 cosine operations. The
-TorchMetrics calls run in CPU workers and preserve the original order of
-aggregation. Large score matrices and patch features are cached locally. Use
-a fresh output directory when changing experiment inputs, or pass
-`--resume` to skip configurations already completed with the same inputs.
-
-## Evaluation
-
-The ordered class lists, RGB resize to 224 × 224, CLIP normalization, and metric
-conventions come from the [KD-SBIR reference repository](https://github.com/HieuNM1804/KD-SBIR).
-The evaluator uses its positive score transform and query-averaged TorchMetrics
-retrieval functions. Gallery positives are photos of the query class.
-
-| Split | Unseen classes | mAP | Precision |
-| --- | ---: | --- | --- |
-| Sketchy-Ext-1 | 25 | mAP@all | P@100 |
-| Sketchy-Ext-2 | 21 | mAP@200 | P@200 |
-| TU-Berlin | 30 | mAP@all | P@100 |
-| QuickDraw | 30 | mAP@all | P@200 |
-
-The loader walks class folders in protocol order and sorts files within each
-folder. It skips non-file entries inside class folders.
-
-Run the local checks with `python -m unittest discover -s tests`.
-
-## Colab
-
-Clone the repository into the GPU runtime and install `requirements.txt`.
-Point `--root` to the directory containing the dataset's `photo` and `sketch`
-folders. Keep datasets, cache and run output under the runtime's local disk.
-Reuse the same `--cache` across benchmarks to avoid repeated CLIP inference.
-
-Tune `--batch-size` and `--workers` together on the runtime. Each source
-photo in the contour encoder produces two model inputs. The crop encoder
-interprets the batch size as a limit on the number of views. Use
-`--crop-batch-size` and `--crop-workers` to tune crop inference separately
-from the contour loader. Crop images move to the device as bytes and use a
-table with the reference normalization values. For semantic
-transport, `--score-batch` limits the number of simultaneous queries and
-`--transport-buffer-mib` caps their gathered photo-view tensor. The memory used
-by scoring and CLIP is additional to this buffer. The reference precision and
-mAP functions continue to run through `--metric-workers` CPU threads.
-
-Run `tf_sbir.semantic_benchmark --study partial-transport` to compare the
-STiTch conditional score with SuperGlue-style partial matching on the same
-shortlist and crop descriptors.
-
-
-## Training-free research experiments
-
-The [literature review in Vietnamese](docs/TRAINING_FREE_LITERATURE_VI.md)
-covers cross-domain retrieval, modality alignment, vocabulary inversion,
-test-time adaptation, and downstream segmentation. These experiments build
-the index from unlabeled gallery photos and process each sketch independently.
-The public vocabulary is the complete Open Images V7 class-name list. The
-benchmark class lists are used for loading and scoring.
-
-```powershell
-Invoke-WebRequest -Uri 'https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions.csv' -OutFile open-images-v7-classes.csv
-python -m tf_sbir.manifold_benchmark --root <Sketchy> --output runs/paper-manifold-b32 --exploratory-unseen
-python -m tf_sbir.manifold_benchmark --root <Sketchy> --output runs/paper-diffusion-b32 --study diffusion --exploratory-unseen
-python -m tf_sbir.manifold_benchmark --root <Sketchy> --output runs/paper-gallery-scales-b32 --study scales --score-batch 384 --metric-workers 6 --exploratory-unseen
-python -m tf_sbir.semantic_benchmark --root <Sketchy> --vocabulary open-images-v7-classes.csv --output runs/paper-semantic-b32 --exploratory-unseen
-python -m tf_sbir.semantic_benchmark --root <Sketchy> --vocabulary open-images-v7-classes.csv --output runs/paper-semantic-walk-b32 --study manifold --exploratory-unseen
-python -m tf_sbir.semantic_benchmark --root <Sketchy> --vocabulary open-images-v7-classes.csv --output runs/paper-agreement-b32 --study agreement --exploratory-unseen
-python -m tf_sbir.semantic_benchmark --root <Sketchy> --vocabulary open-images-v7-classes.csv --output runs/paper-consensus-b32 --study consensus --exploratory-unseen
-```
-
-All research experiments use the same frozen OpenAI CLIP ViT-B/32 checkpoint. The core and semantic manifold
-experiments use the original RGB gallery and sketches. The agreement experiment
-adds a visual path initialized from paired contour calibration. All encoders
-remain frozen, and all rows use the existing TorchMetrics evaluator.
-Use a separate output directory for each study.
-
-The fixed fusion rows `fuse-k160-rgb-w0.6` and `fuse-k320-rgb-w0.6` use the same
-settings on both splits. Both scored above 70% on all four metrics in the
-public-vocabulary study. These are exploratory results selected on the official
-unseen splits.
-
-## Conference-method transfers
-
-The gallery-only benchmark includes shared-neighbor and spectral ranking (`context`),
-intermediate visual blocks (`layers`), and paired contour–RGB anchors (`asif`). The
-public-vocabulary benchmark includes gallery prototype voting (`paired-concepts` and
-`cluster-mine`), score normalization (`hubness` and `querybank`), test-time view
-aggregation (`mta`), and conditional transport (`transport` and `transport-views`).
-The `dense-transport` study uses ClearCLIP's patch features on the same ViT-B/32 checkpoint.
-The [literature review](docs/TRAINING_FREE_LITERATURE_VI.md#các-cơ-chế-từ-hội-nghị-được-kiểm-tra)
-links the source papers and describes the adaptations.
-
-```powershell
-foreach ($study in @('context', 'layers', 'asif')) {
-    python -m tf_sbir.manifold_benchmark --root <Sketchy> --output "runs/sota-$study-b32" --study $study --exploratory-unseen
-}
-foreach ($study in @('paired-concepts', 'hubness', 'querybank', 'cluster-mine', 'mta', 'transport', 'transport-views', 'dense-transport')) {
-    python -m tf_sbir.semantic_benchmark --root <Sketchy> --vocabulary open-images-v7-classes.csv --output "runs/sota-$study-b32" --study $study --exploratory-unseen
-}
-```
-
-Both augmentation studies cache the added views. On CUDA, use `--batch-size 224
---workers 8` for `mta` or `--batch-size 252 --workers 8` for `transport-views` if
-memory permits. Batch size counts the added images sent to CLIP for these studies.
+| Lượt | Báo cáo | Mã |
+|---|---|---|
+| P107 | [Cắt đường attention vào MLP cuối làm sketch mất thông tin](docs/results/visual-study/P107/README.md) | [visual-edge-audit](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/93338854ecdfd190725ce5c674f4d55dee53b714/experiments/visual_edge_audit) |
+| P108 | [Chọn patch và đọc vector cuối tương tác với nhau](docs/results/visual-study/P108/README.md) | [visual-readout-separation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0297aa67ed9768ed4b84020468c9127b1a6511ed/experiments/visual_readout_separation) |
+| P109 | [CLS làm tăng tổn thất khi tự chọn patch](docs/results/visual-study/P109/README.md) | [visual-routing-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d49e6451febbc5eb47c05f81f97466d85680a47e/experiments/visual_routing_mediation) |
+| P110 | [Bỏ cùng một thành phần cho sketch và photo tác động trái dấu](docs/results/visual-study/P110/README.md) | [visual-cls-direction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/93683f6e9376c3510c4dc4aba8d2fbf209d9d382/experiments/visual_cls_direction) |
+| P111 | [Hướng cố định nào có thể giải thích tác động của CLS?](docs/results/visual-study/P111/README.md) | [visual-cls-origin](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b53cc3d9535afb3f1f1278e8f1b915eaaff1932b/experiments/visual_cls_origin) |
+| P112 | [Tách đường CLS vào patch tại block 11](docs/results/visual-study/P112/README.md) | [visual-cls-relay](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/69bf6164ee0b558f94ac97708f7d388f316a1df4/experiments/visual_cls_relay) |
+| P113b | [Cùng cặp sai ở các tầng nào?](docs/results/visual-study/P113b/README.md) | [visual-depth-trace](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c29226f30c66f826ae13e8f014e8deebe01a3317/experiments/visual_depth_trace) |
+| P114 | [Giữ đường vào MLP 11 không vượt đối chứng tráo vị trí](docs/results/visual-study/P114/README.md) | [visual-context-write](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/04a0bfa18e16fb09e58ffcebad88a3f201620234/experiments/visual_context_write) |
+| P115 | [Biên lớn hơn, lỗi mới cũng nhiều hơn](docs/results/visual-study/P115/README.md) | [visual-rank-loss](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ce945f4271a161b03ffc306cbe7e7f355aa772f6/experiments/visual_rank_loss) |
+| P116b | [Hướng của logit trong value mang thông tin nhận lớp](docs/results/visual-study/P116b/README.md) | [visual-selection-write](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b010e1889492b5ada88371895dd7c15ec4ea90a6/experiments/visual_selection_write) |
+| P117 | [Cắt đường cộng attention phía photo có chuyển giao?](docs/results/visual-study/P117/README.md) | [visual-locked-transfer](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/8542ca242018ac9619d37586ea504e0eec38d9ea/experiments/visual_locked_transfer) |
+| P118 | [Cùng mAP có sửa cùng lỗi trên Ext‑1?](docs/results/visual-study/P118/README.md) | [visual-flip-overlap](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2fd04576c7418d72f92c44cf206ba739569c5d9d/experiments/visual_flip_overlap) |
+| P119 | [Tách tác động cặp patch trong MLP 11](docs/results/visual-study/P119/README.md) | [visual-patch-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/56835161ab85856d8c1d89e7a091045871300b41/experiments/visual_patch_interaction) |
+| P120 | [Hướng thay đổi do đúng vị trí chưa cải thiện toàn bảng](docs/results/visual-study/P120/README.md) | [visual-angle-exchange](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/7ee6c8f5203f671a52f20676eb41a09d3bffa725/experiments/visual_angle_exchange) |
+| P121 | [Ảnh sai lặp giữa các lớp sketch](docs/results/visual-study/P121/README.md) | [visual-photo-recurrence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b136d74fe736b084b42818ae1e7c79d27e42639c/experiments/visual_photo_recurrence) |
+| P122 | [Những photo sai lặp lại giữa các lớp sketch](docs/results/visual-study/P122/README.md) | [visual-recurrence-path](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d255f8e0cd93faa3eaf03cf44a7131553c8ffbe7/experiments/visual_recurrence_path) |
+| P123 | [Thay cách đọc sketch có làm một photo hấp dẫn nhiều lớp cùng lúc?](docs/results/visual-study/P123/README.md) | [visual-role-change](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/40758175f9b846daebd4c2526997ba89f4be9c3b/experiments/visual_role_change) |
+| P124 | [Dịch chung có khiến ảnh sai vượt ảnh đúng?](docs/results/visual-study/P124/README.md) | [visual-secant](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/4ce5688ad0a748a44892c8b82b35ee29001e0637/experiments/visual_secant) |
+| P125 | [Đổi nguồn trong lớp](docs/results/visual-study/P125/README.md) | [visual-source-switch](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/a5e311eb6e6af146259136d277c0ae21a2ddb7c3/experiments/visual_source_switch) |
+| P126 | [Tín hiệu khi đổi bản vẽ](docs/results/visual-study/P126/README.md) | [visual-redraw](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/65feb17553dee5fce6f906130721c1522a6ec8f4/experiments/visual_redraw) |
+| P127 | [Độ nhạy của patch không dự báo đúng mức cải thiện](docs/results/visual-study/P127/README.md) | [visual-patch-dispersion](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/07d8f8e6e728557b9b976dc8cb1e6c3add4cf318/experiments/visual_patch_dispersion) |
+| P128 | [Lợi ích trên cặp sai CLIP gốc khi đổi sketch](docs/results/visual-study/P128/README.md) | [visual-fixed-errors](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/001b24d48657bb4427973ff90d83e7b02f1a8b99/experiments/visual_fixed_errors) |
+| P129 | [Mức tăng gần nhau đến từ những cặp nào?](docs/results/visual-study/P129/README.md) | [visual-shared-pairs](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/cb9e074c9faa5f8bd276f9c7eec344b4ab0b4ed5/experiments/visual_shared_pairs) |
+| P130 | [Đối chứng trên ảnh âm liền hạng](docs/results/visual-study/P130/README.md) | [visual-local-null](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1ad0d0a47ae8735dc70287e0a2d612938fffbd0f/experiments/visual_local_null) |
+| P131 | [Tách tín hiệu chọn patch khỏi nội dung đọc](docs/results/visual-study/P131/README.md) | [visual-selection-axis](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e9a637a68bf18c86d3e781c0b0600a9e21746525/experiments/visual_selection_axis) |

@@ -1,0 +1,7 @@
+# P128 · Cặp sai cố định và khả năng chuyển qua bản vẽ khác
+
+Khóa 2026-12-25T05:49:54.7969986+07:00. Nhánh research/visual-fixed-errors từ abb8a7cb, chỉ Ext‑1. P126b cho thấy tăng biên khi đổi bản vẽ. P127 chưa giải thích được lợi ích bằng độ nhạy patch. Kiểm tra trực tiếp việc đảo cặp để loại khả năng toàn bộ do co giãn cosine. Chỉ đo hậu kiểm, không đưa nhiều sketch vào truy hồi.
+
+Cùng 14.179 sketch và 17.100 photo. Chấm CLIP, FP, NP, Qfix và Pfix từ worker P109 từng sketch rồi giữ thứ hạng KD nguyên. Với truy vấn i, cố định mọi cặp CLIP gốc xếp sai, cân 1/(R r+ của CLIP i). Trên mỗi bộ cặp, đo tổng trọng số sửa, hỏng, vẫn sai và đã đúng ở cả hai đầu khi NP → Qfix trên truy vấn j. So ba trường hợp j=i, j là bản vẽ khác cùng nguồn và j khác nguồn cùng lớp. Mỗi i chọn đều một j khác i trong nguồn, một k từ nguồn khác cùng lớp, RNG seed 42. Loại singleton riêng khỏi so sánh ghép. Kiểm tra thứ hạng đồng điểm so với KD, kiểm tổng AP gốc, lượt thay đổi vào ra top 200, đối chiếu P124. Chấm riêng hiệu nếu thay query ở photo, và ở cả hai bên.
+
+Dự đoán lợi ích xếp hạng trên lỗi gốc còn giữ được khi đổi bản vẽ và phần lớn không phụ thuộc nguồn. Giữ khi (1) CI95 của sửa trừ hỏng dương trên chính truy vấn và khi đổi bản vẽ cùng nguồn, (2) CI95 khi đổi nguồn trừ một nửa mức cùng nguồn dương. Trung bình đều lớp ghép, bootstrap 10.000 lượt seed 42. Phần hai chỉ là ngưỡng định lượng của dự đoán. Không dùng số đo này như mAP. Lưu cả mức chênh theo truy vấn, đối chiếu giá trị âm trước khi đề xuất phương pháp. Không dùng các chỉ số này để thay đổi thứ hạng.

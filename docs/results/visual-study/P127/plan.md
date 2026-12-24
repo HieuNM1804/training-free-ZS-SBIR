@@ -1,0 +1,7 @@
+# P127 · Độ phân tán theo patch dự báo được sai số giữa các bản vẽ hay không?
+
+Khóa 2026-12-25T05:45:08.1225294+07:00, nhánh research/visual-patch-dispersion ở abb8a7cb. Chỉ hậu kiểm Ext‑1. P126b cho thấy NP → Qfix tăng biên lẫn phương sai với V xác định bằng CLIP gốc. Chưa biết trọng số tập trung tự nó gây dao động hay phải xét phương của từng value sau phép chiếu. Không đổi score hay can thiệp RGB. Chạy lại đúng một sketch mỗi lần sau khi chấm, kiểm khớp cosine embedding P126. Không dùng gradient, nhiễu hay mask.
+
+Với alpha và value của từng head, m_h là vector trung bình theo alpha. L là phép chiếu tuyến tính cuối FP. Vector cuối là y = L(m) / norm(L(m)). Đo C = trung bình tổng bình phương alpha qua 12 head. Với patch i, g_i = L(concat_h alpha_hi (v_hi − m_h)) / norm(L(m)). Đo P là tổng norm bình phương của g_i trừ thành phần dọc y. Đối chứng R chỉ dùng tổng bình phương thành phần dọc y. Đo ở NP và Qfix. Giữ vector truy hồi nguyên, không dự đoán lớp.
+
+Dùng đúng nhóm nguồn có từ ba sketch. Với mỗi sketch j, cố định V từ lỗi CLIP của một sketch i cùng nguồn khác j, so bình phương biên lệch giữa sketch j và k khác cả hai. Lấy trung bình đều qua i,k. Dùng V đơn vị. Trừ trung bình trong mỗi ảnh nguồn rồi tính Pearson theo lớp giữa thay đổi Qfix trừ NP của rủi ro vừa đo và thay đổi C, P, R. Báo thêm chênh AP của cùng j. Bootstrap 25 lớp ghép, 10.000 lượt seed 42. Giữ H chỉ nếu r(P) dương, vượt cả C và R, và r(P,ΔAP) âm với CI95 cùng dấu. Nếu trượt, không dùng P để xây thuật toán. Đồng thời báo r(C). Tương quan không quyết định quan hệ nhân quả.

@@ -1,0 +1,15 @@
+## Cấu hình và giới hạn
+
+RGB → ViT-B/32 đóng băng → một vector chuẩn hóa mỗi ảnh → cosine → bộ chấm KD. FP lấy query cố định từ CLS đầu vào, attention trên 49 patch của block 12. P01 dùng FP cho sketch. Với photo, gọi x là token vào block 11, a là cập nhật attention và m là MLP kèm LN. Thay x+a+m(x+a) bằng x+m(x+a), rồi đọc FP. Qproj bỏ phần song song với CLS ở sketch. Psham tráo vị trí cập nhật a trước khi đi vào m, chỉ để kiểm chứng. Tất cả chung backbone và tiền xử lý. Không dùng nhãn khi suy luận. Không bỏ ảnh trùng.
+
+Khóa đầu (tệp cục bộ) và log lỗi (tệp cục bộ) lưu hai lượt dừng ở truy vấn đầu, không có bảng AP. Khóa sửa (tệp cục bộ) đổi đúng phép nhận hai giá trị trả về trong evaluator và checksum. Không đổi checkpoint, cách đọc, bộ chấm KD hay tiêu chí. Mỗi tập có một lượt thành công. Log (tệp cục bộ) · Kiểm tra Ext‑2 (tệp cục bộ) · Kiểm tra TU (tệp cục bộ) · [Kết quả](repair/result.json) · [Độ nhạy](sensitivity.json). Ext‑1 lấy từ [P115](../P115/README.md). Tất cả điểm đều đo trực tiếp. Không tuyên bố SOTA.
+
+Từng lớp và số truy vấn có tại [Ext‑1](sketchy_1_class.csv), [Ext‑2](sketchy_2_class.csv), [TU](tuberlin_class.csv). Truy vấn đơn được kiểm tra bằng cách chạy lại A sau B, đồng thời từ chối hai sketch trong một lần. Kiểm tra bổ sung dùng đúng gói P117 đã khóa. Với hai sketch kiểm tra mỗi tập, chạy A–B–A và B–A trên hai tiến trình riêng. Với A còn đảo thứ tự toàn gallery rồi lập chỉ mục riêng một nửa để so ID chung. Cả năm cấu hình có sai số cosine tối đa bằng 0. Khi đảo gallery, P01 đổi 82 vị trí đồng điểm trên Ext‑2 và 520 trên TU, đều ngoài top 200. Thành viên và thứ tự top 200 của P01 giữ nguyên. Kiểm tra thứ tự tuyệt đối toàn bảng chưa đạt. Giữ chấm KD gốc và mọi ảnh trùng. Tập con chỉ dùng thử tính độc lập, không dùng chấm điểm. Mã khóa (tệp cục bộ) · Ext‑2 (tệp cục bộ) · TU (tệp cục bộ) · Nhật ký (tệp cục bộ). Không dùng TU để thiết kế, điều chỉnh hay chọn biến thể.
+
+## Lịch sử đánh giá
+
+Đây là lần đo P01 theo yêu cầu người dùng. P01 là ứng viên không tráo patch có điểm cao nhất trên Ext‑1 ở P115, còn Psham là đối chứng âm có điểm cao hơn. Cả hai chưa vượt tiêu chí của đề tài. TU đã được xem trong những nghiên cứu trước. Lịch sử Git có các lượt `df6b04dc`, `205890ed`, `6d4b30bb`, `c8b2ce13`, `f37574da`, `5c801514` và `b7eaaf9a`. Các bản khóa không tự chứng minh đã chấm. Chưa xác nhận lịch sử đó bao gồm mọi lượt thủ công. Không coi đây là lần xác nhận độc lập đầu tiên.
+
+## Tái lập
+
+Nhánh `research/visual-locked-transfer`, mã trong `experiments/visual_locked_transfer`. Thư mục `repair` lưu gói thực thi (tệp cục bộ) và checksum (tệp cục bộ). Mã trước sửa ở `b24e16d4`, sau sửa ở `6c867dd4`. Dùng `score_fixed.py`, `extra.py`, `report117.py` theo thứ tự tại workspace gốc để kiểm tra lại bản lưu. Nếu tái lập trên Kaggle, dùng phiên offline sạch và chính gói đã khóa, thư mục làm việc riêng mỗi tập. Đặt biến P117_SPLIT theo tên split, CUDA_VISIBLE_DEVICES một T4, OMP_NUM_THREADS, MKL_NUM_THREADS và OPENBLAS_NUM_THREADS đều bằng 1. Chạy `python -Bu verify.py 5beec2b1817b168615312d55455c33e0ef7cdf5edefbc60969ed1a991f09250a`. Không ghi đè bằng chứng cũ.

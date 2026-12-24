@@ -1,0 +1,7 @@
+# P130 · Hai ảnh sai sát nhau trước can thiệp
+
+Khóa 2026-12-25T06:09:17.7389638+07:00, research/visual-local-null từ abb8a7cb. Hậu kiểm P128/129 Ext‑1. Trên nguồn khác cùng lớp, chênh C/B trừ kỳ vọng xáo trộn trong hàng là +9,037 điểm phần trăm khi thay query phía sketch. Cả hai truy vấn có thể chỉ dễ sửa cùng các đối thủ sát biên. Không truyền dữ liệu ghép vào truy hồi.
+
+Giữ chính liên kết i,j của P128, trọng số CLIP i, chỉ giữ cơ hội ảnh sai vượt ảnh đúng ở CLIP i, NP i và NP j. Trước xem thay đổi, xếp riêng ảnh âm theo thứ tự NP của j, ghép cặp disjoint vị trí 1–2, 3–4,... trong thứ tự âm. Chỉ đổi nhãn sửa của j trong cặp nếu hai âm đều là cơ hội, cùng hàng ảnh đúng. Kỳ vọng chính xác là hoán đổi với xác suất 1/2. Đổi vai xếp NP của i để lặp lại. Với x,y là chỉ báo sửa của i,j và cùng ảnh đúng, C−E theo cặp bằng (x1−x2)(y1−y2)/2, rồi nhân trọng số. Không tính unmatched vào mẫu số ghép, báo độ phủ B_m/B và phân tích toàn bộ B với unmatched giữ nguyên. Đếm từng ảnh trùng, không gộp ID. Kiểm tổng B, C bằng P129, phiên bản không ties bằng P128.
+
+Giữ giả thuyết sửa trùng vượt hiệu ứng thứ tự ban đầu một phía chỉ khi cận dưới CI95 của (C_m−E_m)/B_m dương cho cả hai thứ tự khi khác nguồn và cận dưới độ phủ trên 0,5. Trung bình đều lớp và bootstrap 10.000 lần seed 42. Qfix chính, Pfix, FP đối chứng. Báo chênh giữa hai phía. Không gọi đây là kiểm soát đồng thời hai độ khó, không suy nhân quả, không dùng số liệu để chọn head.

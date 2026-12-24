@@ -1,0 +1,9 @@
+# P113 · Vết lỗi chung trên cùng bộ ba
+
+Khóa 24/12/2026 trước khi chạy. Chẩn đoán Ext-1, toàn tập đã được dùng phát triển. 14.179 sketch riêng lẻ, 17.100 photo, RGB chuẩn, OpenAI CLIP ViT-B/32, Kaggle offline. Chỉ thay trạng thái trong một encoder, không huấn luyện. Không kết hợp điểm, không chọn từng truy vấn. Máy chấm giữ nhãn sau khi nhận cosine.
+
+Cận P112 ít nhất 80,37% cặp sai của FP vẫn sai ở Qproj và QM. Cận không đo thiệt hại AP hay thời điểm sai. Lịch sử e04f01ef gợi ý attention 11 gây sụt rồi MLP khôi phục. Theo Gandelsman, ICLR 2024 §3–4, phân rã thông điệp từ patch. Khác giả thuyết rằng ảnh hưởng trực tiếp của MLP nhỏ, sửa MLP trước khi đọc patch có thể thay cả cơ chế chọn patch và nội dung truyền tới CLS. Giữ query FP của P108. Đầu đọc R(K,V) dùng key và value sau LN của block cuối. So B9, B10, A11 sau attention và FP sau MLP, dùng R giống nhau. Thay riêng từng miền ở B10, A11, hoặc chỉ đường K hay V từ B10 thay vào FP của một miền. Các phép can thiệp là chẩn đoán. Không gọi đọc sớm, phân rã hay thay activation là novelty.
+
+Dự đoán 1. Trong lỗi nghiêm ngặt chung FP, Qproj và QM, tính bằng 1/(Rr_FP) cho từng ảnh sai đứng trước. Phần cũng sai tại cả B9, B10 và A11 chiếm trên một nửa. Kiểm tra thêm nhóm cũng sai ở CLIP. Đếm riêng thứ tự KD kể cả hòa, chặn P112 phải chứa số đo. Đo biên thô, từng lớp, ba khoảng hạng FP. Không suy nguyên nhân từ nhóm chỉ chọn theo sai.
+
+Dự đoán 2. Từ B10 đến FP, thay ngược value làm mất AP lớn hơn thay ngược key ở cả hai miền. Kiểm tra chênh ghép và tương tác đủ 2 × 2. Thử dự đoán cạnh tranh MLP11 bù thiệt hại attention11 đồng đều cả hai miền. Báo sửa, hỏng, ảnh đúng ra vào 200, giá phải trả trên các cặp đúng, mAP@all và @200. CI95 10.000 bootstrap ghép lớp seed 42. Nếu cận dưới không dương thì không nhận dự đoán. Chỉ chọn đường can thiệp tiếp khi có đối chứng. Không hạ ngưỡng +2 so Qproj, không mở bộ khác. Tách hòa theo KD, kiểm tra A–B–A, từ chối hai sketch và thứ tự photo theo P112.
