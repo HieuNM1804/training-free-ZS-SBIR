@@ -1,0 +1,16 @@
+from report import *
+m=read(D/'decision.json');p=read(D/'paired.json');v=read(D/'validation.json');g=read(D/'coverage_posthoc.json');T=['# P120 · Hướng thay đổi do đúng vị trí chưa cải thiện toàn bảng','','**Bác giả thuyết.** Ở cùng góc, giữ đúng vị trí làm giảm hỏng trong các cặp ghép ở đầu bảng. Cả bốn đối chiếu đều không tăng hiệu ghép toàn bảng một cách đáng tin cậy. Chưa thể quy cho riêng photo. Cần tìm phép tính ảnh hưởng đồng thời tới nhiều ảnh đúng ở xa.','','R là P01, S là Psham, I tráo ngược. Trong SR, chữ đầu chỉ hướng ở không gian tiếp diện FP, chữ sau chỉ góc. Q chỉ can thiệp sketch. X là đổi chéo dùng riêng cho chẩn đoán. [Kế hoạch](plan.md) · [Tiền lệ](sources.md).','','|Chênh|ΔmAP [CI95]|Giảm hỏng đầu bảng|Hiệu ghép toàn bảng|Cặp sửa / hỏng|Đúng vào / ra 200|','|---|---:|---:|---:|---:|---:|']
+fmt=lambda q:f"{q['mean']:+.3f} [{q['ci95'][0]:+.3f}, {q['ci95'][1]:+.3f}]"
+for k,r in m['comparisons'].items():
+ rev=k not in p;b=p['SR-P01' if rev else k]['transitions'];t=[b[n] for n in ['fixed','broken','entered200','left200']]
+ if rev:t=[t[1],t[0],t[3],t[2]]
+ T.append('|'+k+'|'+'|'.join(fmt(r[l]) for l in ('ap','protect','net'))+f'|{t[0]} / {t[1]}|{t[2]} / {t[3]}|')
+T+=['','Tách ΔAP theo hạng ban đầu của từng ảnh đúng. Các số cộng lại đúng ΔAP, sai số kiểm tra dưới 0,0001 điểm. Hai cột ghép trên dùng trọng số 100/(Rr) và không bằng ΔAP. Các khoảng là bootstrap 10.000 lần theo 25 lớp với seed 42.','','|Chênh|1–200|201–1.000|Sau 1.000|','|---|---:|---:|---:|']
+for k,r in g.items():T.append('|'+k+'|'+'|'.join(fmt(r[h]['AP']) for h in ['front','middle','late'])+'|')
+T+=['','Trong top 200 FP chỉ 813.554/2.152.922 lượt ảnh đúng có đối thủ ở cả hai phía, trên 8.428 sketch. So P01 với SR, chỉ số hỏng giảm 0,0394 nhưng tổng khối lượng sửa và hỏng cũng giảm 0,0350. Sau khi đồng nhất khối lượng này mỗi truy vấn, chênh hiệu ghép +0,040 [−0,026, +0,098]. Hiệu ghép là tổng có trọng số của các cặp sửa trừ các cặp hỏng. Kết quả thăm dò không chứng minh cơ chế giảm hỏng nhờ đúng vị trí. Cần chuyển khỏi việc chỉnh đường vào MLP 11. [Độ phủ](coverage_posthoc.json) · [Cân khối lượng](volume_posthoc.json).','','## Bằng chứng','','Kaggle offline, hai T4, 14.179 sketch đơn, 17.100 photo RGB. Hai phần chạy 1.532 và 1.529 giây, độ trễ trung vị 24,1 và 24,2 ms cho 16 cách đọc chung. Sáu đối chứng khớp P119. Cờ sai khác khi đổi gallery được giữ nguyên. [Điểm](metrics.csv) · [Lớp](classes.csv) · [Đối chiếu](paired.json) · [Ví dụ](examples.json) · [Bằng chứng](validation.json) · [So khớp 142 phần](whole-vs-segments.json) · [Quyết định](decision.json).','','Thư mục `experiments/visual_angle_exchange` của `research/visual-angle-exchange`. Từ gốc dự án, chạy `check.py` trên ví dụ mô phỏng. Trên phiên Kaggle offline sạch của dự án dùng `launch.py --start`, `pull.py --watch`, `finish.py`. Chạy lại hậu kiểm từ dữ liệu đã lưu bằng `verify_repeat.py`, `volume.py`, `coverage_analysis.py` và `store_report.py`. Gói `visual.tgz` SHA‑256 `'+v['bundle']+'`.']
+assert sha((D/'visual.tgz').read_bytes())==v['bundle']
+(D/'README.md').write_bytes(('\n'.join(T)+'\n').encode())
+ix=D.parent/'README.md'
+if '(P120/README.md)' not in ix.read_text('utf8'):
+ with ix.open('a',encoding='utf8') as f:f.write('\n* [P120](P120/README.md) · Giữ góc cố định không xác nhận lợi thế vị trí ở block 11 trên toàn bảng.\n')
+print(T[6]);print(T[-1])
