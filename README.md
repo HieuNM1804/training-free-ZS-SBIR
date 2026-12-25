@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P152
+# CLIP ảnh–ảnh · P107 đến P153
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -64,3 +64,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P151 | [Chuyển thứ hạng giữa các tầng](docs/results/visual-study/P151/README.md) | [visual-rank-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c2cdc3ca989cbda7edf3faf664466f4dde6e6e7c/experiments/visual_rank_transport) |
 | P150 | [Sketch và photo ở attention 11](docs/results/visual-study/P150/README.md) | [visual-source-side](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f2efd988f97f046106bd7bccc3c68078941e4f1a/experiments/visual_source_side) |
 | P152 | [Hướng can thiệp có phụ thuộc từng sketch?](docs/results/visual-study/P152/README.md) | [visual-side-reversal](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/02ade6cbba11ae7c98c6574d337297c46b0dc2d1/experiments/visual_side_reversal) |
+| P153 | [Còn bao nhiêu lỗi sau khi MLP 11 đã sửa?](docs/results/visual-study/P153/README.md) | [visual-repair-budget](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d65edb651266dc8c4c49e97a6839c0a74872ae48/experiments/visual_repair_budget) |
