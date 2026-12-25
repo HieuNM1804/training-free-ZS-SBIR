@@ -1,0 +1,5 @@
+# P184 · Lỗi cùng bộ ba của bốn cách đọc
+
+Khóa 2026-12-25T21:52:19.151997. Chỉ hậu kiểm Ext‑1. P183 có 2.291 sketch với AP dưới 50 ở mọi hàng đã đo. Dùng nhóm đó và phần còn lại, kiểm tra cả mức chung. Dùng bảng cosine P166 của CLIP gốc, NP, FP, Psham sau chấm. Lỗi sâu Psham có hạng ảnh đúng lớn hơn 1.000. Kiểm tra từng cặp theo mẫu P167 hai seed, trọng số 1/(R r), R số ảnh đúng và r hạng dương theo KD. Kiểm tra cùng ID ở cả bốn cách đọc. Sai chung khi biên KD âm nghiêm ngặt ở cả bốn. Hòa giữ trong mẫu số. So bản khác cùng nguồn và khác nguồn cùng lớp, chỉ sau khi chấm.
+
+H1 trên nhóm AP thấp, hơn 50% tổn thất sâu Psham là cặp sai ở cả bốn. H2 tỷ lệ này cao hơn ở phần còn lại khi lấy hiệu nhóm thấp trừ phần còn lại. H3 hơn một nửa trọng số sai chung nhóm thấp đổi dấu dương Psham nếu thay sketch cùng nguồn. H4 tỷ lệ phục hồi ấy thấp hơn khi thay sketch cùng lớp khác nguồn. CI95 ghép 25 lớp 10.000 lần seed 42. Nếu H1 trượt, bỏ diễn giải đa số lỗi cùng bộ ba. Nếu H3 trượt, tách lỗi phụ thuộc nguồn và cặp photo. Không dùng nhóm này để chọn phương pháp hay làm dữ liệu suy luận. Chỉ suy ra về bốn cách đọc có bảng cosine.
