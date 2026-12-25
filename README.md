@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P168
+# CLIP ảnh–ảnh · P107 đến P169
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -80,3 +80,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P166 | [Thiên lệch chung của photo chỉ chiếm một phần tư mức tăng biên trên cặp đã sửa](docs/results/visual-study/P166/README.md) | [visual-error-attribution](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/385c14aa32e003d0267de5b6b8a76c20de774ab4/experiments/visual_error_attribution) |
 | P167 | [Sai khác giữa các bản vẽ chiếm ưu thế trong lỗi ở cuối bảng của fixed-prefix](docs/results/visual-study/P167/README.md) | [visual-loss-factors](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1dad316d9293daec85957cca56ddffbe65e8c4eb/experiments/visual_loss_factors) |
 | P168 | [Phần lớn biến thiên giữa bản vẽ cùng nguồn nằm ở chênh lệch giữa lớp](docs/results/visual-study/P168/README.md) | [visual-source-variance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/de8c803b355f1a3268b6adc9f23e0472081b833d/experiments/visual_source_variance) |
+| P169 | [Biến thiên biên chung và riêng theo lớp sai](docs/results/visual-study/P169/README.md) | [visual-margin-common](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/07bca591a51d7cdae38af7af81a84e8b012324a6/experiments/visual_margin_common) |
