@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P201
+# CLIP ảnh–ảnh · P107 đến P202
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -113,3 +113,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P199 | [Thông tin từ text encoder giúp FP nhưng chưa có lợi thế riêng cho head](docs/results/visual-study/P199/README.md) | [visual-text-head-balance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0dbb98f6956a838734126d724c9e02c5318cbb5e/experiments/visual_text_head_balance) |
 | P200 | [Đọc từng vùng có lợi cho photo và gây hại cho sketch](docs/results/visual-study/P200/README.md) | [visual-conditional-location](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/bb2b2d8e417fe168acc5bcd009dd603068ee808b/experiments/visual_conditional_location) |
 | P201 | [Tác động của độ tập trung phụ thuộc vào cách đọc ảnh](docs/results/visual-study/P201/README.md) | [visual-posterior-geometry](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/994a07e99b16b800f727c9b570cfcff4d0dc12ff/experiments/visual_posterior_geometry) |
+| P202 | [Bias chi phối độ nhạy của sketch với cách đọc xác suất](docs/results/visual-study/P202/README.md) | [visual-readout-factorial](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b3ed75a0392b851659f9ec1a870a826cd06c5a52/experiments/visual_readout_factorial) |
