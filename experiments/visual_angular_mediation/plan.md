@@ -1,0 +1,5 @@
+# P194 · So sánh hướng key và value ở hai góc lệch bằng nhau
+
+Khóa 2026-12-25T23:39:33.161005. Chẩn đoán Ext‑1, không tuyển cấu hình. P192 có 25/25 lớp tăng cặp hỏng ở V so K, có thể do hai góc với M khác nhau. Xét vector đơn vị. Đặt T(x) = unit(x−〈m,x〉m), R(x,y)=m〈m,y〉+T(x)‖y−〈m,y〉m‖. KV=R(K,V) và VK=R(V,K). Không thêm siêu tham số. Cấm dùng sketch khác, lớp, dữ liệu seen, thống kê photo hoặc đổi điểm. Một lượt CLIP trên RGB, 49 patch, cosine KD, giữ ảnh trùng. Không chạy Ext‑2 hoặc TU.
+
+Tại cả hai góc so sánh K với VK và KV với V. H1 key gây ít cặp sai mới từ M. H2 key tăng AP và giảm số ảnh đúng rời top 200 từ M. H3 key tăng biên và tăng tỷ lệ sửa có trọng số trên lỗi nghiêm ngặt chung của CLIP, FP. H4 ưu thế AP của key vẫn dương khi thay riêng sketch và riêng photo ở góc tự nhiên, phía kia giữ M. Từng hiệu cần cận dưới dương trên CI95 ghép theo 25 lớp, 10.000 lần seed 42. Kiểm tra riêng phân biệt nguồn, đóng góp ảnh đúng sau 1.000. Tách tác dụng hướng khỏi cường độ, không diễn giải là loại nội dung. Mọi phép khớp góc chỉ phục vụ chẩn đoán.
