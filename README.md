@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P180
+# CLIP ảnh–ảnh · P107 đến P181
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -92,3 +92,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P178 | [Phép chuẩn hóa cuối không chi phối tương tác đảo hạng](docs/results/visual-study/P178/README.md) | [visual-cosine-order](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/3fa1a5e5ff8c58c60879a7a81c25219cc25b2e32/experiments/visual_cosine_order) |
 | P179 | [Khi bản vẽ khác cùng nguồn sửa một lỗi sâu, tín hiệu lớp đúng phục hồi nhiều nhất](docs/results/visual-study/P179/README.md) | [visual-redraw-rival](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1707fd22786945b640d4aa69ac66afba3bb86f19/experiments/visual_redraw_rival) |
 | P180 | [Tín hiệu lớp đúng suy yếu ngay cả khi bỏ điều kiện phải sửa được lỗi](docs/results/visual-study/P180/README.md) | [visual-redraw-selection](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/41409bad35e0ee92944ac215585b6cc1f68221ea/experiments/visual_redraw_selection) |
+| P181 | [Tín hiệu lớp đúng thay đổi ở cả value và tương quan của value với attention](docs/results/visual-study/P181/README.md) | [visual-redraw-alignment](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/95fb5f49cbe998dea188504213bbf27f8e95ec6e/experiments/visual_redraw_alignment) |
