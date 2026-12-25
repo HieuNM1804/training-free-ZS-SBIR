@@ -1,0 +1,5 @@
+# P149 · Biên nhận lớp và biên nhận ảnh nguồn
+
+Khóa phân tích 2026-12-25T13:28:47.767347. Ext‑1 đã khảo sát. P144 đã lưu số đo từng sketch và P08 từng thấy dừng sớm có lợi cho ảnh nguồn. Hỏi thay đổi xác suất đúng nguồn có phải do biên nguồn giảm, hay chỉ do biên các ảnh còn lại tăng. Không phát triển cách dừng sớm. Chưa dùng dữ liệu P147. Khác P125 đổi query trên NP, P145 tách mAP, P144 phân tích riêng biến đổi cổng. Cùng đầu đọc FP ở B10, A11, B11 và các đối chứng gốc của P144.
+
+Gọi s là cosine nguồn, p là trung bình các dương khác, n là trung bình âm. Xét I=s−p, C=p−n, tổng G=s−n=I+C. Quan sát phụ AUC trong lớp và phần AP ngoài nguồn có cùng dấu hay không. H1 dự đoán A11→B11 tăng C, tăng AP ngoài nguồn nhưng giảm I và AUC, kiểm định 4 dấu chung bằng CI95 ghép 25 lớp 10.000 lượt seed 42. H2 nếu chỉ pha loãng tương đối thì G tăng cùng lúc với H1 và I giảm trên đa số truy vấn có C tăng. Đòi CI95 của tỷ lệ đó nằm trên 50%. Nếu sai, không quy giảm I cho riêng cạnh tranh với trung tâm lớp. Tách B10→A11, B10→B11, CLIP→FP. Kiểm tra hiệu ứng khi cho từng ảnh nguồn cùng trọng số. Không dùng quan hệ nguồn khi suy luận hay sửa điểm. Báo cả kết quả âm.
