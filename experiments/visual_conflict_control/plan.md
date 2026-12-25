@@ -1,0 +1,5 @@
+# P138 · Xung đột có thực sự đặc hiệu cặp photo?
+
+Khóa 2026-12-25T07:33:37.6832716+07:00. P137 phát hiện 2,475 điểm khối lượng min hai chiều do đồng thời có lỗi cũ và mới trên cặp CLIP→FP. Tuy nhiên min phi tuyến có thể tăng chỉ vì thay đổi phân bố theo lớp. Giữ 614400 cặp P136. Với từng cặp lớp, ghép hai quan sát độc lập a,b trong mỗi nửa thành bốn tổ hợp p_a,n_a và p_b,n_b, p_a,n_b và p_b,n_a. Tính lại chính xác tổng lỗi hai chiều trên mọi sketch đủ điều kiện, sau chấm. Với chiều đi của mỗi quan sát gốc, đổi chiều về theo bốn cách giữ cả hai ảnh, giữ p, giữ n hoặc đổi cả hai. Đo C tổng, C cũ, C mới do min hai chiều và phần tương tác C tổng trừ hai thành phần. Không áp dụng phép đổi ảnh khi suy luận.
+
+H1. Với tương tác CLIP→FP, chênh giữ cả hai trừ từng đối chứng dương, và tương phản giữ hai − giữ p − giữ n + đổi cả hai dương. H2. Tương phản đó của FP tăng so với NP trên cùng lỗi CLIP. Cần CI95 dương, hai nửa dương, giữ dấu khi bỏ từng lớp. Đo riêng Qfix và Pfix. Bootstrap hai đầu như P137, seed 42. Nếu bác, dừng suy luận về tương tác đặc hiệu ở cấp cặp. Ngay cả khi qua, hiệu ứng của min không xác định phép tính nào trong encoder sinh ra lỗi.
