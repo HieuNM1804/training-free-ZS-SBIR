@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P146
+# CLIP ảnh–ảnh · P107 đến P148
 
 [Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
@@ -56,3 +56,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P144 | [Vai trò của ngữ cảnh trong QuickGELU, kế hoạch đã khóa](docs/results/visual-study/P144/README.md) | [visual-gate-evidence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c37b26af1b8c9c6b161889b20cb9d845024abb2f/experiments/visual_gate_evidence) |
 | P145 | [Hai phía cùng thay đổi ở attention 11](docs/results/visual-study/P145/README.md) | [visual-depth-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6805b7ba8a09ea00b08a64f3a39fb0a358e3dc8e/experiments/visual_depth_interaction) |
 | P146 | [Lỗi xuất hiện ở nhiều tầng khi CLIP gốc cũng sai](docs/results/visual-study/P146/README.md) | [visual-depth-selection](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/fdca5c9ce176ea7183f333495b000b025ff022c3/experiments/visual_depth_selection) |
+| P147 | [Dịch toàn bộ patch mà vẫn giữ Gram](docs/results/visual-study/P147/README.md) | [visual-rigid-translation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6867897823dccf1365215649f7768621bb50e102/experiments/visual_rigid_translation) |
+| P148 | [Bỏ CLS hay tăng tín hiệu patch?](docs/results/visual-study/P148/README.md) | [visual-prior-audit](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6831de1073d167b048f59d2b5d9d6ff14712afb2/experiments/visual_prior_audit) |

@@ -1,0 +1,9 @@
+# P147 · Hình học và tiền lệ, tra ngày 25/12/2026
+
+Từ khóa tra gồm affine hull, orthogonal projection, translation preserving Gram, CLIP residual, patch to CLS contribution và center bias. Chưa xác lập tính mới. Đầu đọc FP có sẵn, tách khỏi đóng góp thử nghiệm. Mã kế thừa từ P144 và P115, dùng nguyên một embedding mỗi ảnh.
+
+- [ClearCLIP v1](https://arxiv.org/html/2407.12442v1), §3.3 và bảng 1. Xóa đường cộng, đổi attention và bỏ FFN ở lớp cuối giúp phân đoạn. P147 giữ từng hiệu vector giữa patch, trực tiếp kiểm tra xem có cần đổi cấu trúc tương đối để sửa hạng trong SBIR. B00 là đối chứng cắt attention 11 trong gói hiện tại, không tái lập ClearCLIP.
+- [TraceCLIP v1](https://arxiv.org/html/2607.26107v1), công thức 1, 2 và 4. Tách phần ghi vào CLS rồi dùng ngữ nghĩa để điều chỉnh liên kết patch. [Is CLIP Cross-Eyed? v1](https://arxiv.org/html/2604.05971v1), §5.2 bỏ tự chú ý CLS rồi chuẩn hóa. Gần với phần đọc đã có. Không nhận phần chiếu value và loại tự chú ý là mới. Hai công trình này không cho biết có phải hướng chung gây đảo cặp ở attention 11.
+- [Dokmanić và cộng sự](https://arxiv.org/pdf/1502.07541), công thức 5–7. Tịnh tiến bất kỳ bảo toàn khoảng cách, thường làm đổi Gram. Nếu đòi cả hai, t vuông góc mọi hiệu hàng của Y và ||c+t||=||c||. Trong các nghiệm này, hướng của b tối đa hóa tương quan với X, theo Cauchy–Schwarz. Cũng có thể xem đây là phép phản xạ Householder theo hướng t. Biến đổi hình học tự nó không mới.
+
+Dự đoán mới cần kiểm tra là ưu tiên ảnh sai thay đổi do hướng của thành phần vuông góc mọi chênh lệch, dù giữ quan hệ tương đối ở đầu vào MLP. Mean kiểm tra lời giải thích đơn giản là thay trung bình tự do. Sham giữ Gram và góc nhưng đổi hướng. Ràng buộc chỉ ở đầu vào trước affine LayerNorm, không áp đặt sau MLP hay trước cosine. Nếu Mean hoặc Sham tương đương, không nhận lợi ích do ràng buộc. Không dùng công thức từ ba bài làm module suy luận.
