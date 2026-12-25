@@ -1,0 +1,3 @@
+# P164 · So sánh trên chính các cặp xung đột chung
+
+Khóa 2026-12-25T16:54:55.521086 sau P163. Trên cùng 2.500 nguồn đã khóa, cặp i,j cùng lớp có C>0 và |D|>C ở cả CLIP lẫn Psham. Kiểm tra dấu và độ lớn D từ 98 sketch khác cùng lớp (E) và 2.400 sketch ngoài lớp (F). H1 là tỷ lệ giảm bình phương sai số so với 0 của F ở CLIP vượt Psham hơn 50 điểm phần trăm. H2 là E vượt F ở Psham hơn 50 điểm phần trăm. H3 yêu cầu hai bước CLIP → NP và NP → FP đều giảm phần F giải thích trên cùng mẫu. Đối chiếu toàn bộ cặp, báo số lượng chứ không coi giao là mẫu đại diện. Bootstrap 25 lớp 10.000 lượt, seed 42, đòi cận dưới đúng phía. Tham chiếu giữ cố định. Không chấm lại, không đưa offset vào truy hồi. Phân tích Ext‑1 sau chấm.

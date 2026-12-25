@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P163
+# CLIP ảnh–ảnh · P107 đến P165
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -75,3 +75,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P161 | [20,82 điểm mất ở ảnh đúng sau hạng 1.000](docs/results/visual-study/P161/README.md) | [visual-residual-errors](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/58088cba2fc18e11eee56ac2161f2bd66f8459f8/experiments/visual_residual_errors) |
 | P162 | [Thông tin về đúng cặp vẫn còn dù hai sketch cùng ưu tiên một ảnh](docs/results/visual-study/P162/README.md) | [visual-source-balance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d7e5a7400c28e2a85ad8bab083bc57e49a0187f3/experiments/visual_source_balance) |
 | P163 | [Ưu tiên photo của CLIP gốc còn thấy rõ ngay cả ở sketch khác lớp](docs/results/visual-study/P163/README.md) | [visual-attraction-specificity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0ea211b10fab34291054b6f35bd30bbf091179db/experiments/visual_attraction_specificity) |
+| P164 | [Mức ưu tiên photo trên cùng 35.488 cặp](docs/results/visual-study/P164/README.md) | [visual-pair-overlap](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/894b3c4fa9be8bdd9c16229a2fb6e3c53e817bc2/experiments/visual_pair_overlap) |
+| P165 | [Ưu tiên chung trên ba triệu cặp photo khác lớp](docs/results/visual-study/P165/README.md) | [visual-class-preference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/62eea4d8e15c55ed5eca7c5f82fac460e8de043a/experiments/visual_class_preference) |
