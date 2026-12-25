@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P138
+# CLIP ảnh–ảnh · P107 đến P142
 
 [Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
@@ -48,3 +48,7 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P136 | [Giới hạn của một dịch điểm cộng chung cho mỗi photo](docs/results/visual-study/P136/README.md) | [visual-conflicts](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/adb5f28cffc6386a2903d9c61885698afc9c099e/experiments/visual_conflicts) |
 | P137 | [Xung đột mới xuất hiện thế nào khi đọc patch?](docs/results/visual-study/P137/README.md) | [visual-conflict-flow](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0965b6b74d29d90f905a65ad4d45b59c0b65c66f/experiments/visual_conflict_flow) |
 | P138 | [Đối chứng thay photo trong cùng cặp lớp](docs/results/visual-study/P138/README.md) | [visual-conflict-control](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f0881b5ca436e5182e7b9ccb8e3a3cc04f77ca3f/experiments/visual_conflict_control) |
+| P139 | [Làm đều các hướng chung giữa head làm mất điểm](docs/results/visual-study/P139/README.md) | [visual-head-geometry](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/3eb14c60756c4fd89d2d82e7ecf928e786e37021/experiments/visual_head_geometry) |
+| P140 | [Các khoảng điểm giao nhau](docs/results/visual-study/P140/README.md) | [visual-monotone-conflict](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f178622b3321c3f996b951e47e2201fbcca68673/experiments/visual_monotone_conflict) |
+| P141 | [Cặp sai đòi ưu tiên trái chiều](docs/results/visual-study/P141/README.md) | [visual-interval-packing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0854d2afcd0331725f5cc7de911ec3525fd9405d/experiments/visual_interval_packing) |
+| P142 | [Kết luận đảo chiều khi giữ cả cặp đúng](docs/results/visual-study/P142/README.md) | [visual-dominance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/7b2f3c0f736dee343ddc8e4d7cf1d90ce61eb2c8/experiments/visual_dominance) |
