@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P176
+# CLIP ảnh–ảnh · P107 đến P177
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -88,3 +88,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P174 | [Thay đổi biên và thay đổi AP của cùng một sketch](docs/results/visual-study/P174/README.md) | [visual-transfer-test](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6e04288ee6d674d62205be128963ff47774cf46e/experiments/visual_transfer_test) |
 | P175 | [Độ phân tán logit có tác dụng trái chiều tùy hướng đọc trên photo](docs/results/visual-study/P175/README.md) | [visual-side-spread](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/036d6bc97ac478fccded0140fa15e171ed54993a/experiments/visual_side_spread) |
 | P176 | [Tích trước softmax chỉ giải thích một phần bất đối xứng ở photo](docs/results/visual-study/P176/README.md) | [visual-logit-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/70af62c014150dfa8f9d98d93fb9729858b72945/experiments/visual_logit_interaction) |
+| P177 | [Trọng số AP làm giảm chênh lệch đảo hạng giữa photo và sketch](docs/results/visual-study/P177/README.md) | [visual-rank-weight](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/73a2812d5532acb036c2a25e9b12428778ab043d/experiments/visual_rank_weight) |
