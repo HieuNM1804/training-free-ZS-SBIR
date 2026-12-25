@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P144
+# CLIP ảnh–ảnh · P107 đến P145
 
 [Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
@@ -54,3 +54,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P142 | [Kết luận đảo chiều khi giữ cả cặp đúng](docs/results/visual-study/P142/README.md) | [visual-dominance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/7b2f3c0f736dee343ddc8e4d7cf1d90ce61eb2c8/experiments/visual_dominance) |
 | P143 | [Độ dài patch và lỗi đảo hạng tại attention 11](docs/results/visual-study/P143/README.md) | [visual-radius-carry](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/798940e688787f349dadb01ea77b947897b6e9fd/experiments/visual_radius_carry) |
 | P144 | [Vai trò của ngữ cảnh trong QuickGELU, kế hoạch đã khóa](docs/results/visual-study/P144/README.md) | [visual-gate-evidence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c37b26af1b8c9c6b161889b20cb9d845024abb2f/experiments/visual_gate_evidence) |
+| P145 | [Hai phía cùng thay đổi ở attention 11](docs/results/visual-study/P145/README.md) | [visual-depth-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6805b7ba8a09ea00b08a64f3a39fb0a358e3dc8e/experiments/visual_depth_interaction) |
