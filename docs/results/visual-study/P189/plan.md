@@ -1,0 +1,5 @@
+# P189 · Góc và độ dài của hai hiệu vector
+
+Khóa 2026-12-25T22:17:54.369355. P188 đo D(C) tăng 0,1807 qua MLP10 và MLP11. Trên hai tập cặp P188, D(C)=x·y với x là hiệu vector FP giữa bản AP cao và thấp của cùng nguồn, y là trung bình photo cùng lớp trừ trung bình ngoài lớp, bỏ đóng góp ảnh nguồn. Hậu kiểm từ P166 trên Kaggle Ext‑1. Không dùng hướng y hay sketch khác để truy hồi.
+
+Viết D(C)=‖x‖‖y‖cos(x,y). Tách thay đổi từng MLP theo Shapley cho ba số hạng. Phần góc tách tiếp thành hai hiệu đối xứng, giữ một phía trước hoặc sau MLP và chỉ thay hướng phía kia. Kiểm tra tái dựng cả bốn biên từng tầng A10, B10, A11, B11 của P188. H1 tổng phần góc hai MLP dương. H2 phần góc vượt tổng hai phần độ dài. H3 phần hướng sketch lớn hơn hướng photo. H4 thay riêng hướng sketch có tác dụng dương ở cả hai MLP khi giữ photo trước MLP. H5 H1–H4 giữ với chọn cặp bằng CLIP. CI95 ghép 25 lớp, 10.000 lượt seed 42. Nếu H2 hoặc H5 trượt thì loại diễn giải chỉ hướng sketch chi phối. Chưa kết luận đổi hạng hay tăng AP từ biên. Không thay đầu đọc, bộ chấm hay cấu hình chuyển giao.

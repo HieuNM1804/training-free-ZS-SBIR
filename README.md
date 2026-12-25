@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P188
+# CLIP ảnh–ảnh · P107 đến P189
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -100,3 +100,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P186 | [AP lớp chênh lớn dù tỷ lệ ghép nguồn thay đổi ít](docs/results/visual-study/P186/README.md) | [visual-redraw-identity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e13d22599c3973a074e50d8452d2d9023de897d2/experiments/visual_redraw_identity) |
 | P187 | [Ưu tiên chung giữa các bản vẽ làm đổi dấu phép đo nhận diện nguồn](docs/results/visual-study/P187/README.md) | [visual-source-preference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9f7c4675e0ad52ce5cde19f66d3d09bbc8ae011f/experiments/visual_source_preference) |
 | P188 | [Hai MLP cuối khuếch đại chênh lệch biên lớp giữa bản vẽ cùng nguồn](docs/results/visual-study/P188/README.md) | [visual-redraw-depth](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/5bd3311d91d48e8bbeefcea31e8a3946197a5f49/experiments/visual_redraw_depth) |
+| P189 | [Đổi hướng một phía không tái lập tác động của hai MLP](docs/results/visual-study/P189/README.md) | [visual-redraw-angle](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c3ddac02738645865e8b8d9bf90e7c25edf0d2c4/experiments/visual_redraw_angle) |
