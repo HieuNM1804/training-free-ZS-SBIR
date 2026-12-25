@@ -1,0 +1,5 @@
+# P168 · Biến thiên giữa bản vẽ trên toàn bộ cặp, không chọn theo kết quả xếp hạng
+
+Khóa 2026-12-25T17:44:51.426340. Trên các hàng điểm đã chốt P166, giữ một ảnh nguồn, lấy hai sketch phân biệt i,j của nó. Xét mọi p trong lớp A, mọi n thuộc lớp B khác A, lớp B đều, ảnh đều trong lớp. m là cosine dương trừ âm. Tổng W là nửa trung bình bình phương chênh m giữa hai sketch. Tách W thành Q trên biên trung bình từng cặp lớp và I là phần thay đổi riêng theo photo. Mẫu số D là trung bình bình phương biên trung bình lớp, cho mỗi A,B lấy trung bình qua mọi nguồn hợp lệ rồi bình phương. Cho nguồn bằng trọng số trong từng lớp, lớp bằng trọng số. Báo W thô, W/D, Q/W, m trung bình. Bỏ nguồn đơn chỉ khỏi ước lượng biến thiên, báo số lượng. Không đổi xếp hạng.
+
+H1. Q/W của FP vượt 50%. H2. W/D của FP thấp hơn NP. H3. Chênh Q/W của FP và CLIP dương. Bootstrap ghép 25 lớp 10.000 lần, seed 42, giữ gallery. Cả CI95 phải qua. Đây là hậu kiểm P167, không chọn thuật toán. Dùng 4 dòng CLIP, NP, FP, Psham. Không chạy Ext2, TU.
