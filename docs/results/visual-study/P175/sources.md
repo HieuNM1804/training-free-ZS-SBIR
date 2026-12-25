@@ -1,0 +1,5 @@
+# P175 · Phạm vi kiểm chứng
+
+Tách độ lớn và hướng của 49 logit đã có trong `8675f7d6`, đường `docs/results/last-query-geometry/README.md` trong repo. So sánh đó chặn có chọn lọc đường tạo query từ block 11 và giữ tổng trọng số trên patch. P175 so CLS tự nhiên và prefix ban đầu, bỏ self cho cả hai. Tái dùng phân rã để cô lập ở hai phía, không coi là đề xuất thuật toán. `b1a4d491` từng kiểm tra đối chứng tráo tọa độ và khôi phục độ lệch chuẩn, P151 hoán chuyển thứ tự theo độ sâu. `1934286c` chỉ ra sự phụ thuộc gốc của value. Giữ Wᵥ·LN(x), kể cả β, cùng hệ tọa độ của P109. So sánh chỉ có nghĩa với quy ước đó.
+
+[Henry và cộng sự, 2020](https://aclanthology.org/2020.findings-emnlp.379/) chuẩn hóa riêng query, key và dùng hệ số có học. Ở đây lấy độ lớn vector logit đã trừ tâm từ trạng thái còn lại của chính ảnh. Phép tách M/S trên các điểm khác lớp kế thừa P173–174 chỉ xuất hiện trong đánh giá. Không có khẳng định mới về chuẩn hóa hay đọc CLS. Chưa có bằng chứng vật thể hoặc nền là nguyên nhân.

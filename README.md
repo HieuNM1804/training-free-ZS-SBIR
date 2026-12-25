@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P174
+# CLIP ảnh–ảnh · P107 đến P175
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -86,3 +86,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P172 | [Lợi thế nhận đúng nguồn của P171 không rõ khi ghép hai chiều](docs/results/visual-study/P172/README.md) | [visual-source-decay](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/a126fef0ba91966fb8670d197b5a863991fac79d/experiments/visual_source_decay) |
 | P173 | [Thang điểm cosine che bớt chênh lệch giữa bản vẽ cùng nguồn](docs/results/visual-study/P173/README.md) | [visual-margin-scale](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/56fdf940bd212b0622ae24123ad9225829ee8935/experiments/visual_margin_scale) |
 | P174 | [Thay đổi biên và thay đổi AP của cùng một sketch](docs/results/visual-study/P174/README.md) | [visual-transfer-test](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6e04288ee6d674d62205be128963ff47774cf46e/experiments/visual_transfer_test) |
+| P175 | [Độ phân tán logit có tác dụng trái chiều tùy hướng đọc trên photo](docs/results/visual-study/P175/README.md) | [visual-side-spread](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/036d6bc97ac478fccded0140fa15e171ed54993a/experiments/visual_side_spread) |
