@@ -1,0 +1,5 @@
+# P190 · Tách số cặp đảo hạng và phần AP theo ID ảnh ở hai MLP
+
+Khóa 2026-12-25T22:28:19.399920. P188 đã biết hiệu AP trung bình, P189 đã đo tương tác hướng phụ thuộc hệ tọa độ. Đổi trực giao chung hai miền giữ nguyên cosine. Hiệu qua MLP10 và MLP11 trên cùng ảnh của P144 loại cách giải thích thuần đổi cơ sở nếu thứ hạng thay đổi thực. Không suy ra có thông tin mới ở encoder.
+
+Hậu kiểm Ext‑1 trên toàn bộ 14.179 sketch và hai tập P188. Với mỗi tầng, đếm cặp đúng sai được sửa và hỏng, ảnh đúng vào ra top 200 trên toàn tập. Dùng thay đổi xác suất dương vượt âm theo thứ tự KD bằng số sửa trừ hỏng chia R(17100−R). Tính riêng AP theo đúng ID dương ở sau 1.000 của CLIP gốc. Trong mỗi nguồn lấy trung bình đều các cặp bản vẽ. D là thay đổi của bản cao trừ thay đổi của bản thấp. H1 và H2 là D xác suất vượt âm dương ở MLP10 và MLP11. H3 tổng D phần AP sau hạng 1.000 lớn hơn nửa tổng D AP hai MLP. H4 ở bản AP thấp cả hai MLP sửa nhiều cặp hơn hỏng theo tỷ lệ. H5 H1–H4 giữ khi chọn cặp theo CLIP gốc. CI95 ghép 25 lớp, 10.000 lượt seed 42. Nếu H5 trượt bỏ diễn giải hiệu ứng đồng nhất trên hai tập. Không trộn nhãn hay thống kê vào suy luận.
