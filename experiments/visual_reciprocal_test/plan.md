@@ -1,0 +1,7 @@
+# P134 · Sửa một chiều hay tách được hai lớp?
+
+Khóa 2026-12-25T07:09:50.1335786+07:00. Dùng lại hạng đã chấm offline P128. Ở sketch i lớp A, p là photo đúng, n âm lớp B. Gọi j một sketch lớp B. Hai biên x=s(i,p)−s(i,n), y=s(j,n)−s(j,p). Mọi dịch điểm cộng theo hàng hoặc cột triệt tiêu ở x+y. Tăng cả hai biên là bằng chứng chống giải thích bằng dịch điểm thuần. Hạng tính theo KD từng sketch. Tuyệt đối không ghép truy vấn trong suy luận.
+
+Khóa một j cho mỗi (i,B) theo seed 42 sau chấm. Mỗi p lấy ảnh âm đứng ngay trước p trong CLIP (nếu có) và một ảnh âm đều trong tất cả ảnh âm đứng trước. Nhóm đều trọng số số ảnh âm trước p chia cho R r(p), ước tính tổng tổn thất AP CLIP. Nhóm sát cạnh trọng số 1/(R r(p)). Giữ cả ảnh trùng. So NP→Qfix và NP→Pfix rồi FP. Đo tổng khối lượng sửa, hỏng, phần đã sửa ở i nhưng làm sai j, phần sửa đồng thời, và phần thay dấu x+y từ không dương sang dương trừ chiều ngược. Đo thêm đối chứng thay j bằng sketch ngẫu nhiên khác A,B. Kiểm tra âm khi cộng dịch điểm theo từng photo.
+
+H chính là Qfix phục hồi phân biệt cặp lớp nhiều hơn Pfix, thay vì chỉ tác động ưu tiên từng photo. Yêu cầu chênh hiệu ứng sửa trừ hỏng dấu x+y, và hiệu ứng hai bên đều đúng, dương cho cả hai nhóm với CI95 10.000 bootstrap theo lớp i, seed 42. Cả hai phải dương riêng Qfix. Chênh phải vượt đối chứng j khác lớp ở biên tổng. Bác nếu trượt. CI có điều kiện trên j và gallery cố định, không độc lập giữa lớp. Không suy kết quả cặp từ mAP.
