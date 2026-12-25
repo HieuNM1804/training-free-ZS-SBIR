@@ -1,0 +1,5 @@
+# P159 · Đổi hai phía có bù cho nhau?
+
+Khóa 2026-12-25T15:32:56.8817536+07:00 trong lúc P158 chạy, trước đọc điểm riêng VP và VQ. Ext‑1 đã khảo sát. B10 và VV đã biết. P150 đổi cả key và value. Với a cố định ở B10, chỉ đổi value từng phía. Đặt A=B10, P=VP, Q=VQ, B=VV. So sánh trên mọi truy vấn và cặp dương âm, không chọn theo E. Với m là hiệu cosine dương trừ âm, I=mB−mP−mQ+mA bằng tích vô hướng của bước dịch sketch với chênh hai bước dịch photo, sau chuẩn hóa. Trung bình m là chính xác trên toàn bộ cặp. I dương chỉ nói có bù, không chứng minh cùng phép xoay.
+
+H1 bước dịch bù nhau về hình học nếu I biên có cận dưới dương. H2 bù cả về thứ hạng nếu I cho mAP, số dương top 200 và tỷ lệ xếp đúng cặp KD đều có cận dưới dương. H3 đối xứng với đổi hai phía chỉ bị lệch tạm thời đòi VV không kém B10, kiểm tra dấu chênh AP. Kiểm tra thêm AUC nguồn, đuôi CLIP sau 1.000 và chênh lệch khi thêm key lên P và Q từ P147. Hai hiệu riêng không được coi là đóng góp cộng được. Kiểm tra P151 và P147 theo từng ID. Bootstrap ghép 25 lớp 10.000 lượt seed 42, không đổi model.

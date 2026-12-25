@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P157
+# CLIP ảnh–ảnh · P107 đến P160
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -69,3 +69,6 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P155 | [Dấu hiệu về độ khó và lợi ích riêng của prefix](docs/results/visual-study/P155/README.md) | [visual-query-specificity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e3f938f0f77cead3724be5d7136d3d0db4145110/experiments/visual_query_specificity) |
 | P156 | [Đổi value làm mất hạng kể cả khi cố định attention](docs/results/visual-study/P156/README.md) | [visual-value-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/971bb3f6c9a2d14857496ce0ad2bc05fbac58f8c/experiments/visual_value_contrast) |
 | P157 | [Giữ lại hướng cập nhật có báo trước lỗi?](docs/results/visual-study/P157/README.md) | [visual-value-survival](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2981c0161ae0a18e80826c8f988d28b76562f69a/experiments/visual_value_survival) |
+| P158 | [Giữ phần cập nhật trong không gian tương phản cũ](docs/results/visual-study/P158/README.md) | [visual-value-support](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/4f0d819432b5c8ee58d77fe9ca49d44fd31298fc/experiments/visual_value_support) |
+| P159 | [Hai dịch chuyển bù một phần biên cosine, chưa bù thứ hạng](docs/results/visual-study/P159/README.md) | [visual-value-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b4efebb799c039e4f588f09bd23870ea9fbaf3a7/experiments/visual_value_interaction) |
+| P160 | [Đảo thứ tự attention không dự báo đáng tin cậy lợi ích AP](docs/results/visual-study/P160/README.md) | [visual-query-invariance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0977147231127faf752b70896b1c0136563e69f8/experiments/visual_query_invariance) |
