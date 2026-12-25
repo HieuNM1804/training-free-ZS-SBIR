@@ -1,0 +1,5 @@
+# P156 · Value có gây mất AP bất kể cách gán trọng số?
+
+Khóa 2026-12-25T15:08:17.7901629+07:00 trên Ext‑1 đang nghiên cứu. Phân tích hậu nghiệm dùng tám ô của P151. Đã xem các điểm từng ô và Shapley gộp trên một phần dữ liệu. Chưa kiểm tra cặp sai và phân biệt trong lớp ở bốn đối chứng. Không xem là xác nhận độc lập. Không thay thuật toán hay chạy chuyển tập.
+
+Cố định mỗi tổ hợp thứ tự và phổ logit lấy từ B10 hoặc A11, chỉ chuyển value từ B10 sang A11 trên cả hai phía. Đo hiệu AP toàn bảng, đóng góp của ảnh đúng ngoài hạng 1.000 theo CLIP, AUC ảnh nguồn so với photo khác cùng lớp, tỷ lệ sửa trọng số trong phần CLIP sai nghiêm ngặt ngoài nhóm E ở P153. Nếu chỉ do chọn E hoặc phân bố attention thì tổn thất có thể biến mất khi cố định trọng số hoặc xét ngoài E. Điều kiện tiếp tục nghiên cứu value gây hại rộng là cả bốn tổ hợp đều có cận trên âm trên AP và phần sửa ngoài E, đồng thời giảm ảnh đúng trong top 200, CI95 bootstrap 25 lớp ghép cặp 10.000 lượt seed 42. Tách riêng AUC và AP phần đuôi, chỉ kết luận giảm nếu cả bốn cận trên âm. Xác định đây là hiệu tổng trên cả hai miền trong phép dò, không chứng minh cách sửa cuối.
