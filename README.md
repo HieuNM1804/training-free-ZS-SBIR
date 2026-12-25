@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P191
+# CLIP ảnh–ảnh · P107 đến P193
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -103,3 +103,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P189 | [Đổi hướng một phía không tái lập tác động của hai MLP](docs/results/visual-study/P189/README.md) | [visual-redraw-angle](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c3ddac02738645865e8b8d9bf90e7c25edf0d2c4/experiments/visual_redraw_angle) |
 | P190 | [Hai MLP sửa thứ hạng nhưng hiệu ứng giữa các bản vẽ phụ thuộc cách chọn cặp](docs/results/visual-study/P190/README.md) | [visual-redraw-rank](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/8dcbc02827a58c745e464c582e6ae04690d0ca6d/experiments/visual_redraw_rank) |
 | P191 | [Tách cập nhật chung và khác biệt giữa 49 patch tại MLP 11](docs/results/visual-study/P191/README.md) | [visual-activation-mean](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/7ccee6ca67e94a92ce29eebb3b97c265b7f618e4/experiments/visual_activation_mean) |
+| P192 | [Cùng số cặp sửa, khác số cặp làm hỏng ở key và value](docs/results/visual-study/P192/README.md) | [visual-patch-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6f0ea7d48fc868ac6a54d0f5f7cdbd68e287d748/experiments/visual_patch_mediation) |
+| P193 | [Đổi bản vẽ cùng nguồn chủ yếu thay đổi điểm chung của lớp đúng](docs/results/visual-study/P193/README.md) | [visual-redraw-components](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ecf4fb426e408088f7fe78c6bb2b741f9663e4b0/experiments/visual_redraw_components) |

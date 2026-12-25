@@ -1,0 +1,7 @@
+# P193 · Bản vẽ khác sửa cùng cặp nhờ lớp đúng hay lớp sai?
+
+Khóa 2026-12-25T23:21:01.495527. Chỉ chẩn đoán sau chấm trên P166 Ext‑1. Không thay điểm, không đưa các thống kê vào truy hồi. P169 đo phương sai biên và P184 đo tần suất sửa. Chưa biết sự thay đổi điểm của lớp nào đóng góp vào những lần sửa này. Chọn đúng bộ ba sâu của P184, hai seed, sai nghiêm ngặt ở cả bốn cách đọc, có bản vẽ khác cùng nguồn. Xét cùng bản thay thế của P184. Chia riêng cả tập lỗi và nhóm đổi đúng ở Psham. Thêm đối chứng không cần điều kiện sửa với các lỗi chung. Giữ ảnh trùng.
+
+Đặt Δ là thay đổi cosine khi đổi bản vẽ. Lấy x,y bằng trung bình Δ của lớp đúng, lớp sai bỏ đúng một ID đang xét ở mỗi bên. t là trung bình đều 23 trung bình lớp còn lại. A=x−t, B=t−y, C=Δs⁺−x, D=y−Δs⁻. Tổng đúng bằng đổi biên. Tính các tỷ lệ trên tổng thay đổi có dấu, không lấy trung bình tỷ lệ. Đo riêng A đủ bù biên âm ban đầu và cần để biên cuối dương, xét đồng thời hai điều kiện. Không coi là can thiệp lên encoder.
+
+Trên các cặp được sửa ở Psham, H1 A chiếm trên 50% thay đổi biên. H2 A lớn hơn B. H3 A vừa cần vừa đủ trên hơn 50% trọng số. H4 A lớn hơn B khi tính mọi lỗi chung không chọn theo dấu sau thay. CI95 ghép 25 lớp, 10.000 lượt seed 42, kiểm tra từng seed lấy mẫu và các cách đọc trên chính bộ ba đó. Nếu H3 trượt thì không coi nâng lớp đúng là cơ chế duy nhất. Không suy từ lỗi sang nhiễu hình dạng hay ngữ nghĩa cụ thể.

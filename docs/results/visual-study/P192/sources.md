@@ -1,0 +1,9 @@
+# P192 · Nguồn và khả năng trùng cơ chế
+
+Ngày 25/12/2026, tra theo cụm CLIP MLP attention values keys, patch contribution, mean MLP replacement, attention interaction, OV QK. Bổ sung hồ sơ sau khi khóa phép thử. Chỉ dùng tài liệu để đối chiếu, không đưa văn bản vào truy hồi.
+
+* [Gandelsman và cộng sự, v3, §3, §6](https://arxiv.org/html/2406.04341v3) xét tác động của neuron qua value lên đầu ra CLIP và nói rõ chưa xét đường đi qua key và query. Chỉ nhìn value có thể bỏ sót ảnh hưởng qua key. Giữ query cố định giúp kiểm tra hai đường. P192 xét thay đổi đồng thời nhiều neuron, không quy về một neuron.
+* [TraceCLIP, bảng 2](https://arxiv.org/html/2607.26107) đã thay MLP bằng cập nhật trung bình ở block cuối để thử tác động đến nhận vùng và định vị theo chữ. Đây là tiền lệ trực tiếp của M, dù M nằm trước block cuối, được đọc qua key và value thay vì đọc patch trực tiếp. Không coi M hay phân rã đóng góp patch là mới. Phép đo theo lớp không chứng minh khả năng định vị.
+* [Elhage và cộng sự, QK và OV](https://transformer-circuits.pub/2021/framework/index.html) đã tách toán tử chọn vị trí và truyền nội dung. Hai đường không độc lập khi cùng đầu vào. P192 hoán đổi có kiểm soát cả hai ở cùng head. [ClearCLIP, v1, §3.3](https://arxiv.org/html/2407.12442v1) thay attention và bỏ đường dư cùng FFN cuối cho phân đoạn. Trong P192 cùng đầu đọc FP trên toàn bộ đối chứng M, K, V, Both và FP. Đầu đọc này là nội bộ, đối chiếu thêm P148.
+
+Không có tính mới toán học ở khai triển song tuyến. Phép trừ bằng phép tuyến tính hóa tích tại M theo hai sai phân hữu hạn sau softmax. Khi một sai phân bằng 0 hoặc phần thay đổi value là hằng theo patch thì FP bất biến. Phép thử kiểm tra riêng thành phần tích có làm hỏng thứ tự trong SBIR hay không. Không thể gọi phần này là nguyên nhân miền chỉ vì nó hiện diện. Kết quả có thể phụ thuộc điểm khai triển M. P131 chiếu theo trục logit và P151 tráo thứ tự sau attention 11 không tính tích hai thay đổi do MLP 11.
