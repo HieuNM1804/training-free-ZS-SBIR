@@ -1,0 +1,5 @@
+# P191 · Phần trung bình sinh bởi QuickGELU ở MLP 11
+
+Khóa 2026-12-25T22:34:09.649880. P190 cho thấy MLP 11 sửa nhiều cặp nhưng làm hỏng 3,164 tỉ cặp. P181 cho thấy tín hiệu lớp nằm ở cả trung bình và tương phản. Giả thuyết là phi tuyến chuyển phân tán trước kích hoạt thành một thành phần chung làm nhiễu đọc FP. Cho hᵢ là đầu ra c_fc của patch i, g là QuickGELU, đặt J=mean g(hᵢ)−g(mean hᵢ). Thay g(hᵢ) bằng g(hᵢ)−J trên 49 patch ở block 11, giữ nguyên CLS và đường cộng trực tiếp. Hiệu giữa các patch trước LN 12 bất biến. Một cơ chế, không tham số. Không giả định J luôn dương.
+
+Mỗi lần một sketch RGB, photo độc lập, cosine và thứ tự KD. Ext‑1 đầy đủ. H1 tăng sửa có trọng số trên lỗi nghiêm ngặt chung CLIP và FP so với bỏ toàn bộ trung bình MLP và đảo dấu J. H2 vượt FP, bỏ trung bình, giữ riêng trung bình, đảo dấu J và bỏ phần trung bình sinh bởi LN lẫn QuickGELU. H3 tăng AP ngoài ảnh đúng đầu tiên so FP. CI95 ghép 25 lớp dương, 10.000 lần seed 42. Giữ nếu cả hai phía vượt Psham ≥2 điểm, CI và bỏ từng lớp dương, sửa hơn hỏng, vào top 200 hơn ra và phần sau 1.000 dương. Đo riêng hai phía. Trượt thì loại, không dò trọng số. Không dùng P186 để chọn nhóm.
