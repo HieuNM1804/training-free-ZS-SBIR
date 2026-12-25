@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P160
+# CLIP ảnh–ảnh · P107 đến P163
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -72,3 +72,6 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P158 | [Giữ phần cập nhật trong không gian tương phản cũ](docs/results/visual-study/P158/README.md) | [visual-value-support](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/4f0d819432b5c8ee58d77fe9ca49d44fd31298fc/experiments/visual_value_support) |
 | P159 | [Hai dịch chuyển bù một phần biên cosine, chưa bù thứ hạng](docs/results/visual-study/P159/README.md) | [visual-value-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b4efebb799c039e4f588f09bd23870ea9fbaf3a7/experiments/visual_value_interaction) |
 | P160 | [Đảo thứ tự attention không dự báo đáng tin cậy lợi ích AP](docs/results/visual-study/P160/README.md) | [visual-query-invariance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0977147231127faf752b70896b1c0136563e69f8/experiments/visual_query_invariance) |
+| P161 | [20,82 điểm mất ở ảnh đúng sau hạng 1.000](docs/results/visual-study/P161/README.md) | [visual-residual-errors](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/58088cba2fc18e11eee56ac2161f2bd66f8459f8/experiments/visual_residual_errors) |
+| P162 | [Thông tin về đúng cặp vẫn còn dù hai sketch cùng ưu tiên một ảnh](docs/results/visual-study/P162/README.md) | [visual-source-balance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d7e5a7400c28e2a85ad8bab083bc57e49a0187f3/experiments/visual_source_balance) |
+| P163 | [Ưu tiên photo của CLIP gốc còn thấy rõ ngay cả ở sketch khác lớp](docs/results/visual-study/P163/README.md) | [visual-attraction-specificity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0ea211b10fab34291054b6f35bd30bbf091179db/experiments/visual_attraction_specificity) |
