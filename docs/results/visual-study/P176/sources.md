@@ -1,0 +1,5 @@
+# P176 · Điều cần phân biệt
+
+P175 và 8675f7d6 đã tách độ dài và hướng. Việc đổi một yếu tố giữ cái kia có thể bỏ đi tích của hai biến đổi. Nghiên cứu hiện tại cô lập tích bằng hai phản thực trên cùng một đầu đọc. Viết N = r u, F = s v, với r,s là độ dài vector logit đã trừ trung bình. Khi r,s khác 0, D + S − N = r v + s u − r u. F − (D + S − N) = (s − r)(v − u). Mọi hằng cộng chung triệt tiêu khi qua softmax. Hiệu ứng còn phụ thuộc cách chọn mốc N. Khi trọng số đối chứng âm, đây chỉ là phép thử đường truyền.
+
+[Henry và cộng sự](https://aclanthology.org/2020.findings-emnlp.379/) điều khiển biên độ dot product sau chuẩn hóa Q và K, không cô lập tác động của hướng và độ dài của cả hàng logit. [Gandelsman và cộng sự](https://arxiv.org/abs/2310.05916) phân rã theo đường ghi về biểu diễn. Phép cộng của đầu ra trước chuẩn hóa chưa bảo toàn thứ tự cosine. Điều này thúc đẩy đối chứng trực tiếp ở hai vị trí và ghi riêng phần còn lại khi chấm AP. Không coi phân rã sai phân này là một phương pháp truy hồi mới.
