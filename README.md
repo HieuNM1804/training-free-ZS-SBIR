@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P151
+# CLIP ảnh–ảnh · P107 đến P152
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -63,3 +63,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P149 | [Mất thứ hạng của ảnh nguồn ở attention 11](docs/results/visual-study/P149/README.md) | [visual-source-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c9fe6a4119202a8527ec2693d350a455092b31ba/experiments/visual_source_contrast) |
 | P151 | [Chuyển thứ hạng giữa các tầng](docs/results/visual-study/P151/README.md) | [visual-rank-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c2cdc3ca989cbda7edf3faf664466f4dde6e6e7c/experiments/visual_rank_transport) |
 | P150 | [Sketch và photo ở attention 11](docs/results/visual-study/P150/README.md) | [visual-source-side](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f2efd988f97f046106bd7bccc3c68078941e4f1a/experiments/visual_source_side) |
+| P152 | [Hướng can thiệp có phụ thuộc từng sketch?](docs/results/visual-study/P152/README.md) | [visual-side-reversal](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/02ade6cbba11ae7c98c6574d337297c46b0dc2d1/experiments/visual_side_reversal) |

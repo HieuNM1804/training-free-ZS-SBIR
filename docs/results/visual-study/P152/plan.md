@@ -1,0 +1,3 @@
+# P152 · Hai phép can thiệp có đảo chiều trên cùng sketch?
+
+Phân tích hậu nghiệm trên P148, Sketchy Ext-1. Đã biết tỷ lệ trùng và chênh lệch AP thô. So sánh mức trùng với kỳ vọng ghép ngẫu nhiên trong lớp và trong nhóm cùng ảnh nguồn, cố định hai tần suất biên. Tách AP toàn bảng và đóng góp AP của các ảnh đúng có hạng CLIP gốc trên 1000. Kiểm tra lại với mỗi nguồn có trọng số ngang nhau. Bootstrap 25 lớp ghép cặp 10000 lần, seed 42. Nếu hiệu số không dương ổn định, không quy hai hiện tượng cho chung một lỗi ở từng sketch. Phân rã thay đổi thứ tự cặp theo sửa và phá so với CLIP, không quy đổi số cặp thành AP. Không can thiệp truy hồi hay chọn nhánh theo kết quả.
