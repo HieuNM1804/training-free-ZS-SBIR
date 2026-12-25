@@ -1,5 +1,38 @@
-# P147 · Dịch toàn bộ patch mà vẫn giữ Gram
+# P147 · Dịch hướng chung và giữ hình học giữa patch
 
-Đang chấm trên Ext‑1. Kiểm tra trực tiếp trên 8 ảnh thật cho sai số Gram tối đa dưới 1,5 × 10⁻⁶. Số này kiểm tra phép biến đổi, chưa đo hiệu quả truy hồi.
+**Loại theo kế hoạch.** Cả hai phía cùng dịch đạt 65.496 mAP@all. Hiệu so với Psham là -4.857 [-6.515, -3.287]. [Đăng ký trước](plan.md) · [Tiền lệ](sources.md) · [Kết luận](decision.json).
 
-[Kế hoạch](plan.md) · [Tiền lệ và giới hạn](sources.md) · [Khóa mã](manifest-locked.json)
+Ext‑1 dùng phát triển, 14.179 sketch, 17.100 photo, 25 lớp. Khoảng 95% ghép lớp 10.000 lượt seed 42. So Both với mỗi hàng. Một ảnh RGB độc lập, một sketch, cosine. Hình học được giữ trong tọa độ trước affine của LayerNorm. Quan hệ này có thể đổi sau MLP. [Kiểm tra hình học](../P148/geometry.json).
+
+|Hàng|mAP|@200|Chênh lệch [CI95]|Cặp sửa / hỏng|Vào / ra 200|
+|---|---:|---:|---|---|---|
+|CLIP|30.161|42.341|35.335 [31.117, 39.681]|25736127279 / 3495146926|1354992 / 437608|
+|FP|69.159|77.421|-3.663 [-4.933, -2.493]|1599416207 / 2813752501|377830 / 424995|
+|Qproj|70.186|78.325|-4.690 [-6.237, -3.192]|1773638490 / 3302666223|394608 / 469537|
+|P01|70.326|78.678|-4.830 [-6.532, -3.186]|1673464959 / 3217963152|399097 / 483479|
+|Psham|70.353|78.495|-4.857 [-6.515, -3.287]|1713494975 / 3442837434|469634 / 547811|
+|Sham|67.102|75.847|-1.607 [-3.378, 0.192]|2840936016 / 3332562855|492773 / 490292|
+|Both|65.496|76.484|·|·|·|
+|Sketch|66.414|75.369|-0.918 [-1.895, 0.088]|1699734151 / 1833633783|375120 / 357372|
+|Photo|68.286|78.444|-2.791 [-3.831, -1.777]|1080604661 / 2061194292|217584 / 282102|
+|Mean|66.893|77.017|-1.398 [-1.888, -0.952]|954741142 / 1316124795|191023 / 211183|
+|NP|63.739|75.240|1.757 [-0.257, 3.946]|3542325468 / 2783371850|540153 / 495860|
+|B10|66.865|78.336|-1.369 [-3.968, 1.190]|3278213890 / 4439282899|584184 / 630737|
+|A11|61.899|75.014|3.597 [0.983, 6.228]|4908714567 / 4021716361|647186 / 582538|
+|AB|65.765|77.719|-0.269 [-3.118, 2.572]|4081139104 / 4662584829|643553 / 667287|
+|BA|62.897|76.005|2.599 [-0.188, 5.364]|4471927132 / 4159232299|665167 / 631590|
+|RigidEarly|62.173|75.988|3.323 [0.782, 5.731]|4272892191 / 3763247881|580078 / 539498|
+|ShamEarly|59.141|73.519|6.355 [3.496, 9.176]|6315223115 / 4114885553|728194 / 607255|
+|Direct|67.893|76.750|-2.397 [-3.436, -1.433]|1328054691 / 2097608996|294470 / 316775|
+|Indirect|66.156|76.591|-0.661 [-1.288, -0.097]|1465647075 / 1604828556|218407 / 225229|
+|B00|69.147|77.396|-3.651 [-5.156, -2.198]|1723708624 / 2945059030|458591 / 499441|
+|NPnew|58.113|73.536|7.383 [4.609, 10.448]|4602058321 / 1593283967|476623 / 349770|
+|CLSnew|18.131|24.445|47.365 [42.677, 51.864]|36284246886 / 3259376689|1652376 / 270698|
+
+CLIP sai, B10 đúng, A11 sai nghiêm ngặt chiếm 3.520 [2.733, 4.471] điểm mất AP ban đầu theo ước lượng lấy mẫu. Tỷ lệ sửa so với đối chứng cùng góc trước MLP thay đổi 25.024 [18.733, 30.457] điểm phần trăm, sau MLP 1.401 [-1.983, 4.759], sau MLP so với FP -2.745 [-5.147, -0.380]. Tương tác hai phía trên mAP là 0.102 [-1.179, 1.245]. Nhóm lỗi này được chọn theo B10 và A11, không đại diện mọi lỗi.
+
+GPU 0 có 20 trường hợp đổi thứ hạng khi hoán vị gallery, 1 trường hợp đổi vị trí top 200. Thời gian khởi động và lập chỉ mục 120.8 giây, đỉnh 1,630,595,584 byte, độ trễ trung vị 38.61 ms cho cả gói.
+
+GPU 1 có 20 trường hợp đổi thứ hạng khi hoán vị gallery, 1 trường hợp đổi vị trí top 200. Thời gian khởi động và lập chỉ mục 120.5 giây, đỉnh 1,630,595,584 byte, độ trễ trung vị 38.23 ms cho cả gói.
+
+Đối chiếu hai tệp đầy đủ với 142 phần, mốc gốc P91 và năm mốc P115. Các điểm theo ID khớp, kiểm tra đầu vào hai sketch bị từ chối. Hòa KD có thể đổi thứ hạng, chỉ dùng kết quả chẩn đoán. Không chuyển tập. [Chi tiết kiểm tra](validation.json) · [Hiệu ứng ghép](interaction.json).
