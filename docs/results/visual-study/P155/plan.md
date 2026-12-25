@@ -1,0 +1,3 @@
+# P155 · Đồng thuận có dự báo lợi ích riêng khi đổi query sketch?
+
+Khóa 2026-12-25T15:06:06.5882155+07:00. Dùng 625 cặp từ P154, Ext‑1. Đã thấy đồng thuận Z liên hệ dương với AP của FP, Psham, CLIP. Nếu nó đặc hiệu cho việc dùng query prefix thì chênh Z trong cùng nguồn phải có tương quan dương với hiệu AP Qfix trừ NP và FP trừ Pfix. Cả hai đều đổi riêng query sketch. So với đổi riêng photo, lấy Qfix trừ Pfix làm phép thử đặc hiệu. Yêu cầu cả ba có CI95 dưới > 0 sau kiểm soát độ tập trung như P154, và kiểm tra dấu khi lần lượt bỏ một lớp. Nếu trượt, không dùng Z làm lý do thay query. So sánh thêm với NP, chênh FP trừ NP và Psham trừ FP. Không dùng tín hiệu trong suy luận.
