@@ -1,5 +1,7 @@
 # P195 · Nhận ra ảnh nguồn chưa đủ để tìm những ảnh còn lại cùng lớp
 
+[Đã khôi phục 379 truy vấn và đối chiếu toàn bộ Ext‑1](../P195-replay/README.md). Bản tạm bên dưới được giữ để kiểm tra lịch sử.
+
 **Kết quả tạm trên 13.800/14.179 sketch của Ext‑1.** Bridge mất kết nối trước khi lấy 379 truy vấn cuối của một lớp. Đã kiểm 138 đoạn, khớp ID và AP năm đối chứng với P194. Chưa có hai tệp chấm đầy đủ. Chỉ dùng để bác hướng trực tiếp. Xem [kế hoạch](plan.md), [nguồn](sources.md), [đo trên phần đủ](partial_bands.json), [cận](triage.json), [cặp đảo](result.json).
 
 U9 giữ quan hệ từng cặp patch sau khi loại xu hướng riêng từng patch. mAP@all trên cùng phần đã xác minh là U9 5,530, A9 4,815, Uperm 4,175, Psham 69,887. Dù mọi truy vấn thiếu đều đạt 100, U9 tối đa 8,055. So Psham, U9 sửa 4.782.748.154 cặp và phá 64.539.842.233 cặp, đưa 127.411 lượt ảnh đúng vào và 2.037.314 ra top 200.
