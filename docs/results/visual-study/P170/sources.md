@@ -1,0 +1,5 @@
+# P170 · Đối chiếu phân rã sau khi kiểm tra
+
+Đã đối chiếu ngày 25/12/2026. [Kobayashi et al., EMNLP 2020, mục 2 và 3](https://aclanthology.org/2020.emnlp-main.574/) đã tách trọng số và tác dụng của vector được đọc. [Gandelsman et al.](https://arxiv.org/abs/2310.05916) phân rã biểu diễn CLIP theo head, patch, tầng. [Second-order lens](https://arxiv.org/abs/2406.04341) theo dõi đường neuron qua head về đầu ra. P170 kế thừa phân rã tuyến tính theo head. Không tuyên bố attention và value là phát hiện mới. Phép kiểm tra riêng ở đây là dùng sai phân giữa hai bản vẽ cùng nguồn, kể cả sau chuẩn hóa cosine, rồi kiểm tra độ phụ thuộc vào việc ghép tọa độ.
+
+Từ khóa `attention weight transformed vector norms`, `CLIP via text-based decomposition`, `effective attention identifiability`. [Brunner et al.](https://arxiv.org/abs/1908.04211) tách phần trọng số không thay đổi kết quả. Điều kiện đủ về độ dài chuỗi của họ không áp dụng trực tiếp cho 49 patch và 64 chiều mỗi head. Đối chứng hoán vị trong P170 giữ tổng bằng cách cùng đổi cả a và V. Không chứng minh bản vẽ khó sinh ra value có lỗi. Cần can thiệp lên vector của từng ảnh và đếm hỏng mới.
