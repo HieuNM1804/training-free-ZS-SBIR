@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P197
+# CLIP ảnh–ảnh · P107 đến P198
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -109,3 +109,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P195 | [Nhận ra ảnh nguồn chưa đủ để tìm những ảnh còn lại cùng lớp](docs/results/visual-study/P195/README.md) | [visual-edge-components](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/eddf0c2f53cb23bac97b8d694a3585910d1ac318/experiments/visual_edge_components) |
 | P196 | [Lợi thế của key trải trên nhiều ảnh, kể cả khi ảnh nguồn luôn đứng đầu](docs/results/visual-study/P196/README.md) | [visual-ranking-coverage](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/359abc170d3f1d1a4278e5a8c0fe256ad3243a3a/experiments/visual_ranking_coverage) |
 | P197 | [Hai chỉ dấu độ dễ của bản vẽ không dự báo được lợi thế key phía sketch](docs/results/visual-study/P197/README.md) | [visual-redraw-predictability](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b0f54c4fc6ba15c9d59e9786af11b3bb1e4fd82e/experiments/visual_redraw_predictability) |
+| P198 | [Bỏ đường quay lại qua key làm hỏng nhiều cặp hơn số sửa được](docs/results/visual-study/P198/README.md) | [visual-conditional-routing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/71943de14c564a79edb8def1d12a579056b67e0d/experiments/visual_conditional_routing) |
