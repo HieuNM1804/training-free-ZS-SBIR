@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P184
+# CLIP ảnh–ảnh · P107 đến P187
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -96,3 +96,6 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P182 | [Loại phép trừ phản ứng trung bình của các patch nhận](docs/results/visual-study/P182/README.md) | [visual-recipient-effect](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/5487606180dc5035e5b28d8a32170f77b4f7f539/experiments/visual_recipient_effect) |
 | P183 | [Hơn 71% phần mất AP còn lại khi cho phép chọn riêng từng sketch bằng đáp án](docs/results/visual-study/P183/README.md) | [visual-family-bound](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b0a24b60708a034d5feba57bc1b0e478d7098b52/experiments/visual_family_bound) |
 | P184 | [Cùng bộ ba có thể được sửa bằng bản vẽ khác cùng nguồn](docs/results/visual-study/P184/README.md) | [visual-persistent-pairs](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/46255a735b40c8da4f128c826940fca3b2029f85/experiments/visual_persistent_pairs) |
+| P185 | [Tín hiệu nguồn ở nhóm AP thấp](docs/results/visual-study/P185/README.md) | [visual-identity-retention](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/eb8d89bf2207b1da49388ef6cfe90b218e3cfa3a/experiments/visual_identity_retention) |
+| P186 | [AP lớp chênh lớn dù tỷ lệ ghép nguồn thay đổi ít](docs/results/visual-study/P186/README.md) | [visual-redraw-identity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e13d22599c3973a074e50d8452d2d9023de897d2/experiments/visual_redraw_identity) |
+| P187 | [Ưu tiên chung giữa các bản vẽ làm đổi dấu phép đo nhận diện nguồn](docs/results/visual-study/P187/README.md) | [visual-source-preference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9f7c4675e0ad52ce5cde19f66d3d09bbc8ae011f/experiments/visual_source_preference) |

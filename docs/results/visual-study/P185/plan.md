@@ -1,0 +1,5 @@
+# P185 · Nhận diện nguồn khi cả hai sketch đều có AP thấp
+
+Khóa 2026-12-25T21:58:11.386971. P184 chưa tách được lỗi nhận ảnh nguồn và lỗi khái quát lớp. Tiếp nối P162, P183. Cố định nhóm 2.291 sketch trước, chỉ dùng cosine đã chấm P166. Mỗi sketch so nguồn thật và 99 nguồn cùng lớp. Với từng cặp nguồn cùng lớp có sketch khó ở cả hai, chọn đều bản vẽ khó từng đầu. Tính xác suất tổng điểm ghép thật lớn hơn ghép chéo, hòa tính nửa. Đối chứng cùng cặp nguồn có cả hai nhóm ở cả hai đầu, so khi cùng dùng bản khó và cùng dùng bản còn lại. Trung bình đều từng cặp nguồn đủ điều kiện. Mỗi cặp hai bản vẽ loại độ lệch cộng hàng và cột. Chỉ hậu kiểm. Không dùng nguồn, nhóm hay nhãn khi truy hồi.
+
+H1 Psham ghép thật trên hai bản khó vượt 50%. H2 CLIP gốc cũng vượt 50%. H3 Psham cao hơn CLIP trên cùng cặp. H4 ở các nguồn có đủ hai nhóm, ghép hai bản còn lại tốt hơn hai bản khó. H5 cùng kết luận H1 khi chỉ so một chiều với 99 nguồn. CI95 ghép 25 lớp 10.000 lượt seed 42. H1 trượt thì bỏ giả thuyết tín hiệu nguồn còn ở nhóm khó. Không suy ra khả năng phân lớp hay tăng mAP từ nhận nguồn.
