@@ -1,0 +1,7 @@
+# P182 · Giữ phần cập nhật riêng cho patch nhận
+
+Khóa 2026-12-25T21:08:40.051191. Điểm mất sau hạng 1.000 của Psham là 20,82. P115 cho thấy giữ nguyên cập nhật MLP 11 phía photo nhưng bỏ phép cộng trực tiếp của attention đạt 70,326, xáo trộn đầu vào MLP vẫn đạt 70,353. P181 quy 71,12% tín hiệu lớp phục hồi ở lỗi sâu FP cho trung bình và độ phân tán value, chưa chứng minh lý do. Giả thuyết là phần thông điệp gây cùng một thay đổi ở các patch nhận làm suy yếu tín hiệu riêng.
+
+Với patch x_i sau block 10, thông điệp a_i ở attention 11, F=MLP11∘LN, thay đầu ra block 11 bằng x_i+F(x_i+a_i)−mean_j[F(x_j+a_i)−F(x_j)]. Đây là trừ tác động trung bình của cùng a_i trên 49 patch trong ảnh. Nếu F affine, kết quả bằng x_i+F(x_i). Đọc FP block 12, cả hai phía, cosine nguyên. Không tham số. Có thể làm mất thông tin lớp toàn cục. Chi phí thêm 49×49 lần MLP trên token, không thêm lượt encoder.
+
+Ext‑1 đầy đủ, RGB một sketch, không thay gallery. H1 trên cặp CLIP và FP đều sai nghiêm ngặt, tỷ lệ sửa theo trọng số lỗi AP của CLIP vượt tắt hẳn attention và trừ nhầm cột. H2 mAP vượt FP, tắt attention, giữ toàn bộ MLP, tráo cột và trừ trung bình chung. H3 tăng AP ngoài ảnh đúng đầu tiên so FP. CI95 dưới dương ghép 25 lớp, seed 42, 10.000 lượt. Yêu cầu Both vượt Psham ≥2 điểm, CI và bỏ từng lớp dương, sửa nhiều hơn hỏng, vào top 200 nhiều hơn ra, đóng góp sau hạng 1.000 dương. Đo tách sketch và photo, ghi lỗi đồng điểm. Bác bỏ nếu trượt, không chọn đối chứng để cứu.
