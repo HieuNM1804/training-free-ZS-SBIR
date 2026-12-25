@@ -9,3 +9,7 @@ Tăng 1,462 so tráo tọa độ chữ, 1,027 so bỏ chữ, chỉ 0,023 [−0,6
 Với q và p đã chuẩn hóa và G đối xứng, hai ablation một phía cùng tử qᵀGp. Chỉ sửa sketch chia cho ‖Gq‖ cố định theo query. Chỉ sửa photo chia cho ‖Gp‖ theo ứng viên. Trong số học chính xác, mọi khác biệt thứ tự giữa hai phía chỉ do mẫu số. Chênh +0,277 [−0,428, 1,051] chưa chứng minh ưu thế theo miền.
 
 Đã khớp 142 đoạn và 5 mốc. Khi đảo gallery, 20 sai khác số học cỡ 2,23e−16, không đổi vị trí top 100, 200, 512 ở ca kiểm tra. Chỉ chẩn đoán. Dùng launch.py, smoke.py, launch.py --start, pull.py --watch, finish.py.
+
+## Hậu kiểm sau khi biết điểm riêng từng phía
+
+Mức tăng của hai lần thay riêng cộng lại cao hơn mức tăng khi thay đồng thời 1,402 [0,923, 1,898] điểm mAP@all, cùng dấu ở 22/25 lớp. Phần tính ở hạng trên 1000 của mỗi thứ tự là 1,178 [0,765, 1,606]. Đây là phần đóng góp theo hạng riêng trong mỗi cấu hình. Chưa kết luận hai lần sửa tác động cùng bộ ba. [Thiết kế](normalization.md) và [kết quả](normalization.json). Chạy normalization.py với dữ liệu P199. Cả hai phép biến đổi một phía dùng chung dạng song tuyến tính. Do đó không suy ra lỗi photo nặng hơn lỗi sketch.
