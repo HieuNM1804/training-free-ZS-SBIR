@@ -1,0 +1,3 @@
+# P153 · Có bao nhiêu cặp ở attention 11 còn cần sửa?
+
+Kiểm tra hậu nghiệm trên 142 phần từ P147, Ext‑1 đã khảo sát. Sau khi thấy tỷ lệ sửa của FP, Psham và B00 trong E, kiểm tra phần còn lại trên cùng cặp. E đòi CLIP sai, B10 đúng và A11 sai nghiêm ngặt theo KD. Dùng riêng trọng số AP tại hạng CLIP gốc, tách hòa. Tính tỷ lệ của E trong toàn bộ lỗi CLIP nghiêm ngặt vẫn sai ở đầu đọc cuối. Kiểm tra lại khi giữ trọng số mỗi nguồn như nhau. Kiểm tra nếu Psham đã xếp đúng, tối đa bao nhiêu khối lượng còn có thể sửa thêm và có bao nhiêu phải sửa ở ngoài E. Không xem đại lượng này là cận cho thay đổi mAP. Không chạy suy luận, không chọn tham số.
