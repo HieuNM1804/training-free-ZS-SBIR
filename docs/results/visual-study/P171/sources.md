@@ -1,0 +1,7 @@
+# P171 · Đối chiếu cơ chế và cách bác bỏ
+
+Đối chiếu ngày 25/12/2026. Từ khóa `CLIP head patch decomposition`, `multi-head convex hull`, `shared weights across heads`, `effective attention`. Phép tính được khóa trước khi xem kết quả. Đối chiếu này cập nhật trong lúc chấm.
+
+[Gandelsman và cộng sự, ICLR 2024](https://arxiv.org/abs/2310.05916) mô tả tổng đóng góp theo head và vị trí. P171 kế thừa cách tách tuyến tính, cố định truy vấn theo P109. Không gán nhãn head bằng text. [Fel và cộng sự, v3, §7.1 và phụ lục J.4](https://arxiv.org/html/2510.08638v3) nêu đầu ra nhiều head nằm trong tổng Minkowski của các bao lồi. Hình học đó có tiền lệ. Việc giả định một hệ số chung cho mỗi vị trí còn giữ ý nghĩa riêng của từng head cần được kiểm tra. P171 chỉ chiếu lên bao affine của tổng các vector cùng vị trí trước chuẩn hóa. Có thể có hệ số âm. Phép chiếu không tương đương đưa đầu ra về một phân phối attention khả thi.
+
+P158 chiếu thay đổi value block 11 vào không gian khác biệt patch cũ. P171 chiếu chính đầu ra block 12 bằng vector cùng vị trí của mọi head, chưa đủ để gọi là đóng góp mới. MeanAttn và SharedLogit cùng thuộc bao affine, còn Sham đổi vị trí giữa head, Angle khớp độ lệch góc. Mọi phương án giữ cosine. Kiểm tra H1 trên cùng bộ ba, rồi H2 và H3 trên AP nhằm phát hiện phần sửa bị triệt tiêu bởi lỗi mới. Với 49 patch, chi phí ngoài FP chủ yếu là 49 lần chiếu vector và phân rã Gram 48×48. Không giữ vector khác ảnh khi mã hóa.

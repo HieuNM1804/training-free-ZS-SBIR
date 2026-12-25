@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P170
+# CLIP ảnh–ảnh · P107 đến P172
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -82,3 +82,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P168 | [Phần lớn biến thiên giữa bản vẽ cùng nguồn nằm ở chênh lệch giữa lớp](docs/results/visual-study/P168/README.md) | [visual-source-variance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/de8c803b355f1a3268b6adc9f23e0472081b833d/experiments/visual_source_variance) |
 | P169 | [Biến thiên biên chung và riêng theo lớp sai](docs/results/visual-study/P169/README.md) | [visual-margin-common](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/07bca591a51d7cdae38af7af81a84e8b012324a6/experiments/visual_margin_common) |
 | P170 | [Biến thiên nội dung và cách chọn patch ở sketch](docs/results/visual-study/P170/README.md) | [visual-write-variance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/238c53b75af637b0e22e8731efad7874df31d229/experiments/visual_write_variance) |
+| P171 | [Ép các head dùng một tổ hợp patch chung không cải thiện khả năng truy hồi theo lớp](docs/results/visual-study/P171/README.md) | [visual-common-patch](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f7b29296e1ef51ae521f6477f4bfda9d67efc98c/experiments/visual_common_patch) |
+| P172 | [Lợi thế nhận đúng nguồn của P171 không rõ khi ghép hai chiều](docs/results/visual-study/P172/README.md) | [visual-source-decay](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/a126fef0ba91966fb8670d197b5a863991fac79d/experiments/visual_source_decay) |
