@@ -171,12 +171,12 @@ def paired(meta,z,bs):
     for j,mode in enumerate(modes):
         info=bs.ci(bs.total(ap[:,j]))
         table.append(dict(mode=mode,mAP=info['mean'],low=info['ci95'][0],high=info['ci95'][1],
-                          mAP201=ap200[:,j].mean(),P100=z['p100'][:,j].mean(dtype=float)*100,
+                          mAP200=ap200[:,j].mean(),P100=z['p100'][:,j].mean(dtype=float)*100,
                           hits=hits[:,j].mean(),median_AP=np.median(ap[:,j])))
         for c,name in enumerate(meta['classes']):
             ix=bs.y==c
             classrows.append(dict(mode=mode,label=name,n=ix.sum(),mAP=ap[ix,j].mean(),
-                mAP201=ap200[ix,j].mean(),hits=hits[ix,j].mean(),delta=(ap[ix,j]-ap[ix,0]).mean(),
+                mAP200=ap200[ix,j].mean(),hits=hits[ix,j].mean(),delta=(ap[ix,j]-ap[ix,0]).mean(),
                 fixed=z['pair_changes'][ix,j-1,0].sum() if j else 0,
                 broken=z['pair_changes'][ix,j-1,1].sum() if j else 0,
                 entered=z['entered200'][ix,j].sum(dtype=int),left=z['left200'][ix,j].sum(dtype=int)))
