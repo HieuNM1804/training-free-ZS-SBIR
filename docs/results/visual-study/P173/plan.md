@@ -1,0 +1,7 @@
+# P173 · Khả năng phân biệt hay thang điểm của sketch?
+
+Khóa 2026-12-25T18:55:19.734985 trước khi chấm. Phân tích hậu kiểm bảng điểm P166 trên Ext‑1, không đổi biểu diễn hay bảng xếp hạng. P169 cho thấy chênh lệch giữa các bản vẽ cùng nguồn thường cùng dấu trước nhiều đối thủ. Phóng to mọi cosine của một sketch cũng có thể làm biên lớn hơn mà giữ nguyên thứ hạng. Đo riêng hai hiệu ứng trước khi can thiệp tiếp vào encoder. Chỉ dùng nhãn trong evaluator.
+
+Với mỗi hàng, M là trung bình điểm lớp đúng trừ trung bình 24 tâm lớp sai. S là độ lệch chuẩn các điểm sai khi mỗi lớp sai có trọng số như nhau, trong lớp chia đều. D=M/S bất biến khi thay điểm bằng a·điểm+b với a dương theo từng sketch. Trong mọi cặp bản vẽ cùng nguồn, ΔM = S̅ΔD + D̅ΔS. Tỷ lệ có dấu của thành phần thứ nhất là tổng trung bình ΔM·S̅ΔD chia tổng trung bình ΔM², phần còn lại thuộc thang điểm. Chia đều cặp trong từng nguồn, đều nguồn trong lớp, đều lớp. Kiểm tra phương sai M khớp U ở P169. So độ đồng thuận D và AP khác nửa gallery như P169, cùng chỉ số cho M và S. Giữ nguyên ID trùng. Đo liên hệ, chưa kết luận nhân quả.
+
+Dự đoán cho FP. H1 phần D trên 50%. H2 đồng thuận D trên 75%. H3 đồng thuận D vượt M. H4 đồng thuận D vượt S. CI95 ghép 25 lớp, 10.000 lần seed 42, xét từng giả thuyết. Nếu trượt H1 hoặc H2 thì dừng diễn giải biến thiên biên như tín hiệu chính. Nếu trượt H3 thì không xem D là chỉ báo tốt hơn. So CLIP, NP, FP và Psham. Không dùng D, S lúc truy hồi.
