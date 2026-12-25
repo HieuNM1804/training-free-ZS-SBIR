@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P165
+# CLIP ảnh–ảnh · P107 đến P167
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -77,3 +77,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P163 | [Ưu tiên photo của CLIP gốc còn thấy rõ ngay cả ở sketch khác lớp](docs/results/visual-study/P163/README.md) | [visual-attraction-specificity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0ea211b10fab34291054b6f35bd30bbf091179db/experiments/visual_attraction_specificity) |
 | P164 | [Mức ưu tiên photo trên cùng 35.488 cặp](docs/results/visual-study/P164/README.md) | [visual-pair-overlap](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/894b3c4fa9be8bdd9c16229a2fb6e3c53e817bc2/experiments/visual_pair_overlap) |
 | P165 | [Ưu tiên chung trên ba triệu cặp photo khác lớp](docs/results/visual-study/P165/README.md) | [visual-class-preference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/62eea4d8e15c55ed5eca7c5f82fac460e8de043a/experiments/visual_class_preference) |
+| P166 | [Thiên lệch chung của photo chỉ chiếm một phần tư mức tăng biên trên cặp đã sửa](docs/results/visual-study/P166/README.md) | [visual-error-attribution](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/385c14aa32e003d0267de5b6b8a76c20de774ab4/experiments/visual_error_attribution) |
+| P167 | [Sai khác giữa các bản vẽ chiếm ưu thế trong lỗi ở cuối bảng của fixed-prefix](docs/results/visual-study/P167/README.md) | [visual-loss-factors](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1dad316d9293daec85957cca56ddffbe65e8c4eb/experiments/visual_loss_factors) |

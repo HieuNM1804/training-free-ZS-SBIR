@@ -1,0 +1,7 @@
+# P166 · Ba thành phần của biên trên các bộ ba thực sự làm mất AP
+
+Khóa 2026-12-25T17:00:07.050520 sau P165. Ext‑1, mọi sketch và photo. Giữ các vector, thứ tự và bộ chấm P161. Chỉ evaluator ghi các hàng cosine sau khi chấm để phân tích. Không đổi đầu ra truy hồi. Không đưa bất cứ thống kê khác ảnh nào vào model. Đối chiếu thứ hạng, AP theo ID và checksum.
+
+Mỗi dương hạng r, R dương, một âm đứng trước có khối lượng 1/(rR) trong 1−AP. Chọn một âm đều trong đám đứng trước, từng dương, hai lần seed 42,43 và nhân số âm. Gọi m biên cosine dương trừ âm. F là trung bình biên của 23 lớp khác lớp dương A và lớp âm B, đều lớp. E là trung bình trong A loại tất cả sketch cùng ảnh nguồn với truy vấn. Tất cả phép sau chỉ trên bộ ba đã chấm. Phân rã m=F+(E−F)+(m−E). Hỏi khi nào m âm nhưng m−F dương. Đây là chẩn đoán hiệu theo nhóm, không phải thay đổi điểm triển khai được. Kiểm tra sâu sau 1.000 theo bảng đang đo, hòa riêng.
+
+H1. Hơn nửa tổn thất CLIP có m−F dương. H2. Tỷ lệ đó giảm ít nhất 20 điểm phần trăm khi dùng Psham trên lỗi riêng. H3. Trên lỗi CLIP được FP sửa, phần thay đổi F lớn hơn một nửa thay đổi trung bình m. H4. Ở Psham, E dương trên đa số khối lượng mất ở đuôi, cho thấy chỉ riêng ảnh khó phân biệt chưa đủ giải thích. Bootstrap ghép 25 lớp truy vấn, giữ tham chiếu sau chấm cố định, 10.000 lượt seed 42. Cần cả cận dưới 95% vượt ngưỡng. Đối chiếu NP, FP, lỗi mới và lỗi chung. Không biến F, E thành hướng xử lý gallery. Không xem Ext‑2, TU.
