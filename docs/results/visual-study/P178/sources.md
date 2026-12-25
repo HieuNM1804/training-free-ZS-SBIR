@@ -1,0 +1,5 @@
+# Phạm vi đối chiếu P178
+
+Đọc bản đầy đủ ngày 25/12/2026. [Gandelsman và cộng sự](https://arxiv.org/html/2310.05916v4) §3.3 và phụ lục A.1 chỉ ra phép phân rã theo vị trí và head, có thang LayerNorm phụ thuộc đầu vào. Khi so cùng một sketch với nhiều photo, một hệ số chung phía sketch không đổi thứ tự. Điều này không suy ra cho hệ số khác nhau ở từng photo. [IsoCLIP](https://arxiv.org/html/2603.19862v2) xử lý méo do phổ của tích hai phép chiếu ảnh và văn bản. Đó là cơ chế khác với chia cho chuẩn riêng một vector. P178 giữ nguyên phép chiếu ảnh và không dùng văn bản. [Fel và cộng sự](https://arxiv.org/html/2510.08638v3) §7.1 tách hình học đầu ra nhiều head. Ba thông điệp đã chiếu của P178 là ba cách đọc cùng ảnh. Tổng có hệ số âm không nhất thiết đạt được bằng attention hợp lệ.
+
+P176–177 đã đo tương tác tổng. Đổi chuẩn trước phép cộng và đếm biên sau khi chấm là phép kiểm định riêng cho P178. Không tuyên bố mới về phép chuẩn hóa, phân rã tuyến tính hoặc chất lượng ảnh. Không suy từ một tương tác của NP sang nguyên nhân tổn thất của FP hoặc Psham.

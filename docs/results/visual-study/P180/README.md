@@ -1,0 +1,7 @@
+# P180 · Tín hiệu lớp đúng suy yếu ngay cả khi bỏ điều kiện phải sửa được lỗi
+
+Trên cặp FP sai nghiêm ngặt sau hạng 1.000, thay sketch bằng bản khác cùng ảnh nguồn làm biên thay đổi trung bình +0,15938. Thành phần lớp đúng chiếm 59,07% [50,23, 66,84], lớp sai 22,75% [18,00, 28,30] và riêng hai ảnh 18,18% [14,69, 22,55]. H1–H4 đạt theo CI95 riêng, H5 trượt. Cận dưới của phần lớp đúng chỉ sát 50%. Nhóm vẫn có điều kiện lỗi ban đầu, có thể có hồi quy về trung bình. Chưa suy ra một phép tính gây lỗi trong encoder.
+
+Chỉ chọn lần đổi thành công như P179 làm phần lớp đúng tăng 2,46 điểm phần trăm [1,86, 3,15]. Tỷ lệ lớp đúng tăng trên cả hai nửa gallery giảm từ 84,13% xuống 69,90% khi bỏ điều kiện, chênh 14,23 [12,81, 15,83]. Với Psham, lớp đúng chiếm 58,84% [49,57, 66,68]. Ở cặp FP không sửa được, thành phần lớp đúng trung bình −0,01632, trong khi lớp sai đóng góp +0,00710. Nên dùng thay đổi lớp đúng thay cho chỉ số giảm điểm lớp sai trong phép thử cơ chế tiếp theo.
+
+Không dùng bản vẽ khác khi truy hồi. Chỉ hậu kiểm cosine P166, Ext‑1, 14.179 sketch, 17.100 ảnh giữ bản trùng. Lấy mẫu như P179, giữ 99,985% khối lượng lỗi sâu FP, bootstrap ghép 25 lớp 10.000 lần seed 42. Tái lập audit.py trên Kaggle từ P166, check.py tại workspace với P179. M,U,V,L trong JSON nhân 100. Trường Us,Vs,Ls là tỷ lệ phần trăm của tổng biên. [Khóa](plan.md) · [Kết quả](decision.json) · [Kiểm tra](source.json)

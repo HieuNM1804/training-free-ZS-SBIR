@@ -1,0 +1,5 @@
+# P180 · Bỏ điều kiện bản vẽ thứ hai phải đảo được hạng
+
+Khóa 2026-12-25T20:45:27.387605 trước chấm. P179 quy 61,53% phần biên phục hồi về lớp đúng trên lỗi sâu đã sửa của FP. Giữ nguyên các cặp p,n, sketch thay thế cùng nguồn, hạng ban đầu, hai seed và trọng số của P179. Đo cả khi thay sketch làm xấu đi. Chỉ yêu cầu có bản vẽ khác và lỗi ban đầu nghiêm ngặt theo KD. Bổ sung nhóm không sửa và tái lập nhóm đã sửa của P179. Kiểm tra tổng hai nhóm có khớp tập không điều kiện. Đo U,V,L như P179, không dùng điểm hay nhãn trong truy hồi. Chỉ phân tích P166 đã chấm trên Ext‑1.
+
+H1 trung bình thay đổi biên M dương. H2 U>V. H3 U>M/2. H4 U>V ở Psham. H5 tỷ lệ U>0 ở cả hai nửa gallery vượt 75%. Các giả thuyết dùng lỗi sâu ban đầu sau hạng 1.000 và trung bình có trọng số mất AP, CI95 ghép 25 lớp, 10.000 lượt seed 42. Nếu H1–H3 không cùng đạt, loại diễn giải mất lớp đúng chi phối khi bỏ chọn ca thành công. Ghi cả hiệu chọn mẫu đối với U/M và U đồng dấu. Không suy ra nguyên nhân encoder từ kết quả này.

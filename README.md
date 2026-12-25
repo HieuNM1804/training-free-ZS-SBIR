@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P177
+# CLIP ảnh–ảnh · P107 đến P180
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -89,3 +89,6 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P175 | [Độ phân tán logit có tác dụng trái chiều tùy hướng đọc trên photo](docs/results/visual-study/P175/README.md) | [visual-side-spread](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/036d6bc97ac478fccded0140fa15e171ed54993a/experiments/visual_side_spread) |
 | P176 | [Tích trước softmax chỉ giải thích một phần bất đối xứng ở photo](docs/results/visual-study/P176/README.md) | [visual-logit-interaction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/70af62c014150dfa8f9d98d93fb9729858b72945/experiments/visual_logit_interaction) |
 | P177 | [Trọng số AP làm giảm chênh lệch đảo hạng giữa photo và sketch](docs/results/visual-study/P177/README.md) | [visual-rank-weight](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/73a2812d5532acb036c2a25e9b12428778ab043d/experiments/visual_rank_weight) |
+| P178 | [Phép chuẩn hóa cuối không chi phối tương tác đảo hạng](docs/results/visual-study/P178/README.md) | [visual-cosine-order](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/3fa1a5e5ff8c58c60879a7a81c25219cc25b2e32/experiments/visual_cosine_order) |
+| P179 | [Khi bản vẽ khác cùng nguồn sửa một lỗi sâu, tín hiệu lớp đúng phục hồi nhiều nhất](docs/results/visual-study/P179/README.md) | [visual-redraw-rival](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1707fd22786945b640d4aa69ac66afba3bb86f19/experiments/visual_redraw_rival) |
+| P180 | [Tín hiệu lớp đúng suy yếu ngay cả khi bỏ điều kiện phải sửa được lỗi](docs/results/visual-study/P180/README.md) | [visual-redraw-selection](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/41409bad35e0ee92944ac215585b6cc1f68221ea/experiments/visual_redraw_selection) |
