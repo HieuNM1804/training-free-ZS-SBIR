@@ -23,4 +23,4 @@ def breadth(z,bs):
     return diff
 if __name__=='__main__':
     meta,z=load()
-    print(breadth(z,Bootstrap(z['class_ids']))['Key-FP'])
+    print(breadth(z,Bootstrap(z['class_ids']))['Balance-FP'])
