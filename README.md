@@ -1,5 +1,7 @@
 # CLIP ảnh–ảnh · P107 đến P149
 
+[Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
+
 [Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
 | Cấu hình | Ext‑1 @all | Ext‑2 @200 | TU @all | Trung bình |
