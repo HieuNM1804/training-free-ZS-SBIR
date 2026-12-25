@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P131
+# CLIP ảnh–ảnh · P107 đến P138
 
 [Chấm chuyển giao P117](docs/results/visual-study/P117/README.md) · [Kiểm định P131](docs/results/visual-study/P131/README.md)
 
@@ -41,3 +41,10 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P129 | [Mức tăng gần nhau đến từ những cặp nào?](docs/results/visual-study/P129/README.md) | [visual-shared-pairs](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/cb9e074c9faa5f8bd276f9c7eec344b4ab0b4ed5/experiments/visual_shared_pairs) |
 | P130 | [Đối chứng trên ảnh âm liền hạng](docs/results/visual-study/P130/README.md) | [visual-local-null](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/1ad0d0a47ae8735dc70287e0a2d612938fffbd0f/experiments/visual_local_null) |
 | P131 | [Tách tín hiệu chọn patch khỏi nội dung đọc](docs/results/visual-study/P131/README.md) | [visual-selection-axis](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e9a637a68bf18c86d3e781c0b0600a9e21746525/experiments/visual_selection_axis) |
+| P132 | [Bất đối xứng sketch và photo khi bỏ tọa độ chọn patch](docs/results/visual-study/P132/README.md) | [visual-side-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/92b4684a015d45d3b44c246115b0e0a39bf28347/experiments/visual_side_contrast) |
+| P133 | [Tín hiệu độ tập trung có giải thích hai phía?](docs/results/visual-study/P133/README.md) | [visual-concentration](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/76bd543a3cfed1486573806debd502d112ee86fd/experiments/visual_concentration) |
+| P134 | [Xếp đúng riêng từng chiều và phân biệt hai lớp](docs/results/visual-study/P134/README.md) | [visual-reciprocal-test](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c9e6489020ad2ae2ffb7a4c0bddd3db75f928bbc/experiments/visual_reciprocal_test) |
+| P135 | [Tổng biên đã dương trước khi sửa](docs/results/visual-study/P135/README.md) | [visual-contrast-ceiling](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/4d00aa4d8413690bef4567218daa0efba713bf49/experiments/visual_contrast_ceiling) |
+| P136 | [Giới hạn của một dịch điểm cộng chung cho mỗi photo](docs/results/visual-study/P136/README.md) | [visual-conflicts](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/adb5f28cffc6386a2903d9c61885698afc9c099e/experiments/visual_conflicts) |
+| P137 | [Xung đột mới xuất hiện thế nào khi đọc patch?](docs/results/visual-study/P137/README.md) | [visual-conflict-flow](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0965b6b74d29d90f905a65ad4d45b59c0b65c66f/experiments/visual_conflict_flow) |
+| P138 | [Đối chứng thay photo trong cùng cặp lớp](docs/results/visual-study/P138/README.md) | [visual-conflict-control](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f0881b5ca436e5182e7b9ccb8e3a3cc04f77ca3f/experiments/visual_conflict_control) |

@@ -1,0 +1,5 @@
+# P135 · Biên tổng đã đúng từ đầu hay không chứa tín hiệu?
+
+Khóa 2026-12-25T07:15:27.6327452+07:00. P134 cho thấy Qfix tăng số cặp cùng đúng nhưng không tăng dấu của tổng biên. Trên đúng mẫu đó, đo phần cơ hội còn lại ở NP. Giữ nguyên j, trọng số, hạng, cả placebo. H bão hòa đòi hỏi trên nhóm đều, cận dưới CI95 tỷ trọng tổng biên NP đã dương trong phần sửa được bởi Qfix >90%, cận dưới tỷ lệ tổng biên NP dương toàn nhóm >90%, và cận dưới tăng liên tục của tổng biên >0. Bác khi bất kỳ điều kiện trượt. Báo cả nhóm sát cạnh và placebo. Kiểm tra 2 trường hợp tổng biên đúng và sai trước sửa, phần chính sketch, phần đối diện. Dùng lại bootstrap P134.
+
+Đặt U=x+y, V=x−y. Tách Δ1[x>0] theo trung bình hai thứ tự thay U rồi V và V rồi U. Mọi ưu tiên photo cộng chung đều thuộc V. V cũng chứa tín hiệu riêng từng sketch nên không gọi V là thiên lệch. Đo riêng trên sửa và hỏng, tỷ trọng khối lượng hòa, không dùng nhãn trong suy luận. Nếu U giải thích trên nửa mức tăng thuần với CI95 ghép dương cho Qfix và cao hơn placebo thì có bằng chứng chống cơ chế dịch cộng thuần. Nếu không, giữ kết luận hẹp. Báo rõ nếu thay j làm đổi kết luận. Không chọn cấu hình từ phép đo.

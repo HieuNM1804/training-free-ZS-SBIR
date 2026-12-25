@@ -1,0 +1,5 @@
+# P137 · Có phải lỗi mới tạo ra phần xung đột tăng thêm?
+
+Khóa 2026-12-25T07:25:42.5469377+07:00. P136 đã thấy min hai chiều CLIP 1,748 và FP 3,553 trên mẫu. Kiểm tra phân rã ở cùng 614400 cặp photo và mọi sketch phù hợp. Đặt C(w) = tổng min trên từng cặp theo hai chiều, w là tổng trọng số lỗi mỗi chiều. Đo từng hiệu trong chuỗi C(cũ) → C(còn sai ở trọng số cũ) → C(còn sai ở trọng số mới) → C(mới). Phần thứ ba là mức xung đột tăng khi đưa lỗi mới vào, không mặc định mọi lỗi mới đều xung đột. Đảo thứ tự bằng cách thêm lỗi mới vào tập rỗng. Với khóa hòa tách riêng cặp nghiêm ngặt và kiểm tra dấu theo KD. Đánh giá cả khối lượng cũ giữ trọng số mới mà không thay thứ tự cặp sai trong đánh giá. Không suy cận trên mAP.
+
+H1 C(FP)−C(CLIP) dương. H2 hơn nửa C(FP) biến mất khi bỏ tất cả lỗi mới so với CLIP. H3 khối lượng mới xung đột thuần với nhau lớn hơn phần do đổi trọng số các lỗi cũ. Cả ba dùng CI95 bootstrap hai đầu, seed 42 và hai nửa cùng dấu. Tách CLIP→NP và NP→Qfix,Pfix,FP, so sánh lợi ích của đổi query sketch trừ photo. Chỉ báo thăm dò trên Ext‑1. Dừng giải thích do lỗi mới nếu H2 hoặc H3 trượt. Không áp dụng phép xử lý gallery.

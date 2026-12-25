@@ -1,0 +1,5 @@
+# P132 · Đường nào giải thích chênh lệch sketch và photo?
+
+Khóa 2026-12-25T07:01:27.7944590+07:00. Phân tích số liệu đã chấm trên Kaggle Ext‑1 từ P131. Đã thấy mAP cả hai phía, biết riêng sketch giảm 1,579 và photo tăng 0,353 so với FP. Dữ liệu thăm dò. Không chọn thêm cấu hình. Đo tác động trên cùng cơ hội đảo hạng, so với xoay cùng góc ở mỗi phía, với P116b cắt bằng hồi quy trên patch và với CLIP gốc.
+
+H1. Chiều bị bỏ có đóng góp riêng phân biệt ở sketch và gây hại ở photo. Yêu cầu chênh AP Sketch−Qangle âm, Photo−Pangle dương và hiệu hai chênh dương, mỗi CI95 ghép lớp không chứa 0. H2. Cơ chế gây lỗi mới trên nhiều ảnh đúng. Dự đoán dấu cũng giữ trên sửa trừ hỏng khi cân bằng cơ hội quanh cùng photo đúng ở FP, với ảnh hạng >1000 và trên số ảnh đúng top 200. Tách phần đổi trọng số của các cặp còn sai. Lưu cả tương tác hai phía và chênh biên chuẩn hóa, không cộng tỷ lệ rời để suy giao cặp. Bác nếu hỏng bất kỳ điều kiện. Seed 42, 10.000 bootstrap lớp. Nếu đối chứng cùng góc gây kết quả ngược, kiểm tra tính hợp lệ của quay xác định trong hình học cosine. Không dùng P131 để làm method mới.
