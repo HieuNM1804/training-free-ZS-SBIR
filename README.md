@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P182
+# CLIP ảnh–ảnh · P107 đến P183
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -94,3 +94,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P180 | [Tín hiệu lớp đúng suy yếu ngay cả khi bỏ điều kiện phải sửa được lỗi](docs/results/visual-study/P180/README.md) | [visual-redraw-selection](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/41409bad35e0ee92944ac215585b6cc1f68221ea/experiments/visual_redraw_selection) |
 | P181 | [Tín hiệu lớp đúng thay đổi ở cả value và tương quan của value với attention](docs/results/visual-study/P181/README.md) | [visual-redraw-alignment](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/95fb5f49cbe998dea188504213bbf27f8e95ec6e/experiments/visual_redraw_alignment) |
 | P182 | [Loại phép trừ phản ứng trung bình của các patch nhận](docs/results/visual-study/P182/README.md) | [visual-recipient-effect](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/5487606180dc5035e5b28d8a32170f77b4f7f539/experiments/visual_recipient_effect) |
+| P183 | [Hơn 71% phần mất AP còn lại khi cho phép chọn riêng từng sketch bằng đáp án](docs/results/visual-study/P183/README.md) | [visual-family-bound](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b0a24b60708a034d5feba57bc1b0e478d7098b52/experiments/visual_family_bound) |
