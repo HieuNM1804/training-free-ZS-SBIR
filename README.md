@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P155
+# CLIP ảnh–ảnh · P107 đến P157
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -67,3 +67,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P153 | [Còn bao nhiêu lỗi sau khi MLP 11 đã sửa?](docs/results/visual-study/P153/README.md) | [visual-repair-budget](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d65edb651266dc8c4c49e97a6839c0a74872ae48/experiments/visual_repair_budget) |
 | P154 | [Các patch cùng được ưu tiên có gây hại?](docs/results/visual-study/P154/README.md) | [visual-swap-audit](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/069c1b39a9de7f25f55c7d5cb5ef4440ac10515b/experiments/visual_swap_audit) |
 | P155 | [Dấu hiệu về độ khó và lợi ích riêng của prefix](docs/results/visual-study/P155/README.md) | [visual-query-specificity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e3f938f0f77cead3724be5d7136d3d0db4145110/experiments/visual_query_specificity) |
+| P156 | [Đổi value làm mất hạng kể cả khi cố định attention](docs/results/visual-study/P156/README.md) | [visual-value-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/971bb3f6c9a2d14857496ce0ad2bc05fbac58f8c/experiments/visual_value_contrast) |
+| P157 | [Giữ lại hướng cập nhật có báo trước lỗi?](docs/results/visual-study/P157/README.md) | [visual-value-survival](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2981c0161ae0a18e80826c8f988d28b76562f69a/experiments/visual_value_survival) |
