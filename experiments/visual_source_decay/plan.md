@@ -1,0 +1,5 @@
+# P172 · Phân biệt nguồn tốt lên bằng cách nào?
+
+Khóa 2026-12-25T18:43:57.756709. Phân tích P171 sau chấm. Các chiều hiệu ứng trung bình đã được quan sát ở interaction.json. Chưa quan sát hiệu ứng sau khi cân bằng độ dễ của ảnh nguồn. Chỉ dùng Ext‑1. Mọi liên kết nguồn, lớp và so sánh giữa sketch chỉ tồn tại trong evaluator.
+
+Giữ một sketch mỗi nguồn theo seed 42 P162. Với từng cặp nguồn khác nhau i,j của cùng lớp, m=(sii+sjj−sij−sji)/2 triệt tiêu mọi thiên lệch cộng theo hàng và cột. So Both và FP trên 123.750 cặp, đo độ chính xác ghép đôi khi m>0 (hòa tính nửa). Tách thay đổi điểm trên đường chéo, ngoài đường chéo cùng lớp và khác lớp. Mỗi lớp có 100 nguồn. Cân đều 25 lớp. Không xóa bản trùng trong gallery P171. Tập cặp chỉ để chẩn đoán. H1. Ghép đôi tăng. H2. Biên cùng lớp khác nguồn so với khác lớp giảm. H3. Biên nguồn gốc so với lớp sai giảm. H4. Trên cặp có m tăng, đóng góp âm của thay đổi điểm ghép chéo tương đối với khác lớp lớn hơn đóng góp dương của nguồn. Báo cùng phép đo với Psham, SharedLogit, Angle và hai phía riêng. CI95 bootstrap 25 lớp, 10.000 lượt seed 42, khoảng phải loại 0 đúng chiều. Không dùng kết quả để cứu P171.
