@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P195
+# CLIP ảnh–ảnh · P107 đến P196
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -107,3 +107,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P193 | [Đổi bản vẽ cùng nguồn chủ yếu thay đổi điểm chung của lớp đúng](docs/results/visual-study/P193/README.md) | [visual-redraw-components](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ecf4fb426e408088f7fe78c6bb2b741f9663e4b0/experiments/visual_redraw_components) |
 | P194 | [Hướng thay đổi qua key có lợi khi khớp góc nhưng gây thêm thất thoát ở top 200](docs/results/visual-study/P194/README.md) | [visual-angular-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e1e82328ef24ece498e59823f4645ec5c2a06e0a/experiments/visual_angular_mediation) |
 | P195 | [Nhận ra ảnh nguồn chưa đủ để tìm những ảnh còn lại cùng lớp](docs/results/visual-study/P195/README.md) | [visual-edge-components](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/eddf0c2f53cb23bac97b8d694a3585910d1ac318/experiments/visual_edge_components) |
+| P196 | [Lợi thế của key trải trên nhiều ảnh, kể cả khi ảnh nguồn luôn đứng đầu](docs/results/visual-study/P196/README.md) | [visual-ranking-coverage](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/359abc170d3f1d1a4278e5a8c0fe256ad3243a3a/experiments/visual_ranking_coverage) |

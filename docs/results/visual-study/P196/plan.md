@@ -1,0 +1,5 @@
+# P196 · Lợi thế qua key đòi hỏi sửa bao nhiêu ảnh?
+
+Khóa 2026-12-26T00:47:23.411501. P194 đã biết chênh AP. Hậu kiểm ở cùng hai góc, cả phía photo và sketch đã khóa, không tuyển biến thể. Đếm riêng số ảnh đúng ngoài nguồn vượt ròng ảnh sai và số ảnh sai bị nhiều ảnh đúng ngoài nguồn vượt hơn trước. Chỉ dùng chênh đảo hạng sau chấm, bỏ riêng phần đóng góp của nguồn, giữ nguyên KD. Kiểm tra cả hai phía bằng cận dưới, dùng ngưỡng năm ảnh từ P195 đặt cho cả hai phía.
+
+H1 hiệu AP còn dương tại cả hai góc sau khi đặt nguồn lên đầu ở cả hai thứ tự với cận bất lợi nhất. H2 hiệu vẫn dương nếu thưởng cho value lợi ích tối đa của riêng 5 dương từ cận P195. H3 đóng góp ròng vào mAP từ các sketch chắc chắn có hơn 5 ảnh cải thiện ở cả hai phía ngoài nguồn lớn hơn nửa hiệu tổng. H4 cùng phép đo của H3 cao hơn ở phía photo so với sketch. H5 lặp lại H3 ở nhóm khó. Mỗi hiệu cần cận dưới CI95 ghép lại 25 lớp dương qua 10.000 lượt seed 42. Lưu cả chứng cứ ngược về hỏng. Không đồng nhất số ảnh có thứ tự thay đổi với số ảnh cần can thiệp hay số vật thể độc nhất. Không có thay đổi suy luận.
