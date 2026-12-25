@@ -1,0 +1,5 @@
+# P169 · Biên đúng có giảm đồng loạt khi thay bản vẽ cùng nguồn?
+
+Khóa 2026-12-25T17:50:15.047080. Trên đúng dữ liệu sau chấm P166, mỗi sketch có vector 24 biên giữa điểm trung bình của lớp đúng và từng lớp sai. Cùng mẫu và trọng số P168. Với từng nguồn lấy phương sai mẫu của trung bình 24 biên (U), so với trung bình 24 phương sai (Q). Phần còn lại là biến thiên riêng theo lớp đối thủ. Xét tất cả cặp bản vẽ cùng nguồn không hòa AP và tỷ lệ trường hợp sketch có AP cao hơn cũng có biên trung bình lớn hơn. Kiểm tra chéo bằng chia ngẫu nhiên ID photo từng lớp làm hai nửa seed 42. Tính biên ở một nửa, AP ở nửa còn lại, rồi đổi vai. Chỉ là phép đo hậu kiểm, mọi ID và ảnh trùng đều được giữ khi chấm chính. Báo riêng tỷ lệ cặp giữ dấu trước ít nhất 18 trong 24 lớp sai ở phép đo đầy đủ. Không dùng thông tin này khi suy luận.
+
+H1. U/Q của FP lớn hơn 0,5. H2. Độ đồng thuận giữa biên và AP khác nửa lớn hơn 75%. H3. Bản vẽ AP cao hơn có biên tốt hơn với ít nhất 18 lớp sai ở đa số cặp FP. CI95 ghép theo 25 lớp, 10.000 lượt seed 42. Giữ gallery cố định. Kiểm tra Q khớp P168. Sự đồng thuận không chứng minh nhân quả. So với CLIP, NP, Psham. Chỉ Ext‑1.
