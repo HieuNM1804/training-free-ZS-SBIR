@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P200
+# CLIP ảnh–ảnh · P107 đến P201
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -112,3 +112,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P198 | [Bỏ đường quay lại qua key làm hỏng nhiều cặp hơn số sửa được](docs/results/visual-study/P198/README.md) | [visual-conditional-routing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/71943de14c564a79edb8def1d12a579056b67e0d/experiments/visual_conditional_routing) |
 | P199 | [Thông tin từ text encoder giúp FP nhưng chưa có lợi thế riêng cho head](docs/results/visual-study/P199/README.md) | [visual-text-head-balance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/0dbb98f6956a838734126d724c9e02c5318cbb5e/experiments/visual_text_head_balance) |
 | P200 | [Đọc từng vùng có lợi cho photo và gây hại cho sketch](docs/results/visual-study/P200/README.md) | [visual-conditional-location](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/bb2b2d8e417fe168acc5bcd009dd603068ee808b/experiments/visual_conditional_location) |
+| P201 | [Tác động của độ tập trung phụ thuộc vào cách đọc ảnh](docs/results/visual-study/P201/README.md) | [visual-posterior-geometry](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/994a07e99b16b800f727c9b570cfcff4d0dc12ff/experiments/visual_posterior_geometry) |
