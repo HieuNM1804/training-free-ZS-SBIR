@@ -1,0 +1,5 @@
+# So sánh trước khi chấm · 25/12/2026
+
+[Zhang và cộng sự, CVPR 2022](https://arxiv.org/abs/2203.07740) ghép phân phối theo thứ tự. Viết SM(X,Z)ᵢ=Z[rZ⁻¹rX(i)] thì Reset là SM. Ứng viên dùng Z[rY⁻¹rX(i)]. Nó có thể viết thành Sort-Matching của X với một đích được xếp lại theo Y. Nó trùng Reset nếu Y và Z cùng thứ tự, và trùng FP nếu X,Y cùng thứ tự. Ví dụ X=(1,2,3), Y=(2,1,3), Z=(3,1,2) cho ứng viên (1,3,2), Reset (1,2,3). Inverse trùng ứng viên trên các chu trình dài 1 hoặc 2. Không tuyên bố mới cho phép sắp thứ tự. Khác biệt cần bảo vệ là khôi phục riêng chuyển hạng của một bước trong chuỗi, trong khi giữ phân phối trọng số và nội dung đầu ra. Tính mới chưa xác lập.
+
+[Gandelsman và cộng sự](https://arxiv.org/abs/2310.05916) phân rã đầu ra theo patch, tầng và head. [Chew và cộng sự](https://arxiv.org/abs/2604.05971) phân phối lại xác suất tự chú ý CLS. P151 thay phép gán giữa patch, không thay tỷ lệ trọng số đã sắp. Giá tăng thêm là hai đầu đọc logit trung gian, sắp xếp O(H N log N) và đọc lại trọng số, N=49, H=12. Không chạm điểm cosine. Chỉ số hòa xử lý ổn định theo vị trí token, không dùng ID gallery.

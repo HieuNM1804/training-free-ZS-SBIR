@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P149
+# CLIP ảnh–ảnh · P107 đến P151
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -61,3 +61,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P147 | [Dịch toàn bộ patch mà vẫn giữ Gram](docs/results/visual-study/P147/README.md) | [visual-rigid-translation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6867897823dccf1365215649f7768621bb50e102/experiments/visual_rigid_translation) |
 | P148 | [Bỏ CLS hay tăng tín hiệu patch?](docs/results/visual-study/P148/README.md) | [visual-prior-audit](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6831de1073d167b048f59d2b5d9d6ff14712afb2/experiments/visual_prior_audit) |
 | P149 | [Mất thứ hạng của ảnh nguồn ở attention 11](docs/results/visual-study/P149/README.md) | [visual-source-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c9fe6a4119202a8527ec2693d350a455092b31ba/experiments/visual_source_contrast) |
+| P151 | [Chuyển thứ hạng giữa các tầng](docs/results/visual-study/P151/README.md) | [visual-rank-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c2cdc3ca989cbda7edf3faf664466f4dde6e6e7c/experiments/visual_rank_transport) |
