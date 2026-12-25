@@ -1,0 +1,5 @@
+# P145 · Attention 11 và tác động đồng thời ở hai phía
+
+Ghi 2026-12-25T09:08:32.9541207+07:00. Tái phân tích P113b Ext‑1 đã xem mAP. Gọi F là FP cuối block 11, B là sau block 10, A là sau attention 11. Với điểm m, I(X) = m(X,X) − m(X,F) − m(F,X) + m(F,F). D = I(A) − I(B). Đánh giá mAP@all, @200, số đúng trong 200 và tỉ lệ cặp xếp đúng KD theo sketch. Hai hiệu ứng một phía giữ phía kia ở F nên D không phải tương tác thuần B → A. Cần m(A,B) và m(B,A) mới nhận dạng được điều đó.
+
+Với biên cosine của cùng bộ ba, I(X) đúng bằng tích vô hướng giữa thay đổi vector sketch và thay đổi của chênh hai photo, cùng tính từ F. Kiểm tra D trên giao sai FP, Qproj, QM cố định theo P113b, trọng số 1/(Rr_FP), tách nhóm sai tiếp ở cả B9, B10, A11 và phần còn lại. Chuẩn hóa theo tổng trọng số mỗi nhóm. Không suy rộng biên có điều kiện cho mọi bộ ba. Nếu mAP giảm vì thay đổi hai phía làm tăng bất lợi trên nhóm này, dự đoán D âm cho cả mAP, thứ tự cặp toàn bảng và biên có điều kiện. Đòi CI95 ghép theo 25 lớp, 10.000 lần seed 42 và bỏ từng lớp đều âm. Báo cả nhóm ngược dấu. Chỉ chẩn đoán trên kết quả đã chấm. Không chọn cấu hình.
