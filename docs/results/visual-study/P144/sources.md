@@ -1,0 +1,7 @@
+# P144 · Tiền lệ và điều cần kiểm chứng
+
+- [Geva và cộng sự, EMNLP 2021](https://arxiv.org/abs/2012.14913) phân tích mạng truyền thẳng dưới dạng tổng các vector được kích hoạt theo nội dung. Thí nghiệm trên ngôn ngữ không xác định neuron nào là hình dạng hay kết cấu trong CLIP. P144 xét một đường truyền thông tin qua mọi kênh và không chọn neuron theo nhãn.
+- [Shazeer, 2020](https://arxiv.org/abs/2002.05202), phương trình 4–6, tách cổng và giá trị bằng hai ma trận học. P144 dùng cùng một phép chiếu có sẵn ở hai trạng thái trước và sau attention. Khác biệt có thể kiểm tra là vai trò của hai trạng thái. Đối chứng Reverse đổi chúng cho nhau, Parallel không cho attention tham gia vào MLP. Việc dùng tích và sigmoid đã có tiền lệ rất gần.
+- [Yang và cộng sự, NeurIPS 2022](https://arxiv.org/abs/2203.11926) tổng hợp ngữ cảnh đa mức rồi điều biến tín hiệu cục bộ trong FocalNet được huấn luyện. Điều này gợi ý kiểm tra riêng thay đổi cổng. Không suy từ đó rằng ngữ cảnh đang khuếch đại sai ở ViT‑B/32. Đối chứng tráo logit cổng có khớp góc kiểm tra liệu patch có cần nhận đúng thay đổi cục bộ.
+
+Đây là thử nghiệm cơ chế trên đầu đọc FP đã có. Phản biện mạnh là QuickGELU tách vai chính là GLU dùng chung trọng số với đầu vào ở hai điểm khác nhau. Không thể lấy riêng phép nhân làm tuyên bố mới. Một kết quả có ích phải giải thích được vì sao do attention làm thay đổi độ lớn, có hiệu ứng chọn lọc ngay sau MLP, giữ được qua block 11 và tăng mAP. Nếu trượt, không ghép nhánh hay đổi trọng số.
