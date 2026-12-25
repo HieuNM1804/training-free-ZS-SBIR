@@ -1,0 +1,5 @@
+# P187 · Tách ưu tiên chung khi chỉ nhìn một bản vẽ
+
+Khóa 2026-12-25T22:04:50.653908. Đối chứng P186 trên chính cặp bản vẽ đã định trước. Không dùng sketch của nguồn đối thủ để ghép. Với từng so sánh giữa ảnh nguồn i và ảnh j cùng lớp, trừ khỏi biên cosine của bản vẽ đang xét biên trung bình của 98 nguồn còn lại. Mỗi nguồn tính trung bình trên các bản vẽ của nó. Đo xác suất biên dương, hòa nửa. Kiểm tra lặp với hai nửa 49 nguồn theo thứ tự ID. Chỉ hậu kiểm sau chấm P166 trên Ext‑1. Cấm dùng phép trừ khi truy hồi. Không sửa KD hay tính AP từ biên này.
+
+H1 bản AP thấp của Psham vẫn nhận nguồn trên 50%. H2 hiệu cao trừ thấp có toàn CI95 trong ±5 điểm phần trăm. H3 hiệu này lớn hơn hiệu thô −2,591 của P186 khi ghép từng lớp. H4 H1 và H2 cùng đạt trên cả hai nửa lẫn khi bỏ đóng góp của 100 nguồn trong tiêu chí chọn cặp. H5 phương sai biên giữa 99 đối thủ tăng ít hơn sau khử ưu tiên chung. Ghép 25 lớp, bootstrap 10.000 lượt seed 42. Nếu H1 hoặc H4 trượt thì bỏ diễn giải tín hiệu nguồn ổn định. Không suy từ quan sát sang cơ chế encoder.
