@@ -1,0 +1,5 @@
+# P181 · Căn chỉnh giữa chọn patch và bằng chứng lớp trong từng head
+
+Khóa 2026-12-25T20:56:30.041678. P180 đo U khi thay bản vẽ cùng nguồn. P170 gán trách nhiệm phụ thuộc ghép vị trí. Giữ mẫu hai seed, lỗi sâu FP và điều kiện không phụ thuộc bản vẽ thứ hai như P180. Cho từng bộ ba sau chấm, d là hướng lớp đúng bỏ p trừ trung bình đều 23 lớp ngoài A,B. Lấy trung bình có trọng số của d theo từng sketch, seed và vùng hạng trước phân rã. Hướng này chỉ dùng ở evaluator.
+
+Chiếu 49 value mỗi head qua W và d ra e, attention a. Tử số là tổng trên head của mean(e)+S·B·C với S=||e−mean||, B=||a−mean|| và C là cosine hai phần đã trừ trung bình. Tách thay đổi bằng hiệu đối xứng tích với nghịch đảo chuẩn đầu ra và Shapley ba biến S,B,C. Khớp U từng truy vấn và tổng P180, không ghép patch xuyên ảnh. Tách U sau hạng 1.000 của FP. H1 C>S. H2 C lớn hơn nửa U. H3 C>B. H4 mean(e)+S lớn hơn nửa U. H5 hiệu C−S cùng dấu dương ở toàn bảng. CI95 ghép 25 lớp 10.000 lượt seed 42. Nếu H1 hoặc H2 trượt bỏ giả thuyết chỉ riêng tương quan attention và value chi phối. Nếu H4 trượt không suy ra chỉ cần tăng cường value. Không chọn phương pháp theo oracle.
