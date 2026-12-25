@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P173
+# CLIP ảnh–ảnh · P107 đến P174
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -85,3 +85,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P171 | [Ép các head dùng một tổ hợp patch chung không cải thiện khả năng truy hồi theo lớp](docs/results/visual-study/P171/README.md) | [visual-common-patch](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/f7b29296e1ef51ae521f6477f4bfda9d67efc98c/experiments/visual_common_patch) |
 | P172 | [Lợi thế nhận đúng nguồn của P171 không rõ khi ghép hai chiều](docs/results/visual-study/P172/README.md) | [visual-source-decay](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/a126fef0ba91966fb8670d197b5a863991fac79d/experiments/visual_source_decay) |
 | P173 | [Thang điểm cosine che bớt chênh lệch giữa bản vẽ cùng nguồn](docs/results/visual-study/P173/README.md) | [visual-margin-scale](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/56fdf940bd212b0622ae24123ad9225829ee8935/experiments/visual_margin_scale) |
+| P174 | [Thay đổi biên và thay đổi AP của cùng một sketch](docs/results/visual-study/P174/README.md) | [visual-transfer-test](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6e04288ee6d674d62205be128963ff47774cf46e/experiments/visual_transfer_test) |
