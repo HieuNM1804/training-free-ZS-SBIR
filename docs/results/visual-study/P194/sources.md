@@ -1,0 +1,5 @@
+# P194 · Đối chiếu với tiền lệ
+
+P192 đã tách key và value. P120 đã dùng đối chứng đổi hướng ở góc cố định. P194 áp dụng đối chứng góc hai chiều tại cùng M. Tách độ lớn khỏi hướng là hình học cầu thông thường. Tách QK và OV đã có trong [Elhage và cộng sự](https://transformer-circuits.pub/2021/framework/index.html). [Gandelsman và cộng sự, §6](https://arxiv.org/html/2406.04341v3) bàn về giới hạn khi xem xét đường value. [TraceCLIP, bảng 2](https://arxiv.org/html/2607.26107) xét trung bình hóa MLP cho định vị, khác vị trí can thiệp và đại lượng kiểm tra. Đối chiếu theo hồ sơ nguồn P192, không dùng text khi truy hồi.
+
+Giả thuyết cạnh tranh là thay đổi value đi xa hơn nên phá xếp hạng mạnh hơn. Nếu chỉ do độ lớn thì lợi thế trung bình của key sẽ biến mất khi khớp góc từng ảnh. Quan sát còn lợi thế ở hai góc chỉ bác giải thích đơn nhân đó trong phép can thiệp đã đo. Hướng ở đây là hướng tiếp tuyến của vector ảnh đầu ra, chịu tác động của mọi phép toán giữa MLP 11 và đầu đọc. Không đồng nhất nó với hướng của key hay value bên trong attention. Không nhận đây là phương pháp mới.
