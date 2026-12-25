@@ -1,0 +1,5 @@
+# P183 · Giới hạn của việc chọn cách đọc đã chấm
+
+Khóa 2026-12-25T21:49:07.332497 sau khi biết P182. Trên cùng 14.179 ID Ext‑1, đọc AP đã chấm ở P108–112, 115, 119, 120, 131, 133, 139, 144, 147, 148, 151, 166, 171, 175, 176, 178, 182. Giữ toàn bộ hàng gồm đối chứng giả, không thay score. Đặt M(q) là AP cao nhất trong mọi hàng. Đây là cận trên cho việc chọn một hàng sau khi nhìn nhãn, tuyệt đối không dùng khi truy hồi. Không kết luận cùng ID ảnh đúng bị mất. So mức tối đa khi chỉ được chọn một hàng chung theo lớp, theo nguồn, rồi riêng từng sketch. Mọi mức là trung bình theo số sketch. Kiểm tra thêm tập chỉ gồm P115 và P182. Tính CI95 ghép 25 lớp, 10.000 lượt seed 42.
+
+H1 trung bình M > 72,353. H2 trên một nửa chênh M trừ Psham cần thay cách đọc giữa các bản vẽ cùng nguồn. H3 mất mát còn lại 100−M lớn hơn nửa phần mất của Psham. H4 nhóm có M dưới 50 chiếm trên một nửa tổng 100−M. Nếu trượt H1, dừng hướng chọn một hàng đã đo. H3 đạt thì ưu tiên truy cặp sai chung giữa các họ thay vì dự đoán cách chọn phía. Báo số đo nhóm chồng lấp, không dùng làm phương pháp hay bằng chứng độc lập.
