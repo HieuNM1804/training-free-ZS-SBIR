@@ -1,0 +1,7 @@
+# P140 · Lỗi trái chiều có thể sửa bằng chuẩn hóa riêng từng ảnh không?
+
+Khóa 2026-12-25T07:57:57.6330471+07:00 sau P136–138, Ext‑1. Sharma và Saxena (2609.36101v1, §3.3–3.4) phân biệt dịch cộng và co giãn. QB-Norm (CVPR 2022, §3) dùng ngân hàng truy vấn. Không dùng các phép này trong truy hồi. P136 chỉ loại trừ dịch cộng chung ở một phần lỗi. P140 thử điều kiện mạnh hơn cho mọi hàm tăng riêng từng photo sau chấm. Chỉ dùng khóa KD đã lưu P128.
+
+Sketch i đúng p sai n, j đúng n sai p. Khi cả hai xếp sai, xét hai khoảng mở (s_i(p),s_i(n)) và (s_j(n),s_j(p)). Nếu giao khác rỗng, hai biến đổi tăng f_p,f_n không thể sửa cả hai. Với tổng trọng số lỗi A,B, ghép mỗi i,j một lượng w_i w_j / max(A,B) chỉ khi giao. Tổng tại mỗi đầu không vượt khối lượng của chính nó. Đây là cận dưới, không tối ưu ghép. Tách hòa. Trọng số chính 1/(R r), đối chứng 1/(R N_âm) giữ cố định cho mọi cách đọc. Tính lại C của P136 và thay C bằng cận giao khoảng L. Không phải cận mAP mới. Kết luận không áp dụng cho biến đổi phụ thuộc cả truy vấn lẫn photo.
+
+Chọn 256 cặp đầu mỗi nửa P136 trong từng cặp lớp trước khi tính, giữ cả bản trùng. H1 L tăng tuyệt đối CLIP→FP ở cả hai trọng số. H2 L tăng NP→FP do cố định query và tăng Qfix nhiều hơn Pfix ở cả hai trọng số. CI95 ghép hai đầu và hai nửa cùng dương, bỏ từng lớp không đảo dấu. Nếu trượt, bác từng H và kiểm tra hiệu ứng mẫu số trước khi thiết kế can thiệp. Bootstrap 10000 seed 42. Không dùng thông tin sketch khác trong suy luận.
