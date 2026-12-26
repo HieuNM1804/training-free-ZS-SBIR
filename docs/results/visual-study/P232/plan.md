@@ -1,0 +1,5 @@
+# P232 · Kiểm tra đổi hướng khi loại vai trò của thang điểm
+
+Khóa 2026-12-26T21:08:47.964015 Bangkok. Dùng lại P231 sau chấm Ext-1, đã biết mAP và biên trung bình. Mỗi sketch so hai tọa độ d là biên đúng trừ sai và i là biên nguồn trừ các ảnh đúng khác. Nếu chỉ đổi thang dương và hằng theo hàng thì mọi dấu và hướng của (d,i) giữ nguyên. Đo thêm d/r và i/r với r là độ dài của (d,i). Chỉ phân tích sau khi chấm, không thay đặc trưng. Dùng dung sai 1e-5, báo độ nhạy 1e-4. Không quy biên liên tục thành mAP. Một ưu tiên cộng theo ảnh vẫn có thể đổi dấu.
+
+H1. Khi tắt β ở sketch đối với Route và bốn tiền tố FP, mức tăng d/r cùng chiều với mAP dù d trung bình co. H2. Khi đổi photo sang ProfileP, i/r giảm dù d tăng. Mỗi dấu cần CI95 ghép lớp ngoài 0 và 17 lớp. H3. Với Route so SketchOn, phần tăng AP dương trên các sketch có d đảo từ âm sang dương ít nhất một nửa tổng tăng dương. Chỉ quy cho cùng sketch. Nếu trượt sẽ ưu tiên kiểm tra thay đổi bên trong đám ảnh đúng còn cùng dấu. Cân đều sketch, 10.000 bootstrap lớp seed 42. Kiểm cả CLIP gốc, CLS qua từ. Không mở tập khác.

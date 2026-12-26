@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P231
+# CLIP ảnh–ảnh · P107 đến P232
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -141,3 +141,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P211 | [Giới hạn của thay trọng số khi giữ thứ tự từ trên sketch](docs/results/visual-study/P211/README.md) | [visual-prefix-certificate](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2c31e165048cc3bd60fefb12afc079bc720561a1/experiments/visual_prefix_certificate) |
 | P230 | [Tác động của dãy logit khi đổi trình tự can thiệp](docs/results/visual-study/P230/README.md) | [visual-order-sequence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/03b54d25216fa87cdcd69aa71ad0ac3b540fd714/experiments/visual_order_sequence) |
 | P231 | [Điểm cosine và thứ hạng sau khi tắt β ở sketch](docs/results/visual-study/P231/README.md) | [visual-balanced-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/69638d7b0944052d20641754c2c132c43aceb299/experiments/visual_balanced_contrast) |
+| P232 | [Tăng AP dù biên trung bình đã dương](docs/results/visual-study/P232/README.md) | [visual-margin-reversal](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/a752187b8a7f194f4c3bba73fa115fc4743b3420/experiments/visual_margin_reversal) |
