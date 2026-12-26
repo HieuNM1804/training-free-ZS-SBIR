@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P227
+# CLIP ảnh–ảnh · P107 đến P229
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -137,3 +137,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P210 | [Tác dụng của β phía sketch bền khi đổi tiền tố](docs/results/visual-study/P210/README.md) | [visual-template-crossover](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6db8964eec9a9b74e92f5a4be97ca32200f34db8/experiments/visual_template_crossover) |
 | P226 | [Bỏ β ở sketch có giúp cùng truy vấn qua các cách đọc?](docs/results/visual-study/P226/README.md) | [visual-template-consistency](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/30ec544a3337ddf5c71839d6aad11ccf39348c4f/experiments/visual_template_consistency) |
 | P227 | [Tác động của β sketch trước và sau khi đọc qua text](docs/results/visual-study/P227/README.md) | [visual-offset-rank](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ed4cecf410f4b8b98aa00e87ab494f06adbfdffd/experiments/visual_offset_rank) |
+| P229 | [Sửa thứ tự token và khoảng cách giữa chúng tác động khác nhau lên AP](docs/results/visual-study/P229/README.md) | [visual-order-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6f39614343d7e6b1a10a77ffe1baf77e42b490b6/experiments/visual_order_mediation) |
