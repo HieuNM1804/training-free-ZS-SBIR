@@ -1,0 +1,7 @@
+# P212 · Phần nào của thay đổi biên không thể do một ưu tiên chung cho photo?
+
+Khóa 2026-12-26T14:55:41.133061. Chỉ đọc điểm tóm tắt P206 và P207 sau khi chấm Ext-1. Đã xem mAP, tương tác và quy mô chênh lệch của P206. Chưa đo giao các góc. Mọi kết quả thuộc dữ liệu phát triển. Không chấm truy hồi bằng thống kê này.
+
+Với hai hàng A, B, kiểm tra giả thuyết rộng S_B(q,p) = a_q S_A(q,p) + b_q h(p) + c_q với a_q, b_q dương tùy ý. Các hằng số chỉ phụ thuộc truy vấn không đổi thứ hạng. Xét đồng thời biên giữa lớp và biên ảnh nguồn so với các ảnh cùng lớp trên từng sketch. Nếu đúng, cặp biên mới phải là tổng dương của cặp biên cũ và một hướng cố định cho mọi bản vẽ cùng ảnh nguồn. Đếm tối thiểu số bản vẽ không thể thỏa mãn với bất kỳ hướng nào, cho phép sai số 1e-5 ở từng tọa độ mỗi vector. Kiểm tra chặt hơn với cùng dấu ưu tiên lớp cho mọi nguồn trong lớp. Báo riêng cận chỉ dùng nguồn và cận cho phép đảo dấu từng truy vấn.
+
+Đối chứng bắt buộc là NativeQOff sang CLIP ở P207, phải cho 0 vi phạm. H1 với PProfile sang Best202, H2 với VisualCross sang Best202. Từng giả thuyết cần cận dưới CI95 vượt 5% số sketch và ít nhất 17/25 lớp trên 5% khi chỉ ràng buộc theo nguồn. Đòi cận dưới dương cho phần khối lượng tăng AP dương trên các sketch vi phạm, tối ưu trọng số riêng. Kiểm tra phụ QProfile sang Best202 và SketchOn sang Best202. Bootstrap ghép theo lớp, 10.000 lần, seed 42. Chỉ kết luận về hai biên của điểm thô. Không suy ra mức tăng mAP do cơ chế hoặc bác mọi mô hình chỉ bảo toàn thứ hạng. Không chọn tham số.
