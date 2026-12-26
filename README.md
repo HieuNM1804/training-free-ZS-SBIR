@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P230
+# CLIP ảnh–ảnh · P107 đến P231
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -140,3 +140,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P229 | [Sửa thứ tự token và khoảng cách giữa chúng tác động khác nhau lên AP](docs/results/visual-study/P229/README.md) | [visual-order-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6f39614343d7e6b1a10a77ffe1baf77e42b490b6/experiments/visual_order_mediation) |
 | P211 | [Giới hạn của thay trọng số khi giữ thứ tự từ trên sketch](docs/results/visual-study/P211/README.md) | [visual-prefix-certificate](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2c31e165048cc3bd60fefb12afc079bc720561a1/experiments/visual_prefix_certificate) |
 | P230 | [Tác động của dãy logit khi đổi trình tự can thiệp](docs/results/visual-study/P230/README.md) | [visual-order-sequence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/03b54d25216fa87cdcd69aa71ad0ac3b540fd714/experiments/visual_order_sequence) |
+| P231 | [Điểm cosine và thứ hạng sau khi tắt β ở sketch](docs/results/visual-study/P231/README.md) | [visual-balanced-contrast](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/69638d7b0944052d20641754c2c132c43aceb299/experiments/visual_balanced_contrast) |
