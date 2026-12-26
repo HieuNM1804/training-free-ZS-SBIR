@@ -1,0 +1,5 @@
+# P218 · ProfileP sửa được những lỗi nào mà Center không thể hiện?
+
+Khóa 2026-12-26T17:42:06.298759. P208 và P209 đã có số chung, chưa ghép hai bảng mới theo sketch và hạng. Hậu kiểm Ext-1. A là ProfileP, C là Center. So sánh với B là Best202. Chia cặp theo sketch và hạng photo đúng của B thành 1–200, 201–1000 và sau 1000. Tối thiểu max(0, số sửa A trừ số sửa C) bộ ba sửa riêng A trong từng ô. Phép đếm đối xứng cho lỗi gây thêm. Với ảnh đúng mới vào top 200 chia theo hạng B sau 1000 và còn lại. Kiểm tra trùng bốn chỉ số B, tên sketch, thứ tự gallery, các chuyển trạng thái B với CLIP và FP. Dừng nếu sai khác.
+
+H1. Cận dưới tỷ lệ sửa riêng A vượt 1/3 tổng số sửa A. H2. Cận này lớn hơn sau hạng 1000 của B so với 1000 hạng đầu. H3. Cận số ảnh đúng mới vào top 200 riêng A vượt một nửa tổng số mới vào ở A. So sánh từng cận với ngưỡng bằng cả CI95 lớp ghép 10.000 lần seed 42 và ít nhất 17 trên 25 lớp. H2 so sánh độ mạnh của cận, không suy ra thứ tự tỷ lệ thật. Tách cận theo số đếm khỏi thay đổi AP. Cấm dùng nhãn hoặc thông tin nguồn ở suy luận. Không chạy lại encoder.

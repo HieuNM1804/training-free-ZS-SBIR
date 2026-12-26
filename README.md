@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P216
+# CLIP ảnh–ảnh · P107 đến P219
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -127,3 +127,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P216 | [Hai cách đếm đối thủ đổi gần cùng tập cặp photo](docs/results/visual-study/P216/README.md) | [visual-profile-overlap](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2f5e396d8ab08cdf2172eaeb3f75a11726e3d057/experiments/visual_profile_overlap) |
 | P209 | [Độ dàn đều gây đảo hạng khi thay dãy logit sketch](docs/results/visual-study/P209/README.md) | [visual-token-chance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/20f6b6afee921bd8d5b49b359a1d06f472603b72/experiments/visual_token_chance) |
 | P215 | [Ưu tiên photo theo trục đều lặp lại giữa các bản vẽ](docs/results/visual-study/P215/README.md) | [visual-uniform-axis](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/718a03fd8e7b1572653e3239be1f55755f5340be/experiments/visual_uniform_axis) |
+| P218 | [Những lần đổi hạng riêng của ProfileP và chi phí của chúng](docs/results/visual-study/P218/README.md) | [visual-residual-repairs](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9051c52f872ed842a9ad0a3ae60b3fe42c7cf5c2/experiments/visual_residual_repairs) |
+| P219 | [Đối chứng tích vô hướng trên cùng 14.179 sketch](docs/results/visual-study/P219/README.md) | [visual-dot-reference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e82ff881a9e8c7c14752af153c24e3bb137632e1/experiments/visual_dot_reference) |

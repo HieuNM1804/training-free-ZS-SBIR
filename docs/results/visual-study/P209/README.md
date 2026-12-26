@@ -1,6 +1,6 @@
 # P209 · Độ dàn đều gây đảo hạng khi thay dãy logit sketch
 
-Đã chấm 14.179 sketch, 17.100 photo Sketchy Ext-1 theo [kế hoạch](plan.md). Một CLIP ViT-B/32, RGB, truy vấn độc lập, một bộ 32.875 token, một cosine. Giữ nguyên mọi ảnh trùng. Tái lập đúng trên từng sketch bốn đại lượng của 9 hàng P203 và 3 hàng P206. Có 38 trường hợp chênh hạng trong phép kiểm tra tráo gallery. Chênh lệch lớn nhất trên các chỉ số là 2,22 × 10⁻¹⁶. Thứ tự KD phụ thuộc cách phá hòa. Dùng thứ tự chuẩn, xem [bằng chứng](validation.json). Lần khởi động đầu trượt kiểm tra số học, đã sửa phần đệm và chuẩn hóa trước khi chấm lại, giữ nguyên ngưỡng.
+Đã chấm 14.179 sketch, 17.100 photo Sketchy Ext-1 theo [kế hoạch](plan.md). Một CLIP ViT-B/32, RGB, truy vấn độc lập, một bộ 32.875 token, một cosine. Giữ nguyên mọi ảnh trùng. Tái lập đúng trên từng sketch bốn đại lượng của 9 hàng P203 và 3 hàng P206. Hai GPU ghi 38 lượt khác ở mức bit khi tráo gallery. Trong đó 30 lượt đổi vị trí ở ít nhất một mốc 100, 200 hoặc 512. Không có thay đổi thành viên top 200 trong phép kiểm tra này. Chênh lệch lớn nhất trên các chỉ số là 2,22 × 10⁻¹⁶. Thứ tự KD phụ thuộc cách phá hòa. Dùng thứ tự chuẩn, xem [bằng chứng](validation.json). Lần khởi động đầu trượt kiểm tra số học, đã sửa phần đệm và chuẩn hóa trước khi chấm lại, giữ nguyên ngưỡng.
 
 | Can thiệp | mAP | mAP@200 |
 |---|---:|---:|
