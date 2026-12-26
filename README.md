@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P205
+# CLIP ảnh–ảnh · P107 đến P207
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -117,3 +117,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P203 | [Dịch LayerNorm và độ phân tán điểm từ làm thay đổi xếp hạng](docs/results/visual-study/P203/README.md) | [visual-offset-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2d75effcd5cdbf5a35113198640a8a9980d54087/experiments/visual_offset_transport) |
 | P204 | [Dịch cuối của LayerNorm thay đổi độ tập trung và thứ hạng](docs/results/visual-study/P204/README.md) | [visual-affine-denominator](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c4e7d944802060340174a921373bb5f97c4c3f19/experiments/visual_affine_denominator) |
 | P205 | [Tương tác giữa hai dịch LayerNorm và độ giãn cách điểm từ](docs/results/visual-study/P205/README.md) | [visual-logit-spacing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9e6635dcffcb4b2258736a24d225e515bbc83b09/experiments/visual_logit_spacing) |
+| P207 | [β trong LayerNorm cuối có thể đảo thứ hạng](docs/results/visual-study/P207/README.md) | [visual-domain-offset](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d60a44b07ad60cbf963ecd720ba41cc7d7dfb9f9/experiments/visual_domain_offset) |

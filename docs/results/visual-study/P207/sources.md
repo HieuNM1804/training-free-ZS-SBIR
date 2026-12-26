@@ -1,0 +1,3 @@
+# P207 · Đối chứng dịch LayerNorm
+
+Dùng công thức ln_post trên chuỗi CLS sau transformer trong mã gốc OpenAI CLIP, class VisionTransformer. Đối chứng nội bộ P204 (40b5c781) đã xác định vai trò của số hạng dịch sau chuẩn hóa. Tách riêng dịch cuối là phép ablation tiêu chuẩn. Chưa coi đó là đóng góp mới. Đo lại cùng cấu hình bằng cách đặt riêng bias của lớp cuối bằng 0 trong thử nghiệm mô phỏng. Không chỉnh trọng số lúc truy hồi. Với h = (γ ⊙ chuẩn hóa(x))W và d = βW, giữ β trả (h+d)/‖h+d‖, còn bỏ β trả h/‖h‖. Có thể đổi cả hướng lẫn độ tập trung của điểm từ. Trong hàng Best202, hai phía còn khác đường đọc 49 patch và CLS nên cần cả ba bảng hai nhân hai.
