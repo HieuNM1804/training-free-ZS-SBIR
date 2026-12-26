@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P212
+# CLIP ảnh–ảnh · P107 đến P213
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -121,3 +121,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P207 | [β trong LayerNorm cuối có thể đảo thứ hạng](docs/results/visual-study/P207/README.md) | [visual-domain-offset](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d60a44b07ad60cbf963ecd720ba41cc7d7dfb9f9/experiments/visual_domain_offset) |
 | P206 | [Thứ tự token và độ nhạy của sketch đối với khoảng cách điểm](docs/results/visual-study/P206/README.md) | [visual-text-alignment](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/3ec0b2df7232105b2bb8e7fb416dba4e3ce98bc8/experiments/visual_text_alignment) |
 | P212 | [Một ưu tiên chung cho photo có giải thích được biên cosine?](docs/results/visual-study/P212/README.md) | [visual-offset-cone](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/13e9b0c54e43cf5cb7b8272b75c38eef3ce826c3/experiments/visual_offset_cone) |
+| P213 | [Tổng số cặp đổi hạng chưa đủ để xác định xung đột](docs/results/visual-study/P213/README.md) | [visual-rank-capacity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/bcd3ee651b26f2e04c50584a80067fdfd646b601/experiments/visual_rank_capacity) |
