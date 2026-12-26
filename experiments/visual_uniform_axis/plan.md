@@ -1,0 +1,7 @@
+# P215 · Ưu tiên trên trục đều có lặp qua các sketch cùng nguồn?
+
+Khóa 2026-12-26T16:31:46.147088. Đã thấy P206, P208 và P214, P209 đang chạy. Chưa xem điểm các hàng mới của P209. Chỉ dùng sau khi xác minh toàn tập P209. Không thay điểm. Chỉ Ext-1.
+
+Cho e đều đơn vị, q=a e+s u, q mới = a' e+s' u'. Hai biên cosine là ảnh đúng so với sai, ảnh nguồn so với các ảnh khác cùng lớp. Biên của Best202, DirectionQ, Center, CenterQ là B,D,U,V. Ước lượng s từ B−D=s(U−V) bằng chiếu hai biên. Dự đoán dấu ưu tiên ảnh nguồn so với cùng lớp từ tọa độ thứ hai của B−sU. Kiểm tra lại qua SwapQ và RadiusQ. Khi mẫu số bằng 0 cho dấu 0, giữ mọi quan sát.
+
+Chọn sketch đầu theo tên của mỗi nguồn có ít nhất hai sketch. H1 dự đoán dấu trên nhân thay đổi xác suất thắng ảnh cùng lớp ở các sketch còn lại (Best202 trừ Center) dương với cận dưới CI95 dương, ít nhất 17/25 lớp dương. H2 thay bằng SwapQ trừ CenterQ. So với kỳ vọng hoán vị dấu giữa các nguồn trong lớp và đòi cận dưới hiệu vượt 0 cho từng kiểm định. Trung bình các bản vẽ sau trong mỗi nguồn, nguồn trong lớp, rồi đều lớp. Bootstrap lớp 10000 lần seed 42. Báo khớp dấu và sai số đẳng thức. Không dùng thông tin nguồn trong suy luận. Không suy ra nhân quả chỉ từ tương quan.
