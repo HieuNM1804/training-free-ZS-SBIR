@@ -1,0 +1,3 @@
+# P214 · Đối chứng về dư địa tăng AP
+
+Khóa bổ sung 2026-12-26T16:18:59.334652. Đã xem kết quả theo trung vị P214. Dự đoán cạnh tranh là sketch khó có dư địa cải thiện lớn hơn do Best202 ban đầu thấp. So sánh mọi cặp cùng ảnh nguồn có AP Best202 lệch không quá 1 điểm phần trăm. Sắp chiều theo AP CLIP gốc thấp đến cao, bỏ hòa. Lấy trung bình mọi cặp trong từng nguồn, rồi trung bình mỗi nguồn trong lớp và mỗi lớp trong tập. Đo hiệu AP ProfileP, hiệu AP Best202 và hiệu hai mức tăng. Lặp với FP. Giữ giả thuyết có tín hiệu riêng khi cận dưới 95% hiệu mức tăng dương và ít nhất 17/25 lớp dương, báo số nguồn và độ chênh thật. Bootstrap lớp ghép seed 42, 10.000 lượt. So với các cặp không điều kiện bằng cùng ước lượng. Đối chứng này chọn quần thể khác, không quy nguyên nhân.
