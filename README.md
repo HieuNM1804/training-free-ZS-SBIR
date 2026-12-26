@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P229
+# CLIP ảnh–ảnh · P107 đến P230
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -139,3 +139,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P227 | [Tác động của β sketch trước và sau khi đọc qua text](docs/results/visual-study/P227/README.md) | [visual-offset-rank](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ed4cecf410f4b8b98aa00e87ab494f06adbfdffd/experiments/visual_offset_rank) |
 | P229 | [Sửa thứ tự token và khoảng cách giữa chúng tác động khác nhau lên AP](docs/results/visual-study/P229/README.md) | [visual-order-mediation](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6f39614343d7e6b1a10a77ffe1baf77e42b490b6/experiments/visual_order_mediation) |
 | P211 | [Giới hạn của thay trọng số khi giữ thứ tự từ trên sketch](docs/results/visual-study/P211/README.md) | [visual-prefix-certificate](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2c31e165048cc3bd60fefb12afc079bc720561a1/experiments/visual_prefix_certificate) |
+| P230 | [Tác động của dãy logit khi đổi trình tự can thiệp](docs/results/visual-study/P230/README.md) | [visual-order-sequence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/03b54d25216fa87cdcd69aa71ad0ac3b540fd714/experiments/visual_order_sequence) |
