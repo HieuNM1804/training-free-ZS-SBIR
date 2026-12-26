@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P219
+# CLIP ảnh–ảnh · P107 đến P220
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -129,3 +129,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P215 | [Ưu tiên photo theo trục đều lặp lại giữa các bản vẽ](docs/results/visual-study/P215/README.md) | [visual-uniform-axis](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/718a03fd8e7b1572653e3239be1f55755f5340be/experiments/visual_uniform_axis) |
 | P218 | [Những lần đổi hạng riêng của ProfileP và chi phí của chúng](docs/results/visual-study/P218/README.md) | [visual-residual-repairs](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9051c52f872ed842a9ad0a3ae60b3fe42c7cf5c2/experiments/visual_residual_repairs) |
 | P219 | [Đối chứng tích vô hướng trên cùng 14.179 sketch](docs/results/visual-study/P219/README.md) | [visual-dot-reference](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/e82ff881a9e8c7c14752af153c24e3bb137632e1/experiments/visual_dot_reference) |
+| P220 | [Khi nào bỏ β cuối ở riêng sketch có ích?](docs/results/visual-study/P220/README.md) | [visual-offset-persistence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ab59fcabcf432444292f6857f572d5dda92f6372/experiments/visual_offset_persistence) |
