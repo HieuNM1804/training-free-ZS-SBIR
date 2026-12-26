@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P222
+# CLIP ảnh–ảnh · P107 đến P224
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -132,3 +132,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P220 | [Khi nào bỏ β cuối ở riêng sketch có ích?](docs/results/visual-study/P220/README.md) | [visual-offset-persistence](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/ab59fcabcf432444292f6857f572d5dda92f6372/experiments/visual_offset_persistence) |
 | P221 | [Cùng đảo hạng chưa chắc cùng cơ chế](docs/results/visual-study/P221/README.md) | [visual-offset-margin](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d36d5f5392fa9f01302bbfcb46a6a1bf3a379edf/experiments/visual_offset_margin) |
 | P222 | [Gốc tọa độ của value trong phép đọc 49 patch](docs/results/visual-study/P222/README.md) | [visual-origin-invariance](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/5d95063a3ee59103b44cdf2b819875dcc552a4b7/experiments/visual_origin_invariance) |
+| P224 | [Khi tăng điểm theo lớp đi cùng tụt hạng ảnh nguồn](docs/results/visual-study/P224/README.md) | [visual-source-order](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b3cbbe3fd169bbdb0caa07f1a909015eb4a0b394/experiments/visual_source_order) |
