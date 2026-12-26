@@ -1,0 +1,7 @@
+# P211 · Có bao nhiêu lỗi không thể sửa khi giữ thứ tự từ của sketch?
+
+Khóa 2026-12-26T14:20:43.806122. Ở 5.822 sketch trong P205, chỉ thay khoảng cách điểm từ có tác động trái chiều khi đổi độ tập trung. Chưa biết sửa trọng số sketch có đủ. Giữ nguyên vector photo và thứ tự từ trong Best202. Kiểm tra mọi trọng số sketch không âm giảm dần theo thứ tự này, giữ bằng nhau khi hòa. Nếu mọi tổng hiệu photo đúng trừ sai trên các nhóm từ đứng đầu đều âm ngoài sai số làm tròn, bộ ba vẫn sai với mọi trọng số như vậy. Áp dụng cho cosine trước KD, không chứng nhận thứ hạng làm tròn.
+
+Giữ mã suy luận P206, Ext-1, một sketch mỗi lượt. Chỉ evaluator nhận thêm vector photo độc lập lúc lập chỉ mục và vector của chính sketch sau khi chốt điểm. Không lưu các vector sketch qua lượt. Mỗi sketch có lỗi lấy 64 cặp có hoàn lại, seed [42, vị trí chuẩn], xác suất tỉ lệ 1/(R r) trên các cặp đảo ở hạng dương r, R là số photo đúng. Tổng xác suất chưa chuẩn bằng 1−AP. Với n âm đứng trước ảnh đúng, nhân thêm r/(R+n) để ước lượng cận dưới mức mất AP bắt buộc. Báo riêng cận số học chỉ dùng cặp đã kiểm tra. Không coi ước lượng mẫu là trần mAP chắc chắn.
+
+Giữ H1 nếu cận dưới 95% bootstrap 10.000 lượt ghép lớp của mất AP bắt buộc ước lượng vượt 2 điểm và ít nhất 17 lớp vượt 2. Kiểm tra lại 20 hàng P206 trên từng truy vấn. Không chọn tham số, không xuất trọng số, không thay điểm. Báo mọi thay đổi do hòa. Đây là kiểm tra cơ chế, không phải ứng viên.
