@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P225
+# CLIP ảnh–ảnh · P107 đến P226
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -135,3 +135,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P224 | [Khi tăng điểm theo lớp đi cùng tụt hạng ảnh nguồn](docs/results/visual-study/P224/README.md) | [visual-source-order](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b3cbbe3fd169bbdb0caa07f1a909015eb4a0b394/experiments/visual_source_order) |
 | P225 | [Một ưu tiên photo cố định không giải thích hết thay đổi biên](docs/results/visual-study/P225/README.md) | [visual-source-direction](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/4ad6b7ff465af42e3d3f3313f1a9577372ca4435/experiments/visual_source_direction) |
 | P210 | [Tác dụng của β phía sketch bền khi đổi tiền tố](docs/results/visual-study/P210/README.md) | [visual-template-crossover](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/6db8964eec9a9b74e92f5a4be97ca32200f34db8/experiments/visual_template_crossover) |
+| P226 | [Bỏ β ở sketch có giúp cùng truy vấn qua các cách đọc?](docs/results/visual-study/P226/README.md) | [visual-template-consistency](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/30ec544a3337ddf5c71839d6aad11ccf39348c4f/experiments/visual_template_consistency) |

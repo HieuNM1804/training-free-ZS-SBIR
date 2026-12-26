@@ -1,0 +1,7 @@
+# P226 · Sửa riêng sketch có giúp cùng truy vấn khi thay cách đọc?
+
+Khóa 2026-12-26T19:16:01.930211 Bangkok. Hồi cứu kết quả đã biết trung bình ở P207 và P210 trên Ext-1. Không chạy suy luận, không thay cấu hình và không dùng kết quả từng sketch để chọn phương pháp. Chỉ ghép AP đã lưu theo ID sau khi chấm. Đã biết tác động trung bình dương của việc tắt β sketch trên các cách đọc, chưa tính phần giao cùng sketch tại đây. Kiểm tra liệu hiệu ứng cùng dấu ở mức tổng có phải do những nhóm truy vấn khác nhau.
+
+H1. Giữ β photo, tắt β sketch. Lấy ΔAP thấp nhất trên bốn mẫu DP, DD, PP, PD cho từng sketch rồi tính trung bình. Yêu cầu cận dưới 95% > 0 và ≥17/25 lớp tăng. Phản chứng mô tả khi bỏ β photo và khi chỉ bật β photo ở sketch đã tắt. Báo tỷ lệ tăng, giảm, khác dấu và giá trị nhỏ nhất qua cả tám phép tắt β sketch. Đại lượng này đo tính ổn định, không là điểm của một mô hình.
+
+H2. Gọi A là sketch tăng AP khi chỉ bỏ β sketch trên CLIP gốc, B là sketch tăng ở cả bốn mẫu nói trên. Kiểm tra tỷ lệ cùng tăng vượt mức kỳ vọng nếu ghép độc lập trong từng lớp (tích hai tỷ lệ trong lớp, tổng theo số sketch). Yêu cầu cận dưới 95% của phần vượt >0 và ≥17 lớp vượt. Báo cả so với CLS qua text và Best202. Không suy ra cùng cặp được sửa hoặc cơ chế chung. Đo AP@all chính, AP@200 mô tả. Bootstrap theo 25 lớp, giữ nguyên các cặp truy vấn, 10.000 lượt seed 42. Không mở split khác. Không dùng kết quả giao để định tuyến.
