@@ -1,0 +1,7 @@
+# P222 · Gốc tọa độ của value trong phép đọc 49 patch
+
+Trong attention cuối, chuyển một phần β của LayerNorm trước QKV vào ba bias tương ứng giữ nguyên mọi Q, K và V, nên CLIP gốc bất biến. Với phép đọc FP đang dùng, đầu ra trước chuẩn hóa thay đổi vì FP bỏ bias V nhưng vẫn giữ β trong đầu vào V. Đổi chỗ toàn bộ β làm đầu ra FP trước chuẩn hóa mất đúng một vector cố định. Vector đó độc lập với ảnh vì tổng trọng số trên patch của mỗi head bằng một.
+
+Viết M là tích của phép chiếu value, output, trừ trung bình kênh, nhân gamma cuối và phép chiếu CLIP. Nếu z là tọa độ sau chuẩn hóa trước affine thì đầu ra khi chỉ có một giá trị là (z ⊙ γ + β)M. Dịch là βM, có chuẩn 0,80044. Với z đều trên mặt cầu bán kính √768 trong không gian tổng bằng không, RMS của phần tuyến tính là √(768/767) nhân chuẩn Frobenius của diag(γ)M đã trừ trung bình từng cột, bằng 3,63463. Tỷ số 22,02% là thang tham chiếu lý thuyết của một value. Không phải tỷ lệ trong đặc trưng ảnh thật hoặc tỷ lệ lỗi.
+
+Kiểm tra H1 và H2 đạt. CPU Kaggle offline, PyTorch float64, seed 42, hai lần độc lập khớp. Sai số lớn nhất 3,56 × 10⁻¹⁵ với 16 bảng 49 token tổng hợp và hệ số chuyển −1, 0,5, 1, 2. Xem [kế hoạch](plan.md) và [chi tiết](decision.json). Chạy check.py trên Kaggle với checkpoint ViT-B/32 đã định danh. Không dùng ảnh hay nhãn. P111 đã xét phần affine các block trước, P148 đã xét việc chuyển bias V sang đầu ra. Trừ hằng là đối chứng cơ chế, chưa phải đóng góp mới. Cần kiểm tra riêng hai miền trên dữ liệu thật.
