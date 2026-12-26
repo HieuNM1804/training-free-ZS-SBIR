@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P213
+# CLIP ảnh–ảnh · P107 đến P214
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -123,3 +123,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P212 | [Một ưu tiên chung cho photo có giải thích được biên cosine?](docs/results/visual-study/P212/README.md) | [visual-offset-cone](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/13e9b0c54e43cf5cb7b8272b75c38eef3ce826c3/experiments/visual_offset_cone) |
 | P213 | [Tổng số cặp đổi hạng chưa đủ để xác định xung đột](docs/results/visual-study/P213/README.md) | [visual-rank-capacity](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/bcd3ee651b26f2e04c50584a80067fdfd646b601/experiments/visual_rank_capacity) |
 | P208 | [Đếm đối thủ chung không vượt đối chứng dùng hạng](docs/results/visual-study/P208/README.md) | [visual-conditional-rivals](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/311376f711a795db60472e0bc8ab98f630d9cfbe/experiments/visual_conditional_rivals) |
+| P214 | [Lợi ích trên sketch khó đảo chiều khi ghép theo AP ban đầu](docs/results/visual-study/P214/README.md) | [visual-query-difficulty](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/62c673cff24ef8ccb66d12bff5d9902d1384badf/experiments/visual_query_difficulty) |
