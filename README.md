@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P207
+# CLIP ảnh–ảnh · P107 đến P212
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -119,3 +119,5 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P205, P207 | [Kiểm tra mốc 75 và lỗi đảo hạng trên cùng bộ ba](docs/results/visual-study/kiem-chung-75/README.md) | [Mã ghép và cận giao](docs/results/visual-study/kiem-chung-75/consistency.py) |
 | P205 | [Tương tác giữa hai dịch LayerNorm và độ giãn cách điểm từ](docs/results/visual-study/P205/README.md) | [visual-logit-spacing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9e6635dcffcb4b2258736a24d225e515bbc83b09/experiments/visual_logit_spacing) |
 | P207 | [β trong LayerNorm cuối có thể đảo thứ hạng](docs/results/visual-study/P207/README.md) | [visual-domain-offset](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/d60a44b07ad60cbf963ecd720ba41cc7d7dfb9f9/experiments/visual_domain_offset) |
+| P206 | [Thứ tự token và độ nhạy của sketch đối với khoảng cách điểm](docs/results/visual-study/P206/README.md) | [visual-text-alignment](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/3ec0b2df7232105b2bb8e7fb416dba4e3ce98bc8/experiments/visual_text_alignment) |
+| P212 | [Một ưu tiên chung cho photo có giải thích được biên cosine?](docs/results/visual-study/P212/README.md) | [visual-offset-cone](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/13e9b0c54e43cf5cb7b8272b75c38eef3ce826c3/experiments/visual_offset_cone) |
