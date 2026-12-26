@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P202
+# CLIP ảnh–ảnh · P107 đến P203
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -114,3 +114,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P200 | [Đọc từng vùng có lợi cho photo và gây hại cho sketch](docs/results/visual-study/P200/README.md) | [visual-conditional-location](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/bb2b2d8e417fe168acc5bcd009dd603068ee808b/experiments/visual_conditional_location) |
 | P201 | [Tác động của độ tập trung phụ thuộc vào cách đọc ảnh](docs/results/visual-study/P201/README.md) | [visual-posterior-geometry](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/994a07e99b16b800f727c9b570cfcff4d0dc12ff/experiments/visual_posterior_geometry) |
 | P202 | [Bias chi phối độ nhạy của sketch với cách đọc xác suất](docs/results/visual-study/P202/README.md) | [visual-readout-factorial](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b3ed75a0392b851659f9ec1a870a826cd06c5a52/experiments/visual_readout_factorial) |
+| P203 | [Dịch LayerNorm và độ phân tán điểm từ làm thay đổi xếp hạng](docs/results/visual-study/P203/README.md) | [visual-offset-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2d75effcd5cdbf5a35113198640a8a9980d54087/experiments/visual_offset_transport) |
