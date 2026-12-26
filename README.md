@@ -1,4 +1,4 @@
-# CLIP ảnh–ảnh · P107 đến P204
+# CLIP ảnh–ảnh · P107 đến P205
 
 [Tra theo phép toán và tìm các hàng trùng nhau](docs/results/visual-study/operations.md)
 
@@ -116,3 +116,4 @@ Các báo cáo giữ nội dung thí nghiệm. Tệp phiên, dữ liệu từng 
 | P202 | [Bias chi phối độ nhạy của sketch với cách đọc xác suất](docs/results/visual-study/P202/README.md) | [visual-readout-factorial](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/b3ed75a0392b851659f9ec1a870a826cd06c5a52/experiments/visual_readout_factorial) |
 | P203 | [Dịch LayerNorm và độ phân tán điểm từ làm thay đổi xếp hạng](docs/results/visual-study/P203/README.md) | [visual-offset-transport](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/2d75effcd5cdbf5a35113198640a8a9980d54087/experiments/visual_offset_transport) |
 | P204 | [Dịch cuối của LayerNorm thay đổi độ tập trung và thứ hạng](docs/results/visual-study/P204/README.md) | [visual-affine-denominator](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/c4e7d944802060340174a921373bb5f97c4c3f19/experiments/visual_affine_denominator) |
+| P205 | [Tương tác giữa hai dịch LayerNorm và độ giãn cách điểm từ](docs/results/visual-study/P205/README.md) | [visual-logit-spacing](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/9e6635dcffcb4b2258736a24d225e515bbc83b09/experiments/visual_logit_spacing) |
