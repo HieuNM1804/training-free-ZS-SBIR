@@ -113,8 +113,11 @@ def union_size(a,b):
 
 def winners(m):
     # Integral of p*(1-p)^m on [0,1]. Condition on the event of a shared winner.
-    r=m.float()+1
-    return F.normalize((r*(r+1)).rsqrt(),dim=-1)
+    # Pad each row before reduction so alignment cannot depend on photo order.
+    # Zero padding preserves the norm. Round once after normalizing in float64.
+    r=m.double()+1
+    v=F.pad((r*(r+1)).rsqrt(),(0,(-m.size(-1))%128))
+    return F.normalize(v,dim=-1)[...,:m.size(-1)].float().contiguous()
 
 def semantic(features,bank,gallery=False):
     n=len(bank);pad=(-n)%128

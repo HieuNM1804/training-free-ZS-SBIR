@@ -59,9 +59,9 @@ if __name__=='__main__':
     assert not (D/'launch.key').exists()
     code=f"""import io,hashlib,base64,os,sys,subprocess as sp208,tarfile,json
 from pathlib import Path as P208
-def visual208a(b):
- root=P208('/kaggle/working/visual208a')
- assert not root.exists() and 'jobs208a' not in globals()
+def visual208b(b):
+ root=P208('/kaggle/working/visual208b')
+ assert not root.exists() and 'jobs208b' not in globals()
  assert hashlib.sha256(b).hexdigest()=={sha(blob)!r}
  assert not sp208.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
  gpu=sp208.check_output(['nvidia-smi','--query-gpu=index,uuid,name,memory.used','--format=csv,noheader,nounits'],text=True).splitlines()
@@ -76,9 +76,9 @@ def visual208a(b):
    jobs.append(sp208.Popen([sys.executable,'-Bu','../run92.py'],cwd=d/'image',env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(dev),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'),stdin=sp208.DEVNULL,stdout=sink,stderr=sp208.STDOUT,start_new_session=True))
  print(json.dumps(dict(kernel=os.getpid(),gpu=gpu,jobs=[p.pid for p in jobs],sha=hashlib.sha256(b).hexdigest())))
  return jobs
-jobs208a=visual208a(base64.b64decode({base64.b64encode(blob)!r}))"""
-    compile(code,'visual208a','exec')
-    key=submit(code,'visual208a_start',timeout=45)
+jobs208b=visual208b(base64.b64decode({base64.b64encode(blob)!r}))"""
+    compile(code,'visual208b','exec')
+    key=submit(code,'visual208b_start',timeout=45)
     (D/'launch.key').write_text(key)
     result=json.loads(collect(key,wait=50))
     assert sha(blob)==result['sha']

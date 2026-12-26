@@ -6,7 +6,7 @@ sys.path.insert(0, '.review')
 from kaggle_resume import submit, collect
 
 D = Path('ket-qua/anh-anh/P208')
-ROOT = '/kaggle/working/visual208a'
+ROOT = '/kaggle/working/visual208b'
 read = lambda f: json.loads(f.read_bytes())
 sha = lambda b: hashlib.sha256(b).hexdigest()
 now = lambda: datetime.datetime.now().isoformat()
@@ -23,7 +23,7 @@ with np.load(D.parents[1]/'P91/results/g0/full/paired.npz') as z:
 assert sha('\n'.join(IDS).encode())=='2ceb483d56e3367320ce7c4df566fa72fc73595c260dd4e963d4ef4f7b175b12'
 HEADER = f"""def fetch208():
  import json, base64, io, os, pathlib, hashlib, zipfile, subprocess
- assert [p.pid for p in jobs208a]=={START['jobs']} and os.getpid()=={START['kernel']}
+ assert [p.pid for p in jobs208b]=={START['jobs']} and os.getpid()=={START['kernel']}
  h=pathlib.Path({ROOT!r})
 """
 
@@ -43,7 +43,7 @@ def get(code):
 
 def status():
     rec = get("""state=[]
-for i,job in enumerate(jobs208a):
+for i,job in enumerate(jobs208b):
  d=h/str(i)
  f=d/'image/full'
  state.append(dict(pid=job.pid,rc=job.poll(),probe=len(list((d/'image/probe').glob('*-[0-9].json'))),
