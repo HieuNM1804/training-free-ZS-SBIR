@@ -110,14 +110,18 @@ def semantic(features,bank,gallery=False):
     # Swap only sorted logit values, keeping token identity in real order.
     alt=root(transplant(real,null))
     def split(v):
-        z=v[:,:n]; mu=z.mean(-1,keepdim=True); center=z-mu
+        # Keep rows aligned during reductions. Padding has zero mass and is
+        # excluded from the divisor and from the centered vector norm.
+        z=v.double()
+        mu=z.sum(dim=-1,keepdim=True)/n
+        center=F.pad(z[:,:n]-mu,(0,pad))
         norm=center.norm(dim=-1,keepdim=True)
-        return mu,norm,F.normalize(center,dim=-1)
+        return mu,norm,(center/norm.clamp_min(1e-12))[:,:n]
     mu,sigma,u=split(ref);nu,rho,w=split(alt)
     vectors=[root(base),ref if gallery else F.normalize(prob(base),dim=-1),alt]
     extra=[u,w]
     if not gallery:extra.extend([nu+rho*u,mu+sigma*w])
-    return t.stack(vectors+[F.pad(x,(0,pad)) for x in extra],1)
+    return t.stack(vectors+[F.pad(x.float(),(0,pad)) for x in extra],1)
 
 def rotate(x):
     return t.stack((-x[:,1::2],x[:,::2]),-1).flatten(1)

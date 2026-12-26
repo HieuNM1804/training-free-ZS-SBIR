@@ -59,9 +59,9 @@ if __name__=='__main__':
     assert not (D/'launch.key').exists()
     code=f"""import io,hashlib,base64,os,sys,subprocess as sp209,tarfile,json
 from pathlib import Path as P209
-def visual209a(b):
- root=P209('/kaggle/working/visual209a')
- assert not root.exists() and 'jobs209a' not in globals()
+def visual209b(b):
+ root=P209('/kaggle/working/visual209b')
+ assert not root.exists() and 'jobs209b' not in globals()
  assert hashlib.sha256(b).hexdigest()=={sha(blob)!r}
  assert not sp209.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
  gpu=sp209.check_output(['nvidia-smi','--query-gpu=index,uuid,name,memory.used','--format=csv,noheader,nounits'],text=True).splitlines()
@@ -76,9 +76,9 @@ def visual209a(b):
    jobs.append(sp209.Popen([sys.executable,'-Bu','../run92.py'],cwd=d/'image',env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(dev),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'),stdin=sp209.DEVNULL,stdout=sink,stderr=sp209.STDOUT,start_new_session=True))
  print(json.dumps(dict(kernel=os.getpid(),gpu=gpu,jobs=[p.pid for p in jobs],sha=hashlib.sha256(b).hexdigest())))
  return jobs
-jobs209a=visual209a(base64.b64decode({base64.b64encode(blob)!r}))"""
-    compile(code,'visual209a','exec')
-    key=submit(code,'visual209a_start',timeout=45)
+jobs209b=visual209b(base64.b64decode({base64.b64encode(blob)!r}))"""
+    compile(code,'visual209b','exec')
+    key=submit(code,'visual209b_start',timeout=45)
     (D/'launch.key').write_text(key)
     result=json.loads(collect(key,wait=50))
     assert sha(blob)==result['sha']
