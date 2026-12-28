@@ -987,3 +987,7 @@ Tỷ lệ thắng cặp 49,52% / 50,78% trên nhóm ghép được. Loại.
 ## [P564](P564/README.md) · Tương tác hai phía có nhãn
 
 +2,48 / +1,41 điểm. CI chứa 0 ở Ext‑2. Chỉ hậu kiểm.
+
+## [P565](P565/README.md) · Đối chứng tích hai mức tăng
+
+Bỏ phần điểm do cùng tăng xác suất tên đúng làm tương tác còn −0,55 / −0,81. Chỉ hậu kiểm có nhãn.
