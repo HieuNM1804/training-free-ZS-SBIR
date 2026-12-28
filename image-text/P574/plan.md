@@ -1,0 +1,3 @@
+# P574 Sketch as incomplete evidence
+
+P573 motivates retaining several sketch hypotheses for a decisive photo. Use a standard probability to possibility transform, not a claim of novelty. Score the probability a photo word belongs to a nested random set of sketch hypotheses. For sorted q, choose the top r with probability r(q_r-q_{r+1}), with q_{V+1}=0. The inclusion vector is Pi_i=sum_j min(q_i,q_j). Compare Pi(q) dot p with DD, q dot Pi(p), normalized sqrt(q) dot p. No fitted parameter or sampled sets. Same P558 fixed pilot, 40/class, entire gallery. Kill unless at least 1.5 points on each split, paired class bootstrap lower limit above zero, better than both controls. No tuning.

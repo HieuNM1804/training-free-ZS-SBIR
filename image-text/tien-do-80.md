@@ -1009,3 +1009,7 @@ P566–P567 chấm toàn tập theo giao thức chính. P568–P570 chỉ hậu 
 - [P573](P573/README.md) Tác động của từ dẫn đầu photo
 
 Các phép phân rã AP chỉ dùng hậu kiểm.
+
+## [P574](P574/README.md) · Tập giả thuyết ở sketch
+
+Mẫu 40 sketch mỗi lớp. Ảnh đầu đúng lớp tăng 3,90 / 2,26 điểm, mAP mất 8,66 / 2,00. Loại.

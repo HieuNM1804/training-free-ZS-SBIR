@@ -1,6 +1,6 @@
 # Ảnh–text · Training-free ZS-SBIR
 
-Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P573](image-text/tien-do-80.md)
+Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P574](image-text/tien-do-80.md)
 
 ## Sketchy Ext-1 · 14.179 sketch, mAP@all
 
