@@ -1,0 +1,1 @@
+P566. Diagnostic on full P308 DD. Cap only the mode at the second largest probability without renormalizing. Compare DD, cap Q, cap P, both, DD minus the product of both surplus masses on a shared mode. No labels in the score. Expected positive paired AP of DD vs removed on both splits. Test interaction separately. Class bootstrap seed 42, 10000. Not a new method.

@@ -1,6 +1,6 @@
 # Ảnh–text · Training-free ZS-SBIR
 
-Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P565](image-text/tien-do-80.md)
+Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P570](image-text/tien-do-80.md)
 
 ## Sketchy Ext-1 · 14.179 sketch, mAP@all
 
@@ -30,3 +30,4 @@ Cho phép thay sketch, photo hoặc cả hai và chấm trực tiếp từng c�
 - [P558](image-text/P558/README.md) đạt 76,11 / 73,60 trên mẫu, thấp hơn DD. [P562](image-text/P562/README.md) phân tích mức giảm.
 - [P564](image-text/P564/README.md) đo tương tác khi dùng đáp án thật. Chỉ dùng kết quả để chẩn đoán.
 - [P565](image-text/P565/README.md) tách phần điểm do cả hai phía cùng tăng xác suất của tên thật. Chỉ hậu kiểm có nhãn.
+- [P567](image-text/P567/README.md) đo riêng hai phía. [P570](image-text/P570/README.md) tách ảnh hưởng của mốc cắt và mẫu số AP.

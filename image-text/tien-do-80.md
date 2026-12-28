@@ -991,3 +991,13 @@ Tỷ lệ thắng cặp 49,52% / 50,78% trên nhóm ghép được. Loại.
 ## [P565](P565/README.md) · Đối chứng tích hai mức tăng
 
 Bỏ phần điểm do cùng tăng xác suất tên đúng làm tương tác còn −0,55 / −0,81. Chỉ hậu kiểm có nhãn.
+
+## P566–P570 · Can thiệp vào từ dẫn đầu
+
+- [P566](P566/README.md) Phần vượt của từ dẫn đầu
+- [P567](P567/README.md) Tách khối lượng và hình dạng phân bố
+- [P568](P568/README.md) Đảo vai khi phân tích
+- [P569](P569/README.md) Đổi mốc cắt trên cùng các cặp
+- [P570](P570/README.md) Độ nhạy với mốc cắt và mẫu số
+
+P566–P567 chấm toàn tập theo giao thức chính. P568–P570 chỉ hậu kiểm chiều truy hồi và mốc cắt.
