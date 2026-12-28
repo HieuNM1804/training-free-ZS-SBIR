@@ -1,0 +1,1 @@
+P544. P537 self-selection and P543 transfer. Infer proposal from censored conditionals under every other read, solve 31p=K.T(1-p), output single selected read. Controls self vote, naive exclusion, first. Kill unless +1.5 AP both, paired class CI>0 vs DD and controls, net hit gain and deep recoveries. 40/class, seed42,10k. P538 and uniform secondary.

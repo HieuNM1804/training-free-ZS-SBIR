@@ -1,0 +1,3 @@
+# P544 · Bỏ phiếu khi loại chính từ đề xuất
+
+Loại. Với 32 đề xuất, mỗi hàng K là phân bố trên các từ còn lại. Giải 31p = Kᵀ(1−p), dùng cách đọc ứng với p lớn nhất. Xác suất đầu ra dùng đủ 32.875 từ. Kết quả 63,100 / 62,694, giảm 13,323 / 11,814 so DD trên 1.000 / 840 sketch. Chọn trùng cách cộng phiếu sau bỏ đường chéo ở 99,2% / 99,76% trường hợp. CI 95% theo lớp 10.000 lần seed 42, không có lợi ích ổn định so với cộng phiếu. Chạy run.py launch, run.py check, report.py sau P525. Xem scores.csv và checks.json.
