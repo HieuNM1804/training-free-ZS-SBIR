@@ -1,0 +1,3 @@
+# P376 · Toàn tập, thiết kế 2 × 2 tách tự đọc và thay query
+
+Đối chứng khoa học, không phải ứng viên mới. Giữ nguyên mọi feature photo DD, thứ tự, beta 90, 32.875 từ và KD. Bốn phép đọc ở block cuối trên cùng tensor. DD, CLS nguyên bản, query tự nhiên loại CLS, query cố định giữ CLS. Đối chiếu AP DD P249 từng sketch, hit 1/32 và rơi ngoài 512, không loại lớp thiếu tên khỏi mAP. Chênh lệch chính là DD trừ query tự nhiên trên đúng 49 patch, hai hiệu ứng Shapley và tương tác. Nếu CI cụm lớp ghép cặp không dương cả hai, không gán đóng góp cho query cố định phía sketch. Giữ TU khóa. Không dùng kết quả chọn biến thể theo từng split. Kiểm tra chéo cả @all và @200 trên từng split.
