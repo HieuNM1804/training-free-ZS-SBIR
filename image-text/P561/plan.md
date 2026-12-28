@@ -1,0 +1,1 @@
+Tách thay đổi do chọn mẫu và do đổi cách chọn photo. Giữ cùng truy vấn P560 ghép được, đo lại so sánh hai cực đại DD P559 rồi lấy hiệu với cặp kẹp điểm. Bootstrap ghép theo lớp 10000 lần seed 42. Chỉ hậu kiểm. Không dùng làm điểm suy luận.

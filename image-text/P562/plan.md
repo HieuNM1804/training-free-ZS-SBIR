@@ -1,0 +1,1 @@
+P562. Hậu kiểm P558. Chia theo đúng/sai ở hạng đầu trước và sau. Tính đóng góp thay đổi AP vào toàn mẫu và trần nếu chọn DD hoặc P558 theo AP thật từng sketch. Không dùng để suy luận. Đối chiếu theo cụm lớp, 10000 lượt seed 42.

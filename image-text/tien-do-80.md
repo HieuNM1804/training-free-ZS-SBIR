@@ -1,6 +1,10 @@
 # Theo dõi ngưỡng 80 trên hai split Sketchy
 
-Cùng một cấu hình phải vượt 80 ở từng cột. Hai split đều dùng để phát triển. Mỗi hàng dùng một từ điển, cùng một CLIP ViT-B/32, một sketch RGB và chỉ mục photo độc lập giữ mọi bản trùng. Không dùng TU-Berlin. Dấu … là chưa kiểm chứng đủ dữ liệu.
+Cùng một cấu hình phải đạt ít nhất 80 ở từng cột. Hai split đều dùng để phát triển. Mỗi hàng dùng một từ điển, cùng một CLIP ViT-B/32, một sketch RGB và chỉ mục photo độc lập giữ mọi bản trùng. Không dùng TU-Berlin. Dấu … là chưa kiểm chứng đủ dữ liệu.
+
+## 28/12 · Phạm vi hiện hành
+
+Theo phạm vi đã duyệt ngày 28/12, được sửa một hoặc cả hai phía và hàm điểm từng cặp. DD là đối chứng. Top 32 chỉ dùng chẩn đoán. Không dùng thống kê gallery.
 
 ## Toàn tập
 
@@ -64,7 +68,7 @@ Các cột chọn tốt nhất dùng nhãn sau truy hồi. Chỉ dùng chúng đ
 
 Nguồn [P261](P261/scores.csv), [P263](P263/scores.csv), [P264](P264/specificity.csv). Mọi hàng pilot đều dùng toàn bộ gallery.
 
-## 27/12 · Chỉ phát triển nhánh sketch
+## 27/12 · Giai đoạn chỉ sửa sketch, kết thúc 28/12
 
 Photo DD cố định. [P289](P289/README.md) kiểm soát mã lớp nhân tạo, [P290](P290/README.md) kiểm tra 24 cách đọc và [P291](P291/README.md) đối chiếu theo ảnh nguồn. [P292](P292/README.md) tăng top 5 chủ yếu ở truy vấn dễ và không cải thiện mAP. [P293](P293/README.md) gần như toàn bộ lợi ích phép đổi đến từ tọa độ tên đúng. [P294](P294/README.md) cho thấy chỉ nâng tên đúng lên hạng 32 trên ca có hạng kém hơn đạt 81,93/82,63 khi dùng nhãn. Các kết quả dùng nhãn chỉ để chẩn đoán, không tính vào ngưỡng.
 
@@ -951,3 +955,35 @@ Loại [P488](P488/README.md). Mẫu 75,286 / 72,695. [P489](P489/README.md) quy
 ## P555 · Đối chứng chọn ngẫu nhiên
 
 [P555](P555/README.md) P554 hơn chọn đều trong 32 phương án +9,496 / +8,504 nhưng vẫn thua DD. Trần chọn DD hoặc P554 chỉ 78,534 / 78,730 trên mẫu.
+
+## [P556](P556/README.md) ·  Phân biệt biết danh sách lớp với biết đáp án
+
+## [P557](P557/README.md) ·  Hai cách đọc trên từng phía có đủ không?
+
+## [P558](P558/README.md) · Hai từ khác nhau
+
+76,111 / 73,600 trên mẫu, dưới DD. Loại.
+
+## [P559](P559/README.md) · Ảnh đúng phụ thuộc một từ cũng bị phạt
+
+63/67 cặp đảo khi chỉ xét phạt lặp từ. 62/67 ca vẫn sai khi chấm toàn gallery.
+
+## [P560](P560/README.md) · So ở điểm DD gần bằng nhau
+
+Chênh mức tập trung +4,17 / +1,32 điểm phần trăm trên 203 / 402 truy vấn ghép được. Cả hai CI chứa 0.
+
+## [P561](P561/README.md) · Cùng nhóm truy vấn
+
+Chọn nhóm ghép được ở top 200 làm thay đổi mạnh kết quả hai cực đại.
+
+## [P562](P562/README.md) · Phân rã chênh mAP theo trạng thái ở hạng đầu
+
+Chọn theo nhãn giữa DD và P558 chỉ đạt 76,750 / 75,515 trên mẫu. Loại.
+
+## [P563](P563/README.md) · Đối chứng hoán vị tên từ
+
+Tỷ lệ thắng cặp 49,52% / 50,78% trên nhóm ghép được. Loại.
+
+## [P564](P564/README.md) · Tương tác hai phía có nhãn
+
++2,48 / +1,41 điểm. CI chứa 0 ở Ext‑2. Chỉ hậu kiểm.
