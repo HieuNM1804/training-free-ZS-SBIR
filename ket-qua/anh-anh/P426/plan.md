@@ -1,0 +1,3 @@
+# P426 · Hai từ có bổ sung thông tin cho nhau?
+
+Hậu kiểm có nhãn trên nhóm P425. Chọn hai từ theo thứ tự AP ở nửa A, tạo một vector có hai tọa độ bằng 1/2 rồi chấm dot DD ở nửa B. Đảo chiều, lấy trung bình theo sketch. So với từ hạng 1 theo AP nửa A, hạng 2, kỳ vọng chọn đều một trong hai, và đối chứng thay từ thứ hai bằng một từ khác trong 30 từ còn lại lấy ngẫu nhiên seed 42. Cố định hai từ cùng trọng số, không tuning. Chỉ xác nhận phần bổ sung nếu hơn từ đầu và hơn đối chứng ngẫu nhiên với cả hai CI theo lớp dương trên hai tập. Hậu kiểm riêng nhóm cùng ngoài 512, bootstrap ghép lớp 10.000 lượt seed 42. Không dùng phép chọn có nhãn để suy luận hay báo điểm chuẩn.

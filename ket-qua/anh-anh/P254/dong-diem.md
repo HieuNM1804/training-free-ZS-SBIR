@@ -1,0 +1,3 @@
+# Kiểm tra ảnh hưởng của đồng điểm
+
+P254 cắt cùng 601 tọa độ. Nếu chỉ chia sketch cho tổng xác suất 601 từ, mọi điểm cùng nhân một hằng số dương. Khi dùng điểm thô, hai cách cho 69,321517 ở Ext‑1 và 69,466331 ở Ext‑2. Sau phép đổi thang (1+s)/2 ở FP32, tỷ lệ cặp kề đồng điểm trong danh sách Ext‑1 giảm từ 93,47% xuống 83,28%, thay đổi mAP 0,04745 điểm. Có 584 query đổi hơn 0,1 AP, cao nhất 8,54. Không dùng phép đổi thang để tăng điểm. Xem query_rounding.csv và rounding.py. Phép đo riêng tác động của mẫu số photo là hàng photo của nested_effect.csv. Đối chiếu với việc thay cả hai phía ở hàng norm.

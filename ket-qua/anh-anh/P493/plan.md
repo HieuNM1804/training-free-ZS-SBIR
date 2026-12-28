@@ -1,0 +1,3 @@
+# P493 · Mất từ hay thêm từ gây hại?
+
+Giữ nguyên cặp photo P492. Khi DD thắng và patch thua, chia phần kéo giảm biên thành tăng các từ thiên về ảnh sai và giảm các từ thiên về ảnh đúng. Kiểm tra riêng khả năng phục hồi biên nếu hoàn tác mỗi nhóm, đếm số từ ít nhất để khôi phục. Chọn cặp sau chấm có thiên lệch. Không diễn giải thành AP hoặc cơ chế suy luận. Báo trên cả hai mẫu và ngoài songbird. Hậu kiểm, không mở TU.

@@ -1,0 +1,3 @@
+# P425 · Có bao nhiêu từ thay thế còn hữu ích trên nhóm P416?
+
+Hậu kiểm có nhãn trên nhóm có tên mà cả bốn cách đọc P376 đều trượt 32. Trong 32 từ DD, xếp theo AP có nhãn trên nửa A, lấy từng từ hạng 1, 2, 3 theo AP đó, chấm nửa B và đảo vai. Cố định trước thước đo chính là AP của từ thứ hai trừ DD cùng nửa và tỷ lệ từ thứ hai thắng DD cả hai chiều. Báo riêng nhóm cùng ngoài 512. Từ thứ ba chỉ đo độ nhạy. CI ghép theo lớp 95%, 10.000 lần seed 42. Chỉ kết luận còn nhiều lựa chọn trên trung bình nhóm khi cận dưới cho từ thứ hai dương ở cả hai tập. Không chọn từ theo nhãn lúc suy luận. Không dùng điểm nửa gallery so ngưỡng 80.

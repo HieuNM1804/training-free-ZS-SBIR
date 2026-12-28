@@ -1,0 +1,3 @@
+# P490 · Nguồn tín hiệu ở hạng 33–512
+
+Sau P489. Trên toàn bộ hai tập, nhóm chính có tên đúng hạng 33–512. Trên một sketch, so điểm theo từng phần P484 của tên thật với 16 từ trước và 16 từ sau. Đối chứng cùng tên trên tối đa 10 sketch lớp khác cùng phía ngưỡng, hạng cách hệ số tối đa 1,05. Điểm chính là phần đọc 49 patch gồm trung bình và attention vượt trung bình. So với CLS trước block cuối, riêng attention vượt trung bình và phần MLP. Chỉ theo giả thuyết patch mang tín hiệu bị phần khác triệt tiêu nếu tỷ lệ thắng patch trên 55%, vượt cùng tên ở lớp khác ít nhất 5 điểm phần trăm với CI dương ở hai tập và vượt CLS. Phụ xét sau 512 và bỏ pilot. Giữ nguyên lớp thật chỉ để chẩn đoán. Không chấm mAP.

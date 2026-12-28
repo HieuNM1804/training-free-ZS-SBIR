@@ -1,0 +1,3 @@
+# P377 · Ảnh hưởng của chuẩn hóa AP@200
+
+Hậu kiểm toàn tập P376. Dùng H là AP@200 KD và F là tổng precision tại các vị trí đúng trong 200 ảnh đầu chia 200. Đây là đối chứng toán học. Mọi kết luận benchmark vẫn dùng KD. Chênh giữa query tự nhiên 49 patch và DD khi đo H thay vì AP@all là +0,855 [0,459, 1,302] / +0,530 [0,063, 0,928]. Phần do thay F bằng H là +0,055 [−0,135, 0,264] / +0,059 [−0,190, 0,320]. Phần còn lại +0,799 [0,429, 1,205] / +0,471 [−0,086, 0,926]. CI thứ hai chứa 0 trên Ext-2. Chưa thể kết luận hiệu ứng độc lập mẫu số trên cả hai tập. Chạy report.py với dữ liệu P376. Cùng 10.000 lần bootstrap cụm lớp ghép cặp, seed 42.

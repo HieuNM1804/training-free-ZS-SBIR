@@ -1,0 +1,3 @@
+# P401 · Đảo chiều phép ghép của P400
+
+Cùng một từ. Trên giao hai nhóm hạng DD và natural49 đều ngoài 512, ghép từng sketch với tối đa 10 sketch khác lớp theo DD và làm ngược lại theo natural49. Hệ số hạng tối đa 1,05, giữ đồng hạng. Chỉ so ở những sketch có đối chứng cả hai chiều. Kiểm tra bổ sung ghép theo trung bình log hai hạng, không ưu tiên cách đọc. Lấy chênh tỷ lệ thắng natural49 trừ DD trên từng tập ghép, rồi lấy trung bình hai chiều. Hòa nửa. Nếu CI chạm 0 ở một split, không nhận ưu thế ổn định trên nhóm này. Báo cả nhóm ngoài pilot, giữ cố định ghép khi bootstrap lớp đích 10.000 lượt seed 42. Chỉ hậu kiểm P400, không dùng trong thuật toán.

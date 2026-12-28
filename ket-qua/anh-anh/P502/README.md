@@ -1,0 +1,5 @@
+# P502 · Từ cạnh tranh nhất quán giữa nhiều đường đọc
+
+Hậu kiểm P351 và P497 với 40 sketch mỗi lớp và cùng từ điển. Đối với từng sketch, nếu ít nhất 32 từ khác có logit cao hơn tên đúng với biên trên 0,0001 ở mọi đường đọc, không tổ hợp tuyến tính không âm khác 0 nào trên những logit đó có thể đưa tên đúng vào top 32. Điều này vẫn đúng khi cộng các vector đầu ra tương ứng rồi chuẩn hóa L2, nếu tổng khác 0. Không áp dụng cho hợp nhất sau softmax hay sửa mạng. Loại khỏi phép đếm các trường hợp tên vắng từ điển. Nhãn chỉ dùng chẩn đoán.
+
+So với P289, hạng lệch tối đa 1 / 2 bậc như P351. Kiểm tra ban đầu đòi trùng từng hạng đã thất bại. Đã kiểm tra trực tiếp tập nằm ngoài 32 và ngoài 512 trùng hoàn toàn ở hai split. Dùng nhóm của P289 để báo số. CI 95% bootstrap ghép theo lớp 10.000 lần seed 42. Xem bound.csv. Chạy run.py launch, run.py check và report.py sau P497.

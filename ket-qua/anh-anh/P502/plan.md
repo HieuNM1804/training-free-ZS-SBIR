@@ -1,0 +1,1 @@
+P502. Common outrankers by >1e-4 logits certify failure for every nonzero nonnegative combination of P351 and P497 directions including DD. Pilot both splits. Report fraction of DD >512 hits unrescuable with class CI bootstrap 10k seed42, and DD >32. Missing names excluded. No change to inference.

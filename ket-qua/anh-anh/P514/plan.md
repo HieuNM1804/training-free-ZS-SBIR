@@ -1,0 +1,1 @@
+P514 P513 pairs, only allow positions whose word is exclusive to one sketch and same rank exclusive in the other. Compare common menu plus own vs common menu plus counterpart with same ranks and cardinality. No literal labels. AP used only post hoc. Require >5pp gap both, crossed 95% lower bound positive. Marginal gain vs common. Seed42 10000.

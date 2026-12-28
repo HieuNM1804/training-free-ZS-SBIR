@@ -1,0 +1,3 @@
+# P332 · Đóng góp khi vẫn dưới hạng 32
+
+Hậu kiểm có nhãn P331. Với DD có hạng trên 512 đo tương tác che tên đúng so với che tên đối chứng, dấu dương khi tên có ích cho thay đổi so với DD. Phân rã đóng góp trên mẫu số cố định của cả nhóm thành vào top 32 và còn ngoài. Đối chứng không che, so riêng P325 và P330. Kiểm tra dưới giả thuyết mọi ca mới vào có thể cải thiện chênh lệch tới 200 điểm. Kết luận vai trò ngoài top khi CI lớp của nhóm còn ngoài trên mẫu số cố định dương và vượt phần vào top, cả hai split. Cùng cách chia P331, bootstrap ghép lớp, 10.000, seed 42. Việc chọn nhóm dựa vào hạng sau thay đổi chỉ phục vụ hạch toán.

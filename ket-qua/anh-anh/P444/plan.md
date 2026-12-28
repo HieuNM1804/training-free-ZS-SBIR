@@ -1,0 +1,3 @@
+# P444 · Can thiệp vào từ đầu với ảnh sai đồng thuận
+
+P443 ghép theo từ đầu thu hẹp chênh lệch, chưa xác định sự cần thiết. Giữ photo DD và dot. Đo DD, bỏ riêng từ đầu và bỏ từ thứ hai trên toàn tập. Đặt tọa độ bằng 0, giữ nguyên các tọa độ còn lại. Không rerank. Với nhóm P442, đo tỷ lệ hết toàn bộ photo sai đứng nghiêm ngặt trên mọi ảnh đúng ở DD sau can thiệp, chênh AP và đóng góp mAP. Đo AP, nhóm xuất hiện lỗi mới ngoài P442 và tỷ lệ hết lỗi trong nhóm ban đầu có lỗi DD trên cả hai split. CI ghép lớp 10.000 lần seed 42. Chỉ ưu tiên giả thuyết một tọa độ gây lỗi nếu bỏ từ đầu có lợi hơn bỏ từ hai cho cả tỷ lệ hết lỗi và AP trong nhóm P442 với CI dương cả hai split. Chẩn đoán sau chấm, không dùng nhãn để chọn cách đọc.

@@ -1,0 +1,1 @@
+P530 posthoc labels only. DD vs target minus winner, second, rank32, target neighbor, top32 mean, simplex. Same methods as P529. Test unique winner advantage vs runner-up and top32 mean, requiring positive lower bound for paired hit and AP on deep rank >512 both sets. Class bootstrap seed42 10k.

@@ -1,0 +1,3 @@
+# P370 · Khóa tên trước lúc chọn và cho bốn nhánh cùng 23 cơ hội
+
+Chẩn đoán có nhãn. Với mọi hướng của P369, trong cả bước chọn và bước kiểm tra, cố định tên thật đúng bằng xác suất DD và dãy xác suất của mọi từ còn lại. Chỉ thay thứ tự các từ khác. Cho phép DD và đủ 22 trạng thái, không còn ràng buộc hit. Chọn trên nửa gallery và đánh giá trên phần kia, hai chiều. Đo cả tác động khi chọn cùng chỉ số block của hướng thật. Xem liệu chênh lệch thật so với quay có CI cụm lớp dương trên cả hai tập và còn dương sau bảo toàn 32 logit. Giữ mọi ảnh trùng, dùng @all và @100 như P369. Không dùng kết quả này khi suy luận.

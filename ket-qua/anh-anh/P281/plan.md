@@ -1,0 +1,5 @@
+# P281. Mỗi tên dự báo một phân bố mô tả
+
+P274 và P276 cho thấy có từ hữu dụng bị xếp thấp. P278 điều chỉnh một độ mơ hồ cố định cho mỗi từ đã thất bại. Giả thuyết mới là tính phù hợp của cả tập mô tả mà một vật thể dự đoán được cho sketch quyết định tên nào đáng tin. Khác với P240 lấy trung bình thông điệp, giả thuyết này yêu cầu số hạng entropy có hiệu lực. Giữ nguyên RGB, CLIP, Route, từ điển, beta 90, cách chấm và toàn bộ photo. Đặt A,B là bank drawing,photo, x là sketch đã chuẩn hóa.
+
+C_ij = softmax_j(90 B_i A_j^T), q = softmax(90 x A^T). Thay q bằng softmax_i(-KL(C_i || q)). Có thể tính điểm trước softmax bằng 90 x (C A)^T + H(C). Không học tham số. Nếu C gần đơn vị, không kỳ vọng khác biệt. Đối chứng bỏ entropy, tráo entropy seed 42, cắt đường chéo trước softmax, dùng A thay B. Dự đoán cải thiện AP khi tên đúng có thứ hạng thấp và tên cạnh tranh thiếu mô tả phụ. Bác bỏ cơ chế nếu không hơn đối chứng không entropy, hoán vị hoặc không tăng ổn định theo bootstrap cụm lớp. Chỉ cân nhắc full nếu đạt ngưỡng đã định và chuyển tốt. Phép chiếu KL tự nó là kỹ thuật đã biết, chưa nhận novelty. Không dùng nhãn ở worker.

@@ -1,0 +1,3 @@
+# P529 · Biên từ đích và từ đứng đầu
+
+Chẩn đoán có nhãn, 132 / 160 sketch có tên sau hạng 512. Giữ nguyên dãy trọng số từng head nhưng sắp theo hướng tên thật trừ từ đang thắng thay cho trừ từ sát hạng tên. Tỉ lệ đưa tên vào top 32 tăng 20,455 [11,304,31,532] / 24,375 [12,097,36,042] điểm phần trăm. AP tăng 9,215 / 13,724. So chênh logit sau trừ trung bình, mức của tên đích đổi −0,069 / +0,108 còn ngưỡng thứ 32 đổi −0,718 / −0,878. Chưa đủ để quy riêng cho từ đứng đầu vì đối chứng không phải một từ xếp cao. Xem effects.csv, bootstrap 10.000 lượt theo lớp seed 42. Chạy run.py launch, run.py check và report.py sau P525.

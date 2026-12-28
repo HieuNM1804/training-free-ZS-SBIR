@@ -1,0 +1,3 @@
+# P249 · Can thiệp riêng đường truyền của prompt photo
+
+Sau P248 Ext-2 pilot, trước khi xem P248 Ext-1. Mốc Route drawing/photo. Cố định sketch và thay ở photo. Hai nhân tố là ngữ cảnh tại token nội dung và đường truyền còn lại qua dấu chấm và EOT. Đo đủ bốn tổ hợp. Cặp DD là đối chứng dùng chung drawing. Tách từ chỉ hình thức và mạo từ bằng hai câu tự nhiên bổ sung. Không trộn prompt. Giữ RGB, seed 42, Route, beta 90, cùng một từ điển và đầy đủ mọi photo. Hai split đều phát triển. So trực tiếp với cả DP và DD. Nếu chỉ đổi prompt có lợi, ghi lại là đối chứng yếu về novelty. Kỳ vọng DD giúp phần ảnh thua do dễ trùng một từ. Báo chênh ghép theo lớp, không xem là một phát hiện mới khi đường truyền riêng không vượt DD trên cả hai split.

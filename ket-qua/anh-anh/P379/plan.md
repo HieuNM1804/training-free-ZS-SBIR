@@ -1,0 +1,3 @@
+# P379 · Tín hiệu ngoài tên ở những sketch khó
+
+P378 dùng nhãn để chọn cực đại. Đối chiếu ngắt thật với phản xạ, quay ngẫu nhiên và quay bảo toàn top 32 trong thiết kế chéo P370. Dùng nhóm ngoài 512 ở cả bốn cách đọc P376. Phân tích chính giữ toàn nhóm. Phân tích phụ giới hạn ở trường hợp không có lần ngắt thật nào đưa tên về top 32, điều kiện này có thể gây thiên lệch. Giữ xác suất tên và dãy trọng số của DD trong mọi lựa chọn. Báo chênh lệch trên nhóm, đóng góp trên mẫu, bootstrap lớp ghép cặp. Nếu không thắng cả quay và phản xạ với CI dương trên hai split thì chưa nhận diện được lợi thế riêng của ngắt ở nhóm này. Chỉ dùng nhãn hậu kiểm.

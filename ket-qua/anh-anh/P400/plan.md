@@ -1,0 +1,3 @@
+# P400 · Trên cùng hạng DD, cách đọc lại từ ảnh có giữ tín hiệu của vật?
+
+P399 chưa cho thấy tín hiệu riêng qua dấu chấm trên các ca tên đúng ngoài 512. Trên đúng các cặp ghép đó, đánh giá ba cách đọc ảnh còn lại từ P376. Ưu tiên natural49 so với relay về xác suất thắng khi cùng từ và hạng DD. Native và fixed50 là đối chứng cơ chế cho thay query và giữ CLS. Đo chênh hạng có dấu, top 32, xác suất thắng (hòa nửa) và hiệu ứng chéo của hai can thiệp. Báo riêng phần ngoài P350 và toàn tập. Nếu natural49 không trên 50% hoặc chênh với relay có CI chạm 0 ở một trong hai split, không kết luận nó giữ tín hiệu riêng tốt hơn. Bootstrap cụm lớp đích seed 42, 10.000 lần trên cặp cố định. Chỉ dùng nhãn ở hậu kiểm sau khi đã tính đặc trưng độc lập. Không sửa điểm truy hồi.

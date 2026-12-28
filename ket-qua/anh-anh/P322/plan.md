@@ -1,0 +1,3 @@
+# P322 · Danh sách P321 mang bao nhiêu thông tin riêng về lớp?
+
+Chỉ chẩn đoán trên ứng viên lưu sẵn. Với mỗi tên đúng hạng trên 32, so xác suất xuất hiện trong 32 đề xuất P321 của chính sketch với xác suất theo kỳ vọng lấy danh sách của sketch khác lớp trong cùng dải hạng. Phân rã lợi ích P294 khi nâng tên có lợi thành phần giải thích được bằng độ phổ biến và phần dư theo sketch. Bootstrap ghép lớp 10.000 lần seed 42 trên nguồn cố định và độ nhạy bỏ từng lớp khỏi cả nguồn lẫn đích. Bác bỏ giả thuyết phát hiện tên bị chìm có tính riêng nếu CI không dương trên một split ở hạng ngoài 512. Không dùng thống kê này trong suy luận.

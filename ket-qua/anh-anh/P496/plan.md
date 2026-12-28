@@ -1,0 +1,1 @@
+Frozen DD vs normalized no-MLP P495, 40 sketches/class, full gallery. Attribute AP per query to changes in order, mass of the most likely token and normalized tail shape by exact Shapley. Diagnostics only. Stratify unchanged top-1 and hit transitions. 10k paired class bootstrap seed42. Check vs P495.

@@ -1,0 +1,20 @@
+    aux=t.zeros((12,3),device=z.device)
+    if n==1:
+        e=cache[-2];layer=blocks[10];aa=layer.attn
+        qq,kk,vv=F.linear(layer.ln_1(e)[:,0],aa.in_proj_weight,aa.in_proj_bias).reshape(50,3,12,64).permute(1,2,0,3)
+        score=qq@kk.transpose(-2,-1)/8;orig=score.softmax(2)
+        row=score[:,1:,1:];common=row.mean(1,keepdim=True)
+        mass=orig[:,:,1:].sum(2,keepdim=True)
+        var=center(row).square().mean((1,2));share=center(common).square().mean((1,2))/var.clamp_min(1e-9)
+        aux=t.stack([share,orig[:,1:,1:].mean(1).amax(1),mass[:,1:].mean((1,2))],1)
+        def intervention(body,cls=False):
+            hd=score[:,:1,1:]-common if cls else score[:,:1,1:]
+            patch=t.cat([hd,body],1).softmax(-1)*mass
+            msg=t.cat([orig[:,:,:1],patch],2)@vv
+            delta=aa.out_proj(msg.transpose(0,1).reshape(50,1,768))
+            state=e+delta;state=state+layer.mlp(layer.ln_2(state))
+            zz=b.ln_1(state)[1:].transpose(0,1)
+            return final(state[0]+F.linear(pool(route(zz),values(zz))+bv,W,att.out_proj.bias))
+        probes.extend(intervention(j) for j in [row-common,row-common.roll(17,2),common.expand_as(row)])
+        probes.extend([intervention(row,True),intervention(row)])
+    return read(native[0]),t.stack(probes,1),aux

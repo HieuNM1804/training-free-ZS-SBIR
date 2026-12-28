@@ -1,0 +1,3 @@
+# P485 · Vì sao phần attention giữ chênh lệch P484?
+
+Trên chính cặp qua P482, tách tích theo từng head và từng từ trong cặp P478. Bốn yếu tố là chuẩn attention trừ đều A, chuẩn value chiếu lên hướng từ vuông góc tên và trừ tâm patch V, cosine hai vector R và nghịch đảo chuẩn đầu ra N. Phân bổ chênh lệch theo Shapley chính xác cho tích bốn yếu tố. Yêu cầu tái tạo phần attention của P484, yếu tố chính chiếm hơn nửa chênh và CI cụm lớp neo dương trên cả hai. Seed 42, 10.000 lượt. Đối chiếu P181 có phân rã tương tự ở cosine thị giác. Không tuyên bố mới cho Shapley. Hậu kiểm dùng nhãn chỉ chọn thành viên của tập chẩn đoán trước khi gửi RGB tới worker tách biệt. Không chấm mAP hay dùng TU.

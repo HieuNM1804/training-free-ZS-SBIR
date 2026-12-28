@@ -1,0 +1,3 @@
+# P317 · Giới hạn khi sửa một từ do P310 đề xuất
+
+Chẩn đoán dùng đáp án, 40 sketch mỗi lớp, toàn gallery. Kể cả được chọn phương án có AP tốt nhất giữa không đổi và đưa một từ mới của P310 vào đúng hạng 32 thì tăng +0,796 [0,514, 1,104] và +1,122 [0,600, 1,690]. Cùng số cơ hội với từ hạng kế tiếp của DD tăng +0,080 và +0,220. Chọn từ mới đầu tiên chỉ thay đổi +0,030 và −0,073. Bác bỏ theo ngưỡng pilot. Không suy rộng sang cơ chế thay nhiều từ, vị trí khác hoặc danh sách khác. Sai lệch AP DD cực đại do tính lại theo lô là 0,002 và 0,006 điểm. Xem bound.csv. Dùng send.py, fetch.py và report.py với thư mục P308 trên Kaggle và danh sách P310.

@@ -1,0 +1,3 @@
+# P552 · Giới hạn chọn giữa P538 và DD
+
+Trên 1.000 / 840 sketch, cho chọn bằng AP thật giữa đề xuất của P538 và DD ở từng truy vấn. Mức tối đa 78,084 / 77,358. Nếu chọn trong cả 32 theo AP thật thì điểm đạt 86,774 / 92,206. Để đạt 80 trên mẫu cần thu được ít nhất 34,56% / 31,03% dư địa ròng này. Không suy rộng điểm mẫu hoặc oracle. Xem ceiling.csv. Chạy report.py sau P538 và P539. CI ghép theo lớp 10.000 lượt seed 42.

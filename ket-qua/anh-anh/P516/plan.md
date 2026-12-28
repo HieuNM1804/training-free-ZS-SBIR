@@ -1,0 +1,1 @@
+P516. Posthoc only. Pair without labels by first DD token, disjoint seed42. Is removing shared top32 better than DD or removing top1? Report by correctness and pair agreement. All candidates keep tail except two controls. All DD photos. No inference or claims.

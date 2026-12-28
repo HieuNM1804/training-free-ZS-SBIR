@@ -1,0 +1,3 @@
+# P381 · Ghép góc dịch chuyển của CLS và patch
+
+Dùng cùng 22 vị trí ngắt và cache P380. Sau phép chiếu CLIP, co từng hướng về góc nhỏ hơn trong hai góc lệch so với DD trên cùng sketch và cùng block bằng nội suy cầu. Không ngoại suy. Giữ nguyên thứ tự chọn của P370 và đo cả khi cho phép chọn riêng như P380. Giữ tên và dãy trọng số, chấm chéo hai nửa gallery có nhãn. Đo hiệu số patch trừ CLS trên các ca cả bốn cách đọc ngoài hạng 512 và trên các ca có tên. Dừng tuyên bố hướng patch chiếm ưu thế nếu hiệu ứng không còn dương theo CI 95% ghép lớp trên cả hai tập sau ghép góc. Kiểm tra góc, chuẩn và sự chênh lệch logit trên từ. Đây là phép chẩn đoán ở đầu ra, không phải can thiệp cùng cường độ ở từng token bên trong mạng.

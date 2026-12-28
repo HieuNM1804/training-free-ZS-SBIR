@@ -1,0 +1,5 @@
+# P252 · Một nội dung xuất hiện ở nhiều vị trí
+
+Giả thuyết về sketch. Trước khi cộng vị trí, các patch có embedding hoàn toàn giống nhau vẫn được attention tính như nhiều lần quan sát. Ở block đầu, trừ log số lần xuất hiện m_i của embedding khỏi mỗi logit key tương ứng. Tổng khối lượng trước chuẩn hóa của một nhóm thành trung bình exp của các logit theo vị trí. Đây là bất biến với việc nhân bản đồng loạt nhóm giống hệt cả vị trí, không bất biến khi đổi bố cục. Giữ tất cả vị trí, toàn bộ RGB, CLS và từng photo. Không phân đoạn, không xóa, không đặt ngưỡng, không chỉ định màu. Khác P246 đo bằng value ở block cuối. Cũng khác ToMe của Bolya và cộng sự, dùng log kích thước khi gộp để bảo toàn số lần chứ không chia đi.
+
+Ứng viên chỉ can thiệp block 1. Đối chứng hoán vị vị trí, chỉ sửa hàng CLS, chỉ sửa hàng patch, duy trì đại lượng đếm ban đầu qua 11 block. Một ảnh một lần, mọi biến thể là phép đo riêng. Theo dõi trên cùng Route hai miền, 32.875 từ, beta 90, 40 sketch mỗi lớp và gallery đầy đủ. Ngưỡng +1,5 ở cả hai và CI theo lớp dương so với Route và tráo. Không đổi trọng số để cứu nếu thất bại.

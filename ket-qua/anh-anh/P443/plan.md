@@ -1,0 +1,3 @@
+# P443 · Giữ nguyên từ đứng đầu trong đối chứng P442
+
+Cố định sketch neo, thay sketch cùng nguồn bằng các sketch khác nguồn cùng lớp có cùng từ đầu DD P301 và cùng khoảng số photo sai của P442 với sketch bị thay. Tính xác suất chọn trùng lớp và ID như P442. Đo thêm đối chứng chỉ giữ độ nặng trên đúng các cặp đủ điều kiện và ghép theo từ mà không giữ độ nặng. CI ghép lớp 10.000 lượt seed 42. Kiểm tra tỷ lệ bao phủ. Nếu chênh trùng lớp vẫn có CI dương ở cả hai split, nghiên cứu tín hiệu phân biệt được ngay khi cùng từ đứng đầu. Hậu kiểm có nhãn, không dùng liên kết nguồn khi suy luận. Chọn theo từ đầu có thể tạo thiên lệch chọn mẫu. Không tuyên bố quan hệ nhân quả.

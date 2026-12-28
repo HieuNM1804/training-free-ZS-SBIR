@@ -1,0 +1,3 @@
+# P291 · Đối chứng theo ảnh nguồn
+
+Chỉ dùng mã nguồn ảnh và nhãn ở evaluator sau khi đã tính xong P288. Giữ toàn bộ gallery, bỏ qua liên kết không duy nhất trong thống kê cặp. Đo hạng tên ở ảnh gốc và các bản vẽ khác cùng nguồn, tỷ lệ rơi ngoài 512 so với bản vẽ nguồn khác cùng lớp. Đo phân vị ảnh nguồn trong lớp trước và sau hoán vị tên đúng ở sketch, hạng hòa dùng trung điểm. Nếu các bản cùng nguồn và chính ảnh nguồn cũng thất bại hàng loạt, kiểm tra thiên lệch từ. Nếu bản vẽ khác cùng nguồn vẫn được nhận ra, kiểm tra khả năng lấy lại bằng chứng trên từng bản vẽ. Đây là phân tích lỗi, cấm truyền định danh vào encoder.

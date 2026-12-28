@@ -1,0 +1,3 @@
+# P303 · Giải thích hướng của sketch bằng một cặp từ
+
+P301/302 cho thấy có từ thay thế trong 32 từ nhưng chưa biết chọn bằng dữ liệu được phép. Giả thuyết một từ chỉ mô tả chi tiết, từ chỉ vật có thể nằm sâu. Với x_i=q·t_i, j thuộc 32 tên dẫn đầu, cho phép i chạy trên toàn từ điển. Đặt L_ij = 90 (x_i+x_j)/sqrt(2+2 t_i·t_j), i khác j. Lấy tổng exp theo j rồi chuẩn hóa qua i. Mô hình hướng là tổng hai từ đơn vị với độ tập trung cố định. Không giả định từ đồng nghĩa hoặc viết caption. Đối chứng dùng mẫu số 2, tráo hình học giữa từ, cho phép cùng từ, lấy cực đại. Nếu giảm mAP hoặc không hơn DD 1,5 và CI ghép cụm dương ở cả hai, bỏ. Phải phục hồi hạng 32, vượt đối chứng. Quan hệ gần P273, P283, inverted retrieval qua từ điển. Không nhận novelty cho cộng hai embedding.

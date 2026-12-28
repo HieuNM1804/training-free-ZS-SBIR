@@ -1,0 +1,3 @@
+# P325 · Trục trung bình text có làm hỏng chính DD?
+
+Khóa trước khi chấm. Tách lỗi đề xuất thêm từ P324 khỏi DD. Đo tỷ trọng 10 từ thường gặp ở top 32 DD. Từ một sketch, khôi phục βx bằng log DD và ma trận text đã trừ tâm. Dùng phép chiếu trực giao x lên phần vuông góc với trung bình từ điển. Chuẩn hóa vector về chuẩn cũ. Đối chứng trừ tâm các hàng text khỏi logits giữ nguyên thứ tự. Bác nếu không tăng 1,5 mAP với CI lớp dương hoặc không tăng ròng hit32. Áp dụng riêng cho sketch, không dùng nhãn khi tính vector. Chỉ kiểm tra trên posterior lưu sẵn, bộ chấm đọc nhãn sau dự đoán. Bootstrap lớp 10000 seed 42. Không nhận mới cho phép chiếu.

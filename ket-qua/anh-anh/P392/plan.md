@@ -1,0 +1,3 @@
+# P392 · Đối chứng ghép góc của P391
+
+Với vector DD đơn vị x và ảnh chiếu chuẩn hóa u từ P391, đặt c = xᵀu, s = căn(1−c²). Đối chứng là c x + s v với v là hướng đơn vị vuông góc x. Lấy v từ hoán vị kênh P391, hướng Gaussian seed 42 và hướng đối của nó. Giữ đúng góc, chuẩn và cách chấm. Trên cùng 40 sketch mỗi lớp và mọi photo, so u với từng đối chứng và trung bình hai biến đổi Gaussian trong phân tích ghép cặp. Chỉ nhận diện thiệt hại đặc thù nếu CI theo lớp của u trừ đối chứng đều âm cả hai tập. Không kết hợp điểm khi truy hồi. Nhãn chỉ hậu kiểm. Kiểm tra lại P391 từng AP, hit32 và các ca ngoài 512.

@@ -1,0 +1,7 @@
+# P463 · Hai từ cùng phản ứng với một sketch
+
+P462 chỉ ra tên đúng có thể thắng đối thủ trực tiếp mà vẫn ngoài 32. P309 và P450 không ủng hộ phạt theo độ gần text. Giả thuyết mới là các từ phụ thuộc cùng cập nhật trong ViT đang đếm cùng một dấu hiệu nhiều lần trên chính sketch này. Dùng một RGB, các trạng thái P351 của sketch, một từ điển DD 32.875, beta 90. Photo DD và dot giữ nguyên. Không đưa ảnh khác, nhãn hoặc thông tin gallery vào biểu diễn. Không chọn một lần ngắt để truy hồi.
+
+Với mỗi cập nhật j ở block 1–11, đặt e_j là chênh lệch logit sau khi ngắt so với DD, trừ trung bình và chia độ lệch chuẩn theo từ. Chuẩn hóa cột 22 chiều thành u_i. Chọn hai từ theo xác suất q_i q_l nhân diện tích bình phương 1−(u_iᵀu_l)². Dùng phân bố biên của một từ làm vector sketch. Cụ thể C = Σ_l q_l u_l u_lᵀ, z_i ∝ q_i (1−u_iᵀ C u_i). Không thêm tham số. Đây là ứng dụng trực tiếp của k-DPP với k=2 (Kulesza và Taskar, ICML 2011, https://proceedings.mlr.press/v15/kulesza11a.html). Không nhận mới cho định thức, chỉ kiểm tra giả thuyết về đáp ứng bên trong CLIP.
+
+Đối chứng DD, mọi từ trực giao (q_i nhân 1−q_i), tráo ánh xạ từ sang đáp ứng, hình học text trừ tâm, chỉ đổi thứ tự và chỉ đổi dãy xác suất. Pilot P350 seed 42, 1.000 / 840 sketch và mọi photo. Chỉ giữ nếu tăng ít nhất 1,5 mAP với CI lớp dương ở cả hai split và hơn đối chứng trực giao, tráo và text, tăng ròng top 32. Bootstrap lớp ghép 10.000 lượt. Không tuyển lại đối chứng. Kiểm tra công thức đóng với tổng trực tiếp FP64. Không dùng TU.

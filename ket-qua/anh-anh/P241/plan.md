@@ -1,0 +1,3 @@
+# P241 · Tách ảnh hưởng của truy vấn cuối trên hai miền
+
+Ngày 27/12/2026. Chẩn đoán trên toàn hai split. Dot 90. Dự đoán CLS trực tiếp giữ thông tin giúp phân biệt photo đối thủ trong nhóm trượt tên, ngay cả khi so các cặp không hòa. Tách khỏi việc thay truy vấn block cuối bằng 4 tổ hợp native và Route. Nếu hiệu ứng P238 biến mất khi tính trên cặp nghiêm ngặt, hoặc tác động trên Ext-1 chủ yếu do hòa, không dùng phát hiện để thiết kế. Mọi nhánh dùng một từ điển. Giữ đúng gallery. Đo AP theo evaluator chuẩn. Chỉ so sánh xếp theo FP32 thô để chẩn đoán. Đếm trên hợp top 200 trước và sau. Không đề xuất đây là phương pháp. Dùng lại phép kiểm tra P238 và chạy lại kiểm tra tính độc lập riêng cho worker này.

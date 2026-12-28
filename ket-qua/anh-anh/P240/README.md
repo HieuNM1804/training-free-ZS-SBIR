@@ -1,0 +1,3 @@
+# P240 · Giấu từ để đo bằng chứng từ những từ còn lại
+
+**Loại.** Cùng các sketch và gallery với P239. P240 kém Dot gốc 13,10 và 12,47 điểm mAP. Cho phép dùng chính từ đang dự đoán khôi phục 3,54 và 3,11 điểm. Giữ ma trận từ của miền sketch cho 63,60 và 60,24. Tín hiệu có ích đã mất khi thay logit thị giác bằng dự đoán từ các từ khác. Không thể từ đó kết luận mọi từ đơn lẻ đều đúng. Cách làm gần kernel smoothing, chưa có chứng cứ bảo vệ novelty. Xem [kế hoạch](plan.md) và [điểm](pilot.csv). Bản đóng gói đầu lỗi giữ chiều khi tính độ lệch chuẩn, chưa chấm. Mã route240.py đã sửa và chạy lại kiểm tra độc lập trước pilot. Không lưu cặp đảo riêng.

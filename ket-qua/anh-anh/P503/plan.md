@@ -1,0 +1,1 @@
+P503 posthoc. For DD rank >512 count recoverable at best single path, union of pair midpoints and bound for arbitrary positive pair weights. Split actions by depth 1 to 5, 6 to 11, and attention vs MLP. Attribute incremental unique non-DD hits. No trained choice, no mAP. Compare labels only after inference in P351. 10k seed42.

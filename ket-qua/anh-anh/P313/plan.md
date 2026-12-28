@@ -1,0 +1,3 @@
+# P313 · Đối chứng biết cùng nhãn sau P311
+
+Dùng đúng nửa gallery và cụm nhãn của P308. Mọi đối chứng đều bảo vệ toàn bộ từ có lớp AP cao nhất khớp lớp sketch. Giữ đúng tổng xác suất xóa, so với xóa ngẫu nhiên từ sai, giảm tỷ lệ các từ sai, và đối chứng chính xóa cùng từ mạnh nhất rồi xóa ngẫu nhiên phần còn lại từ các từ sai hạng thấp hơn. Nhãn chỉ được dùng sau chấm. Dự đoán nếu cụm sai là tác nhân đặc biệt, CI bootstrap theo lớp của chênh lệch so với đối chứng chính phải dương trên cả hai, kể cả nhóm tên ngoài 32. Nếu hiệu ứng giảm mạnh phải tách kết luận về bảo vệ từ đúng và nhắm vào cụm sai. Báo tỷ lệ khối lượng có thể thay đổi. Giữ seed 42, 10.000 lượt, pilot không chọn tham số. Không có suy luận mới trong phép này.

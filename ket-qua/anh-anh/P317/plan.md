@@ -1,0 +1,3 @@
+# P317 · Giá trị tối đa của việc đưa một từ đề xuất vào hạng 32
+
+Chỉ chẩn đoán, không được nhận là method. Pilot 40 sketch mỗi lớp. Với từng sketch và từng từ P310 đưa vào 32 từ đầu, chỉ nâng từ này tới trung điểm hạng 31 và 32 của DD, không đổi tọa độ khác. Cho phép dùng nhãn chọn AP tốt nhất bao gồm không thay đổi. Không chuẩn hóa lại như P294. So sánh với cùng số cơ hội lấy từ các hạng DD tiếp sau 32 và với từ mới đứng đầu danh sách P310. Giữ toàn bộ gallery và tên thiếu. Nếu ngay cả chọn biết đáp án không đạt +1,5 cả hai thì loại hướng sửa này. CI cặp theo lớp seed 42, 10.000 lượt. Đây là cận cho thao tác và danh sách cố định trên pilot.

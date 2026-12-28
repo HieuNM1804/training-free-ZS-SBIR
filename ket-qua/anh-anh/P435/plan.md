@@ -1,0 +1,7 @@
+# P435 · CLIP nhận diện vật thể hay vật có hình giống nó?
+
+Quan sát sau chấm ở Ext-1 có sketch bướm đi với lung và lungs. Không chọn cặp minh họa này để thiết kế bộ từ. Thử độc lập trên 16 cặp liền hạng DD (1,2)…(31,32) ở mỗi sketch trong mẫu P350. Giữ nguyên x, dùng dấu xᵀ[T(a drawing of a A shaped like a B.)−T(a drawing of a B shaped like a A.)] để dự đoán từ A có ưu thế truy hồi so với B. Đảo hai danh từ trong quan hệ next to cùng độ dài làm đối chứng. Kiểm tra thêm that resembles để xem hiệu ứng vai trò có chuyển cách diễn đạt. Không kết hợp các cách đọc.
+
+Một câu hỏi chẩn đoán riêng dùng nhãn sau chấm. Tên lớp so với từ đầu sai, với cả hai thứ tự trong câu. Đo tỷ lệ dự đoán đúng ở các nhóm hạng 2–32, 33–512 và >512. Trong bài kiểm tra không dùng nhãn để lập cặp, tính độ chính xác chọn từ trên 16 cặp với trọng số bằng |AP_A−AP_B| rồi lấy trung bình trong từng sketch. AP từ đơn đo trên hai nửa P302 và lấy trung bình. So DD và next to trên mọi sketch và nhóm trượt 32 ở cả bốn cách đọc P376, CI 95% ghép lớp 10.000 lần seed 42. Chỉ thử cơ chế suy luận nếu thắng cả hai đối chứng với CI dương trên nhóm trượt ở cả hai split và không kém DD chung. Thử nghiệm này không phải mAP retrieval. Không sửa photo, không chạm TU.
+
+P273 giả định đồng nghĩa và buộc đối xứng. Ở đây cần kiểm tra có bất đối xứng phụ thuộc ngữ nghĩa sau khi đã kiểm soát thứ tự. Tham khảo Winoground và ARO để phân biệt vai trò với hiệu ứng thứ tự trong CLIP. Chưa tuyên bố tính mới.

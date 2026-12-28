@@ -1,0 +1,22 @@
+    if n==1:
+        def grow(x):return F.interpolate(x,(13,13),mode='bilinear',align_corners=True)
+        pix=F.conv2d(rgb,v.conv1.weight,stride=16)
+        pos=grow(v.positional_embedding[1:].T.reshape(1,768,7,7))
+        grid=t.arange(13,device=z.device);ij=t.cartesian_prod(grid,grid);gap=(ij[:,None]-ij[None,:]).abs()
+        diag=t.eye(169,device=z.device);dis=(gap.amax(2)>=2).float();ph=((gap%2).sum(2)==0).float()
+        def mask(a):
+            w=t.ones(170,170,device=z.device);w[1:,1:]=a;w[:,0]=w[:,1:].sum(1)/49
+            return w.log()
+        wt=dis+diag*(dis.sum(1,keepdim=True)/48)
+        def dense(x,weight):
+            s=(x+pos).flatten(2).permute(2,0,1)
+            s=v.ln_pre(t.cat([(v.class_embedding+v.positional_embedding[0])[None,None],s]))
+            for i in range(11):
+                layer=blocks[i];a=layer.ln_1(s)
+                s=s+layer.attn(a,a,a,attn_mask=weight,need_weights=False)[0]
+                s=s+layer.mlp(layer.ln_2(s))
+            a=b.ln_1(s)[1:].transpose(0,1)
+            r=F.linear(a,wv).reshape(1,169,12,64).transpose(1,2)
+            return final(s[0]+F.linear(pool(route(a),r)+bv,W,att.out_proj.bias))
+        for m in [mask(wt),mask(ph),None,mask(dis+diag)]:probes.append(dense(pix,m))
+        probes.append(dense(grow(pix[:,:,::2,::2]),mask(wt)))

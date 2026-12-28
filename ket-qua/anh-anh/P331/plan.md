@@ -1,0 +1,3 @@
+# P331. Missing-name intervention, diagnostic only
+
+Compare DD, P325 and P330 under original scoring, suppressing only the true-name coordinate, or suppressing the closest other word by DD probability. Remove before multiplication, renormalize the sketch, keep photo scores fixed. Use the same coordinates in each pair. Run in a labelled evaluator separately, never use for inference. If lack of the literal name explains the failure, the axis effect relative to DD should worsen on originally covered classes under removal more than under control. Predict negative paired interaction on both splits, with 95% class bootstrap excluding zero. Report actual missing names separately and deep-rank effect. Both development splits, seed 42, all duplicate photos retained.

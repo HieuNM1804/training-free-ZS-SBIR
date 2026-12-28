@@ -1,0 +1,3 @@
+# P553 · Giới hạn của bộ chọn
+
+Nếu có thể chọn qua AP, phương án tốt thứ hai đạt 83,912 / 89,338. Trong số 367 / 356 ca có cơ hội tăng từ 5 điểm trở lên, tỷ lệ chỉ có 1 đề xuất cách AP tốt nhất không quá 1 điểm là 68,94% / 55,90%. Khi chọn theo AP ở nửa gallery khác, kết quả trung bình trên cả mẫu là 86,735 / 88,780. Các tập con được tính bằng xác suất tổ hợp chính xác, có trung bình khi hòa. Hậu kiểm có nhãn trên 1.000 / 840 sketch. CI theo lớp 10.000 mẫu seed 42. Tái lập bằng report.py sau P538–540.

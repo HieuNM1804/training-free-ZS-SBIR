@@ -1,0 +1,5 @@
+# Kiểm tra bổ sung sau P454 · Có nhận ra ca cần sửa từ g không?
+
+Đã thấy mức tăng chọn bằng đáp án từng truy vấn của DD và sáu can thiệp P453–454. Dùng điểm đã lưu để kiểm tra giả thuyết độ phân tán g dự báo ca hưởng lợi. Không gọi CLIP, không chạy lại evaluator. Chỉ hậu kiểm.
+
+Mỗi sketch có x là trung bình trên head và block của độ lệch chuẩn g theo patch trong nhánh DD. Cho biết nhãn để tính chính xác trần của mọi quy tắc cắt x ở một ngưỡng, chọn tùy ý một cách đọc cho mỗi phía trong DD và cả sáu can thiệp, không tách giá trị bằng nhau. So với trần khi biết cách tốt nhất riêng từng truy vấn. Tính riêng hai split cho phép ngưỡng và lựa chọn khác nhau, nới lỏng so với yêu cầu khóa cấu hình. Không lưu hoặc dùng ngưỡng trong suy luận. Báo thêm trần bốn khoảng liên tiếp với điểm cắt tùy ý. Dùng xác suất một ca có lợi từ làm đều có x thấp hơn ca thiệt cùng lớp, trung bình đều trên lớp hợp lệ. Đối chứng thêm trung bình g thay x. Chỉ xét trên mẫu P350, không chuyển trần thành kết luận toàn tập. Bootstrap theo lớp 10.000 lượt seed 42 cho chênh AP của oracle từng truy vấn và AUC trung bình lớp. Không dùng CI ngây thơ sau chọn ngưỡng.

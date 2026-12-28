@@ -1,0 +1,3 @@
+# P543 · Tách tiêu chí chọn khỏi phần được đánh giá
+
+Hậu kiểm 1.000 / 840 sketch. Chọn bằng AP trên nửa ảnh đối diện, chỉ đổi xác suất của từ đề xuất, loại đề xuất trùng tên lớp. Khi áp dụng đường đọc đã chọn trên nửa còn lại, Shapley cho phần phân bố ngoài từ đề xuất là +2,403 [0,301, 4,520] / +4,412 [2,671, 6,248] điểm AP. Tín hiệu vẫn cần nhãn. P538 và uniform giữ nguyên toàn bộ 32 ứng viên như P542. CI ghép theo lớp 10.000 lượt seed 42. Chạy report.py sau P542. Xem transfer.csv.

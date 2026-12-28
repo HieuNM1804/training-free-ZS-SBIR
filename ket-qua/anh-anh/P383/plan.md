@@ -1,0 +1,5 @@
+# P383 · Đọc bằng chứng từ hai vùng không kề nhau
+
+Chẩn đoán đã khóa trước chạy. Trích từ một lần qua CLIP. Tại block cuối, giải mã từng hàng value của 49 patch thay cho tổng có trọng số, giữ CLS trước block, bias, MLP và đầu chiếu. Với từng từ, đo mức chứng cứ cao nhất được đồng thời hỗ trợ bởi hai patch không chung cạnh hoặc đỉnh (khoảng cách Chebyshev lớn hơn 1). Tính chính xác max trên các cặp của min hai cosine. Đối chứng DD, cực đại một patch, cực đại thứ hai không yêu cầu khoảng cách, tráo vị trí seed 42. Không thay ảnh và không ghép điểm.
+
+Giữ 1.000 / 840 sketch pilot, toàn gallery KD, DD photo, 90, 32.875 từ. Đo số tên mới vào, mất, cứu từ ngoài 512 và nhóm sâu cả bốn cách đọc P376. Số patch không hàm ý các vùng độc lập, vì ViT đã trộn thông tin. Chỉ ủng hộ cấu trúc không gian nếu hơn cả đối chứng tráo và bỏ ràng buộc trên hai split với CI cụm lớp dương. Bác bỏ phương pháp nếu dưới +1,5, CI không dương, hit32 không tăng ròng hoặc không cứu tên sâu ở bất kỳ split nào. Không dò khoảng cách hay số patch.

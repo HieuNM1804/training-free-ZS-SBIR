@@ -1,0 +1,3 @@
+# P511 · Hai từ khác nhau có hiệu quả tương tự không?
+
+Đối chứng P510. 2.810 lượt chọn khác nhau trên 4.462 lượt, tính hai chiều chia gallery, tổng 2.231 sketch của bốn lớp chung mỗi split. Khi khác từ, chênh tuyệt đối không quá 5 điểm ở 53,203% / 78,327%, trung vị 4,491 / 0,938 AP. Tỷ lệ trong 5 điểm trên Ext-1 dao động từ 21,106% ở scissors đến 97,119% ở wheelchair. Không khẳng định hai từ thay thế tương đương ở lớp mới. Hậu kiểm có nhãn, hai gallery có thể dùng chung ảnh. Khoảng cách trung bình có dấu khi tính cả các lượt trùng khớp P510. Chạy report.py sau P510. Xem gaps.csv.

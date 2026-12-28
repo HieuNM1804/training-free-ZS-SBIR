@@ -1,0 +1,3 @@
+# P384 · Độ gần của hai patch mạnh nhất khi giữ thứ hạng DD
+
+Hậu kiểm P383 trên 40 sketch mỗi lớp. Kiểm tra tên thật so với 2 từ liền kề theo DD (ở biên có thể chỉ còn 1), đồng thời dùng khối 8 hạng liên tiếp làm đối chứng. Với mỗi từ lấy hai patch có cosine lớn nhất từ chính sketch. Chỉ số là hai patch kề nhau theo khoảng cách Chebyshev bằng 1. Đối chứng tráo vị trí seed 42. Kiểm định chênh tỉ lệ kề của tên thật với trung bình các từ đối chứng, nhóm có tên, ngoài 512 DD và ngoài 512 cả bốn cách đọc. Loại hướng kề nhau nếu CI 95% ghép cụm lớp của lợi thế thật và lợi thế trừ tráo không dương ở cả hai tập. Chỉ dùng nhãn ở phân tích hậu kiểm. Không thay thứ tự, không bỏ bản trùng, không dùng cho suy luận.

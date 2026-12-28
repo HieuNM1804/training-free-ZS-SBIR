@@ -1,0 +1,3 @@
+# P473 · Đáp ứng tương tác của cặp cập nhật
+
+Khóa trước chấm. Từ P472, 20/24 tên đi từ sau hạng 512 vào 32 chỉ khi ngắt đôi thật. Kiểm tra xem một hướng chung của các đáp ứng tương tác có đẩy đồng thời bằng chứng bị che khuất lên cao. Với sketch x, ngắt đơn xi, ngắt đôi xij, đặt u = (I−xxᵀ) meanᵢⱼ[xij − normalize(xi+xj−x)]. Đọc normalize(x+u) qua cùng CLIP, duy nhất từ điển 32.875 từ β=90, photo DD và dot. So với −u, trung bình hướng ngắt đơn, đôi thật, đôi cộng và xoay kênh u, cùng góc. Không chọn cặp hoặc dò độ lớn. Pilot P350, 40/lớp, 1.000 / 840, mọi photo, 10.000 lần bootstrap lớp ghép seed 42. Chỉ giữ nếu ≥+1,5 và cận dưới dương trên cả hai, hơn đối chứng, tăng ròng hit@32 và có tên sau 512 vào 32. Không xem TU.

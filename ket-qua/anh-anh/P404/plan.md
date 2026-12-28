@@ -1,0 +1,3 @@
+# P404 · Thay đổi thứ hạng hay hình dạng phân bố?
+
+Trên đúng nhóm P403, ký hiệu q_D(t), q_N(t) là xác suất hạng t khi sắp giảm dần ở DD và natural49. Tạo bốn giá trị xác suất tên thật q_D(t_D), q_N(t_D), q_D(t_N), q_N(t_N). Mỗi giá trị được chấm khi cố định phân bố có điều kiện của các từ khác ở D và ở N. Trong mỗi ngữ cảnh, chia tương tác giữa hạng và hình dạng phân bố theo Shapley, rồi lấy trung bình hai ngữ cảnh. Tổng phải bằng hiệu ứng a ở P403. Đo phần đóng góp vào mAP toàn tập, CI 95% theo lớp 10.000 lần seed 42. Chỉ quy ưu thế cho thay đổi thứ hạng nếu chênh so với thay hình dạng có CI dương trên cả hai tập. Dùng nhãn sau suy luận để chẩn đoán, không chọn cấu hình. Xác suất cùng hạng là phép đối chứng phân bố, không xác định riêng nhiệt độ hay cơ chế nhân quả.

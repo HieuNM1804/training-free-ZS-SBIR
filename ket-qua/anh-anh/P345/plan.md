@@ -1,0 +1,3 @@
+# P345 · Tách đóng góp giữa hai bản cùng nguồn
+
+Chẩn đoán dùng nhãn trên 5.920 cặp P343. Ba nhóm tọa độ xác suất rời nhau là tên thật, từ chung không gồm tên lớp và toàn bộ phần còn lại. Thay từng nhóm bằng các giá trị của bản cùng nguồn, chuẩn hóa sau mỗi tổ hợp, giữ nguyên hai đầu mút. Phân rã Shapley AP qua 8 tổ hợp. Giả thuyết phần còn lại giải thích hơn một nửa AP có CI lớp dương ở cả hai split. Lấy trung bình theo sketch khó trước, 10.000 mẫu seed 42. Không dùng để suy luận.

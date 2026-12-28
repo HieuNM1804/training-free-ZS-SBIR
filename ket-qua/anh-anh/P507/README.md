@@ -1,0 +1,3 @@
+# P507 · Chọn một từ chung cho các sketch trùng từ đầu
+
+Hậu kiểm nhãn. Chọn một từ bất kỳ trong 32.875 từ tối đa AP trung bình của các sketch chung top 1 trên nửa photo, đo trên nửa còn lại và đảo vai. Dùng cả nhãn sketch nên không phải suy luận hợp lệ. Điểm cùng nửa là 84,150 / 84,882, khác nửa 84,019 / 16,402. Trên Ext-2 có vấn đề khi tối đa hóa AP@200. Xem P508, P509. CI trong group.csv theo lớp với bảng chọn giữ cố định. Tái lập report.py sau P301, P302 và P289.

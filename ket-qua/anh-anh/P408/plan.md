@@ -1,0 +1,3 @@
+# P408 · Hướng đáp ứng MLP ở mức từng patch
+
+P407 đo R trên toàn chuỗi và gộp 49 patch. Với từng token, đo b=m(x+a)−m(x), t=⟨a,b⟩/‖a‖², u=‖b‖²/‖a‖², R=−2t−u. Kiểm tra tỷ lệ t âm và R dương, tách tác động theo phương a với phần trực giao u−t². Gộp bằng trung bình đều qua token và 11 block trước khi bootstrap. Đối chứng cùng hình ảnh sử dụng CLS. Nếu R chủ yếu do u−t², bác giả thuyết MLP khuếch đại sai lệch chủ yếu bằng cách ghi lặp lại cùng hướng attention. Đo hiệu u−t² trừ 2t+t². Đối chiếu Cauchy và số đo R gộp P407. Không dùng nhãn trong trích xuất, mẫu P350. Không tính thêm điểm truy hồi. CI 95% theo cụm lớp 10.000 lần seed 42.

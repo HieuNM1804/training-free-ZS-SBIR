@@ -1,0 +1,1 @@
+Cross-gallery transfer on the intersection of named classes. Compare choice within and across splits on the same target queries and held-out side of the gallery. Use only non-name words and compare with the first eligible. Selection uses labels post hoc. Shared images and four classes limit generality. No test or mAP claim.

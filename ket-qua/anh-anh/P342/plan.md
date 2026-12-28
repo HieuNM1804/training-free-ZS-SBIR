@@ -1,0 +1,3 @@
+# P342 · Tách lựa chọn theo truy vấn và theo nguồn
+
+Hậu kiểm P341. Mỗi truy vấn có tên và ít nhất một bản vẽ khác cùng nguồn. Chọn nhóm khó theo tỷ lệ bản khác có hạng DD ngoài 512, không dùng hạng của bản đang đo. So xác suất chọn đúng từ hữu ích theo P341 với cùng đại lượng ở sketch khác nguồn cùng lớp, giữ tỷ trọng từng lớp. Đối chứng so nhóm khó theo chính bản đang đo. Khoảng tin cậy ghép theo lớp và theo ảnh nguồn 10.000, seed 42. Nếu chỉ do chọn nhóm qua DD thì nhóm theo bản khác không giảm. Nếu chỉ do lớp và ảnh nguồn thì chênh trực tiếp giữa bản khó và bản còn lại cùng nguồn sẽ không âm. Báo tỷ lệ tên đúng của từng truy vấn, giữ nhãn tách riêng khỏi suy luận. Phép thử mô tả, không nhận dạng tác động nhân quả. Không cộng điểm.

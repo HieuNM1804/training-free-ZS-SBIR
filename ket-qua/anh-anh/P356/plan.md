@@ -1,0 +1,5 @@
+# P356 · Khi nào một từ yếu ở sketch chi phối thứ hạng?
+
+Chẩn đoán có nhãn trong P353–355. Cố định tên và dãy xác suất tại hai đầu mút, DD và hoán vị P354. Chia thay đổi của tích vô hướng thành ba nhóm rời. A nằm trong top 32 từ thay thế của ít nhất một trạng thái sketch. B ngoài cả hai nhưng thuộc top 32 của từng photo. C ngoài cả hai và ngoài top 32 của photo. Tách theo hạng ở từng cặp, không đổi gallery. Tính Shapley toàn bộ tám góc, không chuẩn hóa ở giữa. Tách thêm B và C theo dấu thay đổi. Kiểm tra riêng điểm số KD và dot trực tiếp để phát hiện tác động làm tròn. Dùng đánh giá chéo hai nửa và kiểm tra lại hai đầu mút P354. Đo AP, P@100 và tỉ lệ khối lượng B và C trên hai loại cặp.
+
+Nếu phần B trừ C dương với CI95 ghép lớp trên các lớp có tên cả hai split, ưu tiên kiểm tra các mô tả yếu ở sketch nhưng có khả năng thành mô tả chính của một vật thể trong photo. Nếu C lớn hơn thì giả thuyết bất đối xứng bị bác bỏ. Nếu không rõ hoặc đổi kết luận theo KD và dot, không chọn trước hướng. Tất cả đều là hậu kiểm, không được dùng chỉ mục photo làm tín hiệu hiệu chỉnh sketch. Seed 42.

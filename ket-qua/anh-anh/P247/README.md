@@ -1,0 +1,5 @@
+# P247 · Độ tập trung bằng chứng theo head
+
+Đã loại. Pilot gồm 1.000 và 840 sketch trên gallery đầy đủ từng split. Bỏ phần log moment của tổng head dưới dấu đối xứng làm mAP giảm 29,130 và 20,076. Khớp lại độ lệch chuẩn logit vẫn giảm 29,330 và 20,012. Đối chứng đổi cơ sở bảo toàn tổng còn tệ hơn. Cơ sở head có ảnh hưởng đến can thiệp phi tuyến này. Dữ liệu không cho phép kết luận rằng ít head ủng hộ đồng nghĩa với từ sai. Đối chứng nohead vẫn giữ ảnh hưởng gián tiếp qua MLP và norm.
+
+Đối chiếu P236 Dot100 độc lập trong collision.csv. 2.908/3.335 và 3.387/4.198 truy vấn sai top 1 cạnh tranh khác từ chi phối. Phần mất AP bằng 13,897 và 18,273 điểm trên toàn tập. Xét riêng khi từ chi phối ảnh sai không đứng đầu sketch, còn 2.075 và 2.461, tương ứng 10,094 và 13,821 điểm. Các tổn thất này tính toàn bộ AP thiếu ở nhóm chứ chưa quy nhân quả cho một từ. Cột wp là xác suất ở ảnh đứng đầu, wn ở ảnh đối chứng, đều tại từ chi phối ảnh đầu. Nhóm good xét ảnh đúng đầu tiên và đối chứng sai, nhóm còn lại đảo vai. Cột rev mô phỏng trừ cùng tọa độ chi phối ở cả hai ảnh mà không renormalize.

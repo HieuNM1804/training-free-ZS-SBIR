@@ -1,0 +1,3 @@
+# P346 · Phân rã phần còn lại của P345
+
+Chỉ hậu kiểm. Giữ tên thật và từ chung như P345. Thay phần còn lại từ sketch đối chiếu vào sketch khó theo ba nhóm, chỉ vào top 32 của đối chiếu, chỉ vào top 32 của bản khó, và phần bù. Giữ các tên lớp khác trong phần bù nếu chung. Phân rã Shapley 8 tổ hợp hai lần khi giữ cả tên thật lẫn từ chung ở phía khó hoặc chuyển cả hai, lấy trung bình. Kiểm tra cả 4 đầu mút với P345. Nếu nhóm chỉ vào top của đối chiếu đóng góp lớn hơn nhóm chỉ ở phía khó với CI ghép lớp dương trên cả hai split, ưu tiên tìm tín hiệu bị thiếu. Seed 42, 10.000 mẫu.

@@ -1,0 +1,3 @@
+# P333 · Đổi riêng xác suất tên và phân bố còn lại
+
+Chẩn đoán có nhãn. DD và P325, dùng 2×2 theo xác suất tên và phân bố có điều kiện phần còn lại. Thay riêng rồi lấy trung bình hai thứ tự, báo cả tương tác. H1 cho rằng dù tên vẫn ngoài top 32, phần lớn lợi ích ở nhóm ban đầu ngoài 512 là do tăng trực tiếp trọng số tên, dự đoán tác động Shapley của tên lớn hơn nửa lợi ích có CI95 dương ở hai split. Kiểm tra thêm giả thuyết tác động tăng do bên kia trong dot. Tính tương quan với AP của từ đúng khi đứng một mình. Dùng nhãn chỉ ở chấm. Giữ mọi photo. Báo riêng hai tập phát triển và lớp thiếu tên. Không dùng thay đổi trong suy luận.

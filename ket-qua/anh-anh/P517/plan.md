@@ -1,0 +1,1 @@
+Label-aware diagnostic. Use DD on unmatched. For P516 report best per-query choice vs DD with all scores on the full gallery, and safe bound granting every unpaired sketch AP 1. 10k class bootstrap seed42.

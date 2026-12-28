@@ -1,0 +1,6 @@
+# P327 · Tác động riêng của từng từ khi bỏ trục text
+
+Hậu kiểm P325 theo lớp. Biết songbird mất nhiều điểm và bird thường bị mất top 1. Lấy đúng một từ có tần suất mất hạng nhất cao nhất trên nửa nguồn chẵn, chấm nửa lẻ rồi đảo vai. Tương tự từ lên hạng nhất, không giả sử là một cặp. Chỉ dùng nhãn phân tích. Tách chính xác thay đổi logit chưa chuẩn hóa của từng từ ở P326. Đặt riêng logit từ bị mất về logit cũ, giữ mọi logit khác sau chiếu, và thử riêng từ mới lên. Đo thêm sửa tương tự với từ hạng nhất của DD của chính sketch và đối chứng ngẫu nhiên một từ top 32 DD. So hiệu ứng của giữ logit gốc với giữ xác suất gốc. Cấm suy luận dùng lớp. CI bootstrap lớp 10.000 seed 42. Nếu trên songbird không khôi phục nổi một nửa mất mát thì không quy kết cho riêng một từ. Các lớp khác là phân tích phụ. Hai split để phát triển.
+
+
+Hiệu chỉnh trước khi chấm. Chia trực tiếp mã chẵn lẻ gây rỗng một phía ở 23/25 và 18/21 lớp. Lượt đó dừng tại assertion trước khi đo AP. Dùng hoán vị 100 nguồn trong lớp với seed 42, chọn 50 nguồn mỗi phía, mọi sketch cùng nguồn luôn ở cùng phía. Phép phục hồi logit thô phụ thuộc mốc chung, báo thêm logit đã trừ trung bình và xác suất để tránh kết luận từ dịch hằng số.

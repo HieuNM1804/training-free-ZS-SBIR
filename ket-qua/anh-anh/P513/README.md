@@ -1,0 +1,3 @@
+# P513 · Đối chứng từ riêng
+
+Ghép 1.773 / 2.271 cặp không dùng lại sketch, khác lớp, trùng từ đứng đầu, bỏ cả hai tên lớp. Trên cùng danh sách chung, cho phép chọn hai từ riêng bằng nhãn thay vì một từ chung cho cả cặp giúp 6,086 [2,835, 10,793] / 11,908 [5,442, 21,886] điểm AP. Chạy pair.py và report.py sau P301, P302. Chọn trên nửa gallery bằng nhãn, chấm nửa kia và đảo vai. CI theo lớp ở hai đầu cặp với trọng số tích, 10.000 mẫu, seed 42. Đây là chẩn đoán. Xem effects.csv.

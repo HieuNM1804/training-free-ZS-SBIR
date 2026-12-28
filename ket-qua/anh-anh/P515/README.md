@@ -1,0 +1,5 @@
+# Kiểm tra cặp P513 trên gallery đầy đủ
+
+Khóa lớp khác nhau và cùng từ đầu khác tên. Đo tách từ chung và riêng khi không sử dụng AP để chọn từ. Đây là chẩn đoán theo cặp có dùng nhãn khi lấy mẫu, không dùng cho suy luận. Bản P515 chạy topk(32) trên GPU có 2 / 5 ô ID khác P301. Dùng P515b cho báo cáo vì CPU topk(512) rồi lấy 32 khớp mọi ID. Chênh điểm trung bình giữa hai lần dưới 0,0001 và bằng 0 ngoài 1 / 3 cặp bị đổi. Xem P515b/precision.json, P515b/effects.csv và P515b/checks.json.
+
+Chỉ giữ các từ riêng trong 32 làm giảm 3,929 / 2,184 AP so DD trên 1.773 / 2.271 cặp. Loại. Bỏ phần chung và giữ đuôi cho 50,995 / 58,781, DD 49,506 / 54,940. Trên cặp có cả hai tên trong từ điển nhưng không tên nào xuất hiện trong top 32 ở cả hai đầu, đổi chéo các từ riêng cùng hạng làm mất 8,175 / 10,339 điểm AP. Bootstrap theo lớp ở cả hai đầu, 10.000 lượt seed 42. Đối chứng không dùng nhãn để ghép ở P516. Tái lập run.py launch, run.py check, report.py tại P515b với các cache P308, P350, P351 và P513.

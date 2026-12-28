@@ -1,0 +1,3 @@
+# P488 · Đọc value từ các vị trí còn lại
+
+P485 cho thấy độ khớp chiếm phần lớn chênh lệch của attention. P487 không ủng hộ loại không gian theo số chiều. Kiểm tra giả thuyết patch tự củng cố. Ở từng head, với v và a đã trừ tâm trên 49 vị trí, sᵢ = vᵢᵀ Σⱼ vⱼaⱼ − (49/48) ‖vᵢ‖²aᵢ. Gán lại dãy trọng số cố định theo hạng s, rồi đọc CLIP bình thường. Đối chứng dùng cả i, lệch vòng, xếp theo logit gốc. Giữ DD phía photo, một sketch RGB, 32.875 từ, β=90, dot, KD-SBIR. Mẫu 40/lớp seed 42. Chỉ giữ nếu +1,5 mAP trở lên, CI lớp dương cả hai, hơn đối chứng có i và lệch vòng, tăng ròng top 32 và có ca từ sau 512. Không chỉnh tham số. Không mở TU. Tương tự value-value trong CLIP Surgery, kiểm tra riêng vai trò tự củng cố ở đầu đọc.

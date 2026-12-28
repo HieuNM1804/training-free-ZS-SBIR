@@ -1,0 +1,3 @@
+# P264 · Đối chứng đổi lớp trong bộ chấm
+
+Giữ nguyên các từ, thứ hạng và điểm P261. Chỉ evaluator xác định AP của từng cột cho từng lớp khác sau nhận kết quả. Cận chọn đúng một từ được tính lại cho mỗi lớp. So sánh với trung bình mọi lớp khác và phân phối thu được khi hoán vị lớp ghép cặp. Dự đoán 32 từ chứa thông tin đặc thù nếu chênh AP so với đổi lớp có CI ghép lớp dương, kể cả với nhóm khó. Không dùng nhãn khi chọn từ. So thêm chênh lệch precision, độ tập trung theo lớp và thay thứ tự cột từ để kiểm tra cơ hội. Pilot 40 mỗi lớp như P261. Không dùng cận chọn theo đáp án làm điểm phương pháp.

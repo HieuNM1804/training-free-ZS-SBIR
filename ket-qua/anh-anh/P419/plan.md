@@ -1,0 +1,3 @@
+# P419 · Góc sau khi giữ cố định từ đứng đầu
+
+P418. Từ sketch x, lấy top 32 DD. Gọi a là vector text hạng 1. Trên 31 từ t còn lại, chọn từ có cosine lớn nhất giữa x−(x·a)a và t−(t·a)a. Đối chứng xa a nhất, gần a nhất, hạng 2 và kỳ vọng chọn đều. Trích riêng từng sketch, không đọc gallery hay nhãn. Dùng cặp P417 và thước đo P418 để hậu kiểm. Chỉ tiếp tục nếu chênh giữ đúng trừ đổi chéo hơn chọn đều, xa nhất và hạng 2 với cả hai CI 95% dương trên hai tập. Kiểm tra thêm AP chọn một từ trên toàn nhóm khó và toàn tập bằng hai nửa P302. Không so điểm nửa gallery với mốc 80. Bootstrap Bayes cụm lớp hai đầu cặp 10.000 lần seed 42 và jackknife. Đây là phép chiếu chuẩn để chẩn đoán, không nhận novelty.

@@ -1,0 +1,3 @@
+# P372 · Các cặp từ gần nhau nhất có làm sai tiêu chí P371?
+
+Bác bỏ. Có 6.727 cặp láng giềng tương hỗ trên từ điển DD trừ tâm. Các cặp này giải thích 7,06% / 3,51% mức tăng trung bình của tiêu chí chọn so với DD. Bỏ riêng đóng góp các cặp này làm đổi 184 / 115 lựa chọn. mAP còn 47,952 / 42,692, giảm thêm 0,286 / 0,592 điểm so với P371. Tên trúng top 32 giảm ròng thêm 2 / 6. Đối chứng tráo không đổi lựa chọn nào. Chạy lại bằng FP64 cho cùng lựa chọn với P371 ở cả 1.840 sketch. Chỉ kết luận cho định nghĩa cặp gần nhất hai chiều, không đồng nhất chúng với từ đồng nghĩa. Chạy launch.py, fetch.py, report.py với cache P350/351.

@@ -1,0 +1,1 @@
+P523 replicate P522 on all eligible P308 DD queries. Same winner, positive excludes same source. Compare centered log posterior vs posterior vs photo score profiles, direct geometry controls. Require >5 pp and class-bootstrap lower >0 on both before attributing a metric loss. No inference changes. 10k seed42.

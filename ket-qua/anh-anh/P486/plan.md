@@ -1,0 +1,3 @@
+# P486 · Thành phần value đọc được từ chính attention
+
+Mỗi head của DD có logit là tích vô hướng của token trước affine LN với một hướng cố định. Đặt R gồm 12 hướng này sau trừ tâm kênh, B là ma trận value cùng quy ước. L là log attention trừ trung bình patch. Phân rã value trừ tâm thành phần khôi phục từ logit chính head, phần bổ sung từ các head khác và phần vuông góc span R. Chiếu từng phần lên cùng hướng từ và giữ mẫu số cosine P485 để phân rã tuyến tính đóng góp Shapley của cosine. Tổng phải tái lập P485. Nếu phần vuông góc chiếm >50% và CI dương trên cả hai, bác bỏ giả thuyết chỉ cần đọc 12 logit đã giải thích được mức khớp. Không đồng nhất trực giao với độc lập thống kê. Hậu kiểm P482, không đo mAP. Seed 42.

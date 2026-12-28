@@ -1,0 +1,1 @@
+Pair the exact same anchors in P515b vs P516. Compare different-class replacement minus original on same vs different partner. Require same DD score, identical lists. Further restrict unchanged shared counts and relative shared mass within 10 percent, remove name-hit anchors. 10k paired anchor class bootstrap seed42.

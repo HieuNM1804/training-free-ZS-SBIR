@@ -1,0 +1,3 @@
+# P287 · Kiểm tra bất định bộ phận
+
+P286 chọn theo văn bản có cả piano với skin và teeth. Cho mỗi ảnh tự chấm mọi câu a drawing of a {w}. visible parts include {d}. với 40 chi tiết P286, 32875 từ P249. Cộng xác suất chung softmax 90 trên mọi câu theo d trước khi dot. Nếu ảnh hỗ trợ nhiều cách diễn đạt thì lấy biên có thể phục hồi thứ hạng kể cả khi từ đầu đúng. Đối chứng lấy max hoặc trung bình logit, riêng sketch và photo, cùng CLIP gốc và DD. Giữ nếu hơn 1,5 ở cả hai, CI dương, hơn max và mean. Không tuning. Mẫu P285, 40 mỗi lớp, toàn gallery. Pha phát triển. Tiền lệ trực tiếp cho đối chứng là WaffleCLIP ICCV 2023, mục 4.1, phép thử có tính mới thấp.

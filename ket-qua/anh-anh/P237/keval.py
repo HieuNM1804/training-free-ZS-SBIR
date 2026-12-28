@@ -1,0 +1,56 @@
+"""Run in isolated Kaggle evaluator. No ranking changes."""
+import os,sys,json,hashlib,time,subprocess as sp
+from pathlib import Path
+import numpy as np
+from experiments.one_sketch.evaluate import data,ext1_paths,pixels,INPUT,Photos,torch
+from experiments.one_sketch.paths import IDBITS,IDSHA
+import base64
+k=int(sys.argv[1]);names=sorted(data.UNSEEN_CLASSES['sketchy_'+str(1+k)])
+photos,queries=[sorted(map(Path,data.collect_paths(INPUT,names,u)[0])) for u in ['photo','sketch']]
+N=len(photos);assert (N,len(queries))==[(17100,14179),(12552,12694)][k]
+assert N%8==0 or N%8==4
+ids=np.flatnonzero(np.unpackbits(np.frombuffer(base64.b64decode(IDBITS),np.uint8))).astype('<i4')
+sha=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(ids.tobytes())==IDSHA
+qids=[p.relative_to(INPUT).as_posix() for p in queries]
+torch.set_num_threads(1)
+start=time.time()
+from tf_sbir import metrics
+labels=torch.tensor([names.index(p.parent.name) for p in photos]);ns=30
+cmd=[sys.executable,'-Bu','-m','experiments.one_sketch.kworker',str(N),str(len(queries))]
+with sp.Popen(cmd,cwd=Path(__file__).resolve().parent,stdin=sp.PIPE,stdout=sp.PIPE) as w:
+    meta=json.loads(w.stdout.readline());print('worker',meta,flush=True)
+    def send(a):
+        w.stdin.write(memoryview(a).cast('B'));w.stdin.flush()
+    h=hashlib.sha256()
+    for batch in data.threaded_batches(Photos(photos),8,3,False):
+        a=batch.numpy();h.update(memoryview(a).cast('B'))
+        if len(a)<8:a=np.concatenate((a,a.copy()))
+        send(a[:8])
+    meta.update(gallery=h.hexdigest(),qsha=sha('\n'.join(qids).encode()),elapsed_p=time.time()-start)
+    print('gallery',meta,flush=True)
+
+    res=[];labels_q=[];apcut=200 if k else N;pcut=200 if k else 100
+    pos=torch.arange(1,apcut+1).float()
+    for j,p in enumerate(queries,1):
+        send(pixels(p)[None]);b=w.stdout.read(ns*N*4)
+        z=torch.from_numpy(np.frombuffer(b,dtype='<f4').copy().reshape(ns,N));assert torch.isfinite(z).all()
+        lab=names.index(p.parent.name);labels_q.append(lab)
+        score=((z+1.)*.5).clamp(torch.finfo(z.dtype).eps,1.)
+        val,idx=score.topk(apcut,sorted=True)
+        hit=(labels[idx]==lab).float()
+        ap=((hit.cumsum(1)/pos)*hit).sum(1)/hit.sum(1).clamp_min(1)
+        if k:precision=hit.mean(1)
+        else:precision=(labels[score.topk(pcut,sorted=True).indices]==lab).float().mean(1)
+        tied=(val[:,1:]==val[:,:-1]).float().mean(1)
+        x=torch.stack([ap,precision,tied],1)
+        if j<=3 or j%1000==0:
+            ref=metrics.evaluate_batch([(row,lab)for row in z],labels,200 if k else 0,pcut)
+            assert (ref-x[:,:2]).abs().max()<1e-6,(ref,x)
+        res.append(x.numpy());del z,b,score,hit,val,idx,x
+        if j%250==0 or j==len(queries) or j==10:
+            np.savez_compressed('part%05d.npz'%j,x=np.stack(res),y=labels_q)
+            res=[];labels_q=[];print(j,len(queries),time.time()-start,flush=True)
+    assert w.wait()==0
+meta.update(elapsed=time.time()-start,names=names,n=N,nq=len(queries),psha=sha('\n'.join(p.relative_to(INPUT).as_posix()for p in photos).encode()))
+Path('done.json').write_text(json.dumps(meta));print(meta,flush=True)

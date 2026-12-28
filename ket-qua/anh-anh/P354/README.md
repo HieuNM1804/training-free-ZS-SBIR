@@ -1,0 +1,3 @@
+# P354 · Thứ tự từ và dãy xác suất
+
+Hậu kiểm có nhãn, cố định xác suất tên thật. Dùng lựa chọn của P353 trên nửa gallery còn lại, hai chiều. Trên 920/720 sketch có tên, thay thứ tự từ và giữ dãy xác suất DD cho +7,338 / +10,150 AP. Giữ thứ tự DD và thay dãy xác suất cho +0,505 / +0,905. Chênh +6,833 [5,023, 8,975] và +9,244 [7,091, 11,576]. Đổi chỗ duy nhất từ đầu mới với từ đầu cũ chỉ +0,598 / +0,889. P@100 cũng tăng 8,31 / 10,21 điểm khi thay thứ tự. Không thể kết luận một thuật toán cụ thể có thể chọn thứ tự này. Điều kiện và cảnh báo ảnh trùng như P353. Sai lệch AP tuyệt đối tối đa so với hai đầu mút P353 là 0,00247 / 0 điểm do cách chuẩn hóa. Chạy launch.py rồi report.py theo thiết lập P353, cần p353.npz trên Kaggle.

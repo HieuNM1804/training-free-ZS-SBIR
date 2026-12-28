@@ -1,0 +1,3 @@
+# P489 · Đổi thứ tự hay đổi độ tập trung?
+
+Sau P488. Cố định photo DD, lấy đúng ba vector truy vấn của DD, loại tự đóng góp và giữ tự đóng góp. Đo cả chín tổ hợp giữa phép hoán vị từ và dãy xác suất. Tách Shapley hai yếu tố trên từng AP và nhóm trạng thái hit@32 không đổi. Lặp khi giữ xác suất tên thật như DD và chuẩn hóa phần còn lại, chỉ hậu kiểm. Đòi chính xác từng AP ba đầu mút. So phần do thứ tự với phần do độ tập trung, CI ghép lớp 10.000 lần seed 42. Không tuyển cấu hình.

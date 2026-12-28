@@ -1,0 +1,1 @@
+P509. Reproduce P508. Break only exact maximum ties by class count at identical KD cutoff. Compare with selecting by class count alone. Use P302 identical grouped halves and two directions, preserve duplicates. Labels diagnostic only. Record equal scores and exact number of ties. No method. Bootstrap class seed42 10k.

@@ -1,0 +1,7 @@
+# P349 · Bằng chứng theo vị trí có thể dự đoán từ các head khác
+
+P348 gợi ý hai cách mô tả cùng vật có thể cùng dẫn về nhiều photo. Chưa có bằng chứng chúng phải chung đường truyền trong CLIP. Kiểm tra giả thuyết phụ rằng một tín hiệu vật thể theo từ có tính lặp lại không gian giữa các head, còn từ nhiễu được một head riêng đẩy lên.
+
+Đặt e_hw là vector 49 chiều đóng góp của value đã trừ trung bình theo vị trí, chiếu lên hướng t_w trừ trung bình từ điển. v_hw là tổng e_gw của 11 head khác. Thay e_hw bằng hình chiếu trực giao lên v_hw. Giữ phần còn lại của DD, gồm MLP, LayerNorm và chuẩn hóa tại điểm gốc. Đầu ra một softmax của logit DD trừ tổng tích giữa attention và thành phần không được giải thích. Không tham số mới. Không gradient, tối ưu, augmentation, nhãn, thống kê liên ảnh hoặc nhánh điểm. Đối chứng phần dư, lệch vị trí, hệ số co vô hướng giữ tỉ số năng lượng và bỏ hẳn phần chọn vị trí. Ngưỡng giữ +1,5 mAP cùng CI ghép lớp dương trên hai split, hơn đối chứng lệch và co, tăng ròng hit 32 và phục hồi từ ngoài 512. Seed 42, 40 sketch mỗi lớp, toàn bộ photo DD.
+
+Kế thừa phân rã tuyến tính đầu ra như Gandelsman và cộng sự (2310.05916), so với P297 đổi attention và P310 dùng chênh với uniform. DIH-CLIP (ICCV 2025) chọn head bằng entropy. P349 thay thành phần value ở từng từ bằng hình chiếu đồng vị trí. Chưa khẳng định tính mới hoặc kết quả.

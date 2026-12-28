@@ -1,0 +1,1 @@
+P553. All 32 readouts of P539 and P540. Count within 1 AP point of oracle and at least 5 points above DD. Compute exact expected maximum over uniformly drawn subsets by order statistics. Select by AP on other half, resolve ties symmetrically. Mean gap excluding best vs DD on all and on AP opportunity >=5. Seed42 class bootstrap, posthoc only.

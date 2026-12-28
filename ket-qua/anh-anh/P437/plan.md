@@ -1,0 +1,5 @@
+# P437 · Khả năng thay thế từ có quan hệ hai chiều
+
+P436 làm khối lượng ngoài đường chéo lớn gấp 95 lần. P284 chỉ thử một quan hệ hình thái. Kiểm tra giả thuyết yếu nhất không có tham số. Gọi N(i) là từ gần nhất khác i trong text DD. Chỉ với N(N(i))=i, đọc z_i=q_i+q_N(i), còn lại z_i=q_i. Vì N là đối hợp trên các cặp nên zᵀp bằng dot trên những nhóm đã cộng hai phía. Giữ nguyên photo và không thay độ lớn của các tọa độ đứng riêng. Không sử dụng nhóm học từ ảnh. So với DD, với cùng cặp chia trung bình và với ghép ngẫu nhiên lại trên đúng tập có cặp. β 90 cố định, một từ điển, không TU, giữ trùng, seed 42.
+
+Chấm mẫu P350 đủ gallery. Giữ nếu tăng ≥1,5 mAP cả hai, CI ghép lớp 95% dương 10.000 lần, thêm ròng top32 và thắng tráo. Đo trần chọn một trong DD và cách cộng cho mỗi sketch bằng nhãn chỉ trong hậu kiểm. Đo cả trên toàn tập nếu có thể để phân biệt trần trên mẫu với toàn tập. Trần không áp dụng cho cách ghép khác hoặc chọn từng cặp riêng lẻ. Đối chiếu prior art về mutual nearest neighbors. Không nhận novelty cho ghép hai chiều.

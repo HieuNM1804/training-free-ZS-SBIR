@@ -1,0 +1,3 @@
+# P533 · Kiểm tra trên hướng không dùng khi chọn patch
+
+Loại. Với cùng từ và hạng DD sau 512 trong tỷ lệ 1,05, chỉ cho phép hình chiếu lên không gian sinh bởi 32 từ đầu đã trừ tâm tham gia chọn vị trí. So với sketch lớp khác, tỷ lệ trúng tên tăng 2,546 [−5,405, 10,531] / 4,072 [−5,441, 13,230] điểm phần trăm. Mức thay đổi trên phần trực giao giảm 0,257 / 0,064 logit so với đối chứng. Không có bằng chứng khôi phục thông tin độc lập. Trực giao trong không gian text không đảm bảo độc lập thống kê. Đây là chẩn đoán dùng nhãn, bootstrap lớp neo 10.000 lần seed 42. Xem matched.csv và checks.json, tái lập bằng run.py launch, run.py check và report.py sau P526 và P531.

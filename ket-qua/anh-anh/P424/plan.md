@@ -1,0 +1,3 @@
+# P424 · Cùng độ tự tin của từ đầu
+
+Giữ nguyên cặp khác lớp của P417, thêm điều kiện tỉ số lớn trên nhỏ của xác suất hạng 1 không quá 1,05. Dùng posterior gốc P308. Thước đo chính là chênh giữ và đổi danh sách khi chọn từ trên nửa đối diện bằng nhãn như P417. Thước đo phụ là chênh kỳ vọng khi chọn đều trong 31 từ như P418. Không dùng xác suất người khác hay nhãn trong suy luận. Giữ cặp đồng hạng, không loại ảnh. Báo coverage. Chỉ công nhận hiệu ứng ở nhóm đã ghép khi CI 95% jackknife bỏ từng lớp và bootstrap Bayes theo lớp ở cả hai đầu cặp đều dương trên hai split, 10.000 lần seed 42. Không chỉnh biên ghép nếu thiếu lực thống kê.
