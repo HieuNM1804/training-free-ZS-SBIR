@@ -1,0 +1,3 @@
+# P253 · Tách nguồn từ điển khỏi cách đọc
+
+Khóa trước. Giữ từng ảnh và đường đọc như P243, thay một nguồn công khai duy nhất là 601 tên Open Images boxable. Lý do là các từ dự đoán sai ở P236 thường có cả hàng xóm ủng hộ. Cần biết thay tập ứng viên bằng các khái niệm vật thể có giải quyết được không. Dự đoán tăng so với 20.931 ở nhóm trượt tên thuộc từ điển 601 nhưng giảm nếu tên vắng. Không quy nguyên nhân cho kích thước vì khác cả nội dung. Chạy toàn bộ để so đúng từng sketch, đối chiếu P241 và P243 bằng ghép cụm lớp. Giữ nguyên prompt drawing of a, photo of the và Dot 90. Đối chứng nguồn từ điển, không phải B1 gốc, không tuyên bố novelty, không trộn nguồn. Phải kiểm tra cặp CLS và Route cho cả hai phía, nguyên ảnh, giữ các bản trùng. Không dùng TU.

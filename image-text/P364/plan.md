@@ -1,0 +1,3 @@
+# P364 · Từ đứng cao mô tả ảnh đúng bị bỏ sót hay ảnh sai được đẩy lên?
+
+Dùng sau chấm trên pilot P363. Giữ nguyên đảo hạng và các hệ số. Tách vector mô tả đảo hạng thành bốn phần gồm ảnh đúng và ảnh sai (lấy dấu âm), mỗi phía tách 22 tọa độ đứng cao ở sketch khỏi phần còn lại. Giữ tâm từ điển. Tính phần đóng góp đối xứng của từng nhóm vào tích vô hướng giữa hai nửa sau chiếu lên 22 hướng từ đầu. Tổng phải đúng P363. Hậu kiểm dấu bằng thay thứ tự từ trong từ điển dùng chung ở hai phía khi tính hình học nhưng giữ ID và thứ hạng. Nếu ảnh sai trội trên cả hai split, CI 95% dương thì ưu tiên kiểm tra nhiễu do một số tọa độ đẩy ảnh sai lên. Nếu không, không kết luận. Không đưa thông tin này vào encoder. Seed 42.

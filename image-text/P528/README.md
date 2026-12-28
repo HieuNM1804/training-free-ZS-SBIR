@@ -1,0 +1,3 @@
+# P528 · Khi head khác chọn vị trí
+
+Loại. Chỉ dùng nhãn trong chẩn đoán sau mã hóa. Mỗi head nhận thứ tự 49 vị trí từ tổng đóng góp của 11 head khác đã trừ trung bình và chuẩn hóa. Giữ nguyên các trọng số đã sắp của chính head này. Tính lại MLP và LayerNorm. So với P525, số tên sau hạng 512 vào top 32 giảm từ 89 xuống 13 trên 132 sketch và từ 105 xuống 15 trên 160 sketch. Khi đóng băng MLP và hệ số LN, còn 4 và 4. Không đạt điều kiện 25%. Chênh với cùng từ ở lớp khác khớp hạng trong hệ số 1,05 là +3,794 [−0,615,10,391] / +6,338 [0,550,10,895] điểm phần trăm. CI ghép cụm lớp neo, 10.000 lượt seed 42. Đây là kết quả có nhãn, không phải điểm phương pháp. Xem matched.csv. Chạy run.py launch, run.py check và report.py sau P525–P526.

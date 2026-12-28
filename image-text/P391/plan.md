@@ -1,0 +1,3 @@
+# P391 · Phần bất biến khi thay vùng đọc
+
+P383 và P384 chưa xác nhận độ gần của hai patch là tín hiệu ổn định. Giả thuyết khác là các hướng làm thay đổi vị trí cung cấp nhiễu cục bộ. Dùng x là sketch DD, h_i là đầu ra khi đọc value riêng tại ô i trong cùng lượt CLIP. Chiếu x lên phần bù trực giao của span(h_i − h_49), chuẩn hóa rồi đọc từ bằng beta 90. Đây là vector đơn vị gần x nhất có cùng tích vô hướng với mọi h_i. Đối chứng thành phần bị loại, trung bình patch, quay hệ tọa độ patch bằng hoán vị cố định seed 42, và DD. Loại nếu không đạt +1,5 điểm với CI ghép lớp dương cả hai, thiếu lợi thế so với tráo, thiếu tăng ròng hit32 hoặc không cứu tên ngoài 512. Dùng toàn gallery DD và mẫu P350. Không nhận mới cho phép chiếu.

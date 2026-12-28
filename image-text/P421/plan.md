@@ -1,0 +1,3 @@
+# P421 · Số patch ủng hộ một từ trong cặp liền hạng
+
+P394 dự báo độ tin cậy của biên, không thay đổi bên thắng. P418 cho thấy tín hiệu riêng dù thứ tự yếu. Kiểm tra 16 cặp liền hạng rời nhau của DD. So hướng thắng đa số trên 49 patch P383 với DD, trung bình biên và tráo kênh sau khi trừ trung bình patch rồi cộng lại. Nếu hòa cho 0,5. Tiêu chí chính là độ chính xác trung bình đều trên từng sketch thuộc nhóm P415 có tên nhưng cả bốn cách đọc trượt 32. Đáp án hậu kiểm chỉ nhận cặp có chênh AP một từ cùng dấu khác 0 ở hai nửa P302. Tách số cặp, sketch không đủ điều kiện, kiểm tra thêm toàn mẫu và nhóm ngoài 512. Chỉ giữ nếu hơn 50%, DD, trung bình và tráo với CI ghép theo lớp dương trên cả hai tập. Mẫu P350, 10.000 lượt seed 42. Không dùng phiếu làm điểm benchmark.

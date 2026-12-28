@@ -1,0 +1,3 @@
+# P373 · Tách tổn thất do loại block và lựa chọn từng sketch
+
+Trên 1.000 / 840 sketch, trung bình đều 23 khả năng gây −23,637 / −22,261 mAP so với DD. Việc chọn các block với tần suất như P371 làm mất thêm 4,047 [−6,209, −1,772] / 3,718 [−5,714, −1,413] điểm. Phần riêng do lớp +0,875 / −0,093. So với hoán vị lựa chọn trong từng lớp, ghép đúng như P371 lại gây −1,377 [−3,158, +0,356] / −5,151 [−8,596, −1,790]. Không thể chỉ quy lỗi cho tần suất chọn loại block trên cả hai split. Riêng việc chọn bỏ MLP block 8 đóng góp −8,386 / −6,438. Mọi tần suất chỉ dùng ở hậu kiểm. Chạy report.py trên đầu ra P350 và P371. Seed 42, 10.000 bootstrap cụm lớp có tính lại tần suất trong từng lần rút.

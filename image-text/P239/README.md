@@ -1,0 +1,3 @@
+# P239 · Tín hiệu từ một patch đi qua CLS rồi trở lại cùng patch
+
+**Loại.** 40 sketch mỗi lớp lấy ngẫu nhiên seed 42 trên mỗi split, tất cả photo. Phép bỏ nguồn i trước khi CLS gửi value lại patch i chỉ tăng 0,003 điểm [−0,012 đến 0,016] và 0,043 [−0,013 đến 0,119]. Bỏ nguồn khác cho +0,008 và +0,013. Chưa thấy bằng chứng rằng tự củng cố trên đường 10→11 là nút thắt. Không suy rộng sang mọi luồng CLS. Xem [kế hoạch](plan.md) và [điểm](pilot.csv). Bản đóng gói đầu thiếu import, lỗi xảy ra trước khi chấm. Mã paths.py đã sửa. Đã kiểm tra độc lập trên mẫu trước pilot. Không xác lập novelty hoặc lưu đảo hạng từng cặp cho hướng bị loại.

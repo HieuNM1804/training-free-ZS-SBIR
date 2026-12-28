@@ -1,0 +1,1 @@
+P519. Posthoc only. P518 same anchors. Hold the name coordinate or other coordinates fixed when replacing the same-class partner by the different-class one. Exact two-factor Shapley on KD AP. Average on all anchors, stratify name changing vs fixed. Verify both DD and endpoint scores. Class bootstrap conditional on fixed pairs, 10k seed42. No inference.

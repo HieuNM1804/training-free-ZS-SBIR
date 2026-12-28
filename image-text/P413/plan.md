@@ -1,0 +1,3 @@
+# P413 · Xác suất đúng tên khi vẫn giữ hạng trong 32
+
+Chẩn đoán hậu kiểm có nhãn của P412. Cố định trước nhóm chính là 641 / 405 sketch giữ tên trong 32. Tách thay đổi xác suất tên đúng a khỏi thay đổi của r, phân bố có điều kiện của các từ còn lại theo P403. Tính Shapley hai thành phần bằng 4 phép chấm, phải khớp hai đầu mút P412. Cùng gallery DD, KD, không thay đặc trưng. Chỉ quy phần mất điểm lớn hơn cho r khi hiệu r−a có CI 95% ghép cặp theo lớp âm cả hai tập. Báo chênh trên nhóm và đóng góp trên toàn mẫu 40 sketch/lớp. Đo riêng các sketch lên hạng để kiểm tra tác dụng của tín hiệu đúng từ. Seed 42, 10.000 lượt. Không đưa nhãn vào thuật toán.

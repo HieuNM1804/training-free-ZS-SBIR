@@ -1,0 +1,3 @@
+# P538 · Chọn một đường đọc theo 31 từ còn lại và đuôi
+
+Loại. Mỗi từ trong 32 từ DD đề xuất một hoán vị trọng số attention. Chọn một đề xuất giảm thiểu KL so với DD trên từ điển sau khi loại chính từ đề xuất khỏi cả hai phân bố. Dùng lại toàn bộ 32.875 từ khi truy hồi. Mẫu 1.000 / 840 sketch, toàn gallery DD. Điểm 74,092 / 71,357, Δ −2,331 [−3,140, −1,539] / −3,152 [−4,747, −1,646]. Thêm 24 / 22 tên, mất 43 / 34, cứu 0 / 1 ca sau 512. Cả hai CI so với giữ nguyên từ đề xuất đều chứa 0. Tái lập với run.py launch, run.py check và report.py sau P525, seed 42. Xem scores.csv và checks.json.

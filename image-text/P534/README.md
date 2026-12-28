@@ -1,0 +1,3 @@
+# P534 · Đảo chiều phân bổ trọng số
+
+Loại. Trên sketch có tên sau hạng 512, ghép với cùng tên ở lớp khác, hạng lệch tối đa hệ số 1,05 và biên ban đầu so với từ đầu lệch không quá 0,25 logit. Còn 43/132 và 60/160 ca. AUC của trung điểm hai chiều so với DD đổi −10,640 [−23,056, 0,273] và +15,796 [−4,956, 33,428] điểm phần trăm. Tỷ lệ trúng top 32 khi đảo chiều bằng 0 ở cả tên đúng và đối chứng. Không đạt điều kiện đã đặt. Khớp toàn bộ quyết định top 32 với P532 ở chiều thuận, lệch hạng tối đa 2 / 1 bậc. Đây là chẩn đoán có nhãn. Bootstrap theo lớp neo 10.000 lần seed 42. Chạy run.py launch, run.py check, report.py sau P532. Xem matched.csv và checks.json.

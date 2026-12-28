@@ -1,0 +1,3 @@
+# P329 · Có nhận ra các từ cạnh tranh chỉ từ một sketch?
+
+Đăng ký trước. So với DD, P325 tăng xác suất của một số từ rất mạnh. Kiểm tra trên chính posterior ấy liệu thông tin về chiều thay đổi có dự báo được tổn thất AP. Chọn từ có q_mới − q_cũ lớn nhất. Đặt lại đúng xác suất DD của từ đó, giữ tỷ lệ của các từ còn lại. Đối chứng từ có xác suất mới cao nhất và từ có mức giảm lớn nhất. Không nhìn lớp hoặc gallery khi chọn. Toàn bộ gallery. CI ghép cụm lớp seed 42, 10.000 lần. Nếu khôi phục không được nửa tổn thất songbird hoặc không vượt đối chứng từ mạnh nhất thì loại. Chẩn đoán hư hại do P325, không coi sửa một phép chiếu hỏng là đóng góp.

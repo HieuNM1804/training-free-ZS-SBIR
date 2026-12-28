@@ -1,0 +1,3 @@
+# P337 · Từ điển hay từng nét vẽ?
+
+Hậu kiểm, tuyệt đối không dùng dự đoán chéo sketch trong thuật toán. Trong P325, thay đổi logit trước chuẩn hóa là tích một hệ số mỗi sketch và một vector cố định trên từ. So sánh với thay hệ số này và hệ số chuẩn hóa cùng lúc bằng giá trị từ sketch khác, hoán vị không điểm cố định với seed 42. Đối chứng thay bằng trung bình chung. Không đổi phần còn lại của logit DD. Nếu ưu thế ghép đúng sketch nằm trong ±0,5 mAP với CI 95% lớp trên hai split, và bảo toàn ít nhất 90% ca mới vào top 32, không quy gain cho đọc nét đặc thù. Bootstrap 10.000 lần có điều kiện trên hoán vị. Phép đo dùng cả tập chỉ thuộc phân tích sau chấm.

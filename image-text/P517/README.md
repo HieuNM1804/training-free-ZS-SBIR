@@ -1,0 +1,3 @@
+# P517 · Giới hạn chọn giữa năm cách đọc
+
+Cho chọn theo AP thật trên mỗi sketch P516 và giữ DD ở các truy vấn không ghép được. Toàn tập đạt cao nhất 78,624 / 79,064. Đây chỉ là giới hạn với cặp và các can thiệp đã cố định, không phải giới hạn cho mọi cách đọc. Nếu giả định AP 100 trên các ca không ghép được thì trần này tăng thành 82,703 / 83,057. Không có phương pháp nào được phép dùng nhãn để chọn. Xem bounds.csv, chạy report.py sau P516, P376.

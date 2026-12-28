@@ -1,0 +1,1 @@
+P539 posthoc. Evaluate each of 32 P538 rows KD full photo DD, no labels until scoring. Check chosen path AP and ID versus P538. Report best conditional AP, any hit and regret split by rank, and headroom relative to DD. Oracle is diagnostic only. Class bootstrap conditional, 10k seed42. 40/class.

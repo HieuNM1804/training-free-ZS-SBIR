@@ -1,0 +1,3 @@
+# P394 · Độ ổn định của biên giữa hai từ khi đổi vùng đọc
+
+Hậu kiểm trước khi thử phương pháp. Dùng 16 cặp liền hạng trong top 32 DD trên từng sketch. Đo độ tin cậy bằng biên DD chia độ lệch chuẩn biên trên 49 cách đọc cục bộ P383. Chuẩn hóa này không thể tự đổi từ thắng. Kiểm tra AUC bên trong từng sketch để dự đoán khi nào thứ tự DD đúng. Ưu tiên được xác định bằng hai nửa AP một từ P302 cùng dấu. Loại các cặp hòa hoặc không ổn định khỏi phép đo. So với biên thô, biên chia chuẩn hiệu hai vector từ, tráo kênh của 49 cách đọc bằng seed 42. Chỉ giữ giả thuyết nếu AUC vượt 50% và hơn từng đối chứng với CI cụm lớp 95% dương ở cả hai tập, trên nhóm tên DD ngoài hạng 512. Đo thêm toàn mẫu. Không dùng để chấm mAP hoặc sửa thứ tự. Không dùng nhãn khi trích xuất.

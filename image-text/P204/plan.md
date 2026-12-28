@@ -1,0 +1,5 @@
+# P204 · Tác động của mẫu số và tử số khi cộng dịch LayerNorm
+
+Khóa 2026-12-26T08:06:17.005385 trước chấm Sketchy Ext‑1. P203 quan sát dịch L làm G tăng nhưng phép thế phân vị đã gộp cả bias attention. Bỏ residual, MLP và bias attention phía sketch, giữ photo RFP. G là mAP(U) trừ mAP(R). Với h đã qua chuẩn hóa kênh và chiếu, d là dịch cuối sau chiếu, L cho (h+d)/‖h+d‖. Norm cho h/‖h+d‖, Add cho (h+d)/‖h‖ trước khi đọc trên cùng 32.875 token. Vector cuối mỗi ảnh là căn xác suất R hoặc xác suất đơn vị U. Giữ cosine.
+
+Dự đoán G(Norm) lớn hơn G(Add). Cả hai hiệu ứng biên của mẫu số dương. Cận dưới CI95 ghép lớp của chênh lệch dương và tăng ít nhất 17/25 lớp. Tương tự với G(Shape) so G(Order), khi chỉ đổi dãy giá trị đã sắp hoặc thứ tự từ của L so với FP. Cần thêm dấu dương cho chênh Shape trừ Order trên số trúng top 200 và sửa lỗi chung sâu. Bác từng giả thuyết nếu thiếu bất kỳ điều kiện tương ứng nào. Chẩn đoán, seed 42. PhotoNoL giữ Best202 bỏ riêng dịch cuối phía photo, so trực tiếp với Best202. Không chọn theo điểm.

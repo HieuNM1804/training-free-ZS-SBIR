@@ -1,0 +1,5 @@
+# P448 · Độ phủ của một tín hiệu từ trong toàn bộ thứ hạng
+
+Chẩn đoán có nhãn, khóa trước khi chạy. Với mọi sketch P442, giữ nguyên photo DD, dot và d = max(q) như P447. Đo AP của (q + d e_j)/(1+d), dùng một trong 32 tọa độ có sẵn hoặc tên lớp thật nếu có trong từ điển. Chuẩn hóa L1 chung giữ thứ tự dot thực, tránh bão hòa khi đổi thang điểm. So với DD tính lại trên cùng GPU. Ext-1 @all, Ext-2 @200. Kiểm tra AP gốc, định danh dữ liệu, truy vấn trùng lựa chọn từ và dấu vết của P447. Không đọc TU.
+
+Nhóm chính là P445 có tên thật ngoài top 32 theo DD. Đo chênh AP giữa tên thật và từ tốt nhất trong 32 do nhãn chọn theo AP, đối chiếu kỳ vọng chọn đều và DD. Kiểm tra chênh cùng dấu trên cả hai split, cận dưới CI 95% bootstrap lớp ghép 10.000 lần seed 42 vượt 0. Nếu không thì không kết luận hiệu ứng P447 lan ra danh sách. Báo cả mức góp toàn split khi giữ DD ở các ca khác. Đánh giá thêm trần có quyền bỏ qua thay đổi cho mọi ca P442 nếu chỉ tăng đúng một trong 32 từ với lượng này. Không diễn giải thành trần cho cơ chế khác. Đây là chẩn đoán hậu kiểm có nhãn, không tính là phương pháp hợp lệ.

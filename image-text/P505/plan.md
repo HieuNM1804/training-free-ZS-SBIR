@@ -1,0 +1,1 @@
+Full DD availability audit. Measure single-word regret vs DD and regret relative to AP 80 at k=32, no-name counterfactual across split galleries. Only a conditional ceiling for single-word routing, no conclusions for nonnegative sums.

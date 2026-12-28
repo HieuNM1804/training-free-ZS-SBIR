@@ -1,0 +1,5 @@
+# P351 · Một từ trở về sau khi chặn cập nhật vì đâu?
+
+P350 có 38/132 và 30/160 tên từ ngoài 512 lọt vào ít nhất một top 32. Hai giả thuyết cạnh tranh. Tên thật đáp ứng riêng theo sketch, hoặc can thiệp chỉ xáo trộn rất nhiều từ gần hạng. Hậu kiểm 1.840 sketch P350. Kiểm tra lại chỉ số top 32 khi xuất các logit. Đếm xác suất hồi phục sau ít nhất một can thiệp, so với 32 từ liền hạng DD (16 mỗi phía nếu đủ) trong chính sketch. Đối chứng chặt hơn giữ đúng từ đó và đổi sang sketch khác lớp trong cùng dải log2 hạng DD. Chỉ tính giao các mẫu có đối chứng. Không điều chỉnh tham số theo kết quả. Báo cả trần chọn có nhãn và kiểm tra độ nhạy bỏ lần lượt từng lớp. Seed 42, bootstrap theo cụm lớp. Nhãn chỉ dùng sau suy luận.
+
+Dự đoán bổ sung trước khi đo. Nếu dạng ức chế nội tại tồn tại, mức cải thiện logit sau khi bỏ một cập nhật chia cho khoảng dịch chuyển của vector ảnh sẽ giúp tách tên thật khỏi 32 từ lân cận. Đối chứng dùng cực đại không chuẩn hóa và độ lệch theo cả hai dấu. Kết quả chỉ có ý nghĩa khi hơn đối chứng trên cả hai split. Chưa phải phương pháp.

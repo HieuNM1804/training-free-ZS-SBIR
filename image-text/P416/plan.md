@@ -1,0 +1,3 @@
+# P416 · Các từ thay thế có đủ trên nhóm cả bốn cách đều trượt?
+
+P415 cho thấy không thể chỉ tập trung vào sketch đã có tên trong 32 trên Ext-2. Cố định nhóm tên có trong từ điển nhưng cả bốn cách đọc P376 đều xếp ngoài 32. Kiểm tra hai giả thuyết. (1) Khi chỉ được đổi sang một từ bất kỳ trong 32 từ đầu DD trên nhóm này, giữ nguyên DD ngoài nhóm, có đủ dư địa đạt 80 nếu biết nhãn không? Báo cả ép chọn và cho phép giữ DD. (2) Từ tốt nhất trên nửa gallery có cải thiện nửa kia trên nhóm này không? P302, chấm chéo hai chiều, so DD cùng nửa, không so với mục tiêu 80. Bootstrap lớp 10.000 lượt seed 42. Không dùng đầu ra có nhãn cho suy luận. Tách lớp thiếu từ và các ca ngoài 512.

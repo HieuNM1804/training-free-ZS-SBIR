@@ -1,0 +1,3 @@
+# P403 · Tách tác động của xác suất tên đúng và các từ còn lại
+
+Hậu kiểm dùng nhãn, không phải thuật toán. P402 có 2.137 / 2.388 sketch vẫn trượt 32, ít nhất một hạng ≤512, song đóng góp +0,357 / +0,729 điểm. Giữ nguyên ảnh và photo DD. Từ posterior sketch đã suy luận độc lập ở P376, viết mỗi vector là (a, (1−a)r) với a là trọng số đúng tên và r là phân bố có điều kiện trên các từ khác. Đánh giá đủ bốn tổ hợp của a, r lấy từ DD hoặc natural49 sau suy luận. Chia đều tương tác bằng Shapley. Kiểm tra đóng góp của r lớn hơn a với CI 95% ghép theo lớp trên cả hai split, 10.000 lần seed 42. Chỉ chấm nhóm P402 định trước. Đối chiếu AP gốc P376. Không đưa tên đúng vào dự đoán hay chọn cấu hình.

@@ -1,0 +1,7 @@
+# P434 · Hướng thị giác từ trọng số của DD
+
+P325 chiếu bỏ tâm từ điển làm giảm mạnh AP Ext-2. P428 dịch miền bằng câu của sketch cũng hỏng. Giả thuyết là một số từ sát với hướng DD do vị trí và tín hiệu CLS của chính mô hình tạo ra, dù không có bằng chứng thị giác. Nếu đây là thiên lệch gây lỗi, tại cùng điểm DD các từ mang thành phần đó sẽ kém hữu ích. Nếu đây là khung tọa độ cần cho so sánh ảnh và chữ thì phép loại nó làm hỏng cả hai split. Gần với calibration theo tham chiếu không nội dung và chiếu bỏ thành phần chung. Không coi phép chiếu là mới.
+
+Định nghĩa u bằng áp dụng 11 block frozen lên các tham số ln_pre([CLS,0,…,0]+pos), đọc DD block 12 đúng như sketch. Đây là đại lượng tính một lần từ trọng số. Không có ảnh đầu vào cho phép tính u, không sinh RGB, không thay sketch. Chỉ thay x bằng normalize(x−(xᵀu)u), giữ 32.875 câu drawing, β=90, photo DD và dot. Đối chứng bỏ chuẩn hóa, thay u bằng tâm từ, bỏ mã vị trí của patch trong tính u, đảo thứ tự kênh của u theo hoán vị seed 42, đối chứng x không đổi. Kèm kiểm tra độ giống hướng và mức phụ thuộc vào x. Không thử hệ số.
+
+Mẫu P350, 1.000/840 sketch trên đủ gallery, CI ghép lớp 10.000 lần seed 42. Ngưỡng +1,5 điểm cả hai với CI dương, thêm ròng tên trong top32 và hơn cả tâm từ, hoán vị, bỏ mã vị trí. Báo riêng đóng góp vào chênh mAP của nhóm trượt top32 cả bốn cách đọc P376 có tên trong từ điển. Không dùng nhãn hoặc tập ảnh trong suy luận, không TU. Không tuyên bố nguyên nhân dựa trên chênh tên.

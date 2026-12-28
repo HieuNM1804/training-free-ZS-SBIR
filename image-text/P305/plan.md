@@ -1,0 +1,7 @@
+# P305 · Xác suất từ khi vị trí do từng head đọc chưa chắc chắn
+
+Đăng ký trước khi chấm, 27/12. P304 thấy nhiều từ thay thế dù tên rơi ngoài hạng 512. Giả thuyết là việc trộn vị trí trước softmax từ triệt tiêu bằng chứng cục bộ. Gọi x là đầu vào MLP cuối của DD, a_hi và v_hi là attention và value của từng patch. Đặt d_hi = W_h(v_hi − Σ_j a_hj v_hj). Lấy kỳ vọng chính xác q = Σ_hi a_hi softmax(90 T F(x+d_hi))/12. F là phần còn lại từ MLP đến chuẩn hóa cuối. Tổng có trọng số của d bằng 0. Mỗi lần xét một head, còn lại cố định. Đây là mô hình bất định giả định, không suy ra attention đã hiệu chuẩn. Một forward RGB và một posterior, photo DD giữ nguyên. Không thêm hệ số.
+
+So DD, CLIP gốc, mean (cùng tập logit nhưng lấy kỳ vọng trước softmax), shuffle (dịch attention một patch), frozen (giữ cập nhật MLP tại x), uniform (trọng số đều). P267 dùng vị trí chung và gộp trước softmax. P250 dùng từ chọn vùng. Không nhận mới cho phép lấy kỳ vọng. Lưu xác suất 32 từ DD để kiểm tra xác suất có dịch về từ tốt theo P302 hay không. Đây chỉ là phân tích sau chấm dùng đáp án.
+
+Hai split Sketchy, toàn gallery, 40 sketch mỗi lớp, seed 42, bootstrap cặp theo lớp 10.000 lần. Loại nếu thiếu bất kỳ điều kiện nào trên một split. ΔmAP ≥1,5 với cận dưới dương so với DD, thắng mean và shuffle, vào top 32 nhiều hơn rời, cứu được tên ở nhóm >512. Không chọn biến thể theo điểm. Kiểm tra lại A-B-A, thứ tự, tập con, tiến trình mới và giá trị DD so với P249.

@@ -1,0 +1,14 @@
+    if n==1:
+        # Each head has exactly the same average in all conditions.
+        dev=table[0]-table[0].mean(1,keepdim=True)
+        ids=t.arange(49,device=dev.device)[None,:];heads=t.arange(12,device=dev.device)[:,None]
+        idx=(ids+heads*4)%49
+        def readsites(dx):
+            delta=F.linear(dx.transpose(0,1).reshape(49,768),W)
+            f=c+full+delta
+            return f,f+b.mlp(b.ln_2(f))
+        s,loc=readsites(dev);_,sh=readsites(dev[heads,idx]);frozen=s+m1
+        def gather(vv):return F.normalize(read(vv).mean(0,keepdim=True),dim=-1)
+        probes.extend([gather(loc),gather(sh),gather(frozen),read(loc.mean(0,keepdim=True)),final(s.mean(0,keepdim=True))])
+        probes.extend([read(loc),read(sh)])
+    return read(native[0]),t.cat(probes,0).unsqueeze(0) if n==1 else t.stack(probes,1)

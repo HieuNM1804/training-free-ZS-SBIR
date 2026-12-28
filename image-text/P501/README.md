@@ -1,0 +1,5 @@
+# P501 · Chặn dưới hạng tên theo một trục cố định
+
+Trên DD toàn tập, chỉ dùng nhãn sau suy luận. Với tên đúng w, xét logit L_i cộng λg_i. Khi λ không âm, mọi từ có logit cao hơn w và g_i ≥ g_w vẫn đứng trước. Tương tự với ≤ khi λ âm. Nếu cả hai nhóm đều có ít nhất 32 từ thì không thể vào top 32. Cho phép chọn λ riêng từng sketch, biết đáp án. Đây là chứng minh bất khả thi cho nhóm được đếm, không khẳng định phần còn lại có thể cứu. Chỉ so hạng nghiêm ngặt.
+
+Với g là nghịch đảo chuẩn text trước L2, trong nhóm sau hạng 512 có 1.785/1.929 (92,53%, CI 84,82–97,83) và 1.973/2.369 (83,28%, CI 71,86–96,32) không thể vào top 32. Không suy rộng sang mAP hoặc khi thay nhiều trục cùng lúc. Từng hạng có tên khớp P289. Bootstrap 10.000 lượt theo lớp seed 42. Xem bound.csv. Chạy run.py launch, run.py check và report.py sau P308, P350, P351.

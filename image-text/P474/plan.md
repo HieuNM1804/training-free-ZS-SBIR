@@ -1,0 +1,3 @@
+# P474 · Kiểm soát đúng 231 cơ hội và ma trận Gram
+
+Trước khi chạy, kiểm tra nhóm sau 512 trượt cả 22 lần đơn (94/130). Đo số trường hợp có ít nhất một cặp đặt tên thật vào 32. Phản xạ 231 vector qua span DD và 22 ngắt đơn, hoặc quay trực giao chung trong phần bù. Tất cả tích vô hướng giữa 254 vector phải giữ tới 3e-5. Phụ, giữ cả hướng của 32 từ DD. Đếm cả số từ bất kỳ lọt vào 32 ít nhất một lần để kiểm tra độ phủ. Bootstrap theo lớp 10.000 lượt. Chỉ theo hướng này nếu thật hơn cả phản xạ và quay ít nhất 5 điểm phần trăm, CI 95% dương ở cả hai split. Nhãn chỉ dùng chẩn đoán sau khi suy luận, không chấm retrieval ở đây. Không thay đổi photo. Seed 42.

@@ -1,0 +1,1 @@
+P535. Affine residual x minus closest point in affine hull of DD top32. Sort fixed weights by VO dot residual. Compare DD, x-mean, projection, x, opposite, shifted. No labels. Reject below +1.5 or no positive CI vs DD and shift, no net hits or no deep rescue, either split. 40/class seed42, 10k bootstrap. P357, P369, P405 controls.

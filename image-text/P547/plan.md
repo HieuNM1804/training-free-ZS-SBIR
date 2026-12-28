@@ -1,0 +1,1 @@
+P547 posthoc. Compare attainable AP under matched oracle access to the same gallery half, for each candidate representation separately. Hold out the other half and reverse. Exclude literal name, test first and mean over exact ties. Report signed differences and class paired CI across both. Descriptive only. Seed 42, 10000 resamples. No gallery selection at inference.

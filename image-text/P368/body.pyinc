@@ -1,0 +1,27 @@
+    assert len(rgb)==1
+    def inv(x,ln):return (center(x).square().mean(-1,keepdim=True)+ln.eps).rsqrt()
+    xy=t.arange(49,device=rgb.device);xy=t.stack([xy//7,xy%7],1)
+    delta=xy[:,None]-xy[None,:]+6
+    idx=delta[...,0]*13+delta[...,1]
+    conv=v.conv1(rgb).flatten(2).transpose(1,2)[0]
+    power=(conv-conv.mean(0)).square().sum(1)
+    geom=[((power/power.sum().clamp_min(1e-20))@(xy.float()-3)).norm()]
+    pos=v.positional_embedding[1:];pre=inv(conv+pos,v.ln_pre)
+    direct=center(center(pos)*v.ln_pre.weight)
+    seq=seq.expand(-1,5,-1).contiguous()
+    for j,b in enumerate(blocks[:11]):
+        ln=b.ln_1;att=b.attn;w=att.in_proj_weight
+        H=ln(seq).transpose(0,1)
+        q,k,val=F.linear(H,w,att.in_proj_bias).view(5,50,3,12,64).permute(2,0,3,1,4)
+        L=(q/8)@k.transpose(-1,-2)
+        pq,pk=F.linear(direct*ln.weight,w[:1536]).reshape(49,2,12,64).permute(1,2,0,3)
+        B=(pq/8)@pk.transpose(-1,-2)
+        avg=(B.flatten(1)@perm[1]).index_select(1,idx.flatten()).reshape_as(B)
+        s=(pre*inv(seq[1:].transpose(0,1),ln)).unsqueeze(1)
+        fix=avg-B;shuf=fix[:,perm[0]][:,:,perm[0]]
+        change=t.stack([B*0,fix,-B,shuf,fix if j==0 else B*0])*s*s.transpose(-1,-2)
+        geom.append(center(change[1]).norm()/center(L[1,:,1:,1:]).norm().clamp_min(1e-16))
+        L[:,:,1:,1:]+=change
+        update=att.out_proj((L.softmax(-1)@val).transpose(1,2).reshape(5,50,768))
+        seq=seq+update.transpose(0,1);seq=seq+b.mlp(b.ln_2(seq))
+    u=seq;probe=True

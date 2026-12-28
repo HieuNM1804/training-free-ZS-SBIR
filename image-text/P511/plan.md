@@ -1,0 +1,1 @@
+P511. Where P510 oracles select different words, compare absolute held-out AP differences, fraction <=5 points, signed gain, losses and gains vs first. Matched within query and pivot. Separate near ties in source and target. Validate metadata and 4 names. Class CI only descriptive.

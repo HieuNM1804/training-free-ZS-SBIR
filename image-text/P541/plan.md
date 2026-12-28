@@ -1,0 +1,1 @@
+Uniform over proposed tokens, no ID chosen from labels. Compute paired AP using both P302 halves and exact P540 ids. Compare P538 selection gain over uniform vs direct word choice gain. Descriptive only, 10k class bootstrap seed42.

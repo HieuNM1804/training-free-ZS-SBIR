@@ -1,0 +1,3 @@
+# P373 · Tách lỗi chọn loại cập nhật khỏi lỗi chọn trên từng sketch
+
+Hậu kiểm P371. Giả thuyết tiêu chí đồng thuận thường xuyên chọn đúng những loại cập nhật mà việc xóa gây thiệt hại lớn cho mọi sketch. Tách chênh AP = (A − U) + (B − A) + (S − B) + U. U là kỳ vọng trên 23 lựa chọn đều, A lấy trung bình với tần suất chọn từng block toàn mẫu, B tần suất riêng trong lớp, S thật. Dùng kỳ vọng hoán vị chính xác, không mô phỏng. Nếu hiệu ứng chủ yếu do loại block thì A − U chiếm ít nhất nửa thiệt hại vượt quá chọn đều và S − B gần 0. Đo thêm hạng thay đổi Gram patch và tổn thất AP của lựa chọn, so từng block. Chỉ hậu kiểm bằng dữ liệu P350 và P371. Không dùng tần suất hay nhãn trong suy luận. Bootstrap lớp kèm tính lại tần suất A ở từng lượt.

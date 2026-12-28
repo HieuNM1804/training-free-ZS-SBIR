@@ -1,0 +1,5 @@
+# P455 · Độ phân tán hay đúng vị trí nhận CLS
+
+Tiếp P454. Trong block 1–11 tính g là xác suất từng patch đọc CLS. Tách đầu ra từng head thành gC+(1−g)M với M là kỳ vọng value trên 49 patch, C là value CLS, gồm bias. Hoán vị g trong từng head bảo toàn đúng phân bố g trên trạng thái hiện tại. Các block sau được tính lại. Đối chứng gồm DD, tráo cả 49 vị trí, tráo riêng trong từng nhóm conv1 bằng nhau, tráo riêng giữa vị trí có conv1 duy nhất và thay g bằng trung bình như P454. Cùng hoán vị ngẫu nhiên cơ sở seed 42, không đổi RGB hay trật tự patch. Kiểm tra phân bố g trước sau và AP khi lấy trung bình so P454. Phép tráo là chẩn đoán, không dùng làm phương pháp.
+
+Kiểm định chính là DD trừ tráo toàn bộ và trung bình trừ tráo toàn bộ, CI 95% theo lớp ghép 10.000 lần seed 42. Nếu cả hai CI dương trên hai split thì phân bố biên g chưa đủ và đặt sai vị trí hại hơn làm đều. Đo thêm tráo theo nhóm nhưng không kết luận nhóm nào quan trọng hơn khi số vị trí bị đổi khác nhau. Mẫu P350, đủ gallery, cùng DD photo và dot, 32.875 từ, beta 90. Không TU. Liên hệ P430, chỉ can thiệp xác suất đọc CLS và để nguyên phần còn lại có điều kiện.

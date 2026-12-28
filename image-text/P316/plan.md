@@ -1,0 +1,3 @@
+# P316 · Kiểm tra độ nhạy với kích thước gallery
+
+Giữ từng mặt nạ và thứ tự ngẫu nhiên của P315 ở hai chiều. Chấm trên toàn gallery, cùng ảnh trùng, AP@all và AP@200. Giữ seed 42. Tái lập DD và kiểm tra kết quả khi bảo vệ cả nhóm, khi chỉ bảo vệ tên, khi bảo vệ phần còn lại và khi xóa đúng cụm P308. Chênh giữa bảo vệ tất cả và bảo vệ không từ nào phải dương với CI lớp 95% trên hai split. Dự đoán lợi ích của tên khi có mặt trong top 32 lớn hơn của phần còn lại trên Ext‑1, chưa xác định trên Ext‑2. Tính riêng đóng góp của nhóm thiếu tên. Dùng 10.000 bootstrap cụm. Đây là kiểm tra độ nhạy hậu nghiệm có nhãn, dùng lại ảnh đã chọn cụm khi chấm. Không phải xác nhận độc lập hay method.

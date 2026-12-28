@@ -1,0 +1,3 @@
+# P411 · Đóng góp của 200 ảnh đầu vào AP toàn tập
+
+Chẩn đoán P376. Gọi M là số ảnh liên quan trong gallery, h là số ảnh liên quan trong top 200. Do AP@200 chia cho h, phần đóng góp thật của 200 ảnh đầu vào AP@all là H=AP@200 × h/M. Khi h=0 quy ước H=0. T=AP@all−H. So sánh natural49 với DD khi giữ nguyên thứ hạng và gallery, phân rã ΔH thành thay đổi AP@200 và thay đổi tỷ lệ h/M, chia đều tương tác. Kiểm tra ΔT có âm trên cả hai không. Báo tương phản ghép cặp bootstrap cụm lớp 10.000 lần seed 42. Nhãn chỉ dùng hậu kiểm. Nếu ΔT có CI qua 0 thì không kết luận có đánh đổi ổn định đầu và đuôi. Không chọn phương pháp theo chỉ số chéo.

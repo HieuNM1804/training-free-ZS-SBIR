@@ -1,0 +1,28 @@
+    if n>1:return read(native[0]),read(y)
+    def delta_ln(ln,x,d):
+        return center(d)*ln.weight*(x.var(-1,unbiased=False,keepdim=True)+ln.eps).rsqrt()
+    def gate(b,x,tan):
+        a=b.mlp[0](b.ln_2(x)); f=delta_ln(b.ln_2,x,tan)
+        return tan+F.linear(F.linear(f,b.mlp[0].weight)*t.sigmoid(1.702*a),b.mlp[2].weight)
+    def split(bl,s,tan):
+        att=bl.attn;ln=bl.ln_1;z=ln(s);q,k,vv=F.linear(z,att.in_proj_weight,att.in_proj_bias).chunk(3,-1)
+        def heads(x):return x.transpose(0,1).reshape(-1,50,12,64).transpose(1,2)
+        weights=((heads(q)@heads(k).transpose(-2,-1))/8).softmax(-1)
+        dv=F.linear(delta_ln(ln,s,tan),att.in_proj_weight[1536:])
+        d=(weights@heads(dv)).transpose(1,2).reshape(-1,50,768).transpose(0,1)
+        return gate(bl,s+bl.attention(z),tan+F.linear(d,att.out_proj.weight))
+    pos=v.positional_embedding[:,None,:]
+    inp=t.cat([v.class_embedding.reshape(1,1,-1),conv.transpose(0,1)],0)+pos
+    cimg=inp[1:]-pos[1:]
+    dif=t.cat([cimg-cimg.mean(0,keepdim=True),cimg],1)
+    tan=delta_ln(v.ln_pre,inp,t.cat([t.zeros_like(dif[:1]),dif],0))
+    for i,bl in enumerate(blocks[:11]):tan=split(bl,saved[i],tan)
+    late=t.cat([t.zeros_like(u[:1]),u[1:]-u[1:].mean(0,keepdim=True)])
+    tan=t.cat([tan,late],1)
+    zz=delta_ln(b.ln_1,u,tan)[1:].transpose(0,1)
+    dv=F.linear(zz,wv).reshape(3,49,12,64).transpose(1,2)
+    dt=tan[0]+F.linear(pool(base,dv),W)
+    part=delta_ln(v.ln_post,y,gate(b,c+full,dt))@v.proj
+    whole=v.ln_post(y)@v.proj
+    rem=whole-part[:1]
+    return read(native[0]),read(y),F.normalize(t.cat([part[:2],rem,part[2:],whole+rem]),dim=-1)

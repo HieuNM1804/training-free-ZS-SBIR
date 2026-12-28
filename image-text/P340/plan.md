@@ -1,0 +1,3 @@
+# P340 · Hai sketch đều khó
+
+Lặp P339 có điều kiện cả hai phía đều có tên DD ngoài hạng 512. Giữ mọi cặp từ thay thế chung được xác nhận hai nửa ảnh. Đếm theo truy vấn và theo cặp có hướng. Kiểm tra bỏ lần lượt mỗi lớp, so với một sketch và hai vai riêng. Đối chứng đơn giản tính trực tiếp trên 200 truy vấn đầu. Tiêu chí giữ tín hiệu là cả hai split đạt trên 50% ngay cả khi bỏ một lớp. Chỉ hậu kiểm.

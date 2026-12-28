@@ -1,0 +1,3 @@
+# P314 · Kiểm định phần riêng của từng từ
+
+Loại trước khi thay đổi truy hồi. Với một sketch, lấy phần dư của vector text so với bao affine của 31 từ khác. Phép tính qua ma trận Gram khớp phép chiếu trực tiếp trên các trường hợp kiểm tra. Trên sketch có đối chứng cùng khối hạng, xác suất chọn từ dẫn về lớp đúng là 44,91% / 45,91% so với thứ tự DD 53,91% / 52,89%. Trừ trung bình 31 logit khác giữ nguyên thứ tự vì chênh lệch chỉ nhân với 32/31. Nhóm hạng trên 512 chỉ đạt 49,67% / 49,27%, CI gồm 50%. Không đủ cơ sở chọn theo phần riêng của từ hoặc đảo dấu để cứu. Tái lập bằng send.py, report.py với cache P308 và text P305.

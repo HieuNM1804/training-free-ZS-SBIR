@@ -1,0 +1,3 @@
+# P348 · Cùng cứu được các photo nào?
+
+Hậu kiểm P345 và P346. Mỗi cặp quan sát photo đúng lớp mới vào top 200 so với DD, khi chuyển chỉ tên hoặc chỉ từ mới, thêm đối chứng toàn bộ nhóm còn lại của P345. Kiểm tra giao hai tập so kỳ vọng đổi ngẫu nhiên, cố định số photo được cứu trong từng khoảng 200 hạng DD sau hạng 200. Không loại bản trùng. Trung bình trên mỗi sketch rồi bootstrap lớp 10000 seed 42. H1 cần số vượt kỳ vọng có CI dương trên cả hai tập. Có thể tồn tại cấu trúc phụ thuộc do trùng photo. Không phải mAP, không dùng khi dự đoán.

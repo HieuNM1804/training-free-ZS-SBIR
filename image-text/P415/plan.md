@@ -1,0 +1,3 @@
+# P415 · Phần AP bắt buộc ngoài nhóm có tên trong top 32
+
+Hậu kiểm P376 toàn tập và P414 mẫu. Đã quan sát kết quả của nhóm mới vào 32. Nếu chỉ có thể cải thiện trên tập S và mọi sketch khác không vượt DD thì trần chính xác theo chặn AP ≤ 100 là DD + mean((100−AP_DD)1_S). Thử S là các ca mới vào, hợp DD với natural49, hợp bốn cách đọc P376, và hợp bốn cách đọc cộng lớp thiếu tên. Báo phần còn thiếu và mức tăng trung bình tối thiểu trên phần bù, không suy từ chặn này sang phương pháp có thể sửa toàn bộ. Bootstrap lớp chỉ mô tả biến thiên của dư địa. Không dùng nhãn làm phương pháp hay chọn ảnh.

@@ -1,0 +1,3 @@
+# P483 · Đổi miền ở cùng một từ
+
+Hậu kiểm P482. Với từng từ w, trừ tâm mỗi bank T(drawing), P(photo), S(sketch) của cùng từ điển 32.875. Đo cos với phần P vuông góc T, chuẩn hóa. Đối chứng S vuông góc, P và S gốc. Câu a {domain} of a {w}. Không đổi RGB hoặc photo DD. Như P467, sau hạng 512 ghép 1,05 và tối đa 10 sketch khác lớp có cùng từ, 16 từ cạnh mỗi bên. Chỉ tiếp tục nếu thắng ≥55%, hơn ghép ít nhất 5 điểm với CI lớp dương và hơn S vuông góc ở cả hai, seed 42. Không chấm TU, không có mAP mới.

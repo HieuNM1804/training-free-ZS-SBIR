@@ -1,0 +1,12 @@
+        gen=t.Generator(device=z.device).manual_seed(42)
+        deg=ph.sum(1).long()
+        rng=t.rand((169,169),generator=gen,device=z.device).masked_fill(dis==0,2.)-diag*3
+        sparse=(rng.argsort(1).argsort(1)<deg[:,None]).float()
+        ids=t.randperm(169,generator=gen,device=z.device)
+        random=ph[ids][:,ids]
+        # for odd rows swap parity of x on alternating occupied rows, preserving group sizes with 6 members per column when y odd
+        r,s=ij.T
+        index=(r%2)*2+((s+(r%2)*(r//2))%2)
+        stagger=(index[:,None]==index[None,:]).float()
+        for mat in [ph,sparse,random,stagger]:probes.append(dense(pix,mask(mat)))
+        probes.append(dense(grow(pix[:,:,::2,::2]),mask(ph)))

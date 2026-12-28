@@ -1,0 +1,3 @@
+# P263 · Đối chứng cho cực đại qua 32 cột
+
+P261 cho 89,73 trên 840 truy vấn Ext-2 khi biết đáp án. Một giải thích khác là chỉ cần 32 lần thử và 21 lớp. Giữ cùng 32.875 tọa độ, cùng số lần thử và phân phối tần suất theo thứ hạng trong danh sách của mỗi sketch, nhưng gán lại danh tính từ bằng một hoán vị ngẫu nhiên cố định seed 42 không phụ thuộc nhãn. Đây là đối chứng mất nội dung, chưa khớp phân phối mức độ quen thuộc từ. Chỉ evaluator tính cực đại hậu nghiệm. Đo chênh AP ghép lớp và số trường hợp AP ≥ 50 cùng P ≥ 25 giữa P261 và P263 cho toàn tập pilot và nhóm khó. Bác bỏ diễn giải 32 từ mang thông tin riêng cho sketch nếu cận dưới CI của chênh không dương. Không dùng để truy hồi. Cùng seed, chỉ mục, mẫu và RGB.

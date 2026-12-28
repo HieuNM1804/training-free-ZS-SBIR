@@ -1,0 +1,7 @@
+# P428 · Dịch miền bằng ngữ cảnh danh từ liên tục
+
+P426–427 cho thấy trên cặp đã lọc bằng nhãn, chốt một từ theo DD gây thiệt hại. P283 đã thử dùng từ còn lại thay mạo từ. P251 chiếu bỏ hướng ngữ cảnh từng từ. Ở đây giữ nguyên từ điển DD và xét giả thuyết khác. Độ dịch từ bản vẽ sang ảnh chụp phụ thuộc vào đối tượng. Nếu hiệu ứng của danh từ lên các token sau nó là phi tuyến, một phép dịch chung hoặc trung bình các phép dịch rời rạc sẽ làm mất tín hiệu.
+
+Với x là vector thị giác chuẩn hóa DD, E là embedding đầu vào danh từ, T là 32.875 câu drawing. q = softmax(90 T x). Gọi f_m(u) là vector văn bản CLIP đơn vị của câu a m of a u. với embedding u thay đúng token danh từ. D(u) = f_photo(u) − f_drawing(u). Dùng x* = normalize(x + D(qᵀE)). Kết quả sketch là softmax(90 T x*). Photo DD và dot giữ nguyên. Không học hoặc tối ưu token, không có lần xử lý RGB thứ hai. Mỗi sketch thêm hai câu 8 token. Cả hai câu chỉ dùng để xác định một vector dịch. Không tinh chỉnh độ dài.
+
+So với DD, dấu ngược, danh từ trung bình đều, trung bình các dịch D(E_i) theo q, chỉ từ top 1 và tráo hàng E trước khi lấy kỳ vọng, seed 42. So sánh AP và các lượt vào, ra top 32. Mẫu P350 toàn gallery, bootstrap ghép lớp 10.000 lần. Chỉ giữ nếu tăng ≥1,5 cả hai split với CI dương, thắng đối chứng chung, tráo và tuyến tính, tăng ròng hit32. Giữ TU khóa. Loại nguyên lý này nếu không qua. Ý tưởng có quan hệ với biến đổi hướng ngôn ngữ và đảo ảnh thành token. Chưa tuyên bố novelty.

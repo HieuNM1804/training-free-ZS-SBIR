@@ -1,0 +1,1 @@
+P527 exploratory. Same target on other classes at DD rank >512 within 1.05, require abs difference of margin vs DD winner <=0.25 logit (odds ratio within exp(.25)). Retain P526 limit 10 matched controls including ties. Report initial balance, replay, frozen and their difference. 10k seed42. No selection or retrieval system.

@@ -1,0 +1,3 @@
+# P304 · Một từ duy nhất hay nhiều từ có thể thay nhau?
+
+P301–302 có đáp án. Kiểm tra xem lợi thế chọn trong 32 từ do một từ duy nhất hay nhiều từ thay thế. Giữ DD và hai nửa gallery P302. Chọn từ hạng 1, 2, 3 và 5 theo AP ở nửa A, chấm ở B, đổi vai rồi tính trung bình. Đo thêm kết quả bỏ đúng tên lớp trước lựa chọn. Đếm từ hơn DD ít nhất 20 AP ở cả A và B cho cùng sketch. Báo số trường hợp chỉ một từ, nhiều từ, phần tăng dương của mỗi nhóm. H1 dự đoán mất trên nửa mức tăng khi bỏ ứng viên có AP cao nhất mỗi chiều, ở nhóm tên ngoài 512. Nếu bác bỏ cần xem có đủ chứng cứ xem nhiều từ như nhau. Cả lựa chọn và đánh giá đều dùng nhãn, không là phương pháp hợp lệ. Hạng 2 tương đương loại ứng viên hạng 1, không phải top 2 theo CLIP. Hòa xử lý như P302.

@@ -1,0 +1,3 @@
+# P309 · Hình học text phân nhóm được nhưng có cho biết nhóm nào đúng?
+
+Hậu kiểm có nhãn P302. Trên sketch có tên ở hạng >512, cosine text trung bình trong một cặp cùng nghiêng về lớp sai cao hơn cặp khác lớp +0,02393 / +0,02244 khi ghép theo sketch và khối hạng. Nhưng so trực tiếp với cặp cùng nghiêng về lớp đúng thì chỉ +0,00248 [−0,00349, 0,00732] trên 1.068/1.929 và +0,00375 [−0,00440, 0,01684] trên 1.631/2.369. Đòi hai nửa ảnh nhất trí cũng không làm CI tách khỏi 0. Bác bỏ tiêu chí dùng độ gần text để phân biệt cụm đúng và sai cho nhóm khó. Chưa bác bỏ một hàm dự đoán khác. Kết quả toàn bộ cao hơn +0,01917 và +0,00953 là trung bình trên những sketch có cặp đối chứng hợp lệ.

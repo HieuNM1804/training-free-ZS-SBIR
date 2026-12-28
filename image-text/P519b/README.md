@@ -1,0 +1,5 @@
+# P519 · Vai trò của tên và của các từ khác
+
+P519 là lượt đầu, sai số kiểm tra âm tối đa 0,001729 điểm. P519b dừng khi vector chuẩn hóa có khác biệt. Dùng P519c. Khi cộng FP32, 250/422 và 454/816 ca thiếu tên trong 32 có tổng không khớp dù vector ban đầu bằng nhau. Dùng cùng vị trí khi cộng theo FP64, ép về FP32 và chấm ở cùng vị trí GEMM. P519c khớp chính xác cả vector, điểm và AP ở tất cả các ca này. Bảng scores có các trục sketch, can thiệp, metric. Một kiểm tra bổ sung đã lấy nhầm chiều. Kiểm tra lại đủ ba chỉ số ở hai cặp can thiệp đã khớp. Không đổi giao thức KD.
+
+Chẩn đoán có nhãn trên P518. Trên cùng sketch, so hiệu ứng bỏ giao với đối tác cùng lớp và khác lớp. Phân rã hai yếu tố theo Shapley, giữ cặp cố định. Đóng góp tên 6,116 / 3,196 và các từ khác 4,952 / 10,540 trên 890 / 1.334 sketch. Khi từ đúng vắng trong 32, còn +2,099 / +9,832. Đây là chênh lệch chẩn đoán. Xem P519c/effects.csv, CI lớp 10.000 lần seed 42. Tái lập run.py launch, run.py check, report.py trong P519c sau P515b, P516.

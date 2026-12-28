@@ -1,0 +1,1 @@
+Posthoc test of P554 conditional selection, no new ranking. Quantify value over exact uniform selection of the 32, then over ranks matched within class excluding self, then over first rank. Fix seed 42 for 10000 paired bootstrap resamples of classes. No labels for inference.

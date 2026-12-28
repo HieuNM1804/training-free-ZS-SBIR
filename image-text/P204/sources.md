@@ -1,0 +1,5 @@
+# P204 · Đầu đọc sau dịch LayerNorm
+
+P203 (2d75effc) tách bias và thứ tự trên hai thí nghiệm. Phép thử này giữ đường attention cố định, bỏ cả bias V lẫn bias đầu ra phía sketch. Hệ số 100, cùng một bộ 32.875 token. Tín hiệu ảnh đã chuẩn hóa kênh và chiếu là h. Dịch d bằng bias LayerNorm nhân phép chiếu. Với t là token văn bản đã chuẩn hóa, logit mới tỉ lệ với (h·t + d·t) / ‖h+d‖. Norm chỉ nhân toàn bộ logit gốc bằng ‖h‖/‖h+d‖. Add chỉ cộng d·t / ‖h‖. Không thể xem Norm hoặc Add là cosine trong bước ánh xạ vào từ vựng. Điểm giữa hai ảnh luôn là cosine hai vector cuối. Thử nghiệm này không chọn nhiệt độ. Phép thế phân vị dùng thứ tự ổn định khi hòa. Đối chiếu với P203 cho thấy vì sao cần giữ nguyên từng tập giá trị khi kiểm tra thứ tự.
+
+Đối chứng phía photo giữ residual CLS và MLP cuối. Không thể xem chênh lệch giữa hai miền là do riêng loại ảnh khi đầu đọc cũng thay đổi. So sánh theo cùng cặp trong từng miền. Các phân rã Shapley ở đây mô tả các can thiệp xác định, không coi là phương pháp mới. Tiền lệ phân rã residual và attention được đối chiếu ở P202. Cần kiểm soát phần thay đổi chỉ do cường độ điểm so với kiến thức ngữ nghĩa.

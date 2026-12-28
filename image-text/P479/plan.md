@@ -1,0 +1,3 @@
+# P479 · Xung đột P478 khi đổi bản vẽ cùng nguồn
+
+Khóa trước. Giữ nguyên hai từ và hai lớp trong từng xung đột P478. Thay mỗi sketch bằng từng sketch khác cùng ảnh nguồn P291 và lấy kỳ vọng của chỉ báo m₁ > m₂ trên tích Descartes của các bản vẽ thay thế, không gộp vector. So DD gốc trên đúng các cặp có đối chứng. Điều kiện chính là cả hai bản thay thế cũng có tên đúng phía sau hạng 512. Đo phụ khi bỏ ràng buộc này và khi cả hai tên vào 32. Báo riêng cặp từ có chênh AP ít nhất 10 điểm theo P478. Cần tăng ít nhất 5 điểm phần trăm với CI lớp dương cả hai split mới quy một phần quan trọng cho hiệu ứng chọn cặp đặc thù bản vẽ. Không thể tách riêng tác động của người vẽ và điều kiện chọn. Dùng nguồn, hạng và nhãn ở hậu kiểm duy nhất. Không chấm retrieval. Không mở TU.

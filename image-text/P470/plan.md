@@ -1,0 +1,3 @@
+# P470 · Dư địa khi lựa chọn biểu diễn
+
+Dùng các AP và hit đã lưu, không chấm lại ảnh. Chỉ hậu kiểm, báo riêng mẫu P350 và toàn tập P376. Đặt A là bốn cách đọc P376, B là DD và can thiệp giữ trung bình P468, C là DD và 22 phép ngắt P350. Với mỗi họ, đo oracle AP cao nhất và oracle chỉ cho sửa khi đổi từ trượt sang trúng top 32 và có lợi. Đo lợi ích riêng của P468 khi đã có A, C và hợp A với C. Kiểm tra số tên sau 512 mà chỉ P468 có thể khôi phục. Nếu thêm B dưới 0,5 mAP cả hai ngay cả khi biết đáp án thì tách token đóng góp rất ít ngoài các can thiệp cũ. Không dùng lựa chọn có nhãn làm phương pháp. Bootstrap 10.000 lượt cụm lớp ghép cặp, seed 42.

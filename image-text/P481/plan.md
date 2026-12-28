@@ -1,0 +1,3 @@
+# P481 · Khử hình chiếu lên tên sau khi chọn nhóm P480
+
+Hậu kiểm có nhãn. Giữ nhóm, cặp và trọng số P480. D là từ điển CLIP trừ tâm. Trừ khỏi logit của mỗi từ u phần chiếu lên hướng đơn vị t của D tại tên thật, bằng (log q trừ trung bình ở tên thật) nhân D_u·t chia chuẩn D tại tên thật. So với việc trừ cùng biên độ theo hướng t tráo kênh, và bỏ projection theo tên lớp khác, hoán vị vòng trong các tên có trong bank. Nếu ưu thế 32 trừ sâu giảm ít nhất một nửa và vượt đối chứng với CI dương hai tập, tiếp tục định vị thành phần tên. Nếu còn trên một nửa, tìm phần thông tin chung rộng hơn. Chỉ phân tích, không chấm retrieval. TU khóa.

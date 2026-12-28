@@ -1,0 +1,3 @@
+# P361 · Lớp gây mất AP có thực sự thắng so sánh từ?
+
+Dùng nhãn sau chấm, chỉ trên pilot P350. Phân rã chính xác 1 trừ AP theo số lượng negative đứng trước mỗi positive, chia cho hạng và lấy trung bình theo KD. Nếu không có positive trong 200, tách riêng khoản mất chưa gán. Chọn đối thủ có phần mất lớn nhất ở nửa A và đo ở B rồi đảo chiều. Đo phần mất bởi đối thủ thắng hoặc thua phép so từ đã loại hai tên thật ở P360 và phần mất khi thắng mọi đối thủ. Dùng thứ hạng đầy đủ và hai nửa như P353. Mục tiêu là tách sai lớp khỏi lỗi xếp hạng bên trong lớp. Không dùng nhãn để thay đổi điểm. Báo 95% CI bootstrap ghép theo lớp, seed 42. Nếu phần mất do đối thủ thua so từ chiếm đa số trên cả hai split, cần kiểm tra bất nhất giữa mức đại diện lớp và từng photo.

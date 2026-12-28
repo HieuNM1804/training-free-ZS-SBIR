@@ -1,0 +1,1 @@
+P542 conditional probability swap. Split the effect of candidate routing over DD into own probability and remaining conditional distribution. Compare uniform, P538, top1 and cross-fit P540 oracle fixed before swap, all 32 candidates, full and half galleries. 10k seed42 cluster CI, endpoints and IDs must match P540. Diagnostic, no inference.

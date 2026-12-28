@@ -1,0 +1,3 @@
+# Phép thử tiếp theo sau P204
+
+Chỉ kiểm tra đại số với mảng tổng hợp, chưa chấm dữ liệu thật. Đặt a và b là logit FP và L sau khi sắp rồi trừ trung bình từng ảnh. Tách bán kính và hướng trong tọa độ thứ tự. Trả bốn tổ hợp về cùng thứ tự token FP. So sánh chéo hai bán kính với hai dãy khoảng cách chuẩn hóa, lưu đồng thời tác động lên R và U. Hai đầu phải khớp FP và Shape. Từ chối kết luận chỉ do hệ số logit nếu thay hình dạng sau chuẩn hóa vẫn có tác động. Đo cả hai miền với cùng đầu đọc trước khi quy khác biệt cho loại ảnh. Không học bán kính, không dùng thống kê gallery và không chọn nhiệt độ. Đây là chẩn đoán.

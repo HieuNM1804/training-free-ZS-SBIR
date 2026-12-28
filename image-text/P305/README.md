@@ -1,0 +1,3 @@
+# P305 · Bất định vị trí ở attention cuối
+
+Loại ngay trên pilot đăng ký trước. Mỗi lớp 40 sketch, 17.100 và 12.552 ảnh, giữ ảnh trùng, chỉ thêm phép tính phía sketch. Trên Ext‑1, DD 76,423 và lấy kỳ vọng xác suất từ 76,485, chênh +0,062 [−0,022, 0,145]. Trên Ext‑2 tương ứng 74,508 và 74,602, chênh +0,093 [−0,054, 0,257]. Chỉ thêm ròng 2 và 1 tên vào top 32. Không phục hồi tên nào trên 132 và 160 ca ngoài 512. Không đạt +1,5. Đối chứng và số cặp đảo ở scores.csv, vs.csv và tail.csv. Kịch bản và lý do ở plan.md. Hậu kiểm evidence.csv bằng P302, tỷ lệ cặp từ cùng nghiêng về lớp sai trên mẫu tăng 0,020 và 0,127 điểm phần trăm. Không tiếp tục chỉnh trọng số. Chỉ kiểm tra bất định của một head ở khối cuối.

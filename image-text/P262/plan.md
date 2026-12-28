@@ -1,0 +1,5 @@
+# P262 · Kiểm định nhân quả cho lưới patch
+
+27/12, hậu P260 Ext‑2. Chia pha tăng 1,52 điểm trên mẫu nhưng CI gồm 0. Tách khả năng đây chỉ là giảm bậc đồ thị. So các đồ thị giữ nguyên số key, khối lượng tự đọc, số patch và một CLS. Đồ thị A là cùng pha của SeeFine, B chọn ngẫu nhiên không hoàn lại đúng số ô không chồng với ô truy vấn, giữ tự đọc. Đồ thị C là các nhóm cùng kích thước với A nhưng hoán vị ngẫu nhiên, D là các nhóm hoán vị hàng theo pha cột, vẫn không chung pixel trong nhóm nhưng không cùng pha. E giữ A nhưng thay embedding dày bằng nội suy. Dự đoán nếu cấu trúc tọa độ tương đối quan trọng thì A thắng B, C và D. Nếu D ngang hoặc hơn và thắng B thì chính các nhóm rời nhau bền qua tầng có ích. Không coi các chênh lệch giữa đối chứng là method. Tất cả so với Route, β90 32.875 như P260. Không thay stride. Đo 40 sketch/lớp cùng hạt 42. Kiểm tra CI ghép lớp, ngưỡng loại +1,5 và +2 cho Ext‑1 áp dụng khi cân nhắc ứng viên.
+
+Trước khi chạy, kiểm tra lại đồ thị D cho số phần tử 49, 42, 39, 39 so với A có 49, 42, 42, 36. D kiểm tra độ bền khi lưới lệch, chỉ B khớp từng bậc và C khớp toàn phân bố bậc. Không suy tác động riêng của hình học từ D.

@@ -1,0 +1,1 @@
+P536. All 32875 words have identical rights to use P532 routing. Softmax over individual margins vs the same DD top32 centroid after replay. No labels at inference. Compare raw self-score, fixed DD MLP, DD spectrum. No fusion or reranking. Seed42 40/class 10k bootstrap. Kill if below +1.5 mAP either split, CI vs DD not positive, no net top32 gain or no deep recovery.

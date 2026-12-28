@@ -1,0 +1,7 @@
+# P432 · Độ phủ có điều kiện theo loại patch
+
+P429 hạ trọng số cả nhóm làm giảm AP. P430 cho thấy thông tin ở các vị trí lặp cần được giữ. P431 phát hiện chênh AP giữa các bản cùng nguồn khi thay số patch có nội dung riêng. Giả thuyết lần này là DD bỏ qua một phần các vị trí riêng vì nhiều head nhìn vào cùng chỗ. Kiểm tra trực tiếp ở lần đọc cuối của sketch. Giữ nguyên 11 block đầu, query DD, các value, toàn bộ attention vào vị trí có nội dung lặp và tổng attention lên nhóm riêng của mỗi head.
+
+Với A là attention 12×49, U gồm vị trí có conv1 chỉ xuất hiện một lần. b_h = Σ_{i∈U} A_hi. Thay phần trên U bằng ma trận X tối thiểu KL(X||A_U) với tổng hàng b_h và tổng từng cột bằng Σ b_h / |U|. Dùng Sinkhorn, sai số biên tối đa dưới 1e-4. Bất biến tỷ số chéo giữa hai head và hai vị trí. Không sửa nếu U rỗng. Kế thừa Sinkformers và cạnh tranh theo vị trí của Slot Attention. Điểm đề xuất kiểm chứng là chỉ cân bằng tổng giữa head trong nhóm riêng và bảo toàn từng trọng số còn lại. Chưa nhận novelty cho bản thân phép cân bằng.
+
+Đối chứng cùng bước đọc DD, cân bằng trên phần bù U, phân bổ đều trong mỗi head trên U và Sinkhorn toàn bộ 49 vị trí. Ngưỡng giữ ≥1,5 mAP, CI bootstrap ghép lớp 95% dương cả hai, tăng ròng hit32, hơn lấy đều và cân bằng toàn bộ. Đo độ phủ hiệu dụng (Σ c)^2/(|U| Σ c²) với c là tổng cột trên U trước khi sửa. Mẫu P350 1.000 / 840 sketch, toàn gallery, seed 42, 10.000 lần bootstrap. CLIP và từ điển DD, beta 90, dot. Không TU, không tuning.

@@ -1,0 +1,5 @@
+# P230 · Đổi thứ tự can thiệp và kiểm tra nguồn gốc của tăng AP
+
+Khóa 2026-12-26T20:41:31.409506 Bangkok. Hậu kiểm P204 và P205 trên Ext-1 đã biết điểm trung bình. Chưa kiểm định độ bền theo từng sketch. Dùng kết quả chấm, không chạy lại truy hồi và không chọn cấu hình. Giữ nguyên FP photo tắt β. Ký hiệu L giữ β sketch, O lấy dãy logit đã tắt β gán theo thứ tự L, S lấy thứ tự đã tắt β nhưng dãy L, F tắt β. Hướng L→S→F ở P229. Kiểm cả L→O→F.
+
+H1 với R. Trên cùng sketch, hiệu đổi dãy thấp nhất min(O−L,F−S) vẫn dương trung bình và lớn hơn hiệu đổi thứ tự cao nhất max(S−L,F−O). Phải đạt cả hai phép thử. H2. Phần sau hạng 1000 CLIP góp nhiều hơn phần còn lại cho hiệu đổi dãy, trung bình của chênh lệch ít nhất qua cả hai thứ tự phải dương. H3. Hiệu đổi dãy thấp nhất của R cao hơn hiệu đổi dãy lớn nhất của U trên cùng sketch. Áp dụng cùng tiêu chí cận dưới CI95 >0 và ≥17/25 lớp dương cho mỗi dự đoán. Bootstrap ghép lớp 10.000 lượt seed 42. Báo các lần đổi dấu, tương tác, mAP@200, hạng trong lớp và phân tích tại mức lớp. Đối chiếu lại tám hàng P205 chung với P204. Không ngoại suy sang Route hoặc split khác. Các min/max chỉ dùng kiểm tra, không phải thuật toán.

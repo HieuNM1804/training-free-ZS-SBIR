@@ -1,0 +1,5 @@
+# P505 · Có nhất thiết phải khôi phục tên lớp?
+
+Chẩn đoán dùng nhãn trên 14.179 / 12.694 sketch. Cố định top 32 DD của P301. Trên gallery đầy đủ, nếu chỉ cho phép lấy đúng một từ để thay toàn bộ vector, 565 / 609 truy vấn không có từ nào trong 32 tốt hơn DD nhưng có từ ở ngoài vượt DD. Trong số nhóm tên đúng ở sau hạng 512, có 1.824/1.929 và 2.259/2.369 truy vấn có một từ tốt hơn DD ngay trong top 32. Chỉ số tốt hơn có thể ứng với AP rất thấp. Xem counts.csv.
+
+Dùng P302, chọn theo AP trên nửa gallery rồi chấm nửa kia và đổi vai. Loại đúng tọa độ tên thật trước khi chọn, giữ tất cả ảnh trùng, nhóm ảnh có posterior giống hệt nằm cùng phía. DD đạt 76,278 / 73,972. Cho phép dùng tên đạt 86,224 / 87,957. Cấm dùng tên vẫn đạt 83,965 / 87,082. Kiểm tra lại từng quyết định của đối chứng và không dùng đúng tên trong nhánh cấm. Xem half.csv. Bootstrap ghép lớp 10.000 lần, seed 42. Đây là oracle, giao thức nửa gallery thay đổi độ sâu tương đối, không đủ điều kiện làm kết quả phương pháp. Chạy report.py sau P301, P302, P376, P289.

@@ -1,0 +1,3 @@
+# P309 · Phân biệt cụm từ đúng và sai bằng hình học text
+
+Khóa trước khi đo. Đo khoảng cách cosine hai từ trong 32 từ đầu, không dùng thống kê trên sketch hoặc photo để tạo đặc trưng. Mỗi từ được gán lớp theo AP tối đa trên từng nửa A và B trong P302 chỉ khi chấm. Trong cùng sketch, so độ gần của cặp từ cùng gợi lớp sai, cặp cùng gợi lớp đúng và cặp khác lớp. Ghép theo từng sketch và cặp hạng (chia 4 khối 8 hạng), yêu cầu cùng tồn tại các loại cặp cần so. Đo thêm cặp cùng lớp sai vs đúng khi hai nửa nhất trí. Giả thuyết từ sai trùng lặp hơn cần chênh sai trừ đúng dương có CI cụm lớp dương trên cả hai split, bao gồm nhóm ngoài 512. Nếu sai thì bác bỏ giả thuyết triệt từ gần nhau một cách phổ quát. Giới hạn phân tích trên nhóm thỏa so khớp.

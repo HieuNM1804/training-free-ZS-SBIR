@@ -1,0 +1,3 @@
+# P388 · Ưu tiên giữa hai từ khi đổi lớp
+
+Hậu kiểm P387. Với mỗi lớp bị giữ ngoài, chỉ xét cặp từ DD top 32 có mặt trong ít nhất một lớp khác. Dùng tổng chênh AP có trọng số ở các lớp khác để đoán dấu ưu tiên ở lớp giữ ngoài. So với thứ tự DD trên đúng cặp được phủ. Báo cả tỷ lệ trọng số có thể kiểm tra, độ nhạy loại tên lớp, nhóm ngoài 512 và khi chia hai nửa photo A chọn B chấm, đổi vai rồi lấy trung bình. Đếm hòa 0,5. Không nhận chuyển được nếu CI 95% cụm lớp có điều kiện không vượt 50% hoặc không hơn DD ở cả hai tập. Không đưa nhãn hay dữ liệu khác sketch vào suy luận. Không phải điểm mAP.

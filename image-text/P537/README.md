@@ -1,0 +1,5 @@
+# P537 · Giữ điểm tên đúng, chỉ đổi cách đối thủ chọn patch
+
+Hậu kiểm có nhãn, chỉ lấy 132 / 160 sketch mà tên thật có mặt nhưng đứng sau 512. Giữ nguyên chính xác logit tên. Cho tất cả từ dùng cùng lần đọc đã chọn bằng đáp án, sau đó để mỗi đối thủ dùng lần đọc riêng như P536. Ở cùng hệ tọa độ trừ tâm, số tên trúng top 32 giảm 117 → 0 và 141 → 1. Ngưỡng hạng 32 tăng 4,199 [3,976, 4,463] / 4,265 [3,967, 4,536] logit. AP giảm 55,520 / 66,212. Đối chứng không trừ tâm có ngưỡng tăng 3,995 / 3,937. Bootstrap lớp neo 10.000 lượt seed 42.
+
+Kết quả chứng minh tác động của cách các từ cạnh tranh trong đúng phép thử này. Không chứng minh DD thông thường mất thông tin tương ứng hoặc đã tìm ra cách chọn đường đọc đúng. Đối chiếu với P531 và P536 khớp mọi quyết định top 32 và sai số AP dưới 0,008 điểm. Tái lập sau P525 qua run.py launch, run.py check và report.py. Xem effects.csv và checks.json.

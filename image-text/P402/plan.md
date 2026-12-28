@@ -1,0 +1,3 @@
+# P402 · Hạng tên thay đổi có truyền sang AP không?
+
+Trước khi chấm. Toàn bộ P376. So natural49 với DD, cùng photo. Tách nhóm giao ngoài 512 của P401 thành lên hạng, xuống và hòa. Đo thay đổi AP trong nhóm, đóng góp vào mAP chung và tỷ lệ trái dấu. Đối chiếu nhóm hai cách đều trúng top 32, chuyển qua ngưỡng, cả hai trượt nhưng không cùng ngoài 512 và lớp thiếu tên. Đếm trùng lặp theo đúng dữ liệu. Giữ các nhóm sau can thiệp ở vai trò mô tả. Đóng góp trên toàn tập là trung bình thay đổi AP, đặt 0 ngoài nhóm. 10.000 bootstrap cặp theo lớp, seed 42. Không lựa chọn hay tạo điểm truy hồi. Nếu đóng góp của nhóm cùng ngoài 512 không có CI dương ở cả hai thì không xem hiệu ứng ở P400 là nguồn cải thiện retrieval đã xác nhận.

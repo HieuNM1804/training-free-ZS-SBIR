@@ -1,0 +1,29 @@
+"""Evaluation only. No additional features computed or provided to any worker."""
+from collections import defaultdict
+from experiments.one_sketch.evaluate import data,INPUT
+names=meta['names']; assert sorted(data.UNSEEN_CLASSES['sketchy_'+str(k+1)])==names
+paths=[]
+for typ,key in [('photo','psha'),('sketch','qsha')]:
+ files=sorted(map(Path,data.collect_paths(INPUT,names,typ)[0]));paths.append(files)
+ assert hashlib.sha256('\n'.join(p.relative_to(INPUT).as_posix() for p in files).encode()).hexdigest()==meta[key]
+ps,qs=paths
+ix=defaultdict(list)
+for i,p in enumerate(ps):ix[(p.parent.name,p.stem)].append(i)
+def source(p):
+ a=ix.get((p.parent.name,p.stem.rsplit('-',1)[0]),[])
+ return a[0] if len(a)==1 else -1
+src=t.tensor(list(map(source,qs)))
+print('matches',int((src>=0).sum()),len(src));assert (labels[src[src>=0]]==y[src>=0]).all()
+def evaluate(q):
+ out=[]
+ for lo in range(0,nq,512):
+  sl=slice(lo,lo+512);v=((q[sl]@P[0].T).cpu()+1)*.5;i=src[sl];a=v[t.arange(len(v)),i,None];b=labels[None]==y[sl,None]
+  h=((v>a)&b).sum(1);eq=((v==a)&b).sum(1);pct=1-(h+.5*(eq-1))/(b.sum(1)-1)
+  out.append(t.stack([pct,h,eq],1).numpy())
+ return np.vstack(out)
+vals=[evaluate(Q[0])]
+for seed in range(42,47):
+ rq=t.tensor(np.random.default_rng(seed).integers(5,size=nq),device='cuda');vals.append(evaluate(swap(Q,rq,'fixed')))
+z=np.load('rank289.npz');print(z.files)
+np.savez_compressed('source291.npz',x=np.stack(vals,1),src=src.numpy(),y=y.numpy(),q=z['q'],p=z['p'])
+print('done')

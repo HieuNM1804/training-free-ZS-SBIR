@@ -1,0 +1,1 @@
+P548. Stratify P547 by initial DD rank. Hold out literal class proposal and check whether winner-dependent gains are due to representing a missing class token implicitly in the output. Report class-bootstrap paired intervals for conditional and aggregate effects, exact tie averaging. Labels only for diagnosis.

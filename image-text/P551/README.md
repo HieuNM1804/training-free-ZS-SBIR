@@ -1,0 +1,3 @@
+# Đếm số lần các từ hạng 33–512 được đưa vào top 32
+
+P551 dừng do ghi đè biến mô hình CLIP bằng tensor kết quả. P551b sửa tên biến, chạy lại trên cả hai GPU. Các đường đọc dùng cùng sketch nên các lần trúng có thể phụ thuộc nhau. Tỉ lệ thắng các từ sát hạng so với cùng từ trên sketch khác lớp chỉ tăng +1,334 [−7,091, 6,515] / +7,521 [−0,953, 15,098] điểm phần trăm, ghép được 45/136 và 64/145 ca. Loại theo ngưỡng. Đây là chẩn đoán có nhãn. Xem matched.csv trong P551b và chạy run.py launch, run.py check, report.py với cache P525.

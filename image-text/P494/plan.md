@@ -1,0 +1,3 @@
+# P494 · Đối chứng chọn đối thủ trước can thiệp
+
+Giữ ảnh đúng và ảnh sai đứng đầu từng nhóm theo DD. Cả hai được chọn trước khi đổi sang patch. Phân rã như P493 trên mọi DD thắng và các cặp đổi dấu. Tính phần tăng từ thiên về ảnh sai trong tổng các thay đổi bất lợi, một phiếu mỗi sketch. Không xem tỷ lệ trong nhóm đảo hạng là tỷ lệ nguyên nhân của mọi lỗi. Ghép theo lớp bootstrap 10.000 lần seed 42, kiểm tra ngoài songbird và với cùng sketch chịu đảo hạng ở P493. Nếu tỷ lệ ở cặp chọn trước chênh trên 10 điểm so với P493 với CI không chứa 0 ở cả hai thì bác bỏ việc quy nguyên nhân chung từ P493. Chỉ hậu kiểm, không chấm TU.

@@ -1,0 +1,3 @@
+# P547 · Cùng quyền chọn bằng nhãn
+
+Hai cách chấm đều có quyền chọn đề xuất tốt nhất theo AP trên nửa gallery còn lại rồi đảo vai. Loại đề xuất có tên đúng, giữ từ đó trong đầu ra. Cùng 1.000 / 840 sketch. Δ attention so với dùng đúng một từ là +1,965 [0,166, 3,829] / +1,897 [−0,229, 4,146] điểm AP. Trung bình qua các lựa chọn hòa ở nửa chọn cho +1,965 / +1,899. Đây là phép chẩn đoán có nhãn. CI bootstrap lớp 10.000 lượt seed 42. Xem matched.csv. Chạy report.py sau P540 và P302.

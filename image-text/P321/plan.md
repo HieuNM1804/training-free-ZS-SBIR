@@ -1,0 +1,3 @@
+# P321 · Dùng 32 từ để tìm lại tên chìm
+
+Chẩn đoán, không sửa điểm DD. Với mỗi tên ngoài top 32, tính trung bình log hạng của 32 gợi ý trong danh sách hàng xóm text của tên đó. Lấy 32 giá trị thấp nhất. Cùng từ điển, một sketch. Đối chứng cosine trung bình và DD 33–64. Dinu et al. 1412.6568 dùng thứ hạng ngược trên nhiều mẫu. Ở đây so trong từ điển. Tổng hợp hạng đã có tiền lệ, Kolde et al. 2012 doi 10.1093/bioinformatics/btr709. Không tuyên bố mới. So với P240 không dùng lại logits để dự đoán từ đã có. Bác bỏ nếu phần tăng P294 thu được ngay cả khi biết tên đúng không đạt +1,5 trên cả hai split, không thắng hai đối chứng với CI dương, hoặc không cứu ca ngoài 512. Seed 42, 10.000 bootstrap theo lớp. Không thay beta, không nhìn TU.

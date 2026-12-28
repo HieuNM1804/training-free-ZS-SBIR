@@ -1,0 +1,7 @@
+# P206 · Tác dụng của liên kết giữa ảnh và từ
+
+Khóa trước tại 2026-12-26T10:04:11.496647. P203 cho thấy Best202 hơn VisualCross 9,102 mAP, sửa 5,403 tỉ cặp, hỏng 3,257 tỉ. Riêng ảnh dương từng ở sau 1.000 có 5,060 tỉ cặp được sửa. So Best201 tăng 0,980 nhưng hỏng nhiều hơn sửa. Cần phân biệt hình học do liên kết với text và khuếch đại phi tuyến.
+
+Dùng đúng sketch FP, photo Route và một nguồn 32.875 token. Null hoán vị kèm dấu các tọa độ chung của hai ma trận text, seed 42. Giữ mọi tích vô hướng giữa các từ, phá hướng khớp với ảnh. RealOrder gán dãy giá trị Null theo thứ tự thật của từng ảnh. RealProfile làm ngược lại. Thay một phía tại hai đầu của mỗi can thiệp để đo tương tác. Không đổi cosine. Các đối chứng vẫn có thể mang thông tin thị giác.
+
+H1. Giữ kết luận cần liên kết ở thứ tự token trên cả hai phía nếu Best202 trừ RealProfile có CI95 thấp trên 0 ở AP, tăng ít nhất 17 lớp, sửa nhiều hơn hỏng, có lợi ở top 200, biên đúng sai và cặp khó chung CLIP với FP sau hạng 1.000, và mất AP khi chỉ phá từng phía với hai cận dưới dương. H2. Chỉ nói thứ tự đóng góp nhiều hơn độ tập trung nếu RealOrder trừ RealProfile có cận dưới dương trên AP và lợi thế thứ tự dương ở cả hai mức dãy giá trị. Bác riêng mỗi nhận định nếu thiếu điều kiện. Không suy ra riêng ý nghĩa ngôn ngữ từ một phép quay. Bootstrap ghép 25 lớp, 10000 lượt, seed 42. Chỉ chẩn đoán Ext-1, đối chiếu 9 hàng P203 từng truy vấn. Giữ mọi thay đổi do hòa. Không chọn tham số hoặc mở split khác.

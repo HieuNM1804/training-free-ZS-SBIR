@@ -1,0 +1,9 @@
+# P84 · Cùng bảy dấu ở P83 không xác định softmax nào gây đảo
+
+24/12/2026. Chỉ kiểm tra trên vector tổng hợp, không phải mAP hay phép đo CLIP. [P83](P83-hai-chieu.md) không phân biệt được thay đổi đã có trong không gian ảnh, thay đổi qua từ điển tuyến tính và thay đổi khi dùng softmax. [P65](P65-doi-chung-tuyen-tinh.md) là lý do phải có đối chứng tuyến tính. Tìm ngẫu nhiên 70.000 lần không được ví dụ đủ mạnh [mã](bridge84.py); chuyển sang dựng đại số. Không suy xác suất từ việc tìm có chủ đích.
+
+Đặt L(a)=(a−mean(a))/N, S(a)=softmax(a) cho logit 100 lần cosine với N vector từ. So cosine ảnh trực tiếp và tích vô hướng LL, SL, LS, SS; chữ đầu cho sketch. Với q0, q±=normalize(q0±0,6u), u vuông góc q0, q+ + q− là bội dương của q0. Do đó nếu điểm tuyến tính theo q xếp đúng ở gốc thì không thể cùng sai ở cả hai phía. Điều kiện đối xứng này chưa được chứng minh trên ảnh thật.
+
+[Hai ví dụ](controlled84.py) đều có CLIP trực tiếp (cosine), LL, LS đúng ở cả ba vị trí; SS chỉ đúng ở gốc. Ví dụ thứ nhất SL đã đảo cả hai bên; ví dụ thứ hai SL luôn đúng. Trộn điểm SS vẫn sai. Lần đầu KD cắt cụt LL; sau đó chia LL cho 400, SL và LS cho 20 theo cận độ lớn logit đã kiểm tra trên vector giả; không đổi cosine hay SS. [Kết quả](controlled84.txt) float32 sau KD và float64 trước KD trùng dấu ở N=4 và 32.875, chỉ 4 nhóm từ lặp có nhiễu. [Độ nhạy](sensitivity84.py): [240/240](sensitivity84.txt) lần nhiễu Gaussian lên vector rồi chuẩn hóa lại, seed 42, giữ dấu. Không ngoại suy tỷ lệ sang từ điển thật.
+
+Phép bác bỏ tiếp: ghi cả LL, SL, LS và SS cho đúng cặp ở cả ba vị trí. Tách các cặp LL đã sai, các cặp chỉ SS sai với ba đối chứng đúng, và tình huống SL đã sai. So cả chiều sửa lẫn phá, bỏ đồng điểm, đo theo nhóm ID Z và mAP. Nếu phần lớn tổn thất đã có ở LL thì không quy nguyên nhân cho chuẩn hóa. Chưa dùng các ví dụ này làm thuật toán truy hồi.

@@ -1,0 +1,5 @@
+# P225 · Chuyển độ lớn của photo và ưu tiên cố định
+
+Khóa 2026-12-26T18:42:47.824778 Bangkok, sau P224 trên Ext-1. ProfileP−Best202 tăng 1,002 mAP nhưng mất 1,919 điểm % thắng trong lớp. Kiểm tra giả thuyết thay đổi có dạng B(q,p)=a(q)A(q,p)+b(q)h(p)+c(q) với a,b dương và h không đổi giữa các bản vẽ. Dùng cận P212 trên hai biên cosine thô, cho phép sai số 1e−5 mỗi tọa độ. H1. Cận số sketch vi phạm vượt 5%. H2. Nếu chỉ cân theo số ảnh sai ròng vượt thêm nguồn, cận vẫn vượt 5% khối lượng đó. H3. Tương tự với khối lượng phần tăng dương AP của ảnh đúng khác. Mỗi vế cần cận dưới CI95 ghép lớp trên 5% và 17/25 lớp vượt. Bootstrap 10.000 lượt seed 42. Không kết luận rằng đó là phần AP do cơ chế gây ra. Tối ưu riêng từng cận.
+
+Đối chứng phải bằng 0 gồm NativeQOff sang CLIP và Center sang Best202. Báo chiều đảo dấu tùy sketch. Cũng báo không áp giả định a(q)=1 và kiểm tra riêng khi a(q)=1 bằng dấu thay đổi biên nguồn với sai số mỗi biên. Nếu kiểm tra đơn giản mạnh mà cận tổng quát yếu, không nhận diện cơ chế chỉ bằng quan sát hạng. Không thay điểm, không xem thêm split.

@@ -1,0 +1,3 @@
+# P307 · Các từ trong top 32 có xu hướng cùng dẫn về một lớp sai
+
+Phân tích hậu nghiệm có nhãn. Trên 1.929 và 2.369 truy vấn có tên thật ngoài hạng 512, chọn ngẫu nhiên hai hạng khác nhau trong top 32. Xác suất hai từ dẫn về cùng lớp sai là 19,25% và 19,31%. Đối chứng theo kỳ vọng tráo độc lập từng hạng giữa sketch cùng lớp trong nhóm là 8,81% và 9,95%. Chênh +10,44 [9,31, 11,69] và +9,36 [7,46, 11,55] điểm phần trăm. Nhưng chỉ 14,77% và 19,19% lượt nửa gallery có hơn 16 phiếu cho cùng lớp sai. Ép mỗi từ trỏ về một lớp kể cả AP nhỏ. Cần đo kết quả ảnh thực tế, P308. Không dùng kết quả gán lớp trong suy luận.

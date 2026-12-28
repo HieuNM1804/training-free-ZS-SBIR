@@ -1,0 +1,5 @@
+# P506 · Các head cùng chỉ vào một vùng có giúp chọn từ thay thế?
+
+Loại. Trong 16 cặp từ liền hạng, bỏ cặp có tên chính xác, đo tỉ lệ chọn từ có AP đơn cao hơn có trọng số theo chênh AP. Dùng AP từ P302 chỉ để chấm. Trên 1.000 / 840 sketch, DD đạt 51,032% / 51,873%, đồng thuận vị trí 50,202% / 50,376% và đối chứng dịch vị trí theo từng head 52,429% / 49,243%. Hiệu ứng so DD −0,830 [−4,715, 3,185] và −1,498 [−4,728, 2,039] điểm phần trăm. Đây là độ chính xác chọn từ. Không dùng làm mAP.
+
+Phân tách tuyến tính theo Gandelsman và cộng sự (https://arxiv.org/abs/2310.05916), trước MLP của block cuối. Trừ trung bình theo vị trí riêng cho mỗi head rồi đo tổng tích chéo chia tổng bình phương. Đối chứng dịch vòng chỉ số các vị trí của từng head sau khi trích xuất. Tái lập bằng start.py spatial506a, run.py launch, run.py check và report.py. Bảng agreement.csv dùng bootstrap cụm lớp 10.000 lượt, seed 42. ID 32 từ ở mọi sketch trùng P435.

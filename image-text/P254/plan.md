@@ -1,0 +1,3 @@
+# P254 · Mất khái niệm hay thay đổi chuẩn hóa của photo?
+
+Chẩn đoán. Một từ điển Open Images 20.931, B gồm 601 tọa độ boxable trùng chính xác, U là phần bù. Mỗi phép đo riêng, không ghép nguồn. Với xác suất q và p đầy đủ, điểm dùng B không tái chuẩn hóa là tích vô hướng trên B. Điều kiện hóa sketch trên B chỉ nhân cùng hệ số dương với mọi photo nên giữ hạng ở số thực. Điều kiện hóa photo chia cho khối lượng B của từng ảnh. So sánh full, B chưa chia, B đã chia, U riêng, và chỉ chia ở sketch. Dự đoán nếu mất thông tin ngoài B là chính, giữ nguyên chuẩn hóa không cứu được phần lớn mức mất ở Ext-2. Đối chứng dùng toàn tập, nguyên ảnh và giữ bản trùng. Không xem các phép tách là phương pháp mới. Chấm thêm AP thô chỉ để đo làm tròn.

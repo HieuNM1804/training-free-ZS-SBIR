@@ -1,0 +1,1 @@
+Conditional pilot upper bound for any accept vs fallback rule on P538. Compare perfect acceptance with selection over all 32. Same stored DD gallery. Decompose gains and regret by true rank only in evaluator. 10k paired class bootstrap seed42.

@@ -1,0 +1,3 @@
+# P259 · Tách key và value ở block 11
+
+P258 Ext-2 khi dùng trạng thái 10 thay 11 ở sketch, sửa 4,39 và phá 4,80 điểm. Thay đồng thời cũng làm mất 37 lần khớp tên ròng. Có thể block 11 viết thêm nội dung phân loại hữu ích vào value nhưng đồng thời làm lệch vị trí đọc ở key. Thử K10 V11 so với K11 V11, hoán đổi ngược K11 V10 và thay cả hai. Đo riêng sau attention 11 trước MLP ở mỗi đường. Giữ nguyên residual CLS, MLP12, photo và 32.875 token. Cùng một lượt, không thêm tham số. Nếu Δ dưới 1,5 hoặc CI theo lớp không dương thì bác bỏ ứng viên. Nhóm khó chọn bằng AP chỉ dùng chẩn đoán. So với P198 và TraceCLIP, đây là đối chứng nhân quả cho độ sâu, chưa có tuyên bố mới.

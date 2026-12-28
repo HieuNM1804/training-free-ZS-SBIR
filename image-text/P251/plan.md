@@ -1,0 +1,5 @@
+# P251 · Loại thay đổi ngữ cảnh theo từng từ
+
+P249 Ext-2 toàn tập cho hiệu ứng tương tác mạo từ và miền +1,201 [0,403 đến 2,137] mAP. Chưa biết hệ quả ở Ext-1. Sự phụ thuộc này trong mAP có thể chỉ do phi tuyến của phép chấm. Thử dự đoán mạnh hơn, hiệu ứng của ngữ cảnh có thành phần phụ thuộc riêng vào từ, loại đúng hướng bằng cả hai miền thì thu hồi hơn 1,5 điểm mAP mỗi split. Dùng đúng 4 câu tự nhiên của P249 với cùng một từ điển 32.875 CLIP. Không thay ảnh.
+
+Cho từng w, N_w gồm ba hướng biến thiên 2x2 độc lập trong thiết kế gồm miền, mạo từ và tương tác. Q_w là phần bù trực giao của span này. Gán logit bằng 90 cosine giữa Q_w v và Q_w t_w. Bốn Q_w t cùng một điểm. Bất biến đối với mọi dịch chuyển của ảnh theo N_w trong logit của w. Không có bảo đảm về các từ khác hoặc nếu dịch chuyển thực nằm ngoài span. Trên hai miền giữ Route, dot. Dùng trung bình, bỏ chiếu ảnh, tráo các span giữa từ, chỉ tính hai hiệu ứng chính làm đối chứng. Không học, không trộn nhánh. Ngưỡng ít nhất +1,5 trên mỗi split, CI lớp ghép dương với cả trung bình và tráo. 40 sketch mỗi lớp, giữ tất cả photo. Chưa xác nhận novelty.

@@ -1,0 +1,3 @@
+# P315 · Tách bảo vệ tên khỏi các từ cùng dẫn về lớp đúng
+
+Chẩn đoán có nhãn trên hai nửa như P311 và P313. Trong các từ được bảo vệ theo lớp AP, tách từ có ID của tên đúng khỏi phần còn lại. Tạo đối chứng 2×2 cùng từ mạnh nhất bị xóa, cùng tổng xác suất và cùng thứ tự xóa ngẫu nhiên. Tính đóng góp trung bình biên qua hai thứ tự. Kiểm tra toàn bộ sketch và nhóm đã có tên trong top 32 riêng. Trên nhóm ngoài và thiếu tên, thay đổi do bảo vệ tên phải bằng 0. Nếu ngay cả khi đã có tên trong 32, bảo vệ các từ khác tăng hơn bảo vệ tên với CI cụm lớp dương trên hai split, ưu tiên điều tra cơ chế nhận diện bằng chứng phân tán. Nếu đảo kết quả, tách rõ theo lớp. Bootstrap 10.000 seed 42. Không dùng khi suy luận.

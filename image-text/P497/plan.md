@@ -1,0 +1,5 @@
+# P497 · Maximal coupling tại đầu vào MLP cuối
+
+Khóa trước. Giả thuyết MLP phi tuyến trên trung bình head làm mất bằng chứng đồng vị trí. J đều trên 49 patch, ghép mỗi head h có phân phối a với J bằng maximal coupling. Tại J=i lấy value i với xác suất min(a_i,r_i)/r_i còn lại lấy kỳ vọng value theo phần dương của a−r. Đầu vào MLP x_i là CLS cộng VO của các kỳ vọng điều kiện. Thay MLP(x) bằng kỳ vọng MLP(x_i), giữ đúng E x_i = x. Đọc LN và softmax đúng một lần. Không có phép lấy mẫu. P200 dùng tỉ số có thể vượt 1 và trộn sau softmax. P191 trừ chênh phi tuyến ở patch block 11. Công thức ghép cực đại là cổ điển. Chưa nhận novelty.
+
+Đối chứng tráo riêng vị trí từng head sau ghép, r trung bình, DD, bỏ MLP, natural49, phản dấu hiệu chỉnh. Tất cả cố định DD photo, β=90, 32.875 từ, dot, 40 sketch/lớp trên gallery đầy đủ, seed 42. Giữ chỉ khi tăng ít nhất 1,5 mAP mỗi split, thắng hoán vị với CI ghép lớp dương 10.000 lần, tăng ròng top32 và có phục hồi từ sau 512. Cấm chọn đối chứng thành method.

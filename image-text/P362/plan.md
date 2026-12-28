@@ -1,0 +1,3 @@
+# P362 · Giữ thứ hạng, đổi độ sâu chấm
+
+Hai split Sketchy, mẫu 40 mỗi lớp seed 42. Giữ dot DD, chấm cùng một hoán vị KD theo AP@all và AP@200. Dùng hoán vị ở độ sâu gốc. Ở Ext-2 giữ đúng 200 vị trí đầu và nối phần còn lại theo KD giảm dần. So riêng ảnh hưởng hòa điểm bằng cách chấm với dot gốc. Bỏ tên thật khỏi đối chứng từ của P360. Báo phần AP mất ở nhóm đối thủ thua, thắng, không positive và phân số mất do đối thủ thua trong phần có positive. CI bootstrap ghép theo lớp. Chẩn đoán đổi độ sâu, không thay evaluator chính. Nếu thay độ sâu làm chênh lệch đảo theo cùng hướng ở cả hai split, tách phân tích lỗi đầu danh sách và phần còn lại trước khi phát triển phương pháp.

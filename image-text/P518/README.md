@@ -1,0 +1,3 @@
+# P518 · Giữ nguyên sketch, thay đối tác cùng từ đầu
+
+Trên giao của P515b và P516, DD khớp từng AP. Lấy hiệu ứng bỏ giao top 32 ở P515b trừ hiệu ứng ở P516. Trên 890 / 1.334 sketch ban đầu ghép cùng lớp, đổi sang đối tác khác lớp làm hiệu ứng thay đổi +11,067 [7,907,14,295] / +13,737 [9,591,18,263]. Với đối tác ban đầu cũng khác lớp, chỉ +0,003 / +0,095. Bootstrap theo lớp sketch neo 10.000 lượt seed 42, giữ cặp cố định. Chưa kiểm soát được nội dung đối tác. Khi giữ số từ và khối lượng chung trong 10%, chỉ còn 35 / 90 ca. Xem paired.csv. Không dùng ghép cặp khi suy luận. Chạy report.py sau P515b và P516.

@@ -1,0 +1,3 @@
+# P245 · Bằng chứng thuận và tác dụng của hoán vị
+
+Đăng ký sau khi thấy 840 sketch P244 Ext‑2. Đối chứng duy nhất có CI dương khi chọn cực đại có thể phản ánh việc bớt cạnh tranh từ hoặc chỉ phản ánh biến thiên ngẫu nhiên. Để phân biệt, đối chiếu cực đại qua 49 cách đọc với cực đại sau hoán vị, với cực đại logit chưa qua softmax và cùng độ lệch chuẩn. Không chọn lại cực đại làm đề xuất. Dùng 40 sketch khác mỗi lớp, seed 43 loại các chỉ số pilot cũ. Cùng một lần đọc RGB, gallery đầy đủ, Route hai phía, chỉ thay sketch. Nếu hiệu ứng không hơn đối chứng hoán vị với CI lớp dương cả hai tập hoặc mức tăng trung bình dưới 1,5 thì dừng. Đây là kiểm tra chẩn đoán, không phải đánh giá độc lập.

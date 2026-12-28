@@ -1,0 +1,3 @@
+# P385 · Ghép độ dịch chuyển logit giữa nhánh CLS và patch
+
+Đối chứng tiếp theo P381. Ở từng sketch và từng cập nhật, lấy hai dãy chênh logit so với DD. Đo độ lệch chuẩn trên 32.875 từ rồi nhân mỗi dãy với tỉ số giữa độ lệch chuẩn nhỏ hơn và độ lệch chuẩn của nó. Giữ DD và hướng dịch chuyển, không ngoại suy. Khi khóa trọng số và chỉ thay thứ tự, chuẩn hóa lại vector đầu ra không thay được thứ tự. Với 22 cặp ngắt, tái sử dụng phép chọn P370 và cho hai phía tự chọn bằng nhãn trên nửa gallery còn lại. Đo nhóm sâu qua bốn cách đọc P376 và nhóm có tên. Chỉ giữ tuyên bố ưu thế của hướng patch khi CI 95% theo lớp dương trên cả hai tập với cách chọn riêng. Không coi đây là phương pháp. Không ghép góc đồng thời.

@@ -1,0 +1,5 @@
+# P235 · Tách lỗi truy vấn, thư viện và chuẩn hóa
+
+Ext-1 phát triển. Biết mAP P219, P220, P229. Không đổi xếp hạng đã lưu. Dùng toàn bộ 14.179 sketch, 17.100 photo có trùng. Đo độ chồng của các truy vấn có 0 ảnh đúng trong top 200 ở Dot và Unit. H1 câu hỏi chẩn đoán là liệu hơn nửa chênh mAP có do số này ở Unit. Đo riêng lỗi khi cách đọc thuần ảnh tốt (ít nhất 100 ảnh đúng). Với cùng ảnh nguồn, có bản vẽ khác lấy ít nhất 100 ảnh đúng hay không. Mô tả hậu nghiệm, không dùng làm điều kiện truy hồi.
+
+Đo riêng tên chính xác top 1, top 10 từ toàn bộ 32.875 từ và chuẩn xác suất. Cùng ảnh thay đầu ra thị giác FP, Route, CLS, tắt hoặc bật riêng beta LayerNorm cuối, thay tiền tố D và P của cùng CLIP. H2 so chênh theo lớp sketch so với photo, chỉ tên đơn có trong từ điển, tính cả hai miền cùng tiền tố để loại nhiễu. Tên kém không chứng minh sai nghĩa. Chỉ evaluator được đọc nguồn và tên sau chấm. Không cấp ID lớp cho worker. Kiểm tra theo lớp bootstrap 10.000 lượt seed 42. Khi đủ bộ nhớ, đối chiếu thay từng bên qua cả dot và cosine trên đúng cùng logit, báo sai lệch số so với P219. Đây là phép chẩn đoán, không chọn cấu hình theo kết quả.

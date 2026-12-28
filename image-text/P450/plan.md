@@ -1,0 +1,9 @@
+# P450 · Hai khái niệm cùng giải thích một vector
+
+P449 còn phân biệt lớp trước softmax ngay cả khi xếp sai tên rất sâu. P448 cho thấy chỉ tăng một từ trong 32 bỏ sót phần lớn cơ hội. Giả thuyết hẹp là DD đếm lặp cùng một dấu hiệu vì các từ được đánh giá riêng. Một sketch gợi hai khái niệm đồng thời. Từ hữu ích có thể giải thích phần chưa được từ còn lại giải thích. P309 không ủng hộ loại một nhóm từ vì chúng gần nhau, nên đây là phép thử có rủi ro.
+
+Với x, t_i đơn vị và β=90 cố định, lấy i,j đều độc lập trên cùng từ điển 32.875, cho phép i=j. Giả định x có nhiễu Gaussian đẳng hướng phương sai 1/(2β) quanh (t_i+t_j)/2. Đặt q=softmax(βTx). Hậu nghiệm của một từ khi lấy tổng trên từ kia là normalize_L1(q ⊙ Kq), K_ij=exp(−β t_i·t_j/2). Hệ số chọn sao cho bỏ tương tác trả về DD. Đây là giả định hình học, không khẳng định CLIP sinh ảnh theo luật này. Một vector, toàn bộ từ, không chọn top, photo DD và dot. Giá tính K một lần O(V²d), mỗi sketch O(V²) ngoài DD. Từng ảnh, không huấn luyện, không chỉnh β.
+
+Đối chứng khóa trước đo gồm DD, thay log Kq bằng kỳ vọng log K, tráo chung hai trục K seed 42, thay K bằng toàn 1, chỉ khớp RMS logit đã trừ trung bình và chỉ đổi thứ tự giữ dãy xác suất DD. Đo hit32, tên từ sau 512, mAP đủ gallery trên 40 sketch/lớp P350. Phải hơn DD ≥1,5 điểm cả hai split với CI ghép lớp dương và hơn tráo cùng khớp RMS, tăng hit32 và phục hồi tên sau 512. Bác thì bỏ, không đổi hệ số. Kiểm tra số trực tiếp và thứ tự khi bỏ tương tác. Chưa dùng TU.
+
+[SpLiCE](https://arxiv.org/abs/2402.10376) phân rã thưa. [FreeDom](https://arxiv.org/abs/2412.03297) dùng láng giềng ảnh. P273 ghép prompt tên gọi trong 32, P240 dự đoán từ bằng các từ khác, P281 dùng phân bố từ trong prompt photo. Ở đây lấy biên chính xác của mô hình hai từ trên toàn bộ từ điển với cùng độ nhiễu. Kỹ thuật marginal hóa và Gaussian đã có, chưa kết luận novelty.

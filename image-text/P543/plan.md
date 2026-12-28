@@ -1,0 +1,1 @@
+Diagnostic only. Split P542 once more by source of selection. Hold out other words in selection by using AP of proposer mass only vs rest only on opposite gallery half. Exclude proposer matching name. Report independent KL P538 and uniform controls. Class bootstrap conditional, 10k seed42.

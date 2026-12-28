@@ -1,0 +1,3 @@
+# P328 · Đổi tổng xác suất hay đổi các từ trong nhóm?
+
+Hậu kiểm có nhãn P325. Trên nửa photo A, chia toàn bộ từ theo việc AP một từ mạnh nhất ở lớp thật hay lớp khác. Trên B, chấm đủ 8 cách thay từng phần từ DD sang P325. Ba yếu tố là tổng xác suất nhóm đúng, phân bố có điều kiện của nhóm đúng và phân bố có điều kiện của nhóm còn lại. Sau đó đổi vai. So AP trung bình của từng sketch, lấy tác động biên trung bình qua 6 thứ tự, bootstrap ghép theo lớp 10.000 lần, seed 42. Kiểm chứng tổng đúng bằng thay đổi AP. H1 cho rằng mất xác suất cả nhóm giải thích trên một nửa thiệt hại của songbird. Đối chứng nhóm từ còn lại, đảo nửa, bootstrap ghép theo ảnh nguồn trong lớp. Không tính thành benchmark. Không thay photo hoặc sửa ảnh. Nhãn chỉ phục vụ chẩn đoán.

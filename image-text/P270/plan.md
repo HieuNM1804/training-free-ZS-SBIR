@@ -1,0 +1,3 @@
+# P270 · Hai tọa độ hay các từ còn lại đảo thứ hạng?
+
+Đăng ký trước khi chấm. P269 Ext-2 cho thấy 52,69% phần mất có đủ tên thỏa Q và P. Giữ nguyên truy hồi, phân biệt D=q_y(p+_y−p−_y)−q_j(p−_j−p+_j)>0 với D≤0. Với QPB, D>0 mà tổng âm thì các tọa độ còn lại cần thiết để làm đảo dấu. Nếu D≤0, riêng tỷ lệ độ mạnh của hai cột đã làm mất lợi thế. So tỷ lệ trong nhóm QPB với 50%, bootstrap cụm lớp. Phân riêng các cặp hòa điểm và thiếu tên. N=0 trên Ext-2 ghi riêng một phép chẩn đoán biên, chia đều một đơn vị mất cho 200 đối thủ so với ảnh đúng hạng cao nhất ngoài cutoff. Không trộn phần biên vào kết luận chính. Mọi nhãn nằm trong evaluator. Không dùng kết quả oracle như mAP.

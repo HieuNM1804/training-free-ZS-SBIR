@@ -1,0 +1,3 @@
+# P491 · Kiểm tra mAP của phép đọc P490
+
+Đối chứng hậu kiểm, không nhận mới cho ablation. P236 và P238 có tiền lệ dùng template photo khác. Giữ DD 32.875 từ và β=90, gallery đầy đủ, KD, mẫu P350. So patch gốc với phần vượt đều, bỏ dòng CLS trực tiếp hoặc bỏ MLP. Chỉ giữ patch nếu tăng ít nhất 1,5 trên cả hai với CI lớp dương. Tính đóng góp hạng DD 33–512, ca mới trúng và trần chọn bằng nhãn. TU khóa.

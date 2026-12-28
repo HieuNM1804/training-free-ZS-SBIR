@@ -1,0 +1,5 @@
+# P211 · Giới hạn khi giữ thứ tự token
+
+P205 cho thấy đảo dấu ở mức từng sketch khi đổi từ R(a) sang R(2a). P211 giữ nguyên 20 bảng điểm P206 để tách câu hỏi về giới hạn của việc đổi trọng số. Phép lấy tổng từng phần là đẳng thức Abel. Cận trên AP suy ra từ các quan hệ bắt buộc giữa từng cặp ảnh. Không coi hai phép toán cơ bản là một thuật toán retrieval mới. Xem prefix-proof.md và các phép thử nhỏ chạy được độc lập. Giữ nguyên giao thức kiểm tra KD. Chỉ evaluator nhận thêm vector sau chấm điểm từng ảnh và tính điều kiện trên vector đã lưu theo float32, cộng ở float64. Tín hiệu kiểm tra không quay lại đường truy hồi.
+
+Với mỗi photo đúng đứng thứ r, có n ảnh sai đứng trước. Gọi d là số trong n ảnh đó vẫn đứng trước với mọi trọng số cho phép. Thứ hạng tương lai chứa tối đa R ảnh đúng trước hoặc ở vị trí của ảnh này, vì vậy phần mất AP ít nhất d/(R(R+d)), và ít nhất d/(R(R+n)). Lấy mẫu với khối lượng 1/(Rr) trên từng cặp sai và nhân với r/(R+n) cho ước lượng không chệch của cận sau. Mẫu có hoàn lại. Dùng tất cả các ID ảnh sai đã chứng minh được theo từng ảnh đúng để tính riêng cận chắc chắn. Mục tiêu là chỉ ra hạn chế của đổi trọng số, không chọn tham số từ nhãn.

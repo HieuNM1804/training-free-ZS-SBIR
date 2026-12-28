@@ -1,0 +1,3 @@
+# P344 · Tác động AP khi chỉ thay thứ tự từ chung
+
+Hậu kiểm có nhãn trên P343. Mỗi cặp dùng đúng các từ chung trong 32 từ đầu trừ tên lớp. Giữ các giá trị xác suất của sketch khó và toàn bộ các từ còn lại. Gán xác suất theo thứ tự của bản cùng nguồn đối chiếu, ngược thứ tự và hoán vị ngẫu nhiên seed 42. Không đổi thứ tự photo, toàn bộ gallery, cùng bộ chấm và lô 512. Mỗi sketch được trung bình trên tất cả bạn có thể ghép. Báo thay đổi trên các sketch đủ điều kiện và trên toàn tập, các ca không ghép giữ DD. Bootstrap ghép theo lớp 10.000 lần. Đòi chênh so DD và hoán vị dương trên hai split. Nếu không đủ +1,5 toàn tập thì loại làm hướng cải thiện chính. Nhãn và sketch khác tuyệt đối chỉ dùng hậu kiểm. Không tính thành benchmark.

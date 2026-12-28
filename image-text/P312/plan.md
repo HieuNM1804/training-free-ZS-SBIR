@@ -1,0 +1,3 @@
+# P312 · Phân biệt cụm sai từ một sketch
+
+Sau P311, kiểm tra điều kiện cần của hướng dùng phần phụ thuộc ghép patch của P310 để ngăn cụm sai. Cùng sketch, ghép hai từ trong một khối 8 hạng, một từ của cụm sai P308 và một từ cho đúng lớp ở cùng chiều. Tính tỷ lệ từ đúng được ưu tiên, hòa tính nửa. So tín hiệu S với thứ tự DD, thử đối chứng S−V/2. Không suy luận từ các lượt không có cặp. Bác bỏ hướng lấy S để so hai cụm nếu tỷ lệ không cao hơn DD với CI theo lớp dương trên cả hai split hoặc nếu đảo chiều ở nhóm ngoài hạng 32. Hậu kiểm pilot 40 sketch/lớp, seed 42. Tuyệt đối không đưa chỉ số cụm có nhãn vào thuật toán.

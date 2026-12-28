@@ -1,0 +1,7 @@
+# P201 · Chẩn đoán chênh lệch hình học của cùng một phân bố
+
+Khóa trước lúc chấm 2026-12-26T03:42:41.182968 trên Ext‑1. P200 gộp cục bộ không sửa đủ lỗi chung sâu. P200 Global 61,129 thấp hơn 15,592 điểm so Z_route cũ dù CLIP, FP và Route lệch trung bình dưới 0,000002. Hai lần chạy có thể khác số học. Chỉ dùng kết quả tích vô hướng trước đây làm tham chiếu lịch sử. P201 không chạy lại Z. Dùng một từ điển, scale 100 cố định, đúng một cosine, cùng ảnh gốc và evaluator, seed 42. Không có dữ liệu seen hay thống kê gallery.
+
+Đặt p = softmax(100 z) trên 32.875 token. Root là căn p, Unit là p chia chuẩn L2. Cosine của căn tương đương với cosine softmax đã giảm hệ số còn một nửa. Nếu các từ yếu đồng loạt làm nhiễu bằng chứng, Unit với Route sẽ khôi phục trên một nửa chênh lệch, tức hơn Root ít nhất 7,796 điểm, ít nhất 17 lớp tăng, cận dưới CI95 ghép lớp dương, dương top 200 tăng, sửa nhiều hơn hỏng ở dương cũ sau 1000 và tăng sửa lỗi sâu chung CLIP và FP. Bác bỏ giải thích này nếu trượt bất kỳ điều kiện nào. Giả thuyết cạnh tranh là độ dài của phân bố photo mới làm nên lợi thế của tích vô hướng. Phần còn lại so lịch sử là ước lượng, không là phép tách nhân quả tuyệt đối.
+
+Đối chứng 2×2 theo phía trên Route và FP. RootUnit dùng căn cho sketch, Unit cho photo. UnitRoot đảo lại. Đo thêm tương tác, AP@200, số cặp và chuyển top 200. Chỉ chẩn đoán. Không đề xuất phép đổi nhiệt độ làm đóng góp mới dù điểm cao.

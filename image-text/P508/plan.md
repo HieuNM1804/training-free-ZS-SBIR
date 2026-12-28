@@ -1,0 +1,1 @@
+Audit P507 in P302 splits. Record top 1 score ties, class count in KD cutoff, AP and held out AP. Reconstruct P507 unrestricted and P505 oracles. No selection at inference. Compare exact AP to P302; inspect sparse perfect hits and break ties with class coverage. Seed 42.

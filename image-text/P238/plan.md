@@ -1,0 +1,3 @@
+# P238 · CLS chỉ cung cấp ngữ cảnh cho MLP cuối
+
+Chỉ sửa sketch. So góc 11, 00, 01, 10 của a+i c+MLP(LN(a+j c)) theo thiết kế đã ghi ở tong-hop-P236. Giữ photo 11. Dùng CLIP gốc, visual, dot đầy đủ hệ số 100, dot tốt nhất vòng nhiệt độ P237 và cosine K 256 tốt nhất vòng nhiệt độ P237. Hai đối chứng đổi riêng độ giãn logit của 11 và 01 về phía kia ở dot đã khóa. Kiểm tra lại CLIP, Route, noCLS trên P236. Một ảnh mỗi query, seed 42, giữ trùng. Bác bỏ 01 nếu không hơn dot mạnh 1,5 điểm trung bình, sai chiều một split hoặc CI95 theo lớp không ủng hộ. Không chọn lại góc. Tham chiếu và rủi ro trùng trong tong-hop-P236/README.md.

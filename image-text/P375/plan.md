@@ -1,0 +1,3 @@
+# P375 · Thứ tự từ và độ tập trung khi thay query
+
+Chẩn đoán trên cache P374. Cố định photo DD, 90 và dot. Ba cách đọc là CLS gốc, query gốc chỉ 49 patch như Chew et al. 2604.05971 mục 5.2, query tiền tố cố định 49 patch DD. Tráo dãy xác suất và thứ tự của ba cách đọc, đủ 3×3. Tách Shapley hai yếu tố theo từng bước và tổng. Nếu DD tốt nhờ phục hồi danh tính từ, phần thứ tự phải hơn phần trọng số với CI cụm lớp dương ở cả hai split. Đo riêng thay đổi bit hit và top 1, kiểm tra chuyển AP ở nhóm bất đồng P374. Xem cả hai độ sâu trên toàn gallery mỗi split. Không đề xuất trộn cách đọc ở suy luận. Kiểm tra AP DD so với P350.

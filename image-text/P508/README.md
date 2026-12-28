@@ -1,0 +1,3 @@
+# P508 · Kiểm tra số ảnh đúng khi chọn từ theo AP
+
+Tái tạo hai nửa photo như P302, không bỏ dòng trùng. Hậu kiểm có nhãn. Điểm chọn theo nhóm Ext-2 có 69,135% lượt chỉ 1 ảnh đúng trong 200 và nằm ở đầu. Các lượt ấy xuống 9,071 khi đổi nửa. Chỉ 0,465% và 0,477% ở hai phép chọn riêng trong 32 từ P505. Khác biệt với hòa giữa các ảnh ở hạng đầu. Điểm tái tạo của từng từ đã chọn khớp P302 trong 2,4e−7. Chạy run.py launch, run.py check và report.py. Xem coverage.csv.

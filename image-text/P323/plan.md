@@ -1,0 +1,3 @@
+# P323 · Một nhóm nhỏ trong 32 từ có đủ chỉ ra lớp bị mất?
+
+Dùng mHG theo Wagner 1507.07905. Với ứng viên c ngoài 32 từ, sắp 32 hạng gợi ý r_i theo khoảng cách text tới c trong 32874 từ khác. Lấy min_i Pr[Hypergeom(32874,r_i,32)>=i]. Đây là điểm sắp thứ tự, không diễn giải thành p-value do phụ thuộc và đã chọn i. Đối chứng P321 và chỉ gợi ý gần nhất. Loại nếu phần tăng tiềm năng khi đưa riêng tên đã biết đúng lên hạng 32 chưa đạt +1,5 mỗi split hoặc CI chênh với P321 chưa dương trên cả hai. Chẩn đoán sau chấm với P294, seed 42, bootstrap lớp 10000, không đổi điểm DD. Không nhận mới cho kiểm định.

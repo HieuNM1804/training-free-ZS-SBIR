@@ -1,0 +1,3 @@
+# P521 · Bố cục patch khi trùng từ đứng đầu
+
+Loại. 164 / 158 sketch có cả đối chứng cùng và khác lớp trùng từ đầu trong mẫu. AUC của cosine DD đạt 79,179 / 79,475 phần trăm. So khớp Gram của patch đã trừ trung bình ở block 6 đạt 52,274 / 61,600, block 11 đạt 51,244 / 62,927. Không chứng minh CLIP mất shape, vì phép đo Gram ghép cứng vị trí. CI bootstrap theo lớp neo 10.000 lần seed 42. Có thể trùng nguồn, kiểm tra riêng ở P522. Chạy start.py geometry521a, run.py launch, run.py check và report.py. Xem probes.csv.
