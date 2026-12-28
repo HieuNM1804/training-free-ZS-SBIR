@@ -1001,3 +1001,11 @@ Bỏ phần điểm do cùng tăng xác suất tên đúng làm tương tác cò
 - [P570](P570/README.md) Độ nhạy với mốc cắt và mẫu số
 
 P566–P567 chấm toàn tập theo giao thức chính. P568–P570 chỉ hậu kiểm chiều truy hồi và mốc cắt.
+
+## P571–P573 · Từ đứng đầu của photo khi sketch có nhiều dự đoán gần nhau
+
+- [P571](P571/README.md) Độ chắc chắn của sketch
+- [P572](P572/README.md) Khác từ đứng đầu
+- [P573](P573/README.md) Tác động của từ dẫn đầu photo
+
+Các phép phân rã AP chỉ dùng hậu kiểm.
