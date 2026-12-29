@@ -1,0 +1,23 @@
+check 4.263256414560601e-14
+0 0.3772311210632324
+Traceback (most recent call last):
+  File "/kaggle/working/recovery351a/0/factor446.py", line 29, in <module>
+    mat=infer(x);ids=mat.topk(32,1).indices
+  File "/kaggle/working/recovery351a/0/factor446.py", line 18, in infer
+    R=(D@v)[:,None]*v;G=D-R;W=t.stack([D,G,R,D[:,order],R-G]);Zx=Z-v
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: stack expects each tensor to be equal size, but got [22, 512] at entry 0 and [22, 7, 17100] at entry 3
+
+False
+
+check 4.973799150320701e-14
+0 0.40444254875183105
+Traceback (most recent call last):
+  File "/kaggle/working/recovery351a/1/factor446.py", line 29, in <module>
+    mat=infer(x);ids=mat.topk(32,1).indices
+  File "/kaggle/working/recovery351a/1/factor446.py", line 18, in infer
+    R=(D@v)[:,None]*v;G=D-R;W=t.stack([D,G,R,D[:,order],R-G]);Zx=Z-v
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: stack expects each tensor to be equal size, but got [22, 512] at entry 0 and [22, 7, 12552] at entry 3
+
+False

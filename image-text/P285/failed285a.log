@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/cap285a/experiments/one_sketch/route285.py", line 2, in <module>
+    from .worker import (t,sys,json,Path,time,struct,sha256,CHECKPOINT_SHA,PIXELS,VisionTransformer,CLIP_MEAN,CLIP_STD,receive,restrict)
+  File "/kaggle/working/cap285a/experiments/one_sketch/worker.py", line 16, in <module>
+    from .paths import encode,compare,semantic
+ImportError: cannot import name 'compare' from 'experiments.one_sketch.paths' (/kaggle/working/cap285a/experiments/one_sketch/paths.py)
+Traceback (most recent call last):
+  File "/kaggle/working/cap285a/0/../launch.py", line 5, in <module>
+    sp.check_call([sys.executable,'-Bu','-m','experiments.one_sketch.route285','prepare'],cwd=Path(__file__).resolve().parent)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 420, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '-m', 'experiments.one_sketch.route285', 'prepare']' returned non-zero exit status 1.
+

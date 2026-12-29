@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/kaggle/working/wrong308a/0/metric334b.py", line 16, in <module>
+    b=proj(local(a));z=t.stack([x,norm(proj(u)),norm(b),norm(proj(U)),norm(proj(local(a[:,sh]))),b]);assert (z[1:]@u).abs().max()<1e-6
+                                                                                ~~~~~^^^^^^^^^
+  File "/kaggle/working/wrong308a/0/metric334b.py", line 10, in local
+    a=a.double();a=a/a.sum(-1,True);L=((T[None]- (a@T)[:,None])*a.sqrt()[:,:,None]).float();C=t.stack([m.T@m for m in L]).double().cpu();v=t.stack([t.linalg.solve(c,u.cpu()) for c in C]).to(u.device);assert ((v@u)>0).all();return v
+                                                                                                                                                                                                               ~~~~~~~~~~~~~^^
+AssertionError
+

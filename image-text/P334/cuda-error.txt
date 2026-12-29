@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/kaggle/working/wrong308a/0/metric334.py", line 16, in <module>
+    b=proj(local(a));z=t.stack([x,norm(proj(u)),norm(b),norm(proj(U)),norm(proj(local(a[:,sh]))),b]);assert (z[1:]@u).abs().max()<1e-6
+           ~~~~~^^^
+  File "/kaggle/working/wrong308a/0/metric334.py", line 10, in local
+    a=a.double();a=a/a.sum(-1,True);L=((T[None]- (a@T)[:,None])*a.sqrt()[:,:,None]).float();C=L.mT@L;v=t.linalg.solve(C.double(),u.expand(len(a),-1).unsqueeze(-1)).squeeze(-1);assert ((v@u)>0).all();return v
+                                                                                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
