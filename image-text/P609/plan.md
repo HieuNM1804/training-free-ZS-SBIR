@@ -1,0 +1,4 @@
+# P609 · Chuyển P608 sang DD trên hai tập phát triển
+
+Khóa DD. Tính mỗi hàng riêng qua dot, không đưa nhãn hay quan hệ nguồn vào chấm. Hậu kiểm mọi query có bạn cùng nguồn. Với mỗi ảnh đúng khác nguồn ở vị trí r, tổng thiệt hại do các ảnh sai có điểm cao hơn nghiêm ngặt là số ảnh đó chia cho r và số ảnh đúng trong cutoff. Lấy mẫu 256 cặp theo trọng số này với hoàn lại, hai seed độc lập. So xác suất sửa đúng trung bình của các bạn cùng nguồn với các bản vẽ từ 14 nguồn cùng lớp, loại quan hệ tự truy hồi khỏi thống kê, không đổi gallery. Báo @all và @200, tỷ lệ bao phủ và số query không có ảnh đúng. Bootstrap lớp 10.000 lần seed 42 có điều kiện trên mẫu cặp. Dự đoán chênh âm ở cả hai split. Chẩn đoán, không phải method.
+2026-12-28T18:13:03.920021+07:00

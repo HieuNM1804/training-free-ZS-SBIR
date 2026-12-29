@@ -1,0 +1,2 @@
+# P669 2026-12-28T22:02:08.825356
+Freeze P668 sources and harm weights. Exchange entire sorted probability vectors per photo, preserving ranks of receiving branch. Separate ordering from concentration by averaging both paths for log changes. Require ordering contribution to exceed profile contribution with positive lower class bound on both datasets. Check direct AP of both hybrids, DD and FP with official cuts. No fusion or retrieval conditioned on labels. Stop if gain below 1.5 points or lower bound not positive on either split.

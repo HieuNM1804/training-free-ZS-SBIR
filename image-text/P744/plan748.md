@@ -1,0 +1,1 @@
+Boundary audit only. Verify the nearest and nearest strictly above competitor by exhaustive distance minimization over all 1312 negatives, including extremes and ties. Recompute all P747 statistics without changing the selection criteria. Keep originals intact. No TU.

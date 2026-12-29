@@ -1,0 +1,2 @@
+# P670 2026-12-28T22:05:52.807899
+Compare P668 directions at equal confused-class and negative-class composition. Match the mass of each (fold, sketch category, photo category) cell by its minimum across the two harm orientations. Overlap, effect and contrast on the same P668 held-out queries, mean of fold-specific contrasts then class bootstrap. Check both lower limits above zero, repeat excluding tree and saw. This does not match photo identities, no identification of a causal mechanism or estimator for inference.

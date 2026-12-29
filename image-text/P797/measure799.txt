@@ -1,0 +1,17 @@
+def diagnose(z,W,bias,gain,beta,proj,eps):
+ from scipy.optimize import linear_sum_assignment
+ Q,C,M,A,V=t.split(z.double().cuda(),[512,768,768,588,37632],dim=-1)
+ A=A.view(-1,2,12,49);V=V.view(-1,2,12,49,64);H=(A.unsqueeze(-1)*V).sum(-2).flatten(-2)
+ R=C+F.linear(H,W,bias)+M;sig=(center(R).square().mean(-1,keepdim=True)+eps).sqrt()
+ U=(center(R)*gain+sig*beta)@proj;n=U.norm(dim=-1,keepdim=True);u=U/n
+ diff=lambda x:x[:,1]-x[:,0]
+ du=diff(u);d2=du.square().sum(1,keepdim=True);assert d2.min()>1e-14
+ w=2*du/(d2*n.sum(1));g=w@proj.T;L=center(g*gain);B=(L@W).reshape(-1,12,64)
+ def dot(x,y):return (x*y).sum(1)
+ cl=dot(diff(C),L);mlp=dot(diff(M),L);bn=dot(diff(sig)*beta,g);total=dot(diff(H),L@W)
+ T=(V*B[:,None,:,None,:]).sum(-1)
+ a,b=A.unbind(1);r,s=T.unbind(1)
+ # Each matrix entry is the contribution of matching patch i to patch j.
+ mat=.5*((b*s).sum(1)[:,None,:]-(a*r).sum(1)[:,:,None]+r.transpose(1,2)@b-a.transpose(1,2)@s)
+ diag=mat.diagonal(dim1=1,dim2=2).sum(1);vdiag=((s-r)*(a+b)*.5).sum((1,2))
+ err=t.stack([(Q-u).abs().amax(),(1-cl-mlp-bn-total).abs().max(),(vdiag+diag-total).abs().max()]);print('checks',err.tolist(),flush=True);assert err.max()<2e-5

@@ -1,6 +1,14 @@
 # Ảnh–text · Training-free ZS-SBIR
 
-Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P574](image-text/tien-do-80.md)
+Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P890](image-text/tien-do-80.md)
+
+## P575–P890 · Thí nghiệm và phân tích lỗi
+
+- [Nhật ký thí nghiệm](image-text/tien-do-80.md) ghi cả giả thuyết bị bác bỏ. Một thư mục có thể chứa nhiều mã thí nghiệm liên tiếp.
+- [P575–P612](image-text/ABD-P575-P612.md) tách các phép thử A, B và D. [P673–P712](image-text/bao-cao-P673-P712.md) kiểm tra mối liên hệ giữa nhận diện từ và truy hồi.
+- [Đối chiếu Z và P376](image-text/doi-chieu-Z-P376/paired.csv) và [12 cấu hình P865](image-text/P865/README.md) dùng hai tập phát triển. N49 ở sketch và F49 ở photo đạt 77,17 / 74,15 với `photo of the` và β = 100, đạt 76,44 / 75,32 với `drawing of a` và β = 90. Mục tiêu 80 mAP trên cả hai tập vẫn còn mở.
+- [P887–P889](image-text/P887/README.md) và [P890](image-text/P890/README.md) phân tích hậu kiểm trên 83 lớp tham chiếu D. Hai cột tương ứng với hai nửa lớp chẵn và lẻ.
+- [SHA-256](image-text/P575-P890-sha256.json) cho 2.431 tệp của đợt P575–P890, gồm các thư mục thí nghiệm, hai báo cáo và phần đối chiếu Z với P376. Đường dẫn tính từ `image-text/`.
 
 ## Sketchy Ext-1 · 14.179 sketch, mAP@all
 

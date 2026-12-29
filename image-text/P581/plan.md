@@ -1,0 +1,4 @@
+# P581 · Factorial diagnosis after P580
+
+Isolate common attention vs head-specific attention and unit patch norms vs original norms. Let C_i be the projected contribution of a patch with all original per-head weights. Baseline F normalizes sum_i C_i. H replaces each head weight with their arithmetic mean m_i. N replaces the norm of each C_i by m_i. HN is the local mean in P580. Cross each of the three edits on one side at a time and test both sides together. Validate sum of C_i against frozen FP. Predict most of the sketch loss in H if retaining individualized routes matters more than retaining amplitudes. If H and N individually are neutral, investigate interaction. These are controls, no tuning. Same P575 pilot, no reference data.
+2026-12-28T17:08:39.034384+07:00

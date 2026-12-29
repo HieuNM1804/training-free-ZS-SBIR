@@ -1013,3 +1013,279 @@ Các phép phân rã AP chỉ dùng hậu kiểm.
 ## [P574](P574/README.md) · Tập giả thuyết ở sketch
 
 Mẫu 40 sketch mỗi lớp. Ảnh đầu đúng lớp tăng 3,90 / 2,26 điểm, mAP mất 8,66 / 2,00. Loại.
+
+## [P575–P590](P575/README.md) · A/B/D, tách nhận dạng nguồn và nhận dạng lớp
+
+Mẫu Ext‑1 và Ext‑2 gồm 40 sketch mỗi lớp, đầy đủ gallery. Không có method nào được giữ. D chỉ dùng tập tham chiếu 83 lớp ngoài hai split. Đổi từ ảnh nguồn sang ảnh khác cùng lớp với cùng 15 ảnh âm làm giảm tỷ lệ thắng 14,79 điểm khi căn bản đồ patch đã trừ trung bình, 1,26 điểm với fixed-prefix. Hiệu ứng 13,53 [12,15, 14,93] là tỷ lệ thắng cặp trên 83 lớp, không phải mAP. P587 bác giả thuyết chỉ do trừ trung bình. P588–P590 chỉ ra ưu tiên vị trí và chọn nội dung đều có ích. [P581](P581/README.md) thay chuẩn đóng góp patch bằng trung bình attention làm hại sketch nhiều hơn photo. [P579](P575/d579v.csv) đảo xếp hạng hướng co cùng phổ cho thấy cặp thật thua cách chọn theo phương sai. Không tối ưu thêm. Kiểm tra tiếp khả năng chuyển sang ảnh khác cùng lớp bằng ứng viên giữ biên độ của toàn bộ head. Không truy cập TU.
+
+## P591 · Biên độ đóng góp và vị trí
+
+Cố định hướng đóng góp từng patch, chỉ tráo độ lớn giữa các vị trí đối xứng sao cho cùng khoảng cách đến tâm. Bảo toàn tập giá trị trong từng nhóm, giữ nguyên ảnh đầu vào. [P591](P581/ab591.csv) cho chênh AP của can thiệp sketch so với photo −6,11 [−9,38, −3,08] / −12,16 [−16,91, −7,61]. Trọng số đúng vị trí quan trọng hơn ở sketch trong phép thử này. Chưa tách được cấu trúc nét vẽ khỏi nền trắng. Xem [kiểm tra độ ổn định](P581/stability591.csv), tái lập bằng `python compare.py ab591` và `python stability.py`. Chỉ dùng mẫu P575. Không chọn cấu hình theo kết quả.
+
+## [P592–P596](P593/README.md) · Chênh hai phía yếu đi qua text. Ext‑2 mất chủ yếu số ảnh đúng trong top 200.
+
+## P597 · Dao động của từ trong các cặp tham chiếu
+
+Phương sai logit giữa hai sketch cùng nguồn đo trên 83 lớp tham chiếu tương quan hạng 0,995 với ghép sai nguồn trong cùng lớp. Trừ nửa phương sai ước lượng trước softmax làm thay đổi mAP −0,91 [−1,54, −0,32] / −0,23 [−1,74, +1,81]. Đổi sang cặp thật từ đối chứng tráo cùng phân bố hệ số chỉ thay đổi +0,048 / −0,003 điểm. Loại. Thống kê dao động theo từ chưa xác định được thông tin riêng của từng nguồn. Xem [bảng D](P575/d597.csv) và [kế hoạch](P575/p597.md). Thử tiếp độ nhất quán của bộ phận giữa các vật thể khác nhau trong cùng lớp thay vì đối sánh cứng tọa độ ảnh nguồn.
+
+## P598 · Vị trí có thể hoán đổi
+
+So khớp moment bậc hai trên 83 lớp tham chiếu, không dùng tọa độ để so từng patch. Tỷ lệ thắng trên ảnh đúng lớp khác nguồn đạt 92,44%, hơn trung bình có trọng số 1,91 điểm [1,14, 2,74] nhưng chênh −0,21 [−0,91, +0,54] so với FP. Không vượt tiêu chí. [Kết quả](P575/d598.csv) chỉ là chẩn đoán. Kiểm tra tiếp vai trò liên kết cặp bằng toàn bộ tập tham chiếu.
+
+## P599–P601 · Sai lệch gắn với ảnh nguồn
+
+83 lớp tham chiếu, 1.328 ảnh nguồn, 2.656 sketch. Trong 760 lượt DD có AP <20, bản vẽ thứ hai cùng nguồn đạt AP ≥80 ở 15,39%, so với 23,19% khi ghép bản vẽ nguồn khác cùng lớp. Chênh −7,80 [−10,81, −5,20] điểm phần trăm. Hai bản cùng nguồn cũng có xác suất chọn cùng lớp sai cao hơn 5,69 điểm trong toàn bộ lượt DD. Ghép điều kiện khó trên cả hai nhánh và hai bản vẽ còn 297 lượt, chênh FP trừ DD về phần tăng xác suất cùng lớp sai +1,72 [−3,34, +6,94]. Chưa thể kết luận ngôn ngữ khắc phục nhầm lẫn do cùng nguồn. Không giả định các bản vẽ cùng nguồn có người vẽ khác nhau. Tiếp theo kiểm tra xem tín hiệu nhầm lẫn có hiện diện ở photo trước khi được vẽ không. [Kết quả ghép](P575/d601.csv).
+
+## P602–P603 · Sự đồng thuận giữa hai bản vẽ và ảnh nguồn
+
+Trong 83 lớp tham chiếu, DD trùng lớp sai nổi trội với ảnh nguồn ở 31,74% lượt, so với 29,70% khi thay bằng ảnh khác cùng lớp, chênh 2,04 [1,15, 2,94] điểm phần trăm. P602 tính sau chấm trên 50 ảnh sai đầu tiên. Đây là bằng chứng liên hệ với ảnh nguồn. Không suy ra mọi lỗi này có trước khi vẽ. [Bảng P602](P575/d602.csv).
+
+P603 lấy độ chồng lấp của ba phân bố trên 1.328 nguồn tham chiếu theo từng từ. Tăng trọng số cho từ đồng thuận đạt 75,08 / 72,99 so với DD 76,42 / 74,51. Chênh so cặp tráo cùng lớp, cùng phân bố hệ số là −0,085 [−0,344, +0,162] / −0,006 [−0,464, +0,446]. Loại. [Bảng P603](P575/d603.csv). Kiểm tra tiếp liệu bằng chứng phân biệt được nhiều vật thể khác nguồn trong một lớp có giá trị hơn đồng thuận cùng nguồn. Không dùng cặp ở tập đánh giá lúc suy luận.
+
+## P604–P605 · Đồng thuận có thể thiếu tính phân biệt
+
+Trong hai nửa lớp tham chiếu P604, trọng số P603 có tương quan hạng 0,442 và 0,426 với khối lượng trùng từ giữa lớp khác nhau. Tỷ số khối lượng ghép đúng lớp khác nguồn với ghép sai giảm từ 180,69 xuống 116,21 và từ 129,15 xuống 90,76. Đây là chẩn đoán theo khối lượng, không phải mAP. P605 hiệu chỉnh đồng thuận theo kỳ vọng tráo độc lập trên 1.328 nguồn, vẫn đạt 75,05 / 72,92 so với DD 76,42 / 74,51. Chênh −1,37 [−2,46, −0,36] / −1,59 [−3,50, +0,24]. Loại cách gán trọng số từ cố định này. Không dùng nhãn hay liên kết nguồn của tập đánh giá khi chấm. Tiếp theo kiểm tra trực tiếp khả năng chuyển tín hiệu giữa các vùng tương ứng khác nguồn, giữ cấu trúc head của FP. [P604](P575/d604.csv) và [P605](P575/d605.csv).
+
+## P606–P608 · Trọng số thiệt hại AP trên tập tham chiếu
+
+Trong các cặp DD xếp ngược, cả bản vẽ thứ hai lẫn photo nguồn sửa đúng 64,91% khi đếm cặp (P606). Khi mỗi ảnh sai đứng trước ảnh đúng thứ r nhận trọng số 1/(16r), các cặp đó chiếm 57,25% tổng phần AP mất. P607 kiểm chứng tổng đúng từng truy vấn. Với cùng cặp đảo nghiêm ngặt và loại quan hệ tự truy hồi khỏi thống kê, bạn vẽ cùng nguồn sửa 64,54% phần thiệt hại, đối chứng khác nguồn cùng lớp sửa 71,05%. Chênh −6,51 [−7,80, −5,24] điểm phần trăm. Phiên bản d608v sửa mẫu số của đường chéo trọng số 0, qua kiểm tra trực tiếp. [P607](P575/d607.csv), [P608](P575/d608.csv). Chưa thể suy diễn sang hai split.
+
+## [P609–P611](P609/README.md) · Trên cả hai tập @all, ghép AP vẫn còn chênh tỷ lệ sửa đảo hạng −3,00 / −3,41 điểm phần trăm. Chỉ hậu kiểm.
+
+## P612 · Độ lặp lại ở từng photo
+
+Dùng 1.328 cặp tham chiếu tách lớp ước lượng căn trung bình tích điểm của hai bản vẽ với một photo. Chia điểm DD cho đại lượng này trước khi xếp hạng. Trên mẫu 40 sketch mỗi lớp, thay đổi −1,68 [−5,08, +1,45] / −0,20 [−6,12, +5,01]. So với tráo cặp cùng lớp, chênh +0,14 / −1,12. Các khoảng tin cậy chứa 0. Loại theo ngưỡng đã chốt. Xem [kế hoạch](P575/p612.md) và [kết quả](P575/d612.csv). Không kết luận mọi cách dùng tham chiếu đều thất bại.
+
+## P613 · Có phải một vài ảnh nguồn chi phối kết quả?
+
+Không thấy dấu hiệu đó trong đối chứng này. Giữ phép ghép AP@all P611, tính trung bình theo thiệt hại AP trong từng nguồn, rồi cho mỗi nguồn cùng trọng số. Bản vẽ cùng nguồn có tỷ lệ sửa cặp xếp sai thấp hơn đối chứng khác nguồn cùng lớp 2,03 [1,49, 2,69] điểm phần trăm ở Ext‑1 và 2,80 [2,00, 3,74] ở Ext‑2. Chênh âm ở 25/25 và 21/21 lớp, 1.696/2.499 và 1.544/2.100 nguồn. Kết quả mô tả có điều kiện trên AP. Không dùng quan hệ nguồn để suy luận. [Bảng](P609/equal_source613.csv) · [Mã](P609/source613.py).
+
+## P614 · [Quan hệ cặp vùng](P614/README.md)
+
+A / B giảm 0,552 / 0,349 điểm phần trăm tỷ lệ thắng trên photo khác nguồn cùng lớp so với FP. Không chấm toàn gallery.
+
+## P615 · Các truy vấn có AP thấp
+
+Trong phép ghép P611, nhóm AP@all dưới 20 có 1.600 và 1.743 truy vấn, chiếm 43,08% và 38,06% phần thiệt hại đo được tương ứng ở Ext‑1 và Ext‑2. Chênh tỷ lệ sửa cặp đảo giữa cùng nguồn và khác nguồn cùng lớp là −2,37 và −3,35 điểm phần trăm. Phân nhóm sau chấm. [Bảng](P615/results.csv).
+
+## P616–P622 · Thông tin ở patch và xếp hạng theo lớp
+
+Ở 1.328 cặp sketch, bản nhạy hơn với việc bỏ patch có AP thấp hơn 4,59 điểm. Bỏ patch ảnh hưởng nhất lại mất 1,96 điểm. Với cosine gần nhau, patch photo chứa tín hiệu bổ sung trên 66/83 lớp. P622 dùng trực tiếp hình học này, đạt 49,958 so với 49,140 FP trên 2.656 sketch tham chiếu. Tăng 0,818 [0,403, 1,247], còn 0,783 [0,358, 1,218] khi chỉ tính ảnh khác nguồn sau chấm. Dừng biến thể này theo ngưỡng +2, không chạy trên hai split. [Mã, lập luận và bảng](P616/README.md).
+
+
+## P623–625 · So sánh hai bản vẽ sau kiểm soát biên của ảnh nguồn
+
+Khi cả hai photo nguồn đều xếp đúng và biên lệch tối đa 0,0025, bản vẽ cùng nguồn sửa ít hơn 5,62 điểm phần trăm ở 16,48% thiệt hại được ghép. Tín hiệu trong không gian patch không qua kiểm tra sau chuẩn hóa theo lớp. [P623](P623/README.md)
+
+## P626–629 · Đóng góp của head vào lỗi lặp lại
+
+Bỏ head 7, có chênh lệch lớn nhất ở lỗi cùng nguồn, làm mất 3,19 mAP trên 83 lớp. Dấu chênh khi ghép theo cosine phụ thuộc vào bản vẽ dùng để ghép. [P626](P626/README.md)
+
+## P630–642 · Dịch miền, phép chiếu và lỗi ngược chiều
+
+Dịch hai phía về trung điểm giữ nguyên tỷ số chéo của bốn điểm DD. Chiếu lên mặt phẳng trung trực đạt 76,972 / 75,385 trên mẫu 1.000 / 840 sketch. Hơn phép dịch 0,083 / 0,178, cả hai CI chứa 0. Loại theo ngưỡng. [Báo cáo](P630/README.md) và [đối chứng](P630/contrast640.csv).
+
+## P643–657 · Phân bố từ, đóng góp theo độ sâu và phản chứng
+
+Phân bố đầy đủ cho phép khôi phục gần sát vector DD. Trong bảy cách đọc, dùng nhãn chọn từng truy vấn đạt 83,20 / 81,70, chỉ là trần chẩn đoán. Chỉ sửa nhóm trượt toàn bộ top 200 đóng góp tối đa 0,54 / 0,55. FP photo tăng 2,17 trên Ext‑1 nhưng giảm 3,24 trên Ext‑2. Thành phần thứ tự chung của AP@200 giảm ở cả hai. P655 khớp độ tập trung đạt 77,53 / 72,30. Loại. [Chi tiết](P643/README.md) · [Phân rã](P643/results657.csv).
+
+## P658–660 · Kiểm tra cặp sketch tham chiếu
+
+Không qua đối chứng hoán vị nguồn và cột. Trên tham chiếu đạt 48,995 so DD 63,058. Loại. [P658–660](P658/README.md)
+
+## P661 · Ảnh dễ tăng điểm với nhiều sketch khác lớp
+
+Hiệu ứng yếu hơn ở top 200. Bác bỏ giải thích riêng cho đầu bảng. [P661](P661/README.md)
+
+## P662–663 · Phản ứng MLP phía photo
+
+Phản ứng sau can thiệp đạt 75,89 / 71,50. So với DD giảm 0,53 / 3,01. Không qua ngưỡng kể cả đối chứng trần trên Ext‑1. [Kết quả](P662/README.md)
+
+## P664–668 · Thay gallery và tách nguồn
+
+Chênh log riêng lớp bị nhầm +1,109 / +1,177. Đối chứng ngược gần 0. [Bằng chứng](P664/README.md)
+
+## P669 · Thứ tự từ và dãy xác suất
+
+Cả hai đóng góp vào mức tăng log điểm của photo sai. Đổi riêng thứ tự đạt 77,15 / 72,48, đổi dãy xác suất đạt 75,87 / 71,95. Loại. [Báo cáo](P669/README.md)
+
+## P670–671 · Ghép theo cặp lớp
+
+Chênh log theo lớp giữ được trên top 200, chênh thiệt hại AP giữa hai chiều chưa rõ. [Bảng](P670/README.md)
+
+## P672 · Ghép mức nhầm ban đầu
+
+Hai chiều đều dương. Chênh giữa hai chiều có CI chứa 0 trên Ext‑2. Không quy lỗi riêng cho FP. [Báo cáo](P672/README.md)
+
+## P673 · Xác suất trùng từ khi chọn chung
+
+Không qua 8 điều kiện CI trên các cặp ghép sát theo điểm DD. Không chấm mAP. [Đối chứng](P673/README.md).
+
+## P674–678 · Nhiều vùng photo hay một trục mạnh?
+
+Không qua ngưỡng khi kiểm soát điểm DD, FP, đảo vai và dùng sketch khác lớp. Cùng ảnh đúng có thể cho đáp ứng patch trái dấu. [Kết quả và giới hạn](P674/README.md).
+
+## P679–680 · Cặp cùng nguồn và cùng lớp
+
+Dùng chung sai photo có thể làm hai hiệu sketch–photo giống nhau hơn. Lợi thế ghép đúng nguồn rõ hơn với phân biệt cá thể trong cùng lớp. [Bảng và phân rã](P679/README.md).
+
+## P681–682 · Giảm cạnh tranh giữa các từ theo vùng của từng ảnh
+
+Không qua ngưỡng trên tham chiếu. Sửa ròng nhiều cặp vẫn có thể mất AP vì lợi thế ở hạng sâu. [Phân rã và kiểm tra](P681/README.md).
+
+## P683–685 · Mất thứ hạng dù vẫn tìm được ảnh đúng
+
+775/840 truy vấn Ext‑2 có hit ở hai cấu hình đóng góp −2,97 trong −3,24 điểm. Quy lỗi theo điểm phụ thuộc thang đo. [Bảng và giới hạn](P683/README.md).
+
+## P686 · Mốc tham chiếu chưa đủ phân giải thứ hạng cao
+
+Không xác định được chiều của chênh lệch khi tách riêng phía ảnh đúng và ảnh sai. [Kết quả](P686/README.md).
+
+## P687–689 · Bất đồng từ đầu trên photo
+
+Chênh so với tráo ngẫu nhiên có CI âm ở cả hai mẫu @200. Sau ghép cùng lớp theo độ tự tin, chưa đủ bằng chứng trên Ext‑2. [Báo cáo](P687/README.md).
+
+## P690 · Ép hai bản vẽ dùng cùng một từ
+
+Giảm 0,66 điểm so với hai bản được dùng từ riêng. Chẩn đoán D, không hợp lệ cho suy luận một sketch. [Chi tiết](P690/README.md).
+
+## P691 · Hai sketch cùng yếu
+
+Tăng so với trung bình hai bản tập trung ở nhóm chênh nhiều điểm. Chưa có lợi thế so với bản tốt hơn ở nhóm cả hai AP dưới 20. [Chi tiết](P690/README.md).
+
+## P692–693 · Tách loại nhiễu khỏi đưa vào thông tin mới
+
+Nhóm chênh lớn tăng 23,48 điểm khi biết trước sketch tốt. Trong đó 21,57 điểm do đưa thông tin từ bản tốt vào. Chỉ bỏ thành phần patch trên toàn tham chiếu chưa giúp rõ. [Chẩn đoán](P692/README.md).
+
+## P694–696 · Dư địa sửa các từ gần hòa
+
+[Tín hiệu ở từng từ](P692/README.md) chưa chuyển thành mAP. [P695 và cận P696](P695/README.md) loại đổi chỗ một lượt các cặp liền kề cách nhau tối đa 0,1 logit trong top 32.
+
+## P697 · Chỉ sửa từ dẫn đầu
+
+Tốt nhất theo nhãn từng sketch đạt 79,168 / 81,044 trên hai mẫu. Không có bộ chọn hợp lệ nào trong ba đối chứng đạt mức tăng 1,5 trên cả hai. [Kết quả](P695/README.md).
+
+## P698–702 · Từ hữu ích và quyền lựa chọn
+
+80% / 92% AP mất vẫn ở nhóm có từ hữu ích. Phân rã lợi thế khi dùng nhãn và chuyển gallery. [Kết quả](P698/README.md).
+
+## P703–704 · Thứ hạng và nội dung từ
+
+Chọn hạng cố định theo lớp chưa giúp. Lợi thế của hạng từ được CLIP đề cử trên chính sketch chưa rõ ở Ext‑2. [Chi tiết](P698/README.md).
+
+## P705–706 · Kiểm tra đồng xuất hiện có nhãn
+
+Ưu tiên từ thường xuất hiện cùng nhau làm mất 0,917 / 1,583 điểm so với đếm riêng trên hai mẫu. [Báo cáo](P698/README.md).
+
+## P707 · Chia đều một phiếu trên mỗi sketch hỗ trợ
+
+Tốt hơn đếm riêng nhưng CI so DD chứa 0 trên Ext‑2. Chỉ chẩn đoán có nhãn. [Bảng](P698/results707.csv).
+
+## P708 · Chia phiếu giữa các patch của một sketch
+
+Giảm 3,514 điểm trên tập tham chiếu và không hơn tráo vị trí. [Kết quả](P708/README.md).
+
+## P709–712 · Độ phủ của từ đại diện
+
+Lợi thế cosine ở từ sau hạng 512 không còn rõ sau khi ghép cùng hạng. [Chẩn đoán](P708/README.md).
+
+## P713–714 · Đối chiếu lân cận sau ghép mềm
+
+Dùng cùng vector chọn và đọc vùng buộc tích hai hiệu không âm. Khi tách hai nửa vẫn chưa hơn tráo lân cận trên 19.661 cặp. [Đối chứng](P713/README.md).
+
+## P715–723 · Kiểm tra block 11 và đối chứng mô tả
+
+[Block 11](P715/README.md) chưa đạt điều kiện can thiệp. [Mô tả 601 tên](P717/README.md) cho thấy logit đối thủ tăng nhanh hơn tên đúng. [Thay từng tên](P720/README.md) cải thiện rõ ở harp. Bộ câu ưu tiên mAP chỉ tăng 0,69 và 0,33 điểm trên mẫu tách nguồn. Đã dùng nhãn phát triển để chọn câu nên không tính vào mục tiêu zero-shot.
+
+## P724–743 · Lỗi trùng giữa các cách đọc và đối chứng hình học
+
+[Khôi phục khoảng cách vùng](P724/README.md) không cải thiện P376 rõ rệt. [P726–743](P726/README.md) cho thấy các lớp sai đã gây thiệt hại từ phía ảnh. Chia đôi từ điển hoặc giữ hiệp phương sai logit không giải quyết vấn đề. Các kết quả là chẩn đoán.
+
+## P744–748 · Đảo dấu logit và đáp ứng theo vùng
+
+[Phép đo](P744/README.md) không cho thấy lợi thế ổn định của attention cao so với tráo vị trí khi chấm đủ cặp khác nguồn.
+
+## P749–754 · Entropy và thứ tự từ
+
+[So sánh hai bản cùng nguồn](P749/README.md) cho thấy thứ tự từ giải thích phần lớn chênh AP. Độ tự tin không chọn được cách đọc tốt hơn một cách ổn định.
+
+## P756–759 · Mô tả cho lớp giảm và cạnh tranh giữa các tên
+
+[Đổi câu theo phía](P756/README.md) và [đối chứng ba từ cạnh tranh](P758/README.md) trên 601 tên. Trong 32 phép chỉ sửa sketch, 30 giảm AP ở mẫu chọn. Giữ câu sketch ngắn, đổi riêng câu photo của harp tái lập +5,44 AP. Khi giữ câu window mặc định và kéo dài 600 câu khác, trả ba đối thủ về câu ngắn khôi phục 72,8% thiệt hại. Không tái lập với skyscraper. Hai bộ câu không tăng mAP ổn định. Dùng nhãn phát triển để chọn câu, chỉ chẩn đoán.
+## P760–775 · Từ chẩn đoán mô tả đến độ ổn định khi đổi bản vẽ và photo
+
+[P760](P760/README.md) bác dùng đồng thuận 2 bản tham chiếu để chọn mô tả. [P761–763](P761/README.md) phân tích mức nhạy với bản vẽ khi thay cosine bằng truy hồi qua text. [P764–766](P764/README.md) loại nghịch đảo hình học từ điển, vì khuếch đại các trục yếu. [P767–775](P767/README.md) kiểm tra các hiệu ứng trên 920 cặp nguồn trong hai tập phát triển. Khác biệt giữa các cặp ảnh giải thích 79,0% và 76,5% mức giảm phương sai thứ tự. So trong cặp, với P376, bản có lỗi tập trung hơn thấp hơn 5,91 và 5,09 AP. Chỉ đo sau chấm. Không áp dụng nhãn, thống kê gallery hay liên kết nguồn vào thuật toán. Chưa có cấu hình mới đạt 80.
+## P776–783 · Trần khi chỉ xử lý các truy vấn trượt top 200
+
+[P767, các mục P776 đến P783](P767/README.md) dùng P376 toàn tập, chạy lại 997 và 671 truy vấn trượt top 200 ở hai split. Trên Ext‑2, 591/671 có AP toàn bảng cao hơn kỳ vọng giữ 200 đầu sai và xáo phần đuôi. Chọn bằng nhãn giữa năm phép so trên cùng vector chỉ trong nhóm trượt có trần 76,778 và 76,313 toàn tập. Không chuyển cách đọc chỉ cho nhóm này. Muốn tăng điểm cần thay thứ tự ngay cả khi đã có ảnh đúng ở đầu bảng. Không có kết quả chính thức mới.
+## P784–786 · Truy vấn đã có ảnh đúng và lỗi do từ trội
+
+[P784–786](P784/README.md). Có 1.926 và 2.331 truy vấn đã có ảnh đúng ở top 200 nhưng AP dưới 50. Phần thiệt hại tương ứng 9,90 và 14,99 mAP. Xóa từ trội ở từng ảnh đang thắng sau khi ghép độ khó có tỷ lệ sửa và phá gần như nhau. Không ưu tiên phạt từ trội.
+## P787 · Kiểm tra từ chung
+
+[P787b](P784/README.md) đã sửa sai khác do đồng điểm và kiểm chứng lại. Chiếu bỏ hướng từ trội chung không thắng cosine. Chỉ 3,23% / 8,62% khối đảo trong nhóm có trúng nhưng AP thấp ở P785 là cặp cùng từ trội. Xét nguyên nhân ở các cặp khác từ.
+## P788–790 · Tách hai phía và ảnh hưởng của cách chọn nhóm
+
+[P788 đến P790](P784/README.md). Không có bằng chứng quy toàn bộ lỗi cho riêng sketch hay photo. Thay tổng bằng cực đại giảm 1,734 / 0,246 mAP trên mẫu phát triển. Mức tăng trong nhóm AP thấp Ext‑2 không chuyển rõ ràng sang bản vẽ khác. Loại theo kế hoạch. Tập trung thay cách hình thành bằng chứng thị giác trước khi so khớp, tránh chọn tiếp giữa các thứ tự có sẵn.
+## P791 · Mẫu số AP@200
+
+[P791](P784/results791.csv) tách tử và mẫu theo hai thứ tự thay. Trong nhóm khó Ext‑2, P@200 tăng 5,82 điểm phần trăm nhưng toàn mẫu giảm 0,57. Mẫu số không giải thích mức tăng cục bộ. Chưa có cấu hình mới vượt P376.
+## P792–796 · Độ nhạy khi đổi vị trí value
+
+[Chẩn đoán](P792/README.md). Năng lượng sai phân thô không bất biến với dịch logit. Hiệu giữa hai từ khắc phục điểm này nhưng không phân biệt hai ảnh tốt hơn đối chứng. Dừng hướng độ nhạy vị trí tại block cuối.
+## P797–804 · Lược bỏ, value và đối chứng cùng mức thay đổi biên
+
+[P797–804](P797/README.md). Không giữ chuẩn hóa photo theo tập từ của sketch hoặc trừ thành phần theo bán kính. Các block 9–11 đóng góp 87–88% biến thiên qua value trên các cặp đảo hạng. Đối chứng vẫn đúng có tỷ trọng gần tương đương. Không quy tỷ lệ này thành phần trăm lỗi. Chưa có kết quả toàn tập mới.
+
+## P805–807 · Mô tả trên 601 tên
+
+[Thử dấu câu và cụm định nghĩa](P805/README.md). Harp +4,378 và dolphin +1,732 AP. Chọn câu có dùng nhãn, đổi chung −0,024 / +0,175 mAP trên mẫu phát triển mở rộng. Không giữ, không cập nhật điểm chính.
+
+## P808–828 · Phân biệt thiếu từ và sai trọng số
+
+[Báo cáo](P808/README.md). Loại P813, P820 và P823. P825 giữ tọa độ tên, thêm từ từ bản vẽ thứ hai tăng 3,103 / 4,080 trên mẫu, chỉ hậu kiểm. P828 chọn bằng nhãn giữa bốn cách đọc cũ chỉ đạt 79,259 / 80,355 toàn tập. Mốc hợp lệ giữ P376. TU vẫn khóa.
+
+## P829–838 · Từ được xác nhận và tác dụng truy hồi
+
+[Báo cáo](P829/README.md). Loại P832. Mức tăng số từ trùng không đảm bảo tăng AP. Chưa dùng kết quả P836b. P837–838 dùng thông tin ghép chỉ sau chấm. P376 vẫn là mốc toàn tập.
+
+## P836b và P839–845 · Chuyển từ giữa các bản vẽ
+
+Đã chấm [P836b](P829/README.md) trên cache khớp hash. Bằng số từ và khối lượng vẫn chưa hơn lấy các hạng 33–64. [P844](P839/README.md) tìm thấy liên hệ giữa hai nhóm từ tách rời trên hai nửa gallery, chỉ hậu kiểm. Loại [P845](P845/README.md), D giảm 7,07 / 8,66 điểm so P376 trên mẫu. P376 vẫn là mốc toàn tập.
+
+## P846–851 · Từ ngoài top 32 và độ sâu truy hồi
+
+[P846–848](P846/README.md) loại đồng thuận vị trí. Đối chứng có dấu dự báo từ hữu ích nhưng chỉ hơn 2,56 / 2,17 điểm khi so cùng hai từ ở hạng tương đương của lớp khác. [P849–851](P849/README.md) đã chấm lại trên mẫu P767. Loại phép chiếu cung, +0,559 / −0,616 theo chuẩn chính so P376. Hiệu ứng đổi @all sang @200 là −0,428 / −0,829 điểm, CI đều âm. Kết quả chính giữ đủ lớp, nguồn và bản trùng. Không công nhận goal.
+
+## P852–855 · Mô tả ba lớp với 601 tên
+
+[Báo cáo và mã](P852/README.md). Trên 7.023 / 6.374 bản vẽ khác nhưng chung nguồn với P852, đổi câu sketch làm tăng 3,09 điểm AP lớp parrot và 6,80 cho window, giảm 8,27 cho snail. Chênh mAP gộp của từng thay đổi đều có CI chứa 0. P854 kiểm chứng sai số khi thay batch. P855 cho thấy top 1 không giải thích hết thay đổi. Đây là chẩn đoán có dùng nhãn, không phải hệ zero-shot.
+
+## P856–862 · Câu mô tả và lớp cạnh tranh
+
+[P856](P856/README.md), [P857–859](P857/README.md), [P860](P860/README.md), [P861–862](P861/README.md). Có 26.873 sketch ở bảng 601 tên. Câu glass panes cho window tăng 7,27 điểm AP lớp, door giảm 7,00. Hai cặp chọn bằng nhãn cho thấy phần dịch logit chung giải thích phần lớn đổi AP trong cả hai giao thức. P861 vi phạm kiểm tra sai số. P862 đã qua. Chỉ hậu kiểm.
+
+### P863–864 · Phần chung và phần phân biệt
+
+[P863](P863/README.md) cho thấy trừ dịch câu đo bằng đọc đều 49 patch xóa lợi ích trên parrot. [P864](P864/README.md) kiểm tra mọi token trên mẫu 1.000/840 sketch. Dùng chênh lệch hai giả thuyết thay phân bố gốc giảm 2,84/0,82 điểm. Bác bỏ cả hai cách trừ.
+
+### P865–869 · Đối chiếu review về biểu diễn qua từ điển
+
+[P865](P865/README.md) kiểm tra lại Z trên hai tập. Z gốc 75,10/73,29, Z Route 76,72/73,10 và P376 76,44/75,32. Khi thay riêng F49 bằng N49 phía sketch trong Z Route, đạt 77,17/74,15. Chưa có một cấu hình đạt cả hai mục tiêu.
+
+[S01 toàn tập](P866/README.md) xác nhận tương tác Route × từ điển +2,71/+4,68 điểm. [S01 tách thành phần](P867/README.md) trên mẫu cho thấy cần phân biệt bỏ tự chú ý CLS với thay query. [S02–04](P868/README.md) kiểm tra giữ moment, xoay và phép chiếu tuyến tính. [S05](P869/README.md) cho thấy hạ từ đầu làm sai hướng của phân bố photo. Các kiểm tra trên mẫu chưa xác lập phương pháp. Ưu tiên tách vai trò của việc chuyển khối lượng sang patch với bỏ giá trị CLS trong attention cuối và kiểm tra đối chứng giữ dãy xác suất. Không mở TU hay thay backbone.
+
+[P870](P870/README.md) tách thứ tự từ và dãy xác suất khi chuyển N50 sang N49. Hiệu ứng tương tác liên quan dãy xác suất là +1,165/+3,088 điểm, phần thứ tự là +1,418/+1,026. Chênh lệch hai phần có CI chứa 0 ở cả hai tập. Không đủ bằng chứng ưu tiên chỉ sửa thứ tự từ.
+
+### P871–880 · Tách hai đường CLS và kiểm tra D
+
+[P871–872](P871/README.md) cho thấy bỏ self-attention CLS có tương tác với từ điển ngay cả khi thay query trước. [P873](P873/README.md) bị loại, hơn 91% hệ số trả về 0. [P874](P874/README.md) và [P875](P875/README.md) cho thấy đối nghịch giữa hai đường còn hiện diện khi tráo ảnh, không chuyển thành quy tắc đổi dấu hai phía. [P876](P876/README.md) và [P877](P877/README.md) tìm thấy tích chéo giữa head gây mất 29,01 / 24,98 điểm trong chẩn đoán BB. [P878](P878/README.md) khớp head hỗ trợ từ trên phân bố đầy đủ gần như không đổi mAP. Loại. [P879](P879/README.md) và [P880](P880/README.md) chỉ trên D, 83 lớp tham chiếu. Hạng cạnh tranh có ích khi dự báo sai lệch softmax, nhưng ghép cùng nguồn chưa hơn tráo nguồn trong lớp. Không chọn cơ chế cặp này.
+
+[P881–883](P881/README.md) dùng 3 bản vẽ cho 1.324 nguồn tách biệt. Dùng lại một bản khi đo góc làm cos² Fisher tăng gần gấp đôi. Hai hướng thay cách đọc đều không vượt tráo nguồn cùng lớp ổn định ở Fisher khi tách bản vẽ.
+
+
+[P884](P884/README.md) và [P885–886](P885/README.md) trên D. N49 giảm 4,79 / 4,51 ảnh sai chung trong top 200. Các lỗi lặp biến mất, trừ chiều ngược, đóng góp +0,82 / +0,91 điểm AP.
+
+## [P887–P889](P887/README.md) và [P890](P890/README.md) · Ảnh được nhiều lớp sai truy hồi
+
+Hậu kiểm D trên 83 lớp tham chiếu. Hai số trong mỗi cặp ứng với hai nửa lớp chẵn và lẻ. Khi đổi N50 thành N49 ở sketch, nhóm photo gây mất AP nhiều ở các lớp khác đóng góp +3,27 / +3,50 điểm AP. Nhóm còn lại đóng góp −1,44 / −1,17. Cách chia nhóm dựa trên N50. Khi chia theo F49, cả hai khoảng tin cậy của chênh lệch giữa tác động của thứ tự từ và dãy xác suất đều chứa 0. Chưa đủ bằng chứng để ưu tiên chỉnh thứ tự từ.

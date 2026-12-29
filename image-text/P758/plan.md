@@ -1,0 +1,5 @@
+# P758–759 · Phân biệt nghĩa của từ và cạnh tranh ở câu mô tả
+Khóa sau P757. Chỉ chẩn đoán, có dùng nhãn phát triển để chọn câu. Thử một cụm danh từ ngắn và một câu có ngữ cảnh điển hình. Câu gọi đúng loại thường gặp hoặc đặc điểm đơn lẻ có thể giúp nhận dạng đối tượng trong khi liệt kê cả cấu trúc dễ làm lệch nghĩa. So với câu gốc trên cùng bộ 601. Chọn theo AP của lớp trên pilot của P756, giữ mặc định nếu không hơn. Chạy lại trên mẫu P757 tách nguồn khỏi pilot, đã xem nên chỉ là hậu kiểm. Đối chứng cụm chung ở cùng phía. Không chọn câu lại theo hậu kiểm. Mỗi tên có đúng một câu mỗi phía trong mỗi phép đo.
+
+Đo ảnh hưởng của đối thủ. Giữ nguyên câu ngắn của lớp cần xét và 600 câu dài, rồi trả từng đối thủ về câu ngắn hoặc trả cả ba. Chọn ba đối thủ từ log hạng hai hoặc cao nhất khi loại tên đúng ở P757. Cửa sổ dùng door, waffle, closet. Nhà chọc trời dùng tower, rocket, office building. Đo riêng AP lớp và top 1. Không xóa bất kỳ tên nào. Dự đoán nếu các đối thủ này chi phối thiệt hại do 600 câu dài thì trả ba tên về mặc định khôi phục trên nửa chênh lệch. Phép thử không xác nhận độc lập.
+2026-12-29T03:13:55.4501087+07:00

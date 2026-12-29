@@ -1,0 +1,3 @@
+# P884 · Thứ hạng ổn định có đưa photo đúng lên cao?
+
+D, chỉ 1.324 nguồn tham chiếu có ba bản. Giữ đủ 1.328 photo. N50, N49, F49 trên sketch, photo F49, drawing β90. Mỗi ảnh độc lập. So AP toàn gallery và tương quan Spearman với hai bản còn lại, luân phiên ba vai. Đối chứng cùng lớp khác nguồn. Tách hiệu ứng do dùng chung bộ đọc bằng cách so từng reader giữ lại và trung bình ba thống kê sau chấm. Đo cả giao top 200. Chỉ gọi là ổn định riêng của nguồn nếu chênh thay đổi so tráo nguồn dương với CI ghép lớp seed 42, 10.000 lượt, ở cả hai nửa. Kiểm tra AP của hai bản đầu với P879. Không đưa quan hệ nguồn vào chấm.

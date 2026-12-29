@@ -1,0 +1,8 @@
+# P845 · Phép chuyển từ giữa hai bản vẽ, D riêng
+
+P819 và P844 cho thấy có tín hiệu ngoài tên thật. P836b không dự đoán tốt từ mới từ ngữ cảnh nội bộ. P597,603 và P612 đo từng từ hoặc từng photo, không xét nơi nhận xác suất khi một từ mất đi. P437 ghép cứng từ gần nhau không tăng điểm. P558 đã thất bại với hai khớp độc lập. Thử mô hình người vẽ giữ nguyên tối đa phân bố cũ rồi thay phần không giữ theo phân bố của bản còn lại.
+
+Lấy 1.328 cặp reference P630, natural49, cùng softmax DD T = 32.875, beta 90. Với cả hai chiều (a,b), đặt m=min(a,b), r=a-m, u=b-m, h=sum r. Moment chuyển C=Σ[diag(m)+ruᵀ/h] (h=0 bỏ số hạng sau). Từng hàng chuẩn hóa theo tổng a trên tham chiếu. Thay q natural49 bằng qᵀdiag(Σa)⁻¹ C, dot photo DD. C không âm, đối xứng, không cần tạo ma trận vuông. Tính một bước, không tuning. Phép ghép cực đại đã có [Jacob et al.](https://arxiv.org/abs/1708.03625), và mô hình dịch từ cho truy hồi [Berger & Lafferty](https://doi.org/10.1145/312624.312665). Khác P497 ghép attention tại một ảnh và P673 ghép trực tiếp q với p. Chưa nhận novelty.
+
+Sai số nghi ngờ là chi tiết có ích khác nhau theo bản vẽ. Kỳ vọng số ảnh đúng vào trừ ra top 200 dương, AP tốt hơn khi tên trượt. Chuyển nhầm giữa lớp là rủi ro. Đối chứng bỏ quan hệ giữa r và u (dùng tích hai tổng chia tổng h, giữ lượng giữ nguyên mỗi từ và biên), ghép khác nguồn cùng lớp (dịch vòng 1), DD, P376, CLIP gốc và FP. Kiểm định phụ trên 41/42 lớp luân phiên xem tín hiệu có tăng lượng xác suất đặt vào các từ top 32 của bản kia vắng trong top 32 bản đầu. Nhãn chỉ sau score. Bootstrap cặp theo lớp 10000 seed 42. Mẫu P630, đủ photo. Bỏ nếu tăng <2 Ext1 hoặc <1,5 Ext2 so với DD hay P376, CI chứa 0 hoặc không hơn hai đối chứng. Không dùng TU.
+2026-12-29T11:49:04.5449474+07:00

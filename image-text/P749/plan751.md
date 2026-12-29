@@ -1,0 +1,2 @@
+P751. D reference-only mechanism check. With the same drawing, change from fixed to natural query over 49 patches, with identical photo DD. Compare the success of entropy and peak probability at predicting the sign of AP change. Use same rank/shape exchange as P750 within each sketch. Check raw image cosine. Require better than both fixed choices, >1.5 AP and positive paired CI over P376 to justify any new pilot. Bootstrap class 10000 seed 42. No tuning, no fusion, no TU. Entropy is an established confidence baseline, no novelty claim.
+2026-12-29T02:50:27.3047007+07:00

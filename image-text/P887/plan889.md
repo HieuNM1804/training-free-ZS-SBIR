@@ -1,0 +1,1 @@
+Hậu kiểm độ nhạy P888. Phân nhóm theo N49, F49 và trung bình mất AP dưới hai cách đọc, giữ nguyên nửa cung cấp lớp đo. Kiểm tra xem nhóm sai phổ biến có đóng góp nhiều hơn sau khi đổi cách phân nhóm. Giữ tách thống kê đối chứng khỏi inference.

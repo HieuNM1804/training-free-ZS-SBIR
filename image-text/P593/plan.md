@@ -1,0 +1,4 @@
+# P593 · Does the fixed-angle asymmetry survive in DD?
+
+Repeat P592 directions on raw pre-output messages of DD. Define L as the linear map to FP before unit normalization. h is the sum of routed value messages. Replace each amplitude ||L h_i|| with the amplitude of a patch from the same D4 orbit, seed 42. Lift the tangent from the plane of Lh and the perturbed vector to their original 768-dimensional preimages. Preserve the norm of Lh and move 15 degrees toward or away. Pass the result through the unchanged DD residual, MLP, post norm, projection, single bank and beta 90. Predict larger damage on sketch for toward. Compare paired class CIs and post-MLP angles. Check FP equality against P592, DD against P574. Diagnostic only. No new hyperparameter search.
+2026-12-28T17:36:19.150258+07:00

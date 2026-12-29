@@ -1,0 +1,5 @@
+# P672 · Hiệu ứng khi ghép theo mức nhầm ban đầu
+
+Giữ nguyên gallery. Mỗi lớp chia 20/20 sketch theo nguồn ảnh. Ở nửa A, chọn các photo sai có đóng góp âm vào thay đổi thứ tự chung của AP@200. Trong cùng lớp photo, nội suy từ hai đối chứng không gây thiệt hại kẹp quanh mức nhầm ban đầu, sai số tối đa 0,1 log ở mỗi phía. Đo thay đổi ở nửa B và đổi vai. Cân bằng khối lượng theo cặp lớp giữa hai chiều như P670. Chỉ sử dụng nhãn và quan hệ nguồn sau chấm.
+
+Khi ghép mức nhầm ở A, chênh log giữa hai chiều DD và FP là 0,291 [0,069, 0,513] / 0,274 [−0,012, 0,561]. Khi ghép ở B, chênh còn 0,238 [0,005, 0,467] / 0,243 [−0,042, 0,510]. Trong phép sau, trọng số giữ được là 18,89% / 27,80% ở chiều DD sang FP và số lớp đủ điều kiện là 24/25 và 20/21. Cả hai chiều đều dương. Không qua tiêu chí cho tính bất đối xứng trên Ext‑2. Kết quả này giới hạn cách diễn giải P668 và P671. Không suy ra tác động nhân quả hay mức tăng AP. Các CI 95% lấy mẫu lại lớp truy vấn, 10.000 lần, seed 42. Chạy report672.py với dữ liệu P670. [Kế hoạch](plan.md) · [Bảng](results672.csv).

@@ -1,0 +1,6 @@
+# P576 · A và B · bản 1
+
+Cùng mẫu P575 và gallery đầy đủ. Dùng message ở 49 vị trí qua Wout và phép chiếu của CLIP. Trọng số w ở mỗi ảnh bằng xác suất fixed-prefix trung bình các head. Đặt a_ij=s_i dot p_j, lambda bằng logit_scale gốc. Với mô hình sinh B, lấy j theo w_photo. Phát s_i quanh p_j theo von Mises–Fisher với cùng độ tập trung. Trung bình log likelihood trên i theo w_sketch. B=∑_i w_i log ∑_j w_j exp(lambda a_ij)/lambda. Đảo chiều làm đối chứng. Mặt cầu giả định đẳng hướng và độc lập có điều kiện là điểm yếu cần thử. Không phải phát minh phân phối mới.
+
+A. Ứng với một vùng sketch i, xác suất bắt cặp photo j là exp(lambda a_ij) w_j chuẩn hóa theo j. Tính tương quan vector độ dời giữa hai cặp patch i,k độc lập do w_sketch sinh với độ dời j,l của đối tác photo. Điểm E[(x_i−x_k)·(x_j−x_l)] / sqrt(E||x_i−x_k||² E||x_j−x_l||²). Tính qua các moment để tránh ma trận bậc bốn. Chuẩn hóa tự xử lý dịch, tỉ lệ. Đối chứng phá bố cục hoán vị pixel tọa độ photo sau khi trích xuất, hạt 42, giữ nguyên phân bố tương ứng. Thêm đối chứng trung bình max cosine. Không trộn điểm. Dự đoán A vượt hoán vị và max. B vượt đảo chiều. Quy tắc loại như P575.
+2026-12-28T16:57:48.096347+07:00

@@ -1,0 +1,2 @@
+P753. D reference-only check of near ties in P752. Use an absolute one-point AP tolerance fixed before checking the contribution. Partition by absolute effect on the target sketch and separately on the paired sketch, report contribution to the whole sample and number of pairs. Treat exact ties as half. Verify mass balance against P752 and both orders of each pair, 10000 paired bootstrap by class seed 42. No tuning.
+2026-12-29T02:54:22.1415274+07:00

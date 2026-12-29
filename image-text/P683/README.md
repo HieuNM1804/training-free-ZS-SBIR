@@ -1,0 +1,9 @@
+# P683–685 · Vị trí của thiệt hại khi thay DD bằng FP ở photo
+
+Mẫu phát triển 40 sketch mỗi lớp, 1.000 và 840 truy vấn. Đủ 17.100 và 12.552 photo, không thay đổi ảnh đầu vào. CLIP ViT-B/32, sketch DD cho phép so DD và FP phía photo, một từ điển 32.875 token, beta 90. P376 là đối chứng riêng. Đọc báo cáo qua report683.py, report684.py và report685.py, đối chiếu P643/d651, cache abd630. Bootstrap ghép cụm lớp 10.000 lượt seed 42. Hai split đã dùng phát triển.
+
+[P683](results683.csv) dùng H(r) là số ảnh đúng đến hạng r và T(h) = h(h+1)/2. Tử số AP@k bằng tổng T(H(r))/(r(r+1)) từ 1 đến k cộng T(H(k))/(k+1). Mẫu số KD là max(1,H(k)). Với mAP@all, phần chênh của r ≤ 200 là −0,232 [−0,436, −0,012] / −0,619 [−1,122, −0,150] điểm. Với AP@200, phân rã đối xứng tử và nghịch đảo mẫu có các số hạng lớn ngược dấu, khó quy nguyên nhân. Điểm DD, FP, P376 lệch dưới 1,6e−7 AP mỗi truy vấn so với P651.
+
+[P684](results684.csv) trên Ext‑2, trong −3,237 điểm, 775 sketch có ảnh đúng ở cả hai cấu hình đóng góp −2,972 [−5,999, −0,357]. Trong nhóm này có 225 sketch mà số ảnh đúng của FP không vượt DD ở bất cứ hạng nào đến 200 và thấp hơn ở ít nhất một hạng. Nhóm này đóng góp −4,122. Chiều ngược lại có 121 sketch và +1,293. Đây là phân nhóm theo kết quả sau chấm, cùng mẫu số 840. Với Ext‑1, phân tích AP@200 chỉ là đối chứng phụ.
+
+[P685](results685.csv) thay điểm riêng các ảnh đúng và riêng ảnh sai có dùng nhãn, chỉ chẩn đoán. Giữ nguyên thứ tự hai đầu, nhân toàn bộ điểm FP của mỗi truy vấn với hằng số để khớp phân vị mức điểm DD trên 1.328 photo tham chiếu. Chênh đóng góp ảnh sai trừ đúng trên Ext‑2 là −21,300 điểm ở điểm gốc, nhưng chỉ −2,166 [−10,025, 5,015] khi khớp phân vị 99%. Không quy nguyên nhân riêng cho phía ảnh sai theo [tiêu chí](p685.md). Các cấu hình trung gian không dùng khi truy hồi.

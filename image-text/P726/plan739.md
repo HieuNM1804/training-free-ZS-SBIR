@@ -1,0 +1,2 @@
+P739. Group each entry with its nearest distinct ID by cosine of the original frozen text embedding. Place connected components of this undirected graph in one half each using decreasing size and assigning to smaller half. No fitting, image labels, or gallery information. Check zero crossing edges and effective half sizes. Repeat P738 and compare paired excess agreement. If lower limits stay positive in both splits and repeats, direct nearest ID sharing is not necessary. Not a claim of semantic independence. No TU.
+2026-12-29T02:00:42.2354925+07:00

@@ -1,0 +1,5 @@
+# P881–883 · Khi tái sử dụng cùng bản vẽ tạo tương quan
+
+[Thiết kế](plan.md) · [Đối chứng luân phiên](plan883.md) · [Ba vai](roles.csv). Chỉ D. Có 1.324 nguồn đủ ba bản vẽ trong 1.328 nguồn của 83 lớp tham chiếu. Bốn nguồn không đủ ba bản cho phép đo, không loại photo khỏi gallery. Không dùng các lớp phát triển khi đo. Trên mỗi nguồn dùng bản thứ nhất dự báo hướng chênh giữa hai bản khác. Đối chứng dùng chung bản thứ nhất khi đo chênh. Luân phiên ba vai, lấy trung bình trong nguồn trước ghép lớp 10.000 lượt seed 42. Chia hai nửa 42 và 41 lớp.
+
+Trong metric Fisher, cos² giữa N50 − N49 và chênh hai lần vẽ đạt 0,2124 / 0,1997 khi dùng lại đầu vào, còn 0,1054 / 0,1020 khi tách hẳn. Tráo sang nguồn khác cùng lớp đạt 0,1036 / 0,1046. Chênh so tráo +0,0018 [−0,0048, 0,0083] / −0,0026 [−0,0080, 0,0027]. F49 − N49 cũng không vượt đối chứng Fisher mặc dù có tín hiệu nhỏ theo Gram. Tính lại theo công thức độc lập khớp P882 trong 3,2×10⁻¹⁴. Bác bỏ dự báo phương sai riêng của nguồn theo ngưỡng đã đặt. Không suy ra mọi thay đổi bộ đọc đều vô ích cho sửa sai của chính đầu vào.

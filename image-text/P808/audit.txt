@@ -1,0 +1,12 @@
+M=info['m'];assert M==13
+  rd=lambda n:t.from_numpy(np.frombuffer(w.stdout.read(4*n),'<f4').copy()).double()
+  a=rd(15*N).reshape(3,5,N);shift=t.tensor(info['shift']).double();x=a.sigmoid();order=x.argsort(stable=True);quant=x.gather(-1,order);ranks=order.argsort();ties=(quant[:,:,1:]==quant[:,:,:-1]).sum(2);u=x[:,0:1].expand(-1,4,-1);v=x[:,1:];level=quant[:,1:].gather(-1,ranks[:,:1].expand_as(v));rank=quant[:,:1].expand_as(v).gather(-1,ranks[:,1:]);bias=(a[:,0:1]+shift[:,:,None]).sigmoid();mix=t.stack([u,v,level,rank,bias],2);errs=[];ids=[];one=[]
+  for j,target in enumerate(y):
+   if C[target] not in ['harp','snail','helicopter']:continue
+   r=['harp','snail','helicopter'].index(C[target]);w.stdin.write(b'Q'+pixels(paths[idx[j]]).tobytes());w.stdin.flush();z=rd(N*17+3);raw=z[:-3].view(17,N);b=raw[13+r];q=z[-3+r];sim=b+mix[r]*(q-b);replay=t.cat([sim[:1,0],sim[:,1]]);expect=raw[[0,*range(1+4*r,5+4*r)]];errs.append(float((replay-expect).abs().max()));assert errs[-1]<1e-5
+   s=t.cat([sim.reshape(-1,N),expect,x[r]]).float();val=metrics.evaluate_batch([(row,target)for row in s],labs,200 if k else 0,200);aps.append(val[:,0].numpy());ids.append(j);one.append(float(q))
+  w.stdin.close();assert w.wait()==0
+ np.savez_compressed(Path(__file__).stem+'.npz',idx=idx,y=y,ap=aps,j=ids,classes=C,ties=ties.numpy(),err=errs,q=one,shift=shift.numpy(),code=hashlib.sha256(Path(__file__).read_bytes()).hexdigest());print('done')
+if __name__=='__main__':
+ if len(sys.argv)>2:worker()
+ else:evaluate()

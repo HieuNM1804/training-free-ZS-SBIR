@@ -1,0 +1,4 @@
+# P683 · Boundary decomposition on both development pilots
+
+Freeze the identical DD, P376 and FP-photo DD-sketch controls used on full galleries P651. No new model. Test if the AP@200 decline of FP photo is caused by losses near the top or by the query-dependent denominator. For k = 200 and k = N, let H_r be the cumulative hits to r. Write the AP numerator as sum of T(H_r)/[r(r+1)] up to k plus T(H_k)/(k+1), T(n)=n(n+1)/2. For changes use symmetric product decomposition into numerator contributions at each boundary and the change of 1/max(1,H_k). Also track weak dominance up to 200 with AP reversal, all-rank gain in pair counts, hits in the actual KD order. Require per-query score replay against P651 and exact sum. Class paired bootstrap 10000 seed42. No changes to KD or tuning to exploit its denominator.
+2026-12-28T22:51:08.5522072+07:00

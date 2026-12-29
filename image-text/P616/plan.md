@@ -1,0 +1,4 @@
+# P616 · Paired angular sensitivity
+
+P127 considered whether sensitivity predicts a useful intervention. Here test a distinct claim: in sketches drawn from the same source the sketch with higher single-patch angular leverage has lower FP AP. After frozen FP routing, f=sum C_i is unit length. Max_i 1-cos(f,f-C_i) measures angular dependence. Compare max norm and norm concentration as controls, check matched sign in all pairs and pairs where max norm disagrees. Primary endpoint AP difference across all 1328 source pairs, baseline P599 including all photos, resample 83 classes seed 42 x 10000. The input-only variable cannot look at reference photos. Reject a harmful high-leverage mechanism unless upper CI below zero and conditional sign negative as well. No labels, retrieval or source IDs in feature computation. This is a reference diagnostic only.
+2026-12-28T19:43:59.719797+07:00

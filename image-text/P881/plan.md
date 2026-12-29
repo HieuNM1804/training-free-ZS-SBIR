@@ -1,0 +1,5 @@
+# P881 · Đo phương sai vẽ lại mà không dùng chung bản vẽ
+
+D chỉ trên 83 lớp tham chiếu P630. Với mỗi nguồn, dùng sketch thứ nhất để tính hai hướng d = N50 − N49 và F49 − N49. Kiểm tra dự báo biến thiên giữa hai bản khác của cùng nguồn (bản hai và bản ba). Không để bản một xuất hiện ở cả biến dự báo và mục tiêu. Đối chứng dùng chung bản một để đo độ lệch, tráo nguồn cùng lớp và tráo lớp. Lấy bản ba theo thứ tự đường dẫn sau khi loại hai bản P630. Không dùng nguồn thiếu bản thứ ba, báo số lượng. Kiểm tra SHA để không dùng sketch trong hai tập đánh giá. Mọi ảnh source ở gallery chuẩn vẫn nguyên. Không đo retrieval bằng ID.
+
+Trên từng bản một, tính cos² của d và sai khác hai bản còn lại, dưới tích vô hướng Euclid, Gram text trừ tâm và Fisher của softmax tại bản một. Dùng mọi token. Để tránh nhóm đối thủ ít chiều tự sinh cos² lớn, cùng metric và cùng d cho đối chứng tráo cặp, so chính xác với trung bình mọi nguồn khác cùng lớp. Báo CI ghép cụm lớp 10.000 seed 42. Chỉ coi d có thông tin riêng cho nguồn nếu hơn tráo nguồn với CI dương trên lớp chẵn và lẻ ở Fisher và Gram. Không chọn theo một lớp. Không dùng tham chiếu thiết kế hệ số lên Ext.

@@ -1,0 +1,2 @@
+# P630 2026-12-28T20:11:34.070411
+Reproduce DD, P376, CLS and FP sample retrieval in the single-dictionary setting. Check linked sources on 83 classes only. With the same leading token, measure runner-up competition and repeatability across linked drawings. Estimate correlated shifts between two competing words using the covariance of paired differences. Exclude development data from reference estimates.

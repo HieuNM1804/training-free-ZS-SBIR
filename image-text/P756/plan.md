@@ -1,0 +1,5 @@
+# P756 · Kiểm tra mô tả ở lớp giảm nhiều nhất
+Chọn bốn tên giảm lớn nhất trên từng split P717, không chọn lại theo P721. Giữ nguyên 601 tên, β=90, 49 patch natural phía sketch và DD phía photo. So sánh bảng mặc định S, mô tả dài L, chỉ mô tả dài cho một tên i (T), mô tả dài cho 600 tên khác (C). Phân rã chính xác theo hai thứ tự đổi. Phần của i bằng ((T−S)+(L−C))/2, phần còn lại bằng ((C−S)+(L−T))/2. Báo cả tương tác L−T−C+S.
+
+Giả thuyết câu ngắn nêu chức năng hoặc hoạt động giúp phân biệt đối tượng tốt hơn liệt kê chi tiết. Thử thêm câu chỉ rõ loại vật và đối chứng cụm chung. Thay ở sketch, photo, hoặc hai phía. Trên mẫu P717, chọn theo AP lớp giữa 6 câu có nội dung và câu ngắn. Nếu không vượt câu ngắn thì giữ nguyên. Đối chứng cụm chung dùng cùng phía thay. Khóa quy tắc trước khi chấm. Báo riêng phản ứng sau xếp hạng trên mẫu nguồn P720. Hai mẫu đều đã dùng trong nghiên cứu, chung gallery. Không coi kết quả là xác nhận độc lập hay kết quả zero-shot. Kiểm tra lại tổ hợp đã chọn, bootstrap cụm lớp 10.000 lượt, seed 42. Không dùng TU. Mỗi lần chỉ truyền 1 RGB cho worker.
+2026-12-29T03:02:55.6655909+07:00

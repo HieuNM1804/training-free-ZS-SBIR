@@ -1,0 +1,4 @@
+# P687 · Photo word identities vs concentration
+
+Factor the entire 32875-coordinate DD to FP change into photo word order and sorted probability list, conditional on each individual photo. Fixed DD sketch. Compare DD, rank swap, mass swap and FP. Average two paths through these interventions, report interaction separately. Hypothesis is order causes the top 200 loss, not mass. Require order effect lower than mass with upper CI negative both splits @200 and upper CI of order effect below zero on Ext-2. Also report all, replay endpoints, check L1/sorted values. Pilot both whole galleries, 40 sketches per class. Paired 10,000 class bootstrap 42. Adaptation of P354 diagnostic to photos, no claim of novelty. Only retain as a method lead if +2pp on Ext-1 and positive CI vs DD and P376 on both. No tuning or selective use.
+2026-12-28T23:00:27.9890501+07:00

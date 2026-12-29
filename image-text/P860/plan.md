@@ -1,0 +1,6 @@
+# P860 · Ứng xử của một từ khi hai lớp cùng dịch
+
+Chỉ hậu kiểm P857 trên hai cặp đã phát hiện bằng nhãn. Ext-2 window và door đổi câu sketch thành glass panes. Ext-1 parrot và chicken đổi câu sketch thành curved beak. Chọn lớp cạnh tranh có đóng góp âm lớn nhất ngoài lớp đích ở P858. Giữ mặc định 600 tên còn lại và toàn bộ photo, DD photo và natural49 sketch. Worker chỉ nhận RGB độc lập và gallery chuẩn. Không dùng số hậu kiểm làm mAP hệ thống.
+
+Trong mỗi lớp chia đôi theo nguồn chẵn lẻ, không dùng nguồn đích để lấy dịch chung. Gọi d là dịch log odds của từ đang kiểm tra, b là trung bình của hai trung bình d theo lớp trên nửa còn lại. Thay đổi duy nhất một logit nên tỷ lệ giữa mọi từ khác bất biến. Sau khi worker trả điểm, evaluator dựng bốn phản thực bằng dịch log odds lần lượt 0, b, d−b và d. Lấy trung bình theo hai thứ tự can thiệp để chia ΔAP giữa b và d−b. Không dùng nguồn ở suy luận. Dùng trực tiếp hai đầu mút P857 kiểm tra lại, đối chứng sai số khi dựng lại bằng xác suất photo. Quy lỗi cho phần chung chỉ khi cùng dấu và chiếm hơn nửa độ lớn hiệu ứng trên cả hai lớp của cùng cặp. CI 95% bootstrap 10000 theo nguồn seed 42, điều kiện trên dịch đã tính. So sánh với P808 tách thứ tự và thang đo xác suất phía photo. Không chuyển b thành một cách hiệu chỉnh. Nếu phần riêng thắng thì cần kiểm tra cấu trúc câu.
+2026-12-29T14:05:00.7294560+07:00

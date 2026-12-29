@@ -1,0 +1,1 @@
+Hậu kiểm D. Luân phiên ba vai dự báo và lấy trung bình trong nguồn, chênh cùng nguồn trừ cặp khác nguồn cùng lớp, so với trường hợp dùng chung bản vẽ. Tính lại Gram, Fisher bằng cách chuẩn hóa hướng trong từng metric và kiểm tra với P882. Điều kiện giữ như P881 trên cả hai nửa. Không dùng để chấm Ext.

@@ -1,0 +1,28 @@
+@t.inference_mode()
+def evaluate():
+ from experiments.one_sketch.evaluate import INPUT,data,pixels
+ meta=json.loads((root/'expected.json').read_text())[k];N=meta['n'];C=sorted(data.UNSEEN_CLASSES['sketchy_'+str(k+1)])
+ def collect(mode):
+  paths=sorted(map(Path,data.collect_paths(INPUT,C,mode)[0]));assert hashlib.sha256('\n'.join(x.relative_to(INPUT).as_posix()for x in paths).encode()).hexdigest()==meta[{'sketch':'qsha','photo':'psha'}[mode]];return paths
+ paths=collect('sketch');ph=collect('photo');bank={(x.parent.name,x.stem):i for i,x in enumerate(ph)}
+ cache=json.loads(Path('cache.json').read_text());assert sha(Path('p.bin'))==cache['p'][0];P=np.memmap('p.bin',mode='r',dtype='<f4').reshape(-1,4,512)[:N][:,[0,2]]
+ labels=t.from_numpy(np.load('labels.npz')['p']);assert len(labels)==N and [C[i]for i in labels]==[x.parent.name for x in ph]
+ groups={};pairs=[]
+ for i in sorted(range(len(paths)),key=lambda j:hashlib.sha256(('767:'+paths[j].parent.name+'/'+paths[j].name).encode()).digest()):
+  f=paths[i];key=(f.parent.name,f.stem.rsplit('-',1)[0]);
+  if key in bank:groups.setdefault(bank[key],[]).append(i)
+ for c in range(len(C)):
+  choose=[(c,s,b[:2])for s,b in groups.items() if labels[s]==c and len(b)>1][:20];assert len(choose)==20;pairs.extend(choose)
+ with sp.Popen([sys.executable,'-Bu',str(Path(__file__).resolve()),str(k),'rgb',str(N)],stdin=sp.PIPE,stdout=sp.PIPE,cwd=root)as w:
+  w.stdin.write(P.tobytes());w.stdin.flush();info=json.loads(w.stdout.readline());print(info,flush=True);assert info['sha']==cache['sha'];aps=[];h=[];detail=[];checks=[];tic=time.time()
+  T,_=t.load(root/f'frozen{k}.pt',map_location='cuda:0',weights_only=True);G=(90*(t.from_numpy(P[:,0].copy()).cuda()@T.T)).softmax(-1)
+  for c,s,ids in pairs:
+   for ix in ids:
+    w.stdin.write(b'Q'+pixels(paths[ix]).tobytes());w.stdin.flush();r=t.from_numpy(np.frombuffer(w.stdout.read(4*(N+32875)),'<f4').copy());b=r[:N];u=r[N:];assert r.isfinite().all()
+    val=metrics.evaluate_batch([(b,c)],labels,200 if k else 0,200)[0];aps.append(float(val[0]));h.append(float(val[1]));d,err=diagnose(b,u,G,labels,c);detail.append(d);checks.append(err)
+   if len(aps)%200==0:print(len(aps),time.time()-tic,flush=True)
+  w.stdin.close();assert w.wait()==0
+ np.savez_compressed(Path(__file__).stem+'.npz',ids=[i for _,_,i in pairs],src=[s for _,s,_ in pairs],y=[c for c,_,_ in pairs],detail=detail,ap=aps,p=h,checks=checks,proof=[meta['qsha'],meta['psha'],cache['p'][0]],info=json.dumps(info),code=sha(Path(__file__)));print('done')
+if __name__=='__main__':
+ if len(sys.argv)>2:worker()
+ else:evaluate()

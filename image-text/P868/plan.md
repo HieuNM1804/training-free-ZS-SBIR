@@ -1,0 +1,5 @@
+# P868 · Kiểm tra S02–04 trong review
+
+Trên mẫu P630, giữ nguyên sketch N49 và photo F49, drawing hai phía, đủ gallery. Đánh giá tách riêng 601 và 32.875. Với T gồm các hàng là vector text đơn vị, C = T − mean(T), so softmax β90 với dot trực tiếp, phép chiếu tuyến tính T và C. Chia mỗi kernel tuyến tính cho bình phương chuẩn phổ để chặn điểm trong [−1,1] trước quy đổi KD.
+
+Kiểm tra ba seed 42,43,44, cùng phép biến đổi cho hai miền. Xoay phải T bằng ma trận trực giao ngẫu nhiên giữ Gram nội bộ từ. Thay C bằng QR của nhiễu Gaussian đã trừ trung bình nhân R từ QR của C, cộng lại trung bình T, giữ đúng covariance và mean nhưng có thể thay chuẩn từng hàng. Thêm đối chứng chuẩn hóa từng hàng sau thay, báo sai khác covariance. Chạy từng ngân hàng riêng. Kết quả ngẫu nhiên báo từng seed và trung bình AP qua seed, không cộng điểm lúc suy luận. Bootstrap ghép lớp 10.000 seed 42. Nếu bản giữ covariance vẫn kém với cả hai cách xử lý chuẩn, bác bỏ giải thích chỉ dựa trên moment bậc hai. Nếu xoay kém, căn chỉnh thị giác–text có vai trò. Không suy ra duy nhất ngữ nghĩa gây cải thiện. Không dùng để đề xuất thay từ điển. So kiểm tra với P867.

@@ -1,0 +1,5 @@
+# P865 · Phân biệt Z gốc, Z route, DD và natural49
+
+Đo hiệu ứng có điều kiện của cách đọc sketch trên toàn hai split phát triển. Không tối ưu mAP bằng cách chọn ô sau đo. Truy vấn chính là sự thay đổi AP khi đi từ fixed49 sang natural49, dưới hai prompt photo có cùng β 90. Nếu thay đổi do riêng bộ đọc thì chênh lệch giữ dấu và độ lớn qua hai câu. Định lượng tương tác bằng hiệu hai hiệu. Kiểm tra thêm Z gốc trên cả hai tập và tách hai encoder khi đi từ Z gốc sang Z route. Ghi cả hiệu ứng đổi β 100 về 90 trên photo fixed49 và câu photo. Không dùng kết quả để báo một phương pháp mới.
+
+Thiết kế 3 cách đọc sketch (CLS chuẩn, fixed49, natural49) nhân 4 photo (CLS photo 100, fixed49 photo 100, fixed49 photo 90, fixed49 drawing 90). Tất cả sketch dùng drawing, β như photo. Cùng một danh sách CLIP 32.875 token. Một RGB mỗi sketch. Không thay prompt theo lớp. Giữ trọn gallery. Tách worker cấm tệp khỏi bộ chấm. Kiểm tra hash, nhãn và AP KD, độ lệch mAP so số cũ <0,01 điểm. Dùng chênh AP ghép cụm lớp 10.000 seed 42. Chỉ cho phép so tổng quan khi sai số vượt ngưỡng, ghi thất bại và xác minh.

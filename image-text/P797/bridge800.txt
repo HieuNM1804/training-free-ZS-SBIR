@@ -1,0 +1,31 @@
+def crossings(scores,labels,pairs):
+    # The worker has already exited. Accumulate signed log-score coefficients.
+    kd=((t.stack(scores)+1)*.5).clamp(t.finfo(t.float32).eps,1)
+    N=len(labels);cut=200 if k else N
+    ids=kd.topk(cut).indices.view(-1,2,cut).cuda();kd=kd.view(-1,2,N).cuda();L=labels.cuda()
+    co=t.zeros(len(pairs),N,dtype=t.float64,device='cuda');details=[]
+    for j,(c,src,ii) in enumerate(pairs):
+        neg=t.where(L!=c)[0];count=0;weight=0.;direct=0.
+        for slot,sign in [(0,1.),(1,-1.)]:
+            hit=t.where(L[ids[j,slot]]==c)[0];r=ids[j,slot,hit]
+            if not len(hit):continue
+            w=1/((1+hit.double())*len(hit));a,b=kd[j,slot],kd[j,1-slot]
+            delta=scores[2*j+1-slot].cuda().double().log()-scores[2*j+slot].cuda().double().log()
+            for p,z in zip(r.split(160),w.split(160)):
+                win=(a[neg][None,:]>a[p,None])&(b[neg][None,:]<b[p,None]);counts=win.sum(1);loss=z*counts
+                co[j,p]+=sign*loss;co[j,neg]-=sign*(z@win.double())
+                count+=int(counts.sum());weight+=float(loss.sum());direct+=float((win*(delta[p,None]-delta[neg][None,:])*z[:,None]).sum())
+        details.append([count,weight,direct])
+    return co,t.tensor(details,dtype=t.float64,device='cuda')
+
+def logmean(x,y):
+    d=y.log()-x.log()
+    return t.where(d.abs()<1.e-6,(x+y)*.5,(y-x)/d)
+
+def bridge(u,T,P,co):
+    # Recompute the unrounded score at the two endpoints, only for attribution.
+    G=(90*(t.from_numpy(P[:,0].copy()).cuda()@T.T)).softmax(-1).double();T=T.double()
+    prob=(90*(u@T.T)).softmax(-1);S=prob@G.T
+    a,b=S.unbind(1);mass=(co*(b.log()-a.log())).sum(1);coeff=(co/logmean(a,b))@G
+    A,B=prob.unbind(1);h=logmean(A,B);r=h*(coeff-(coeff*h).sum(1,keepdim=True)/h.sum(1,keepdim=True))
+    return 90*(r@T),mass

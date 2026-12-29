@@ -1,0 +1,4 @@
+# P614 · Distinct patch evidence after routing
+
+P586, P598 and P611 motivate testing category transfer without using absolute position. Let c_i be the contribution of patch i through all FP heads, divided by the norm of their sum f. Set T=ff^T-sum_i c_i c_i^T. It removes products that reuse one patch. A uses Frobenius cosine of T on both sides. B uses ff^T for compact sketch versus T for photo. Negative controls use self terms only, squared FP, reverse direction, and split each image into two arbitrary halves with no change in f. Test same source and different positives with P586 fixed negatives. Main test on other photos, not source identity. Reject each unless above FP and its squared control with both class CI lower bounds positive, and beating mechanism controls. No hyperparameters or labels at inference. 83 classes, exploratory only. This adapts second order pooling and diagonal exclusion. Novelty not established.
+2026-12-28T19:36:18.909152+07:00

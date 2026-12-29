@@ -1,0 +1,3 @@
+# P870 · Tương tác từ điển khi bỏ CLS khỏi khóa và giá trị
+
+Trên mẫu P867, tách N50 → N49 thành thứ tự từ và dãy xác suất đã sắp xếp, đổi từng yếu tố ở cả hai miền. Giữ nguyên mọi xác suất khi đổi thứ tự. Đánh giá đủ 4×4 để tách ảnh. Tính tương tác giữa hai từ điển cho từng yếu tố bằng trung bình hai thứ tự can thiệp. So ghép lớp 10.000 seed 42. Nếu phần thứ tự không lớn hơn phần dãy xác suất ở cả hai tập với CI dương, chưa đủ bằng chứng ưu tiên cơ chế sửa thứ tự. Không dùng nhãn hay thống kê ảnh khác. Mỗi lượt là đối chứng chẩn đoán, không fusion. Dùng stable sort khi trùng điểm. Bắt buộc khớp các góc gốc P867 trong 0,01 điểm mAP.

@@ -1,0 +1,3 @@
+# P876 · Định vị sự đổi chiều AB và BA
+
+Giữ riêng hai hiệu gC và gM của P875. Đo trên 1.000/840 sketch và tất cả photo. So biên cosine trung bình trên photo đúng trừ photo sai từng sketch, sau đó lấy chênh AB trừ BA. Chấm mAP trực tiếp cho bốn cặp để đối chiếu. Phân tách phép cộng head và phi tuyến. S0 nối 12 head trước out_proj. S1 nối 12 head sau out_proj không bias. S2 cộng chúng. S3 nối 12 hiệu ứng riêng tại logit trừ tâm sau MLP như P874. S4 cộng các hiệu ứng này. S5 can thiệp đồng thời thực tế như P875. Mỗi lượt dùng đúng một ảnh. Không tính thống kê liên ảnh trong bộ đọc. Nếu dấu đã có tại S0, không quy nguyên nhân cho MLP. Nếu S5 khác S4, kiểm tra tương tác phi tuyến. CI ghép lớp 10.000 seed 42. Không thiết kế dấu từ benchmark.

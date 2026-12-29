@@ -1,0 +1,13 @@
+            _,bins=t.unique(t.stack([L[neg],(delta[neg]/.05).floor().long()],1),dim=1,return_inverse=True);nb=int(bins.max())+1
+            for p,z in zip(r.split(96),w.split(96)):
+                dif=delta[p,None]-delta[neg];later=(b[neg]<b[p,None])&(dif>=.25)
+                flags=[later&(a[neg]>a[p,None]),later&(a[neg]<a[p,None])]
+                ix=bins.expand(len(p),-1)
+                nums=[t.zeros(len(p),nb,device='cuda').scatter_add_(1,ix,h.float()) for h in flags]
+                joint=t.minimum(*nums);loss=z*joint.sum(1);stats[j,0]+=joint.double().sum();stats[j,1]+=loss.sum();stats[j,2]+=(z*flags[0].sum(1)).sum()
+                for l in (0,1):
+                    M=(joint.double()/nums[l].clamp_min(1)).gather(1,ix)*flags[l]*z[:,None]
+                    co[l,j,p]+=sign*loss;co[l,j,neg]-=sign*M.sum(0)
+                    stats[j,3+l]+=(M*dif).sum()
+    return co,stats
+

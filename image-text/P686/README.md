@@ -1,0 +1,5 @@
+# P686 · Giới hạn của việc quy lỗi bằng thứ hạng tham chiếu
+
+Đóng băng DD sketch, DD/FP photo. Chẩn đoán dùng nhãn sau khi chấm trên hai mẫu phát triển, tách khỏi suy luận. Với từng truy vấn, đếm số ảnh tham chiếu có điểm cao hơn từng ảnh gallery theo mỗi cách đọc. Không giả định cách trộn thứ tự giữa hai cách đọc trong cùng một khoảng. Tìm AP nhỏ nhất và lớn nhất với từng số hit khả thi, giữ mọi ảnh trùng và dùng mẫu số theo KD. Đây là cận ngoài, từng trạng thái trộn có thể chọn thứ tự riêng. Không suy ra hai cận đồng thời đạt được dưới một phép hiệu chuẩn chung.
+
+Đối chiếu 18.612 trường hợp của các bảng 2–8 ảnh, 3 khoảng. Tái lập DD và FP y hệt P685. Ở Ext‑2 có 36,19% / 34,17% truy vấn DD / FP với ít nhất 200 ảnh đúng cùng ít nhất một ảnh sai trong khoảng trên cùng. Cận phần thiệt hại quy cho ảnh sai trừ ảnh đúng từ −15,76 tới +22,56 điểm. Trên Ext‑1 từ −4,45 tới +2,77. Không đủ để xác định chiều. Đây là khoảng nhận dạng, không phải khoảng tin cậy hay điểm của phương pháp. [Bảng](results686.csv) · [Kế hoạch](plan.md). Chạy report686.py với P683 và đầu ra p686.py trên abd630.

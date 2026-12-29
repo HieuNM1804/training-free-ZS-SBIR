@@ -1,0 +1,2 @@
+P737. P444 measured deleting top terms for DD. Here test retention of the original strongest incorrect class, pair concentration and AP for P376. Zero a single sketch coordinate with and without renormalization (rank ties check), second as control. Keep every photo. Selection other3 after scoring, source repeat and all queries. Reject top-1 as main driver if deleting it fails to halve excess pair concentration over visual or is not stronger than deleting second in both splits. 10000 paired cluster bootstrap, seed 42. No TU.
+2026-12-29T01:55:17.0869545+07:00
