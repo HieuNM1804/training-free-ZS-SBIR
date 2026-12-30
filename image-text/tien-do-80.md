@@ -1500,3 +1500,5 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1052](P1052/README.md) · 37 đối chứng toàn tập. P376 76,442 / 75,322. Dot so với cosine sau softmax tăng 5,574 / 7,159.
 
 [P1053](P1053/README.md) · Cùng nhóm sketch có hạng tên sau 32 theo P1028 chiếm 70,36% / 73,06% phần mAP mất của Z và 71,25% / 75,11% của P376. Chỉ phân tích sau chấm.
+
+[P1054](P1054/README.md) · Rà soát Z và các biến thể từ kết quả đã lưu. Tách 25 cấu hình cố định khỏi các phép chọn dùng nhãn. Không có phương pháp mới được chấm.
