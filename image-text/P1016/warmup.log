@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/kaggle/working/abd630/p1016.py", line 128, in <module>
+    if len(sys.argv)>2:worker()
+                       ~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/abd630/p1016.py", line 91, in worker
+    score(t.ones(1,224,224,3,dtype=t.uint8));print(json.dumps(dict(sha=CHECKPOINT_SHA,guard=restrict())),flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/abd630/p1016.py", line 90, in score
+    def score(x):v=read(x);return t.cat([post(g)@H.T for g in v.split(6)])[[3,5]+list(range(6,14))].contiguous().cpu().numpy().tobytes()
+                   ~~~~^^^
+  File "/kaggle/working/abd630/p1016.py", line 86, in read
+    def read(x):return encode(V,(x.cuda().permute(0,3,1,2).contiguous().float()/255-mean)/std,None)
+                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/abd630/p1016.py", line 60, in encode
+    R=same[same.sum(-1).argmax()];assert 1<R.sum()<49
+                                         ^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/kaggle/working/abd630/p1016.py", line 129, in <module>
+    else:evaluate()
+         ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "

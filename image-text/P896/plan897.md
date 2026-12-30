@@ -1,0 +1,2 @@
+2026-12-29T17:14:37.789680+07:00
+P896 has many ties at rank 200 of the false-only list after the KD scaling, up to 30.5 percent. Test the identical collision statistic with raw dot/cosine before the affine transform on the false-only list. Retain official AP and actual top 200 unchanged. Check direct count invariants, both paired CIs and absolute magnitudes. No method selection.

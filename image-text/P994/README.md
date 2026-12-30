@@ -1,0 +1,3 @@
+# P994 · Các lớp có tỷ lệ đảo tăng dự báo bao nhiêu AP mất?
+
+Chọn các lớp sai có tỷ lệ đảo tăng ở nửa A khi chuyển từ cosine N49/F49 sang P376, đo ở nửa B rồi đổi vai. Trong 1.000 / 840 sketch, các lớp đó chiếm 9,605 / 12,675 điểm AP mất ở P376. So với tráo cùng lớp khác nguồn, chênh +7,547 / +8,015. So với hoán vị lớp sai cho cùng sketch, chênh +5,928 / +8,595. Sau khi kiểm soát cả hai, còn +5,431 [4,114, 6,839] / +6,918 [4,481, 9,537]. So với cosine N49/F49, phần mất ở các lớp đã chọn tăng +4,504 [3,432, 5,640] / +4,945 [2,662, 7,384]. Ở các lớp còn lại phần mất giảm 26,155 / 22,669 điểm. Đây là hậu kiểm có nhãn, không phải mAP có thể lấy lại. Bootstrap ghép cụm lớp 10.000 lần seed 42. [Thiết kế](plan.md) · [Số](effects994.csv) · [Mã](report994.py).

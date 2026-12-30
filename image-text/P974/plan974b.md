@@ -1,0 +1,1 @@
+2026-12-30 03:24:13.573900+07:00 Repeat in exact original batches and compare to consecutive IDs including the full vocabulary. Require bitwise replay on old panel. Quantify differences, threshold crossings and first-rank changes. Do not combine the two runs. Disallow threshold changes in final summaries without an audit.

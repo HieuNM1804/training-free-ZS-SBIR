@@ -1,0 +1,1 @@
+Phân tích bổ sung sau P897. Tách số lượng lỗi và phân bố lỗi trong top 200 thật bằng trung bình hai thứ tự thay thế. Giữ photo F49, N49 trừ N50 ở sketch. H là số ảnh sai chung kỳ vọng giữa hai lớp khác nhau. Chỉ sử dụng số liệu hậu kiểm, giữ bootstrap cụm lớp ghép cặp 10000 lần seed 42. Không chấm lại hay chọn tham số.

@@ -1289,3 +1289,212 @@ Dùng cùng vector chọn và đọc vùng buộc tích hai hiệu không âm. K
 ## [P887–P889](P887/README.md) và [P890](P890/README.md) · Ảnh được nhiều lớp sai truy hồi
 
 Hậu kiểm D trên 83 lớp tham chiếu. Hai số trong mỗi cặp ứng với hai nửa lớp chẵn và lẻ. Khi đổi N50 thành N49 ở sketch, nhóm photo gây mất AP nhiều ở các lớp khác đóng góp +3,27 / +3,50 điểm AP. Nhóm còn lại đóng góp −1,44 / −1,17. Cách chia nhóm dựa trên N50. Khi chia theo F49, cả hai khoảng tin cậy của chênh lệch giữa tác động của thứ tự từ và dãy xác suất đều chứa 0. Chưa đủ bằng chứng để ưu tiên chỉnh thứ tự từ.
+
+## P891–895 và P896–897 · Lỗi chung
+
+[D](P891/README.md) không xác nhận lợi ích riêng nguồn bền vững. [P896–897](P896/README.md) có tương tác cách đọc và từ điển trên số ảnh sai chung. Chưa cải thiện cả hai tập. Không đổi P376.
+
+## [P898](P898/README.md) · Tách số lỗi và phân bố ảnh sai
+
+Ở 32.875 token, phần do phân bố là −0,195 / −0,191 ảnh chung. Chưa chứng minh giảm số lỗi hay tăng AP hai tập.
+
+## [P899–900](P899/README.md) và [P901](P901/README.md)
+
+Dấu hiệu CLS của photo đi ngược dự đoán. Ảnh gây nhầm phổ biến cũng hay được tìm đúng. Tương tác CLS trong các bộ ba gần hòa chưa đạt.
+
+## [P902–905](P902/README.md) · Chia đôi attention theo nội dung photo
+
+Loại. Lợi ích xuất hiện sau hạng 200 ở cả hai tập. Trên mẫu, Δ so P376 theo cutoff chính là +0,594 / −0,305.
+
+## [P906–907](P906/README.md) · Tách hai yếu tố ở photo
+
+Hai yếu tố đều đóng góp sau hạng 200. Chưa có khác biệt rõ giữa chúng. Giữ quyết định loại.
+
+## [P908–912](P908/README.md) · Ghép hai phần
+
+Loại. Ép ghép một đối một giảm mAP@all so với ghép cho phép lặp. Bằng chứng trên top 200 chưa ổn định.
+
+## [P913–920](P913/README.md) · Chuẩn photo
+
+Lợi ích dot so cosine có thật trên mẫu. Loại diễn giải chuẩn là độ tin cậy phổ quát. Tráo trước ghép cho tỷ lệ thắng cao, đổi điểm ghép đổi dấu.
+
+## [P921](P921/README.md) · Mâu thuẫn khi sửa bằng một độ bù cố định cho photo
+
+Khối lượng lỗi ban đầu cần sửa trái chiều trong cùng cặp photo đạt 2,57 / 3,37 điểm trên toàn bảng, chỉ 0,74 ở Ext‑2 @200. Không suy ra trần AP.
+
+## [P922–923](P922/README.md) · Nhóm ảnh sai lập bằng DD trên các lớp tách biệt
+
+Nhóm cao có đóng góp cả lỗi lẫn hit cao hơn. Chênh lợi ích N49 trừ N50 giữa hai nhóm là +0,33 / +0,06 điểm, cả hai CI chứa 0. Không xác nhận cơ chế ưu tiên sửa nhóm này qua thay đổi thứ tự từ.
+
+## [P924–926](P924/README.md) · Đổi N50 sang N49 làm thay đổi photo nào được tìm thấy
+
+Chênh giữa hai nhóm photo về mức giảm mất AP sau điều chỉnh là +3,33 / +2,65. Trên Ext‑2 @200, bỏ gC và trả gM có vai trò tương đương trong chênh này. Nhóm giảm lỗi sai nhiều hơn cũng giảm lượt đúng nhiều hơn, cả 100 cách chia lớp ở cả hai tập. Thống kê nhóm, chưa phải phương pháp.
+
+## [P927](P927/README.md) và [P928–929](P928/README.md) · Biên log đúng trừ sai
+
+Lợi ích trung bình qua toàn gallery mất ở top 200 của DD. Hai phần của thay đổi có dấu trái ngược trên top này.
+
+## [P930–932](P930/README.md), [P933–936](P933/README.md), [P937–938](P937/README.md) và [P939](P939/README.md) · Đối sánh phần bị giữ lại
+
+Trên mẫu 1.000/840, khớp độ dời và quan hệ giữa patch đều không đạt tiêu chí. Tác động của cắt các cạnh theo vị trí đảo dấu khi khống chế lượng attention bị chuyển. Đồng thuận tách hai nhóm kém DD trên cặp từ cố định. Đã loại.
+
+## [P940–942](P940/README.md) · Kiểm tra chuyển giao
+
+Thay đổi cách chia làm lợi thế chọn ngắt bằng nhãn biến mất. Không giữ.
+
+## [P943–944](P943/README.md) · Dự đoán quan hệ vùng
+
+Độ dịch dự đoán được phần lưới giữ lại trên photo đúng nhưng ảnh sai sát điểm cũng hưởng lợi. Loại.
+
+## [P945–946](P945/README.md) · Kiểm tra cùng diện tích và ảnh nguồn
+
+Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay trên ảnh nguồn, bộ đo không tốt hơn giữ nguyên vị trí. Dừng cách khớp này.
+
+
+[P947–949](P947/README.md) · Hiệu ứng chọn từ chuyển giữa hai nửa gallery nhưng cần nhãn. Oracle một cặp chỉ +0,79 / +2,45 mAP trên mẫu. Cặp tự lặp khác nguồn thiếu độ phủ.
+
+[P950–951](P950/README.md) · Chênh AP có tín hiệu đặc thù theo lớp, thiếu cơ sở ưu tiên riêng phía ảnh đúng hay sai.
+
+[P952–954](P952/README.md) · Vị trí phân biệt ảnh nguồn, không đạt 55% ở cặp sát điểm. Loại ghép trực tiếp vị trí.
+
+[P955](P955/README.md) · Phần dư vị trí trong sketch không phân biệt đáng tin cậy từ tốt hơn theo AP. Không chuyển sang MVP.
+
+[P956b](P956/README.md) · Trần di chuyển một ảnh nguồn P376 +0,053 / +6,90 ở mẫu. 39/840 trường hợp không hit đóng góp 4,64 điểm Ext-2. Không dùng oracle làm retrieval.
+
+[P957](P956/README.md) · Chấm chéo trên cùng mỗi tập xác nhận oracle một ảnh rất nhạy với mẫu số @200, yếu ở @all trên cả hai tập.
+
+[P958](P956/README.md) · P376 Ext‑1 cần ngân sách tối thiểu 38 ảnh đúng hoặc 193 ảnh sai mỗi truy vấn để trần di chuyển một phía chạm +4 điểm trên mẫu.
+
+[P959](P959/README.md) · Cùng từ trội chỉ chiếm 2,76% / 5,43% phần mất AP ở P376. Loại hướng chỉ xử lý nhóm đó.
+
+[P960](P959/README.md) · Ưu tiên cùng từ của ảnh thắng không tách được đảo đúng và sai khi ghép chênh log.
+
+[P961–963](P961/README.md) · Loại đối sánh hai nửa từ điển và bỏ nhóm từ trội. P962 sửa đối chứng nội suy bằng thứ hạng, không thay kết luận P953–954.
+
+[P964–965](P964/README.md) · Bỏ tương tác CLS và patch trong MLP phá nhiều thứ hạng hơn sửa ở sketch.
+
+[P966–969](P964/README.md) · Bác bỏ giả thuyết về dấu tương tác CLS và patch. Thắng bộ ba 62,95% nhưng ΔmAP −0,018 trên Ext-1.
+
+[P970](P964/README.md) · Chênh mAP gần 0 phần lớn vì các sketch phản ứng khác chiều. Mười hit đầu đóng góp chưa tới 0,02 điểm tuyệt đối.
+
+[P971](P971/README.md) · Loại bộ chọn MLP. Dùng nhãn chọn bốn nhóm hoặc giữ nguyên P376 cũng chỉ đạt 78,347 / 80,415 trên mẫu.
+
+[P972](P972/README.md) · Cả hai họ còn thất bại ở 135 / 104 truy vấn dưới 50 AP. Đóng hướng chọn can thiệp.
+
+[P973](P973/README.md) · Trong nhóm khó chung, top 32 có từ qua hai nửa ở 53/135 và 45/104 sketch.
+
+[P974](P974/README.md) và [P975](P975/README.md) · DD có ưu thế so với chọn đều ở top 32. Top 512 chịu ảnh hưởng mạnh từ số cơ hội.
+
+[P976](P976/README.md) · Tín hiệu nhận ra lớp đúng còn yếu khi so với lớp sai mạnh nhất. Kiểm tra chéo độc lập trước khi kết luận.
+
+[P977](P977/README.md) · Khối lượng từ dự báo lớp cạnh tranh xuyên nửa gallery. Kiểm tra tác dụng riêng từng truy vấn.
+
+[P978](P978/README.md) · Đối thủ của chính sketch gắn với phần mất AP nhiều hơn đối thủ của sketch khác cùng lớp khác nguồn. Kiểm tra hiệu ứng chung với cách chấm.
+
+[P979](P979/README.md) · Chưa xác nhận lợi thế riêng của nhiều từ ở Ext‑2 sau đối chứng cùng lớp.
+
+[P980](P980/README.md) · Chênh lệch theo sketch chỉ 2,54 / 3,99 điểm phần trăm ở cosine CLIP gốc. Tách phần AP mất tuyệt đối.
+
+[P981](P981/README.md) · Không xác nhận text làm tăng phần mất tuyệt đối do lớp cạnh tranh. Kiểm tra thiên lệch chọn đối thủ.
+
+[P982](P982/README.md) · Kết luận phụ thuộc nguồn chọn đối thủ. Tách phần tăng AP mất trên từng lớp.
+
+[P983](P983/README.md) · Đối thủ P977 chiếm 43,73% / 49,68% phần tăng mất AP theo lớp. Cần tách biến động do hạng.
+
+[P984](P984/README.md) · Phân rã theo từng ảnh đúng bác giải thích đảo hạng phổ quát.
+
+[P985](P985/README.md) · Tăng đảo hạng lặp lại ở 78,20% / 78,00% cặp sketch và lớp sai có tăng ở nửa kia. Cần kiểm soát độ khó từng sketch.
+
+[P986](P986/README.md) · Lỗi theo cặp sketch và lớp sai lặp lại sau kiểm soát độ khó và lớp. Chưa có quy tắc phát hiện không nhãn.
+
+[P987](P987/README.md) · Loại kiểm tra phương sai chênh logit. Không đạt 55% trên bộ ba sát điểm.
+
+[P988](P988/README.md) · Trượt kiểm tra chéo kênh và đối chứng tráo vùng.
+
+[P989](P989/README.md) · Nhóm lỗi lặp lại tăng đảo hạng sau chiếu tuyến tính, cần kiểm tra đường phân rã khác.
+
+[P990](P990/README.md) · Đóng góp phép chiếu đổi dấu theo đường phân rã. Điểm của đối chứng phi tuyến vượt miền KD, không công nhận benchmark.
+
+[P991](P991/README.md) · Phép làm trắng trước softmax không đạt. Đóng góp phép chiếu phụ thuộc đường phân rã.
+
+[P992](P992/README.md) · Độ dài từng hàng giải thích phần lớn lỗi của đối chứng làm trắng. Không suy rộng sang P376 gốc.
+
+[P993](P993/README.md) · Giữ nguyên dãy xác suất và chỉ đổi thứ tự từ vẫn giảm 22,37 / 22,96 điểm trên mẫu. Loại.
+
+[P994](P994/README.md) · Lớp có tỷ lệ đảo tăng ở nửa kia chịu thêm 4,504 / 4,945 điểm AP mất. Đây là chẩn đoán có nhãn.
+
+[P995](P995/README.md) · Ảnh sai thực sự vượt lên trong nhóm P994. Phân rã không phải điểm có thể thu hồi.
+
+[P996](P996/README.md) · Đồng vị trí của từ đạt 57,45% / 47,58% trên bộ ba P376. Loại.
+
+[P997](P997/README.md) · Khi đổi về cùng độ sâu, P996 vẫn trượt kiểm tra trên Ext-2.
+
+[P998](P998/README.md) · Với cùng ảnh đúng và hai biên tương đương, không cách đọc nào đạt 55% ở cả hai phía xung đột.
+
+[P999](P999/README.md) · So với đổi cả hai phía, chỉ đổi photo không tăng rõ tỷ lệ thắng đồng thời cả hai phía xung đột.
+
+[P1000](P1000/README.md) · P998 giữ các ảnh đúng quan trọng nhưng các cặp riêng lẻ chỉ chiếm 0,66% / 3,17% phần thiệt hại mới trong mẫu.
+
+[P1001](P1001/README.md) · Đổi riêng photo sang CLIP gốc qua text không qua ngưỡng trên cả hai mẫu.
+
+[P1002](P1002/README.md) · Chỉ thay photo giữ khoảng 93% phần đúng khi hai cách bất đồng, nhưng sửa 35,64 / 35,28% phần sai theo trọng số AP. Loại.
+
+[P1003](P1003/README.md) · Cả bảy cách cùng xếp sai chiếm 7,486 / 3,162 điểm mất. 39 sketch không hit ở Ext-2 tính riêng.
+
+[P1004](P1004/README.md) · Hạng đúng đầu tiên trung vị 588 / 460 trên nhóm P376 không hit trong top 200.
+
+[P1005](P1005/README.md) · Cosine cứu ít nhất 10 hit ở 32/83 và 15/39 truy vấn trượt, không đạt điều kiện tăng AP toàn gallery.
+
+[P1006](P1006/README.md) · Dừng ở block text 11 giảm 11,62 / 11,19 điểm trên hai mẫu so với P376. Loại.
+
+[P1007](P1007/README.md) · Đổi thứ tự từ đóng góp 9,836 / 9,100 điểm trong chênh lệch hai tầng cuối text, lớn hơn đổi dãy xác suất.
+
+[P1008](P1008/README.md) · Từng bên được lợi từ thứ tự tầng 12, tương tác −0,34 / +0,20 điểm. Dừng.
+
+[P1009](P1009/README.md) · KL cập nhật photo thắng 46,85 / 54,10% ở cặp sát điểm. Loại.
+
+[P1010](P1010/README.md) · Đường Euler chọn đúng 49,00 / 48,16% trên bộ ba P376. Loại.
+
+[P1011](P1011/README.md) · Cận tăng do giải quyết cặp sát điểm 0,607 / 1,039 trên mẫu P376.
+
+[P1012](P1012/README.md) · Đủ hai tập. Cận nếu chỉ sửa trong 0,05 log là 77,073 / 76,379.
+
+[P1013](P1013/README.md) · Trên mẫu, dù chọn bằng nhãn, xóa tối đa một từ chung cho truy vấn có cận 79,711 / 81,332. Loại.
+
+[P1014](P1014/README.md) · Chạy lại từ RGB, khóa đọc tệp trước photo, KD từng truy vấn. Cả 26.873 hàng khớp P1012.
+
+[P1015](P1015/README.md) · Chọn tối đa một head F49 trên sketch bằng đáp án trên mẫu chỉ đạt 78,09 / 77,73. Loại.
+
+[P1016](P1016/README.md) · Phân rã ba yếu tố theo nhóm patch lặp. Tối đa có nhãn trên mẫu 78,10 / 77,56. Loại.
+
+[P1017](P1017/README.md) · Hậu kiểm P1014 trên hai sketch mỗi tập. Đổi thứ tự truy vấn giữ điểm, đổi gallery nằm trong dung sai.
+
+[P1018](P1018/README.md) · Tách hai luồng không có lợi thế ổn định trước phân nhóm ngẫu nhiên. Loại.
+
+[P1019](P1019/README.md) · Cận nếu phải cùng phản đối trên mẫu 78,184 / 80,817. Loại.
+
+[P1020](P1020/README.md) · Độ đa dạng chọn đúng 51,40 / 50,51% cân bằng trên cặp bất đồng. Loại.
+
+[P1021](P1021/README.md) · Kiểm hai cutoff không khẳng định hiệu ứng hình học, chênh lệch chủ yếu ở một phía phân nhóm.
+
+[P1022](P1022/README.md) · Đã cân bằng vị trí. Δ ngẫu nhiên trừ xen kẽ +3,47 / +1,59, CI Ext-2 chứa 0. Dừng hướng này.
+
+[P1023](P1023/README.md) · Hậu kiểm toàn tập. Tỷ số chênh lệch bình phương cùng nguồn so khác nguồn của Δ N49 trừ DD xấp xỉ 0,96 trên cả hai.
+
+[P1024](P1024/README.md) · Tên ở hạng 33 trở đi chiếm 71,25% / 75,11% phần mất AP.
+
+[P1025](P1025/README.md) · Hậu kiểm cùng nguồn, cùng đích. Chênh khoảng cách AP xa trừ gần 21,50 / 19,17.
+
+[P1026](P1026/README.md) · Khác nguồn ghép hạng tái tạo chênh lệch đó. Hiệu −0,036 / −0,172, cả hai CI chứa 0.
+
+[P1027](P1027/README.md) · Tên thật đóng góp 10,14 / 5,56 điểm. Chênh xa trừ gần vẫn dương sau bỏ tên nhưng trượt tiêu chí một nửa ở Ext-1.
+
+[P1028](P1028/README.md) · Tên tiến hạng dù AP giảm trên 1.876 / 1.706 sketch.
+
+[P1029](P1029/README.md) · Hạng và xác suất cùng tăng nhưng 637 / 898 sketch vẫn giảm ít nhất một điểm AP.
+
+[P1030](P1030/README.md) · Cận bốn lựa chọn DD/N49 theo nhãn đạt 78,018 / 77,424. Loại.
+
+[P1032–P1051](P1032/README.md) · Loại sửa cặp hẹp. Tách thiệt hại do lớp gây nhầm và do phép chiếu. Chưa có phương pháp đạt 80.
+
+[P1052](P1052/README.md) · 37 đối chứng toàn tập. P376 76,442 / 75,322. Dot so với cosine sau softmax tăng 5,574 / 7,159.

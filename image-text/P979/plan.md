@@ -1,0 +1,1 @@
+2026-12-30 03:37:24.492917+07:00 P979. Interaction of semantic vs top only and own vs donor. Test P376 and DD on P978. Keep if positive paired bootstrap lower CI on both, seed 42 10k. Restricted interpretation: does not remove shared CLIP evidence. Also quantify semantic own/no swap gap normalized by observed rival own/no swap difference. No labels at inference.

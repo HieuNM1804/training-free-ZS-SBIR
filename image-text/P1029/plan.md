@@ -1,0 +1,1 @@
+2026-12-30 07:08:27.282423+07:00 Sensitivity: require AP decrease >=0.01, same P1028 tests. Control without conditioning on AP: when rank and mass improve, quantify gross losses from r-only, name-only and net. If residual losses do not dominate by paired class CI, reject. No new retrieval.

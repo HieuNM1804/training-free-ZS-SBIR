@@ -1,0 +1,3 @@
+# P973 · Có từ nào trong top 32 đủ tốt khi mọi can thiệp đều trượt?
+
+Trong nhóm 135 / 104 sketch dưới 50 AP ở cả 18 cấu hình P972, 53 / 45 có ít nhất một từ DD đạt 50 AP ở cả hai nửa gallery P948c. Tính theo phần AP còn mất của nhóm này, tỷ trọng đạt 35,34% [22,15, 49,78] / 39,74% [29,32, 50,32]. Loại cả họ từ chứa tên lớp còn 33,00% / 39,09%. Không đạt ngưỡng 50% trên cả hai tập. Đây là độ phủ của tiêu chí từ đơn, không phải cận cho mọi cách dùng nhiều từ. Không suy ra mọi sketch cần đúng tên lớp. Phân tích dùng nhãn sau chấm, không dùng khi truy vấn. Các tập phát triển, lớp ghép 10.000 lần seed 42. [Kế hoạch](plan.md) · [Bảng](effects973.csv) · [Mã](report973.py).

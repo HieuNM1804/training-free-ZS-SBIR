@@ -1,0 +1,2 @@
+2026-12-29T17:51:44.468500+07:00
+P905 post hoc. Crossed KD cutoffs with unchanged scores from P903. The P904 tail gain predicts a positive delta at all vs 200 on both splits for P902 minus P376. Need class-bootstrap 95% lower limit above 0 on both to claim a replicated cutoff effect. Also compare flipped heads and DD. Track AP contributions by rank with the same full denominator and impact of taking the KD top-200 denominator. Check 200/all tie differences. This cannot qualify the rejected MVP or replace either primary metric.

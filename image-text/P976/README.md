@@ -1,0 +1,5 @@
+# P976 · Lớp đúng so với đối thủ mạnh nhất
+
+Dùng các từ đạt AP ≥50 ở cả hai nửa trong P974c. Hậu kiểm tổng xác suất các từ đó chia cho số từ đạt của lớp. Trong 135 / 104 sketch P972 dưới 50 AP ở cả 18 cấu hình, P376 thắng trung bình 76,20% [67,83, 83,33] / 78,03% [73,13, 81,99] các lớp sai. Tỷ lệ thắng tất cả chỉ 6,67% [2,53, 12,25] / 8,65% [2,99, 16,33]. DD lần lượt 75,80 / 77,31 và 5,19 / 6,73%. Hai tập có 25 / 21 lớp. Cơ hội thắng tất cả theo hoán vị lớp ngẫu nhiên là 4,00 / 4,76%. Không đồng nhất hai tỷ lệ này với mAP hay độ chính xác của CLIP không nhãn. Cách chọn nhóm khó dựa trên chính các truy vấn có AP thấp. Cần kiểm tra ngoài nhóm và không tái dùng gallery để tìm đối thủ lẫn chấm lỗi.
+
+Bootstrap ghép lớp 10.000 lượt seed 42. Trên T4 mất 4,47 / 3,64 giây từ cache. Sai số cộng các phần dưới 9e−16. Hai vị trí hòa ở cắt hạng trên mỗi tập chỉ ảnh hưởng phân tích theo nhóm hạng. Chạy p976 sau P974c rồi report976.py. [Kế hoạch](plan.md) · [Kết quả](effects976.csv).

@@ -1,0 +1,3 @@
+# P951 · Tác dụng do tìm thêm ảnh đúng hay đẩy nhầm ảnh sai?
+
+Cố định ở DD hai nhóm điểm L,R của P947 trên mọi ảnh. Hậu kiểm chính xác AP của bốn tổ hợp theo nhóm đúng (+) và sai (−) trong từng truy vấn. Tách D bằng Shapley đối xứng. Nếu một phía chiếm hơn 60% tổng |D+|+|D−| trên cả hai tập và cận dưới CI trên 50%, mới ưu tiên phía ấy. Kiểm tra hai phía có triệt tiêu, và sai khác do thay đổi mẫu số @200. Với tie, dùng thứ hạng KD trên CPU. Nhãn chỉ dùng để phân rã hậu kiểm, không dùng như quy tắc truy vấn. Giữ nguyên P947b ở hai đầu. Đo thêm hướng tăng theo AP đơn từ lớp đúng và lớp sai mạnh nhất P950 nửa đối diện, trên hai nửa độc lập thay vì toàn gallery. Không suy rộng đến toàn tập. Giữ nhóm cặp P947. Bootstrap theo lớp 10k seed 42.

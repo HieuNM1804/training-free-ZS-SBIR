@@ -1,0 +1,3 @@
+# P950 · Đổi lớp chấm, giữ điểm cố định
+
+Lặp P948c. Lấy AP từng từ nửa đối diện trên mọi lớp sau khi chốt toàn bộ điểm. Giữ D của lớp đúng cố định, so dự báo theo AP lớp đúng với trung bình dấu trên các lớp sai và dấu của lớp sai có tổng AP hai từ cao nhất. Nếu chênh cả hai đối chứng không vượt 10 điểm phần trăm với CI cụm lớp loại 0 trên cả hai tập, loại giả thuyết AP đơn từ cung cấp thông tin đặc thù về lớp. Dùng cùng cặp P947 và bootstrap P948. Kiểm tra bổ sung tác dụng thay lớp khi hai từ đều gần như vô ích theo AP. Đây là hậu kiểm nhãn. Không suy ra nguyên nhân do sketch chỉ từ khác biệt này.

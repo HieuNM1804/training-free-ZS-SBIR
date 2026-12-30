@@ -1,0 +1,17 @@
+from pathlib import Path as P
+import numpy as np,csv,json,hashlib
+rows=[];srcfiles={};parts=[]
+def load(f):
+ srcfiles[f]=hashlib.sha256(P(f).read_bytes()).hexdigest();return np.load(f)
+def dif(x,z):
+ n=np.bincount(z)[z];m=np.bincount(z,x)[z]/n
+ return n,m,np.bincount(z,x*x)[z]+n*(x*x-2*x*m)
+for k,C in enumerate((25,21)):
+ a=load(f'../P1014/p1014{k}.npz');b=load(f'../P609/assess609v{k}.npz');meta=load(f'../P609/score609{k}.npz');h=load(f'../P376/{k}.npz');y=a['y'];z=b['src'];X=a['O'];S=h['scores'][:,k,:].astype(float)
+ assert all(np.array_equal(y,u['y']) for u in [b,h]) and all(str(meta[t])==str(a[t]) for t in ['psha','qsha'])
+ assert np.all(z>=0) and len(np.unique(np.c_[z,y],axis=0))==len(np.unique(z))==C*100 and len(y)==[14179,12694][k]
+ sel=np.random.default_rng(42).integers(C,size=(10000,C))
+ for name,x in [('P376',X[:,0]),('remain05',1-X[:,2]),('remain2',1-X[:,8]),('DD',S[:,0]),('native',S[:,1]),('N49-DD',S[:,2]-S[:,0])]:
+  nc,mc,dc=dif(x,y);ns,ms,ds=dif(x,z);ok=ns>1
+  A=(mc-x.mean())**2;B=(ms-mc)**2;D=(x-ms)**2;v=x.var();assert abs((A+B+D).mean()-v)<1e-10
+  W=ds/(2*(ns-1).clip(min=1));F=(dc-ds)/(2*(nc-ns));assert min(W.min(),F.min())>=-1e-9

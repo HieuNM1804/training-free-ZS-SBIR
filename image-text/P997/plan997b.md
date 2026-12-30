@@ -1,0 +1,1 @@
+2026-12-30 04:22:41.544318+07:00 P997 assumed every query had a valid triple, contradicted by its assertion. Preserve all entries including those missing even at all ranks with a -1 sentinel and separate coverage. Do not condition thresholds or change order. Each bracket from P996 must match exactly at original depth. No rescue of P996.

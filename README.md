@@ -1,6 +1,12 @@
 # Ảnh–text · Training-free ZS-SBIR
 
-Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P890](image-text/tien-do-80.md)
+Nhánh `research/image-text` phát triển từ `research/side-fp49-b1-z`. [Mã B1](image-text/P08/experiments/one_sketch/b1.py) · [Mã Z](image-text/P08/experiments/ext1_pair_replay/role_zsingle.py) · [Nhật ký đến P1052](image-text/tien-do-80.md)
+
+## P891–P1052 · Kiểm chứng cơ chế
+
+[P1052](image-text/P1052/README.md) chấm [37 cấu hình](image-text/P1052/scores.csv) trên hai tập Sketchy. P376 đạt 76,44 / 75,32. [Bootstrap theo lớp](image-text/P1052/effects.csv) · [Nhóm hạng](image-text/P1052/groups.csv) · [P1032–P1051](image-text/P1032/README.md) · [SHA-256 của 1.389 tệp](image-text/P891-P1052-sha256.json).
+
+Sau mỗi lần chạy nghiên cứu ảnh–text, kiểm tra rồi commit và push lên `research/image-text` trong `image-text/`. Lưu mã, cấu hình, seed, kết quả từng truy vấn, báo cáo và checksum, kể cả đối chứng, thí nghiệm âm và lần chạy dở có bằng chứng. Ghi rõ trạng thái và cập nhật `tien-do-80.md`. Kiểm tra SHA trên origin sau khi push. Không chờ đạt ngưỡng mAP. Không đưa khóa, dữ liệu gốc, trọng số hay cache vào Git.
 
 ## P575–P890 · Thí nghiệm và phân tích lỗi
 

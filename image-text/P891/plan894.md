@@ -1,0 +1,2 @@
+2026-12-29T17:05:28.914210+07:00
+P893 could reflect changes in score scale. D reference only. Same ranks, loss sets and roles as P893. Replace log dot with minus log rank. This measures geometric rank ratios and is invariant to increasing transforms with unchanged ties. Inspect N50 and F49 anchors separately. Keep source-specific improvement of N49 over F49 only if same direction and class CI excludes zero in both halves. Check actual pair reversal probabilities separately. No evaluation-set information in inference. Bootstrap 10000 class clusters seed 42.

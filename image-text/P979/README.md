@@ -1,0 +1,3 @@
+# P979 · Lợi ích riêng của nhiều từ
+
+Từ lợi thế của chính sketch so với tráo cùng lớp khác nguồn, lấy chênh giữa trung bình các từ hữu ích và từ cực đại. P376 đạt +4,081 [2,734, 5,429] / +2,188 [−1,793, 5,951] điểm phần trăm. DD đạt +2,739 [1,637, 3,778] / +3,660 [−0,335, 7,292]. Không đủ bằng chứng ở Ext‑2. Hậu kiểm có nhãn trên mẫu, không phải mAP. Bootstrap cặp theo lớp 10.000 lần seed 42. [Thiết kế](plan.md) · [Bảng](effects979.csv) · [Mã](report979.py).

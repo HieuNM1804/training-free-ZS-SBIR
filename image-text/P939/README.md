@@ -1,0 +1,3 @@
+# P939 · Chọn cặp từ bằng DD toàn ảnh
+
+Chỉ dùng nửa còn lại của sketch để kiểm tra các cặp từ do một nửa đề xuất khiến P933 đánh giá quá cao vai trò của đồng thuận. Khi cố định cặp từ kề hạng do DD đề xuất, hai nhóm chọn đúng từ có AP cao hơn ở 44,40 / 46,97% theo trọng số chênh AP. Kém thứ tự DD 6,33 [3,87, 8,94] / 4,95 [1,87, 7,83] điểm phần trăm. Không hơn đối chứng lớp khác một cách chắc chắn. Loại việc dùng đồng thuận để chọn từ. Đây là hậu kiểm, không dùng donor hay nhãn khi truy hồi. [Thiết kế](plan.md) và [số liệu](effects939.csv). Mẫu 40 sketch mỗi lớp. Bootstrap ghép lớp 10.000 seed 42.

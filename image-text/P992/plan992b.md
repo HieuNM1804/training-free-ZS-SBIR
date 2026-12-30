@@ -1,0 +1,1 @@
+2026-12-30 04:09:54.806559+07:00 P992 trượt kiểm tra AP của nhánh gốc. Tái lập đúng phép nhân ma trận 6 hàng của P991 cho baseline và chuyển đổi điểm KD như P991 ở mọi hàng. Giữ nguyên ngưỡng đăng ký và không thay các can thiệp. Lưu cả mã lỗi và bản sửa.

@@ -1,0 +1,5 @@
+# P1004 · Khi P376 không tìm thấy ảnh đúng trong 200 hạng đầu
+
+Trong mẫu phát triển 1.000 / 840 sketch, 83 / 39 truy vấn không có hit trong top 200. Trong nhóm này hạng đầu tiên đúng có trung vị 588 / 460. Chỉ 27/83 và 17/39 truy vấn có hit đầu từ hạng 201 đến 400. Thất bại sát ngưỡng không giải thích đa số theo ước lượng điểm. Ở Ext‑2 khoảng tin cậy tỷ lệ 27,5–63,2% còn chứa 50%. Cả bảy cách đọc đều không có hit ở 17 / 4 lượt. Riêng cosine N49/F49 có hit ở 57 / 25 lượt. Độ phủ từ hữu ích trong top 32 theo P974c là 28 / 14 lượt. Đây là hậu kiểm chọn theo thất bại, không phải lợi ích đổi phương pháp.
+
+KD @all ở Ext‑1 và @200 ở Ext‑2 khớp từng truy vấn với P1003, sai số dưới 6e−16. Dùng thứ tự KD riêng khi xét @200 và @all. Cùng thời điểm có 33 / 38 sai khác số hit giữa topk(200) và cắt thứ tự đầy đủ trên bảy cách đọc, không đổi trạng thái zero-hit của P376. Bootstrap ghép lớp 10.000 lượt seed 42. Hai T4 mất 44,59 / 27,95 giây từ cache. Chạy p1004 sau P1003 rồi report1004.py sau P974c. [Kế hoạch](plan.md) · [Bảng](effects1004.csv).

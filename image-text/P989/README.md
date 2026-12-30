@@ -1,0 +1,5 @@
+# P989 · Tách phép chiếu từ vựng và hai softmax
+
+Trên mẫu phát triển 1.000 / 840, xác định các cặp sketch và lớp sai có tỷ lệ đảo tăng ở nửa gallery kia. Trên nửa đang xét, khi thay cosine N49/F49 bằng P376, thay đổi ròng +0,649 / +0,947 điểm phần trăm trên tổng số cặp ảnh đúng và sai. Theo đường phân rã [P763](../P761/p763.md), chiếu tuyến tính qua các từ sau trừ tâm đóng góp +0,674 / +1,375. Thêm softmax sketch đóng góp −0,075 / −0,332, softmax photo +0,050 / −0,096, trung bình hai thứ tự thêm. Chênh phép chiếu trừ softmax sketch +0,749 [0,301, 1,255] / +1,707 [0,711, 3,044]. Chênh so với softmax photo +0,624 [0,068, 1,223] / +1,471 [0,454, 2,828]. Hiệu ứng có dấu có thể vượt tổng. Trên toàn mẫu, mức thay đổi ròng −8,699 / −10,323 điểm phần trăm. Không phải mAP. Chưa loại thiên lệch do chọn đường đi qua phép chiếu trước. Không suy ra cứ làm trắng là tốt.
+
+Hai T4 26,11 / 16,98 giây. Kiểm tra với P984 lệch dưới 4×10⁻⁹. Bootstrap lớp ghép 10.000 lần seed 42 sau khi gộp hai nửa. Chạy p989 sau P984 rồi report989.py. [Thiết kế](plan.md) · [Bảng](effects989.csv).

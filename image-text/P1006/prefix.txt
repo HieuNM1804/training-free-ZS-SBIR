@@ -1,0 +1,38 @@
+import torch as t,numpy as np,sys,json,hashlib
+from pathlib import Path
+from tf_sbir import metrics
+t.set_grad_enabled(False);t.set_num_threads(1);t.backends.cuda.matmul.allow_tf32=False;t.manual_seed(42)
+import time
+start=time.time()
+k=int(sys.argv[1]);root=Path(__file__).resolve().parent;cache=json.loads(Path('cache.json').read_text());N=cache['N'];meta=json.loads((root/'expected.json').read_text())[k];assert N==meta['n'];cut=200 if k else N
+def load(key):
+ p=Path(key+'.bin');assert hashlib.sha256(p.read_bytes()).hexdigest()==cache[key][0];return t.from_numpy(np.memmap(p,mode='c',dtype='<f4').reshape(-1,4,512)).cuda()
+T,_=t.load(root/f'frozen{k}.pt',map_location='cuda:0',weights_only=True);assert T.shape==(32875,512)
+def post(x):return (90*(x@T.T)).softmax(-1)
+idx=meta['idx']
+sha=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+cap=np.load('p871.npz');assert sha('features871.bin')==str(cap['sha'])
+V=np.memmap('features871.bin',mode='c',dtype='<f4').reshape(N+len(idx),-1)[:,:3072];Q=V[N:];F=t.from_numpy(V[:N,2560:].copy()).cuda()import torch.nn.functional as F
+from experiments.one_sketch.paths import IDBITS,IDSHA
+from experiments.one_sketch.worker import CHECKPOINT_SHA
+def banks(w):
+    from experiments.one_sketch.visual import Transformer,LayerNorm
+    import numpy as np,base64,hashlib
+    ids=np.flatnonzero(np.unpackbits(np.frombuffer(base64.b64decode(IDBITS),np.uint8))).astype('<i4')
+    assert len(ids)==32875 and hashlib.sha256(ids.tobytes()).hexdigest()==IDSHA
+    mask=t.full((77,77),float('-inf')).triu_(1)
+    enc=Transformer(512,12,8,mask)
+    enc.load_state_dict({k[12:]:x for k,x in w.items() if k.startswith('transformer.')})
+    ln=LayerNorm(512);ln.load_state_dict({k[9:]:x for k,x in w.items() if k.startswith('ln_final.')})
+    enc=enc.cuda().eval().requires_grad_(False);ln=ln.cuda().eval().requires_grad_(False)
+    tok,pos,proj=[w[k].float().cuda() for k in ('token_embedding.weight','positional_embedding','text_projection')]
+    def run(x):
+        n=x.shape[1]
+        for b in enc.resblocks:b.attn_mask=mask[:n,:n].to(x.device)
+        z=(tok[x]+pos[:n]).transpose(0,1);out=[]
+        for block in enc.resblocks:
+            z=block(z);out.append(F.normalize(ln(z.transpose(0,1))[:,7]@proj,dim=-1))
+        return t.stack(out)
+    return t.cat([run(t.tensor([[49406,320,3610,539,320,int(i),269,49407]for i in c],device='cuda'))for c in np.array_split(ids,257)],1)
+ck,=Path('/kaggle/input/datasets/nguynminhhiuu/clipvit32').rglob('ViT-B-32.pt');assert sha(ck)==CHECKPOINT_SHA
+D=banks(t.jit.load(str(ck),map_location='cpu').state_dict());print('replay',float((D[-1]-T).abs().max()));assert t.equal(D[-1],T)

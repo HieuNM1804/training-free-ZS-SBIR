@@ -1,0 +1,5 @@
+# P893 · Cắt cạnh CLS có giúp sửa lỗi của một bản vẽ khác cùng nguồn?
+
+2026-12-29T17:03:02.599242+07:00
+
+D, chỉ hậu kiểm. P879 tìm thấy thành phần riêng của nguồn trong chuyển động log điểm. P892 cho thấy lỗi của bản thứ nhất lặp trên bản khác cùng nguồn. P881 cảnh báo về tái sử dụng bản vẽ. Tách ba vai. Bản h xác định trọng số mất AP mỗi cặp dương khác nguồn, âm vượt dương bằng công thức P892. Đo trên hai bản còn lại, trừ trung bình mọi nguồn cùng lớp khác nguồn truy vấn lẫn dương. Trung bình hiệu log biên ứng với N49 trừ N50. Dương nghĩa là bỏ CLS giúp các lỗi lặp nhiều hơn so với đối chứng. Ba cách chọn lỗi riêng N50, N49, F49. Đối chứng thay đổi định tuyến N49 trừ F49 ở cùng lượng attention 49 patch. Báo cả biên trước khi trừ theo nguồn. Nếu hiệu ứng N49 trừ N50 trên nguồn không dương với CI 95% loại 0 ở cả hai nửa cho N50 và F49, không ngoại suy hướng loại thêm CLS để sửa lỗi riêng nguồn. N49 là đối chứng chọn sau. Ghép lớp 10000 seed 42. Không dùng người vẽ khác hay thông tin nguồn lúc truy hồi.
