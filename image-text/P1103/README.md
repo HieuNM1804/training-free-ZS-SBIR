@@ -1,0 +1,3 @@
+# P1103 | Đổi từ cố định trong câu so sánh hình dạng
+
+**Loại.** Hậu kiểm P1100, mỗi cặp A và B xếp theo DD. Với cặp đầu, khi đặt B làm từ cố định ở vế cuối, CLIP chọn A trên 96,00% / 96,19% sketch. Khi đặt A ở cuối, CLIP thiên về B. Ở cặp đầu có chênh AP từ đơn từ 5 điểm trên cả hai nửa gallery, cố định B không tăng độ chính xác chọn từ so với DD. Chênh lệch bằng 0,00 [−1,47, 1,46] và 0,00 [−1,88, 1,49] điểm phần trăm trên 454 / 433 sketch. Cố định A giảm 18,72 / 12,93 điểm. Không tính các tỷ lệ này vào mAP. Bootstrap lớp ghép cặp 10.000 vòng seed 42. Chạy audit.py như P1100, không chạy inference mới.

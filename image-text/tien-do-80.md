@@ -1586,3 +1586,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1101](P1101/README.md) · Tách tín hiệu chung của hai từ. Loại. Sau khi chiếu bỏ hướng tổng hai từ, chọn từ tốt hơn trong 51,57% / 50,79% cặp, so với 51,05% / 52,17% theo DD. Chênh +0,52 [−1,93, 2,93] / −1,38 [−3,40, 0,67]. Giữ 10.120 / 8.769 cặp mà cùng một từ tốt hơn từ kia ít nhất 5 AP trên cả hai nửa gallery P302.
 
 [P1102](P1102/README.md) · Loại. ShapeQ 72,89 / 79,40 trên mẫu thử.
+
+[P1103](P1103/README.md) · Cố định từ hạng hai không cải thiện quyết định trên cặp đầu.
