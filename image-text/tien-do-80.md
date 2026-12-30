@@ -1504,3 +1504,5 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1054](P1054/README.md) · Rà soát Z và các biến thể từ kết quả đã lưu. Tách 25 cấu hình cố định khỏi các phép chọn dùng nhãn. Không có phương pháp mới được chấm.
 
 [P1055](P1055/README.md) · Nhánh thuần ảnh riêng, pilot FirstHit 56,28 / 49,36. Loại do thua FP và không vượt đối chứng xóa liên kết photo.
+
+[P1056](P1056/README.md) · So sánh thuần ảnh trên hai split đầy đủ. DINOv2-B/14 đạt 51,89 / 43,80. Đây là đối chứng riêng với backbone khác.
