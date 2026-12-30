@@ -1,0 +1,1 @@
+Hậu kiểm P1063 và P301, không suy luận. Trên cả hai tập, tách lớp có và thiếu từ theo chỉ số -1 từ P301. Cận khi thay AP mọi sketch thuộc lớp thiếu bằng 100 và giữ nguyên P376 trên phần còn lại. Nếu cận không đạt 80 ở một tập, loại giả thuyết chỉ cần sửa tên thiếu. So sánh với cận tương ứng trên lớp có tên và kiểm tra chéo ID.
