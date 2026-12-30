@@ -1,0 +1,5 @@
+# P1060 Frozen CLS, NP and FP across OpenAI CLIP backbones
+
+Locked 2026-12-30T18:28:24.823800+07:00 before scoring. TU-Berlin-Ext, 30 classes, 2130 queries by 27262 photos. Full mAP and P@100 for each frozen model. No TU selection, no feedback, no subsets for retrieval reporting. Use all images and retain duplicates. Sketchy Ext-1 APall and Ext-2 AP200. Also record APall and AP200 at matched cutoffs. Paired bootstrap of class clusters, seed 42, 10000 samples. NP and FP vs CLS, FP vs NP. Keep AR and FAR for parity. The six technical checks use two fixed RGB fixtures covering different classes to test worker isolation only. Full evaluation one sketch at a time. Frozen FP32, original RGB resizing 224 bilinear, cosine. No text, tuning, augmentation, seen images or transduction.
+
+Use P1058 B16 and P1059 L14 unchanged for inference. Rerun B32 with the same readouts on both Sketchy splits so NP has identical conditions to CLS and FP. Compare existing B32 V114. Only TU is new for the two larger backbones. Lock checkpoint hashes, data ID order and code before execution. Earlier TU evaluations make this a transfer test, not a first-time use of TU.
