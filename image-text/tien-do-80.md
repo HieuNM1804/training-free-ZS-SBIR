@@ -1510,3 +1510,5 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1057](P1057/README.md) · DINOv2-B/14 trên hai split đầy đủ. FP 8,67 / 12,65. Query theo ảnh và LayerScale 60,05 / 57,99.
 
 [P1058](P1058/README.md) · CLIP ViT-B/16 trên cả hai split. FP 76,01 / 70,03 và NP 73,27 / 69,90.
+
+[P1059](P1059/README.md) · OpenAI CLIP ViT-L/14, 256 patch, Ext‑1 mAP@all và Ext‑2 mAP@200. FP đạt 87,39 / 85,04. NP đạt 83,16 / 85,00. Khi cùng tính mAP@200, FP hơn NP 0,09 / 0,04 điểm.

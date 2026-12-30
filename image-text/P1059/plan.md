@@ -1,0 +1,3 @@
+# P1059 OpenAI CLIP ViT-L/14 at 224
+
+Locked 2026-12-30T17:37:19.740499+07:00. Test FP using all 256 patches against original CLS and natural-query NP, plus FAR and AR with the residual and MLP retained. Same P1058 protocol and readout. Compare paired with B/16, including FP-NP differences between backbones and matched cutoffs. Both full development splits, Ext-1 APall and Ext-2 AP200. Class cluster bootstrap, 10000 replicates seed 42. Frozen FP32 visual, RGB bilinear, one sketch, no augmentation, tuning, text, gallery adaptation, deduplication or TU. Each T4 processes one split. Photo batch 32.
