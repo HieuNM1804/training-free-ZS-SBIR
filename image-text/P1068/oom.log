@@ -1,0 +1,18 @@
+/kaggle/working
+name, memory.free [MiB], utilization.gpu [%]
+Tesla T4, 14912 MiB, 0 %
+Tesla T4, 14912 MiB, 0 %
+e
+  File "/kaggle/working/ph1068a/split1/code/experiments/one_sketch/worker.py", line 126, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/ph1068a/split1/code/experiments/one_sketch/worker.py", line 111, in main
+    index=Index(model,n,T,U)
+  File "/kaggle/working/ph1068a/split1/code/experiments/one_sketch/worker.py", line 65, in __init__
+    self.gallery.append(t.cat([self.words(row) for row in p[:,j].split(32)]))
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.10 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.62 GiB is free. Including non-PyTorch memory, this process has 12.94 GiB memory in use. Of the allocated memory 12.32 GiB is allocated by PyTorch, and 506.03 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+ext2 complete True
