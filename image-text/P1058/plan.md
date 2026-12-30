@@ -1,0 +1,3 @@
+# P1058 · Frozen OpenAI CLIP ViT-B/16
+
+Locked 2026-12-30T17:02:56.371353+07:00. Compare FP vs native CLS and NP (natural query) with V114 patch-only readout. AR and FAR retain CLS residual and MLP with natural and fixed queries. All 196 patches at 224 square. Paired cluster bootstrap by class, 10000 replicates seed 42. Same full Sketchy Ext-1 APall and Ext-2 AP200, frozen FP32, RGB bilinear, one sketch, no tuning, text, gallery calibration, augmentation, deduplication or TU. Use matched CLIP B/32 results from V114 as context. No LayerScale in this checkpoint. Both splits are development data.

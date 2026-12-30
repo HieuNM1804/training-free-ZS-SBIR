@@ -1508,3 +1508,5 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1056](P1056/README.md) · So sánh thuần ảnh trên hai split đầy đủ. DINOv2-B/14 đạt 51,89 / 43,80. Đây là đối chứng riêng với backbone khác.
 
 [P1057](P1057/README.md) · DINOv2-B/14 trên hai split đầy đủ. FP 8,67 / 12,65. Query theo ảnh và LayerScale 60,05 / 57,99.
+
+[P1058](P1058/README.md) · CLIP ViT-B/16 trên cả hai split. FP 76,01 / 70,03 và NP 73,27 / 69,90.
