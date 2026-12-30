@@ -1580,3 +1580,7 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1098](P1098/README.md) · Đối chứng câu cùng độ dài
 
 [P1099](P1099/README.md) · L2 có giải thích được đảo hạng?
+
+[P1100](P1100/README.md) · Lặp tên trong câu hai danh từ. Khi cố định A hoặc B ở vế sau, CLIP chọn từ kia trong cả hai chiều ở 85,84% / 87,66% cặp đầu. Thay ảnh bằng hướng tổng hai vector chữ cũng đạt 86,80% / 87,76%. Hiệu mức đảo chiều ròng giữa đầu và cuối danh sách sau khi trừ hiệu ở đối chứng chữ là +7,08 [3,90, 10,19] / +7,51 [5,14, 9,85] điểm phần trăm. Tín hiệu này đối xứng nên chưa chọn được từ nào đúng.
+
+[P1101](P1101/README.md) · Tách tín hiệu chung của hai từ. Loại. Sau khi chiếu bỏ hướng tổng hai từ, chọn từ tốt hơn trong 51,57% / 50,79% cặp, so với 51,05% / 52,17% theo DD. Chênh +0,52 [−1,93, 2,93] / −1,38 [−3,40, 0,67]. Giữ 10.120 / 8.769 cặp mà cùng một từ tốt hơn từ kia ít nhất 5 AP trên cả hai nửa gallery P302.
