@@ -1,0 +1,5 @@
+# P1068 | Conditional subpatch attention preserving parent attention mass
+
+P468 changed the representation mean at LayerNorm. P1064 changed the set of keys in all layers. Test whether refinement can add fine information while preserving the 49 parent choices in block 0. Each coarse query allocates mass to each old patch by the unmodified frozen softmax. Within it, distribute its original mass by conditional attention over four aligned subcell keys after centering the differences after ln_pre. Only keys and values change. The following blocks still see 50 tokens. One RGB, no augmented views. Use frozen N49 and F49 readout to text dot as in P376. This is not a claim of novelty for kernel reduction or hierarchical attention.
+
+Lock 12 sources per class and the full gallery on each development split. Paired class bootstrap, 10000 reps, seed 42. Reject unless +4 vs Z, positive lower 95 percent endpoint against P376, and above global normalization, wrong-child permutation, uniform conditional weights and each unilateral variant on both splits. Report absolute score and relative effects. Primary acceptance on both full evaluation splits requires at least 80. No TU.

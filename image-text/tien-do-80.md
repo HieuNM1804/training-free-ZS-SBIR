@@ -1502,3 +1502,81 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1053](P1053/README.md) · Cùng nhóm sketch có hạng tên sau 32 theo P1028 chiếm 70,36% / 73,06% phần mAP mất của Z và 71,25% / 75,11% của P376. Chỉ phân tích sau chấm.
 
 [P1054](P1054/README.md) · Rà soát Z và các biến thể từ kết quả đã lưu. Tách 25 cấu hình cố định khỏi các phép chọn dùng nhãn. Không có phương pháp mới được chấm.
+
+## P1063–P1099 · Phân tích lỗi ViT-B/32
+
+Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn và AUC đối thủ chỉ để chẩn đoán. P1097–1099 kiểm tra việc cố định từ đầu của DD trong câu hai danh từ.
+
+[P1063](P1063/README.md) · Giao của các lỗi ở ViT-B/32
+
+[P1064](P1064/README.md) · Có nên sửa phân bố vùng phủ ở cả hai phía?
+
+[P1065](P1065/README.md) · Có nên gỡ hướng thay đổi prompt theo từng cặp từ?
+
+[P1066](P1066/README.md) · Tách miền tham chiếu khỏi cách chọn truy vấn khó
+
+[P1067](P1067/README.md) · Khi hai sketch cùng thiên về một photo
+
+[P1068](P1068/README.md) · Chia vùng nhỏ khi giữ trọng số của patch gốc
+
+[P1069](P1069/README.md) · Vùng do từ đề xuất có được xác nhận trước MLP 10?
+
+[P1070](P1070/README.md) · Khi nào có cơ hội sửa và khi nào bộ chọn thực sự sửa được?
+
+[P1071](P1071/README.md) · Giữ tổng attention trên mỗi patch, thay phân bổ giữa các head
+
+[P1072](P1072/README.md) · Độ tự tin dự báo cơ hội sửa sau khi ghép độ khó?
+
+[P1073](P1073/README.md) · CLS có gửi lại phần thông tin dư thừa cho từng patch?
+
+[P1074](P1074/README.md) · Cận khi phân bổ lại xác suất từ của photo
+
+[P1075](P1075/README.md) · Khi hai photo cùng chọn từ đứng đầu của sketch
+
+[P1076](P1076/README.md) · Để từng photo chọn cách đọc sketch
+
+[P1077](P1077/README.md) · Đóng góp của tên khi các cách đọc cùng thất bại
+
+[P1078](P1078/README.md) · Thông tin ở các hạng 33–512 của DD
+
+[P1079](P1079/README.md) · Các từ còn lại có nhận ra từ hữu ích?
+
+[P1080](P1080/README.md) · Các vector ảnh có nhận ra từ hữu ích ở hạng 33–512?
+
+[P1081](P1081/README.md) · Hai từ gần hòa theo DD có được FP phân biệt đúng?
+
+[P1082](P1082/README.md) · Khớp cả biên từ và độ khó trước khi so sketch
+
+[P1083](P1083/README.md) · Ép query cho cùng logit trên các patch giống nhau trước mã vị trí
+
+[P1084](P1084/README.md) · Chặn đường từ drawing vào token chỉ vật
+
+[P1085](P1085/README.md) · Có bao nhiêu từ hữu ích sau hạng 32?
+
+[P1086](P1086/README.md) · Các từ gần nghĩa có chỉ ra từ hữu ích?
+
+[P1087](P1087/README.md) · Có bao nhiêu từ cùng mô tả vật thể?
+
+[P1088](P1088/README.md) · Ghép vị trí của các head ở cả sketch và photo
+
+[P1089](P1089/README.md) · Chọn theo AP có nhãn trên cùng nhóm sketch
+
+[P1090](P1090/README.md) · Chỉ sửa lớp thiếu tên nguyên vẹn có đủ không?
+
+[P1091](P1091/README.md) · AP của một từ đúng khi sketch xếp từ ấy rất thấp
+
+[P1092](P1092/README.md) · Hạng sau 32 và bằng chứng từ trong top 32 DD
+
+[P1093](P1093/README.md) · Lớp đúng thắng đối thủ mạnh nhất bao nhiêu lần?
+
+[P1094](P1094/README.md) · FP có phân biệt được đối thủ mà DD chọn?
+
+[P1095](P1095/README.md) · CLS và trung bình patch qua 12 block khi đối thủ do từ chọn
+
+[P1096](P1096/README.md) · Kích hoạt ở các patch kề nhau có phân biệt được đối thủ của DD?
+
+[P1097](P1097/README.md) · Cố định từ DD đứng đầu ở vế mô tả hình dáng
+
+[P1098](P1098/README.md) · Đối chứng câu cùng độ dài
+
+[P1099](P1099/README.md) · L2 có giải thích được đảo hạng?

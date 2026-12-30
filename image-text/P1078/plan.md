@@ -1,0 +1,3 @@
+# P1078 | Does the 512-word oracle transfer beyond list length?
+
+Use only evaluator outputs from P1066, independent sketches, frozen DD. Recover 512 IDs per query and compare first 32 to P301. Use P302 oracle to select on one gallery half and test on the other, symmetrized. Primary group defined by P1063 intersection before looking. Compare 32 and 512 with different-class donors from the same difficult group, all target labels fixed. Also replace only the suffix. Report nominal class bootstrap conditional on donor pool. A labeled analysis of the existing methods, no retrieval method. The primary null is no incremental gain from own suffix over donor suffix on either split.

@@ -1,0 +1,5 @@
+# P1069 | Test spatial prediction across block 10 MLP
+
+Keep the same 32 proposal routes as P538. Rank patch values after block 10 MLP by the contrast to the mean of the top 32 text vectors. Assign the same sorted F49 weights as P539. Use the standardized spatial agreement of each proposed assignment with the pre-MLP evidence for that contrast. Under independent uniform within-head permutations the variance of each centered inner product is the product of squared norms divided by 48. Select a single route, recompute MLP 11 and use the full vocabulary and DD gallery. This is an earlier state of the same input, not statistically independent. No label, paired source, proposal selection by photo or gallery information.
+
+Reject unless +4 vs Z and beats DD, P376 and the shuffled position control with positive class-paired 95% intervals on each split. Same pilot and full galleries as P1068. Check P538, self-vote, unstandardized pre-MLP and permuted sites. No threshold tuning. Final target >=80 both full splits.

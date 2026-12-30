@@ -1,0 +1,3 @@
+# P1094 | FP có phân biệt được đối thủ mà DD chọn?
+
+Hậu kiểm trên 1.000 / 840 sketch của P1066, đối thủ chọn theo P1093. Tính AUC ghép cặp photo cùng lớp khác nguồn với photo đối thủ trên nửa còn lại. Bỏ ảnh nguồn riêng cho chẩn đoán, giữ nguyên toàn gallery lúc tính mAP. Với 132 / 74 sketch khó có tên sau hạng 32 DD, FP đạt 27,25 / 32,84% so đối thủ, 72,73 / 76,63% so lớp sai ngẫu nhiên. CLIP gốc đạt 34,65 / 38,19% so đối thủ. Không có bằng chứng FP thắng đối thủ ở nhóm này. Đã dùng AP của FP khi chọn nhóm khó. Xem summary.csv cho nhóm bỏ điều kiện khó. Tái lập collect.py trên cache P1066 và P1078 qua research.ipynb, audit.py với dữ liệu P1093. Bootstrap lớp 10.000 lần, seed 42.

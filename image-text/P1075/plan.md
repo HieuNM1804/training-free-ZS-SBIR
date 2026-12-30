@@ -1,0 +1,3 @@
+# P1075 | Collision of three individual top words
+
+Same P1073 split and independent retrieval. P959 measured a shared dominant product. Here a query and both photos share their individual argmax, which need not be a wrong word. In evaluator only, count their AP loss contribution, and the maximum AP attainable by permuting only photos predicting that word among their existing positions. At 200 optimize number of those hits. Separately compare patch mean, weighted dispersion and shifted-channel placebo AUC excluding the source from comparisons only. Reject scope if ceiling below 80 on either pilot or mean gain below four points on either. Label analysis only. No label enters inference. No TU.
