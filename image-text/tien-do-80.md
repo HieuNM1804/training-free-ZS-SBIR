@@ -1506,3 +1506,5 @@ Lợi ích khớp hình học cũng xuất hiện cho sketch khác lớp. Ngay t
 [P1055](P1055/README.md) · Nhánh thuần ảnh riêng, pilot FirstHit 56,28 / 49,36. Loại do thua FP và không vượt đối chứng xóa liên kết photo.
 
 [P1056](P1056/README.md) · So sánh thuần ảnh trên hai split đầy đủ. DINOv2-B/14 đạt 51,89 / 43,80. Đây là đối chứng riêng với backbone khác.
+
+[P1057](P1057/README.md) · DINOv2-B/14 trên hai split đầy đủ. FP 8,67 / 12,65. Query theo ảnh và LayerScale 60,05 / 57,99.
