@@ -1,0 +1,5 @@
+# P1095 | CLS và trung bình patch qua 12 block khi đối thủ do từ chọn
+
+Không có cách đọc nào trong 26 phép thử đạt tiêu chí đã khóa. Cùng mẫu và đối thủ như P1094. So cosine từng trạng thái đã trừ trung bình kênh và chuẩn hóa. Các tầng trung gian chưa qua phép chiếu ảnh cuối. Nghiên cứu trên research.ipynb với 1.000 / 840 sketch và toàn gallery. Trên 295 / 312 sketch hạng DD sau 32, FP đạt AUC 52,17 / 59,07. CLS sau block 12 đạt 47,73 / 52,71. Trung bình patch sau block 12 đạt 49,27 / 48,54. Chưa thể quy lỗi cho tầng đầu tiên cụ thể. Không dùng nhãn và nguồn khi truy hồi.
+
+Bootstrap 10.000 lượt theo lớp, seed 42. Cận dưới đồng thời dùng phân vị 97,5% của sai lệch dương lớn nhất chung cho AUC và hiệu so với FP trên 26 phép thử mỗi split. Chỉ cột pilot_map tính trên toàn bộ sketch mẫu. Sai lệch cực đại của bốn hàng điểm trên ảnh tham chiếu so với P1066 và các AUC tương ứng P1094 đều bằng 0. Chạy audit.py và rank_check.py trên zip đã lưu cùng nguồn của P1094. Để trích xuất lại dùng bridge.py launch ph1095a, monitor.py và collect.py với cache P1066, tệp P302 và P1078.
