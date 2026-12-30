@@ -1,0 +1,66 @@
+coverage 1 300
+Traceback (most recent call last):
+  File "/kaggle/working/ph1055a/image/run.py", line 52, in <module>
+    audit.run(root,lock,proof)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/image/audit/probe.py", line 41, in run
+    meta,rgb = e.index(w,[photos[i] for i in ix])
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/image/experiments/one_sketch/evaluate.py", line 78, in index
+    worker.stdin.write(raw)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+[]
+std,self.perm,self.axis)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/ph1055a/split1/proof/code/experiments/one_sketch/paths.py", line 133, in encode
+    return (t.stack(feats,1), *factored(z,att,table,route(z),linear,perm))
+                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/split1/proof/code/experiments/one_sketch/paths.py", line 254, in factored
+    T=first_hit(A,r)
+  File "/kaggle/working/ph1055a/split1/proof/code/experiments/one_sketch/paths.py", line 238, in first_hit
+    x=t.linalg.solve(t.eye(49,device=a.device,dtype=a.dtype)-(a-b),b)
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+coverage 2 252
+Traceback (most recent call last):
+  File "/kaggle/working/ph1055a/image/run.py", line 52, in <module>
+    audit.run(root,lock,proof)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/image/audit/probe.py", line 41, in run
+    meta,rgb = e.index(w,[photos[i] for i in ix])
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/image/experiments/one_sketch/evaluate.py", line 78, in index
+    worker.stdin.write(raw)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+[]
+std,self.perm,self.axis)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/ph1055a/split2/proof/code/experiments/one_sketch/paths.py", line 133, in encode
+    return (t.stack(feats,1), *factored(z,att,table,route(z),linear,perm))
+                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ph1055a/split2/proof/code/experiments/one_sketch/paths.py", line 254, in factored
+    T=first_hit(A,r)
+  File "/kaggle/working/ph1055a/split2/proof/code/experiments/one_sketch/paths.py", line 238, in first_hit
+    x=t.linalg.solve(t.eye(49,device=a.device,dtype=a.dtype)-(a-b),b)
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+name, memory.free [MiB], utilization.gpu [%]
+Tesla T4, 14912 MiB, 0 %
+Tesla T4, 14912 MiB, 0 %
+restored 22
