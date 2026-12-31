@@ -1590,3 +1590,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1103](P1103/README.md) · Cố định từ hạng hai không cải thiện quyết định trên cặp đầu.
 
 [P1104](P1104/README.md) · Query của photo đọc sketch đạt 75,18 / 79,23 trên mẫu thử. Loại.
+
+[P1105](P1105/README.md) · Chọn theo AP đúng giữa P376 và P1104 chỉ đạt 75,98 / 81,08 trên mẫu thử.
