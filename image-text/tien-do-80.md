@@ -1598,3 +1598,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1107](P1107/README.md) · Độ lệch của mẫu 12 sketch mỗi lớp.
 
 [P1108](P1108/README.md) · Đảo điều kiện attention không cải thiện so với P376 trên mẫu 1.000 / 840.
+
+[P1109](P1109/README.md) · Trùng lớp đối thủ ở bản vẽ cùng nguồn chênh AP lớn.
