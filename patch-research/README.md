@@ -79,3 +79,14 @@ Trên nửa gallery không tham gia chọn, ghép hạng 1–2, 3–4, …, 199�
 Mức giảm tỷ lệ mất ít nhất 10 AP là 1,95 [0,83, 3,25] và 4,69 [2,25, 7,39] điểm phần trăm. Nhóm ảnh chung loại được 539 và 969 trường hợp giảm mạnh, đồng thời phát sinh 263 và 374 ca mới. Cả hai chiều khi tách đôi gallery đều cho mức giảm với cận dưới dương ở ngưỡng 5, 10 và 20 AP. Chênh mAP trung bình có khoảng 95% chứa 0 trên cả hai split. Bằng chứng rõ nhất nằm ở việc giảm những lần lựa chọn làm AP giảm mạnh. Các phép đo là hậu kiểm trên hai split phát triển, chưa điều chỉnh cho việc thử nhiều giả thuyết.
 
 [Mã](patchstudy/selqppcheck.py) · [Ext-1](patchstudy/selqppcheck_1.json) · [Ext-2](patchstudy/selqppcheck_2.json)
+
+
+## Liên hệ với các nghiên cứu trước
+
+Phần này đối chiếu tóm tắt công bố và tài liệu của repo. Phạm vi tìm kiếm chưa đủ để tuyên bố đầu tiên.
+
+- [ZSE-SBIR, CVPR 2023](https://doi.org/10.1109/CVPR52729.2023.02236) học cách tạo token vùng và đối sánh hai phía. Ở đây, gallery chỉ lưu FP toàn ảnh. Một trong 49 token có sẵn được chọn cho toàn bộ truy vấn.
+- [iQPP, SIGIR 2023](https://doi.org/10.1145/3539618.3591901) nghiên cứu dự đoán chất lượng truy vấn ảnh. [WRIG](https://doi.org/10.1145/3545112) dùng phân bố điểm của các biến thể truy vấn. [Chọn biến thể bằng QPP, SIGIR 2026](https://doi.org/10.1145/3805712.3808571) xét lựa chọn giữa các diễn đạt của cùng nhu cầu tìm kiếm. Ba công trình đặt tiền lệ cho việc chấm chất lượng ứng viên.
+- [Modeling the Visual Ambiguity of Human Sketches, CVPR 2026](https://doi.org/10.1109/CVPR54509.2026.01575) xử lý sự mơ hồ trong giám sát sketch–photo. Trong nghiên cứu hiện tại, sai lệch ở nhóm ảnh khởi đầu là giới hạn đo được khi truy vấn.
+
+**Vì sao dùng chung tập R?** Gọi s là vector điểm cosine của một patch trên N photo và b là vector nhị phân đánh dấu m ảnh trong R. Với độ lệch chuẩn mẫu và phương sai khác 0, tương quan Pearson giữa s và b bằng điểm chọn patch ở bước 4 nhân với √(Nm / ((N−1)(N−m))). Hệ số này cố định cho mọi patch. Ta đang chọn patch có phân bố điểm tương quan mạnh nhất với cùng một chỉ báo nhóm ảnh. Nếu từng patch tự tạo nhóm, nó có thể đạt điểm cao bằng cách ủng hộ một nhóm ảnh khác hẳn. Việc dùng chung nhóm làm giảm số ca mất AP lớn trong thí nghiệm trên, đồng thời có thể giữ lại sai lệch của FP. Tương quan và mở rộng truy vấn đều là công cụ đã biết. Phần cần kiểm chứng sâu hơn là giá trị của cách chọn token này trên một benchmark độc lập.
