@@ -1624,3 +1624,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1120](P1120/README.md) · Khi ghép đối thủ có tỷ lệ lỗi CLIP gốc gần bằng nhau, FP giảm lỗi ở lớp đối chứng 19,23 / 22,30 điểm phần trăm. Lớp N49 chọn sai có mức thay đổi cao hơn đối chứng 26,20 / 30,07 điểm.
 
 [P1121](P1121/README.md) · Ở 69/150 và 72/143 lỗi tên N49, lớp nhầm đã thắng ở cả hai nửa mẫu khi đọc CLS sau block 11. Chưa xác định phía gây lỗi.
+
+[P1122](P1122/README.md) · Chỉ đổi query sketch N49 sang F49, giữ photo F49. Trong nhóm lỗi N49 đã nghiêng về lớp nhầm ở CLS11, tên đúng quay lại 5/69 và 5/72. AP qua từ thay đổi gần 0 và −0,85 điểm.
