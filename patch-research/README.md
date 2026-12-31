@@ -1,0 +1,52 @@
+# Chọn một patch sketch dựa vào gallery photo không nhãn
+
+Mỗi truy vấn là một sketch RGB. OpenAI CLIP ViT-B/32 đóng băng, không thêm mô hình, không dùng nhãn, tên lớp hay sketch khác khi chọn. Cần đọc gallery trước khi chọn patch. Kết quả dùng cùng cấu hình cho hai split phát triển Sketchy. Cấu hình được chọn sau khi khảo sát cả hai split.
+
+| Truy vấn | Ext-1 mAP@all | P@100 | Ext-2 mAP@200 | P@200 |
+|---|---:|---:|---:|---:|
+| FP | 69,159 | 76,854 | 64,692 | 61,531 |
+| Một patch do gallery chọn | **74,358** | **79,521** | **69,795** | **67,669** |
+| Tâm 200 ảnh để truy hồi trực tiếp trong gallery đã trừ trung bình | 78,674 | 80,165 | 69,245 | 67,756 |
+
+Mức tăng so với FP là +5,199 và +5,104 điểm. Khoảng 95% theo lớp là [4,00, 6,50] và [2,71, 7,35], dùng 10.000 lần bootstrap ghép cặp, seed 42. Cận dưới chưa đạt +5. Chạy lại từ RGB với bộ chấm KD-SBIR cho 14.179 và 12.694 sketch cho cùng chuỗi chỉ số patch với lần chấm từ vector. Xem [Ext-1](patchstudy/selrgb_1.json) và [Ext-2](patchstudy/selrgb_2.json).
+
+## Cách chọn
+
+1. Mỗi photo có một vector FP đơn vị g. Lưu trung bình μ, hiệp phương sai mẫu C của gallery và các hướng h = normalize(g − μ).
+2. Giữ 12 trong 49 patch gần FP của sketch nhất theo cosine. Mỗi patch là một vector 512 chiều đã tích hợp ngữ cảnh qua 11 block. Không suy diễn nó là một bộ phận vật thể.
+3. Với vector FP sketch f, lấy 200 ảnh có (f − μ)ᵀg lớn nhất. Gọi u là trung bình các h của chúng. Chọn tập R gồm 400 ảnh có uᵀh lớn nhất.
+4. Với từng patch p, tính (pᵀ(mean(g trong R) − μ)) / sqrt(pᵀCp). Đại lượng này đo mức patch ưu tiên nhóm R so với toàn gallery, theo đơn vị độ lệch chuẩn cosine của chính patch. Tính từ các thống kê có sẵn giúp tránh xếp hạng riêng từng patch.
+5. Chọn patch có điểm cao nhất. Xếp hạng lại toàn bộ photo bằng đúng cosine pᵀg. Kết quả không trộn thêm điểm FP hoặc tâm ảnh. Hàm [retrieve_one](patchstudy/selindex.py) trả chỉ số patch 0–48 và một điểm cho từng photo.
+
+## Kiểm chứng và giới hạn
+
+Trong 32 cấu hình khảo sát, 12 ứng viên, 200 ảnh khởi đầu và 400 ảnh tham chiếu đạt trung bình mAP hai split cao nhất. Mức tăng trên toàn lưới từ 4,38 đến 5,35 và từ 3,82 đến 5,10 điểm. Khoảng tin cậy mô tả cấu hình cố định, chưa hiệu chỉnh việc chọn trên dữ liệu phát triển. Xem [lưới Ext-1](patchstudy/selscale_1.json) và [Ext-2](patchstudy/selscale_2.json).
+
+- Chia ngẫu nhiên gallery thành hai nửa theo chỉ số, dùng nửa A để chọn patch rồi tìm trên B. Mức tăng so với FP cùng nửa là 5,06 và 5,40. Đảo chiều được 5,21 và 5,64. Hai nửa dùng 100 ảnh khởi đầu và 200 ảnh tham chiếu. Đây là kiểm tra tách ảnh, các lớp vẫn trùng nhau. [Ext-1](patchstudy/selcheck_1.json) và [Ext-2](patchstudy/selcheck_2.json).
+- So với FP, 24/25 và 18/21 lớp tăng. Các lớp giảm gồm ray (−1,75), bat (−5,62), saw (−9,80), scissors (−1,89), ba lớp sau ở Ext-2. Có 752 và 1.348 sketch bị giảm ít nhất 10 AP.
+- Khi ít hơn một nửa trong 200 ảnh khởi đầu cùng lớp với sketch, mức tăng chỉ là −0,01 trên 3.158 sketch Ext-1 và +0,54 trên 4.407 sketch Ext-2. Nhóm còn lại tăng 6,69 và 7,53 điểm. Chỉ dùng nhãn để phân tích sau khi chấm. Loại toàn bộ ảnh khởi đầu lẫn ảnh tham chiếu khỏi phần xếp hạng, P@200 vẫn tăng 7,30 và 7,86 điểm so với FP. [Ext-1](patchstudy/selheld_1.json) và [Ext-2](patchstudy/selheld_2.json).
+- So với mở rộng truy vấn trực tiếp bằng tâm nhóm ảnh, điểm giảm 4,32 trên Ext-1. Chênh +0,55 ở Ext-2 có khoảng 95% từ −1,94 đến +3,23. Không thể kết luận chọn patch vượt đối chứng này.
+
+## Phân tích cơ chế
+
+Đổi 400 ảnh tham chiếu thành ảnh ngẫu nhiên có hoàn lại cho 48,57 và 47,98. Dùng cosine với tâm nhóm ban đầu để chọn patch cho 73,45 và 69,03. Bỏ chuẩn hóa theo độ lệch chuẩn còn 73,93 và 69,43. Tác động của chuẩn hóa nhỏ hơn nhiều so với việc xác định nhóm ảnh. [Đối chứng Ext-1](patchstudy/selcontrols_1.json) và [Ext-2](patchstudy/selcontrols_2.json).
+
+Trong hai nửa gallery ngẫu nhiên, bộ chọn đồng ý về vị trí trên 92,70% và 88,18% truy vấn. Khi độ tập trung của 200 ảnh khởi đầu thấp, rủi ro mất ít nhất 10 AP tăng nhưng nhiều truy vấn cũng được cải thiện mạnh. Nếu giữ FP cho 25% có độ tập trung thấp nhất, mức tăng trung bình chỉ còn 2,89 và 3,21. Phân vị là phép phân tích hậu kiểm. Không dùng phân vị đó khi truy vấn. [Ext-1](patchstudy/selrisk_1.json) và [Ext-2](patchstudy/selrisk_2.json).
+
+Chọn patch rồi mở rộng bằng 200 ảnh do patch tìm được đạt 78,94 và 70,79. So với mở rộng trực tiếp, chênh +0,27 và +1,55 đều có khoảng 95% chứa 0. Không gán điểm số của phép mở rộng này cho truy hồi chỉ bằng patch. [Ext-1](patchstudy/selverify_1.json) và [Ext-2](patchstudy/selverify_2.json).
+
+Phản hồi giả liên quan và mở rộng truy vấn có tiền lệ, trong đó có [Chum và cộng sự, ICCV 2007](https://www.microsoft.com/en-us/research/publication/total-recall-automatic-query-expansion-with-a-generative-feature-model-for-object-retrieval/). Giả thuyết đáng theo đuổi là dùng độ phân biệt chuẩn hóa để chọn một token của sketch gốc. Kết quả chưa chứng minh tính mới theo nghĩa ưu tiên công bố hay lợi thế nhất quán của token so với mở rộng truy vấn.
+
+## Tái lập từ ảnh RGB
+
+Dùng Linux CUDA với `libseccomp.so.2` và các thư viện trong `../requirements.txt`. Các phiên bản đã chạy trên T4 được ghi trong `patchstudy/selrgb_1.json`. `FP_ROOT` chứa `photo/<class>` và `sketch/<class>` của Sketchy. `FP_CLIP` trỏ đến checkpoint JIT ViT-B/32 của OpenAI. `ab_src/config.json` lưu mã băm trọng số, danh sách ảnh và pixel gallery. Đặt biến môi trường trước khi chạy. Tiến trình đánh giá trên Linux chặn tạo socket Internet.
+
+```bash
+cd patch-research
+export FP_ROOT=/path/to/Sketchy
+export FP_CLIP=/path/to/ViT-B-32.pt
+export PYTHONPATH="$PWD/ab_src${PYTHONPATH:+:$PYTHONPATH}"
+python -Bu patchstudy/selrgb.py
+```
+
+Hai tệp `selrgb_1.json` và `selrgb_2.json` được tạo ở thư mục chạy. Trong `metric`, các hàng lần lượt là FP, patch đã chọn, mở rộng truy vấn. Mỗi hàng chứa mAP và precision theo phần trăm. So `picked` với bản tham chiếu trong `patchstudy/` để kiểm tra vị trí đã chọn. Cách này không cần các bảng AP oracle, bộ nhớ đệm hay cầu nối notebook. Các script nghiên cứu như `selcheck.py`, `selcontrols.py` dùng bộ nhớ đệm ngoài Git. Khi cần tái tạo, chạy trong một thư mục trống, theo thứ tự `gallery_fp`, `phmax`, `pair47`, `selcache2`, `allpatch`, rồi tới script phân tích. Với mỗi tên, chạy `python -Bu /path/to/patchstudy/NAME.py > NAME.log 2>&1` để lưu cả nhật ký mã băm. Cần giữ `PYTHONPATH` trỏ tới `ab_src` như trên.
