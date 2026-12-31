@@ -1622,3 +1622,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1119](P1119/README.md) · Chọn lỗi chỉ bằng N49. So với CLIP gốc, FP giảm tỷ lệ ảnh sai thắng ảnh đúng ở các lớp còn lại 14,95 / 12,78 điểm phần trăm. Với lớp N49 gọi nhầm, thay đổi +5,78 / +3,96 có khoảng tin cậy chứa 0.
 
 [P1120](P1120/README.md) · Khi ghép đối thủ có tỷ lệ lỗi CLIP gốc gần bằng nhau, FP giảm lỗi ở lớp đối chứng 19,23 / 22,30 điểm phần trăm. Lớp N49 chọn sai có mức thay đổi cao hơn đối chứng 26,20 / 30,07 điểm.
+
+[P1121](P1121/README.md) · Ở 69/150 và 72/143 lỗi tên N49, lớp nhầm đã thắng ở cả hai nửa mẫu khi đọc CLS sau block 11. Chưa xác định phía gây lỗi.
