@@ -1600,3 +1600,7 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1108](P1108/README.md) · Đảo điều kiện attention không cải thiện so với P376 trên mẫu 1.000 / 840.
 
 [P1109](P1109/README.md) · Trùng lớp đối thủ ở bản vẽ cùng nguồn chênh AP lớn.
+
+[P1110](P1110/README.md) · Phân biệt cùng hai tên trên sketch và ảnh nguồn. Khi tên đúng sau hạng 32 DD, xét các cặp có cả hai tên trong từ điển. N49 đạt 63,50% / 71,69%, photo F49 đạt 99,38% / 99,14%. Có 267 trên 295 và 299 trên 312 sketch đủ điều kiện. Hạng và đối thủ chọn bằng sketch, nên có thiên lệch chọn mẫu.
+
+[P1111](P1111/README.md) · Kiểm tra cả phần ảnh mở rộng. Giữ đối thủ P1110. Trên 14.600 / 10.452 ảnh ngoài danh sách nguồn, tỷ lệ chọn đúng giữa hai tên là 99,11% / 96,99%. Hơn sketch 35,61 [26,32, 45,30] / 25,30 [16,89, 33,65] điểm phần trăm. Cần kiểm soát cách chọn đối thủ trước khi diễn giải nguyên nhân.
