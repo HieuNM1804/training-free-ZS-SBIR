@@ -1596,3 +1596,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1106](P1106/README.md) · Hậu kiểm không ủng hộ lợi ích của query riêng cho từng photo.
 
 [P1107](P1107/README.md) · Độ lệch của mẫu 12 sketch mỗi lớp.
+
+[P1108](P1108/README.md) · Đảo điều kiện attention không cải thiện so với P376 trên mẫu 1.000 / 840.
