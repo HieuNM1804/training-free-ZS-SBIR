@@ -1620,3 +1620,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1118](P1118/README.md) · Trên 44 / 53 ca trùng tên sai, trong các cặp ảnh nguồn được lấy mẫu khác nguồn truy vấn, ảnh lớp nhầm thắng lớp đúng 84,46% / 78,01% với P376 và 82,08% / 76,47% với FP.
 
 [P1119](P1119/README.md) · Chọn lỗi chỉ bằng N49. So với CLIP gốc, FP giảm tỷ lệ ảnh sai thắng ảnh đúng ở các lớp còn lại 14,95 / 12,78 điểm phần trăm. Với lớp N49 gọi nhầm, thay đổi +5,78 / +3,96 có khoảng tin cậy chứa 0.
+
+[P1120](P1120/README.md) · Khi ghép đối thủ có tỷ lệ lỗi CLIP gốc gần bằng nhau, FP giảm lỗi ở lớp đối chứng 19,23 / 22,30 điểm phần trăm. Lớp N49 chọn sai có mức thay đổi cao hơn đối chứng 26,20 / 30,07 điểm.
