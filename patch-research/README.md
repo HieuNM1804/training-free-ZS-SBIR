@@ -50,3 +50,19 @@ python -Bu patchstudy/selrgb.py
 ```
 
 Hai tệp `selrgb_1.json` và `selrgb_2.json` được tạo ở thư mục chạy. Trong `metric`, các hàng lần lượt là FP, patch đã chọn, mở rộng truy vấn. Mỗi hàng chứa mAP và precision theo phần trăm. So `picked` với bản tham chiếu trong `patchstudy/` để kiểm tra vị trí đã chọn. Cách này không cần các bảng AP oracle, bộ nhớ đệm hay cầu nối notebook. Các script nghiên cứu như `selcheck.py`, `selcontrols.py` dùng bộ nhớ đệm ngoài Git. Khi cần tái tạo, chạy trong một thư mục trống, theo thứ tự `gallery_fp`, `phmax`, `pair47`, `selcache2`, `allpatch`, rồi tới script phân tích. Với mỗi tên, chạy `python -Bu /path/to/patchstudy/NAME.py > NAME.log 2>&1` để lưu cả nhật ký mã băm. Cần giữ `PYTHONPATH` trỏ tới `ab_src` như trên.
+
+## Hướng của patch có quan trọng không?
+
+Giữ nguyên FP, 12 ứng viên, cosine với FP, cosine giữa các patch và cùng tập ảnh tham chiếu. Cho bộ chọn chạy lại sau mỗi biến đổi trực giao. Thí nghiệm này kiểm tra liệu hình học nội bộ sketch có đủ để giải thích kết quả. Các vector biến đổi là đối chứng tổng hợp.
+
+| Biểu diễn | Ext-1 | Ext-2 |
+|---|---:|---:|
+| Patch gốc | 74,36 | 69,80 |
+| Đảo dấu thành phần vuông góc với FP và chọn lại | 72,61 | 67,88 |
+| Xoay ngẫu nhiên giữ FP cố định và chọn lại, trung bình ba lần | 70,90 | 66,55 |
+
+Với f và p đã chuẩn hóa, phép đảo là 2(pᵀf)f − p. Trong đối chứng ngẫu nhiên, dùng QR của ma trận Gaussian rồi phản xạ để đưa FP trở về hướng cũ. Seed 42, 43, 44. Sai số lớn nhất của FP hoặc ma trận Gram dưới 0,000003. Patch thật hơn phép đảo 1,74 [1,07, 2,50] và 1,91 [0,69, 3,29] điểm. So với trung bình ba lần xoay, mức tăng là 3,45 [2,57, 4,46] và 3,25 [1,68, 4,92]. Các hướng tổng hợp vẫn vượt FP khi được chọn bằng gallery. Kết quả cho thấy hướng của token gốc có ích, chưa tách được ngữ nghĩa vật thể khỏi cấu trúc chung của không gian CLIP.
+
+[Đảo](patchstudy/selmirror.py) · [Xoay](patchstudy/selrotate.py) · [Kết quả Ext-1](patchstudy/selrotate_1.json) · [Ext-2](patchstudy/selrotate_2.json)
+
+Trên nửa gallery không tham gia chọn, ghép hạng 1–2, 3–4, …, 199–200 theo điểm mở rộng. Chỉ xét cặp gồm một ảnh đúng và một ảnh sai. Lấy trung bình trong từng truy vấn rồi giữa truy vấn. So với FP, patch tăng 0,30 [−3,93, 5,05] điểm phần trăm trên 5.617 truy vấn Ext-1 và 6,45 [2,34, 10,33] trên 8.087 truy vấn Ext-2. [Phép đo](patchstudy/seladjacent.py). Các kiểm tra này chạy trên Tesla T4 cùng mã chọn ở commit 18a4ac05.
