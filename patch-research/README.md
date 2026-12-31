@@ -66,3 +66,16 @@ Với f và p đã chuẩn hóa, phép đảo là 2(pᵀf)f − p. Trong đối 
 [Đảo](patchstudy/selmirror.py) · [Xoay](patchstudy/selrotate.py) · [Kết quả Ext-1](patchstudy/selrotate_1.json) · [Ext-2](patchstudy/selrotate_2.json)
 
 Trên nửa gallery không tham gia chọn, ghép hạng 1–2, 3–4, …, 199–200 theo điểm mở rộng. Chỉ xét cặp gồm một ảnh đúng và một ảnh sai. Lấy trung bình trong từng truy vấn rồi giữa truy vấn. So với FP, patch tăng 0,30 [−3,93, 5,05] điểm phần trăm trên 5.617 truy vấn Ext-1 và 6,45 [2,34, 10,33] trên 8.087 truy vấn Ext-2. [Phép đo](patchstudy/seladjacent.py). Các kiểm tra này chạy trên Tesla T4 cùng mã chọn ở commit 18a4ac05.
+
+## Cùng một nhóm ảnh làm chuẩn giúp giảm số lần chọn sai nghiêm trọng
+
+Đối chứng lấy 400 photo có cosine cao nhất của chính từng patch. Cả hai cách đều xét cùng 12 patch, dùng cùng cách chuẩn hóa và chấm toàn gallery bằng một patch. Đây là đối chứng lấy cảm hứng từ [phân tích chất lượng truy vấn trong repo](../docs/TRAINING_FREE_LITERATURE_VI.md), không tái lập nguyên bộ xếp hạng nhiều góc nhìn.
+
+| Cách chọn | mAP Ext-1 | mAP Ext-2 | Số sketch mất ít nhất 10 AP so với FP trên Ext-1 | Ext-2 |
+|---|---:|---:|---:|---:|
+| Mỗi patch có 400 ảnh riêng | 74,51 | 68,06 | 1.028 | 1.943 |
+| 400 ảnh chung | 74,36 | 69,80 | 752 | 1.348 |
+
+Mức giảm tỷ lệ mất ít nhất 10 AP là 1,95 [0,83, 3,25] và 4,69 [2,25, 7,39] điểm phần trăm. Nhóm ảnh chung loại được 539 và 969 trường hợp giảm mạnh, đồng thời phát sinh 263 và 374 ca mới. Cả hai chiều khi tách đôi gallery đều cho mức giảm với cận dưới dương ở ngưỡng 5, 10 và 20 AP. Chênh mAP trung bình có khoảng 95% chứa 0 trên cả hai split. Bằng chứng rõ nhất nằm ở việc giảm những lần lựa chọn làm AP giảm mạnh. Các phép đo là hậu kiểm trên hai split phát triển, chưa điều chỉnh cho việc thử nhiều giả thuyết.
+
+[Mã](patchstudy/selqppcheck.py) · [Ext-1](patchstudy/selqppcheck_1.json) · [Ext-2](patchstudy/selqppcheck_2.json)
