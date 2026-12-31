@@ -1588,3 +1588,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1102](P1102/README.md) · Loại. ShapeQ 72,89 / 79,40 trên mẫu thử.
 
 [P1103](P1103/README.md) · Cố định từ hạng hai không cải thiện quyết định trên cặp đầu.
+
+[P1104](P1104/README.md) · Query của photo đọc sketch đạt 75,18 / 79,23 trên mẫu thử. Loại.
