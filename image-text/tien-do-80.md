@@ -1618,3 +1618,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1117](P1117/README.md) · Trong 137 / 136 ca ảnh nguồn đúng và sketch sai, có 98 / 91 ca cả bốn cách đọc đều sai, 44 / 53 ca cùng chọn một tên sai. Mức trùng vượt đối chứng tráo trong lớp 28,80 / 27,72 điểm phần trăm.
 
 [P1118](P1118/README.md) · Trên 44 / 53 ca trùng tên sai, trong các cặp ảnh nguồn được lấy mẫu khác nguồn truy vấn, ảnh lớp nhầm thắng lớp đúng 84,46% / 78,01% với P376 và 82,08% / 76,47% với FP.
+
+[P1119](P1119/README.md) · Chọn lỗi chỉ bằng N49. So với CLIP gốc, FP giảm tỷ lệ ảnh sai thắng ảnh đúng ở các lớp còn lại 14,95 / 12,78 điểm phần trăm. Với lớp N49 gọi nhầm, thay đổi +5,78 / +3,96 có khoảng tin cậy chứa 0.
