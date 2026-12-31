@@ -1,0 +1,3 @@
+# Kiểm tra cặp block cho FP
+
+FP dùng block 12 làm đầu đọc. Chọn các trạng thái sau block 8 đến 11, không dùng đầu ra block 12 để tránh lặp lại đầu đọc. Đo cùng phía và khác phía trên một chỉ mục photo cho mỗi cách đọc. So sánh mức tăng nội suy 0,5 so với hai đầu mút cùng cặp, đo cả nguyên nhân do trung bình ở logits và ở value. So thêm với trung bình trạng thái trước layer norm. Không trừ viền. Mẫu 1536 mỗi split seed 42, không chọn tham số riêng theo tập. Dự đoán lợi ích 10–11 trên Ext-1 nằm chủ yếu ở photo, trên Ext-2 có cả hai phía. Chỉ coi là riêng cho cặp 10–11 nếu hơn tất cả cặp lân cận cùng điều kiện và bằng chứng theo lớp đủ mạnh. Các phép thử này là đối chứng.

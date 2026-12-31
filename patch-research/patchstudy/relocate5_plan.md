@@ -1,0 +1,7 @@
+# Hoán đổi từng cặp trong 5 patch FP, ViT-B/32
+
+Chốt trước khi chấm. Dùng từng sketch riêng lẻ, không luyện, không text, không dùng nhãn để tạo ảnh hay vector. Chọn một lần 5 ô có attention FP trung bình cao nhất trên sketch gốc. Xét cả 10 cặp, mỗi lần đổi đúng hai khối pixel 32×32 trước mã hóa, giữ nguyên mã vị trí và ảnh gallery FP. Chấm lại hai ô trên cùng sketch đã đổi, giữ nguyên 5 ứng viên và thứ tự gốc. Đây là thí nghiệm chẩn đoán, không dùng ảnh đã đổi làm truy vấn thật.
+
+Chỉ tiêu chính là trong các cặp mà một ô có AP cao hơn FP gốc, ô kia không, AP cao hơn sau đổi chỗ đi theo nội dung cũ bao nhiêu lần. Hòa sau đổi tính 1/2. Trung bình trong mỗi sketch rồi trung bình giữa các sketch có cặp. 50% là mốc phân biệt giữ vị trí và theo nét. Báo CI 95% bootstrap lớp ghép cặp, 10.000 lượt, seed 42. Hậu kiểm thêm mọi cặp có AP khác nhau, cặp cùng có mực tối thiểu 0,001 và tỷ lệ từ 1/2 đến 2, chênh AP sau đổi và tỷ lệ vẫn hơn FP của chính ảnh đã đổi. Đo FP trước và sau, kiểm chứng hoán vị hai lần khôi phục ảnh. Đổi chỗ có thể phá liên kết nét. Không quy kết thành hiệu ứng riêng của positional embedding.
+
+Xét thêm khả năng chọn không nhãn bằng độ tương đồng với chính vector patch cũ tại cùng vị trí và tại vị trí mang nội dung cũ. Trước tiên phải thấy xu hướng chính cùng chiều ở cả hai split và CI không chứa 50%. Nếu có, so AUC của độ ổn định theo hướng đó với cosine và attention trên cùng các cặp. Chỉ kiểm tra phương pháp truy hồi tiếp nếu hơn cả hai đối chứng với CI dương ở cả hai split. Không thử hệ số. Hai split phát triển Sketchy, giữ TU riêng.
