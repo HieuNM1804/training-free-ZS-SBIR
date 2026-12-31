@@ -1616,3 +1616,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1116](P1116/README.md) · Trên 78 / 61 ca sai ở cả bốn cách đọc P1115, AUC tốt nhất trong 26 phép đọc tín hiệu trung gian P1095 đạt 55,01 ở patch09 Ext‑1 và 53,49 ở patch10 Ext‑2. Không đạt tiêu chí đã đặt trước trên cả hai tập.
 
 [P1117](P1117/README.md) · Trong 137 / 136 ca ảnh nguồn đúng và sketch sai, có 98 / 91 ca cả bốn cách đọc đều sai, 44 / 53 ca cùng chọn một tên sai. Mức trùng vượt đối chứng tráo trong lớp 28,80 / 27,72 điểm phần trăm.
+
+[P1118](P1118/README.md) · Trên 44 / 53 ca trùng tên sai, trong các cặp ảnh nguồn được lấy mẫu khác nguồn truy vấn, ảnh lớp nhầm thắng lớp đúng 84,46% / 78,01% với P376 và 82,08% / 76,47% với FP.
