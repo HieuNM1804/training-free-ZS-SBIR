@@ -1628,3 +1628,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1122](P1122/README.md) · Chỉ đổi query sketch N49 sang F49, giữ photo F49. Trong nhóm lỗi N49 đã nghiêng về lớp nhầm ở CLS11, tên đúng quay lại 5/69 và 5/72. AP qua từ thay đổi gần 0 và −0,85 điểm.
 
 [P1123](P1123/README.md) · Bốn lớp có mAP P376 dưới 50 gồm ray ở Ext‑1 và saw, raccoon, bat ở Ext‑2. Chúng chiếm 8,22% / 35,25% phần thiếu hụt so với 100.
+
+[P1124](P1124/README.md) · FP đưa đúng ID ảnh nguồn lên hạng đầu 67/14.179 và 67/12.694 lượt. Chênh R@1 giữa FP và NP có khoảng tin cậy chứa 0 ở cả hai tập.
