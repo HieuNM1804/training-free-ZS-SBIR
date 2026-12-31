@@ -1,0 +1,1 @@
+Post hoc. P1112 paired mapped labels. Decompose P376 benchmark AP shortfall into mutually exclusive sketch/photo correctness groups on P1078 including unmapped. Use marginal 100 minus AP with whole-pilot denominator, no within-group renormalization for points. Check how much is retained on removing hardest class and separate full-KD score from closed vocabulary.

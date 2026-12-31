@@ -1604,3 +1604,7 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1110](P1110/README.md) · Phân biệt cùng hai tên trên sketch và ảnh nguồn. Khi tên đúng sau hạng 32 DD, xét các cặp có cả hai tên trong từ điển. N49 đạt 63,50% / 71,69%, photo F49 đạt 99,38% / 99,14%. Có 267 trên 295 và 299 trên 312 sketch đủ điều kiện. Hạng và đối thủ chọn bằng sketch, nên có thiên lệch chọn mẫu.
 
 [P1111](P1111/README.md) · Kiểm tra cả phần ảnh mở rộng. Giữ đối thủ P1110. Trên 14.600 / 10.452 ảnh ngoài danh sách nguồn, tỷ lệ chọn đúng giữa hai tên là 99,11% / 96,99%. Hơn sketch 35,61 [26,32, 45,30] / 25,30 [16,89, 33,65] điểm phần trăm. Cần kiểm soát cách chọn đối thủ trước khi diễn giải nguyên nhân.
+
+[P1112](P1112/README.md) · Đối thủ mạnh nhất riêng từng ảnh. Với 23/25 và 18/21 tên có đối chiếu, sketch N49 chọn đúng 83,70% / 80,14%, ảnh nguồn F49 đạt 97,07% / 97,08%. Chênh lệch 13,37 [8,98, 18,33] / 16,94 [10,28, 25,00] điểm phần trăm. Dùng F49 cho cả hai vẫn chênh 13,37 / 18,33 điểm. Đây là phân loại trên tập tên thu hẹp. Không suy ra nguyên nhân chỉ từ phép đo này.
+
+[P1113](P1113/README.md) · Phân rã phần mAP mất trên mẫu P1078. P376 đạt 76,01 / 76,55 trên mẫu. Chỉ ảnh nguồn đúng ở 137 / 136 truy vấn, AP trung bình 18,62 / 25,41. Nhóm này chiếm 46,47% / 51,51% tổng thiếu hụt so với 100, tính cả lớp không ánh xạ được trong mẫu số. Nhóm cùng đúng còn chiếm 44,36% / 26,78%. Các tỷ lệ mô tả vị trí lỗi, chưa dự báo số điểm có thể khôi phục.
