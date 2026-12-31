@@ -1610,3 +1610,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1113](P1113/README.md) · Phân rã phần mAP mất trên mẫu P1078. P376 đạt 76,01 / 76,55 trên mẫu. Chỉ ảnh nguồn đúng ở 137 / 136 truy vấn, AP trung bình 18,62 / 25,41. Nhóm này chiếm 46,47% / 51,51% tổng thiếu hụt so với 100, tính cả lớp không ánh xạ được trong mẫu số. Nhóm cùng đúng còn chiếm 44,36% / 26,78%. Các tỷ lệ mô tả vị trí lỗi, chưa dự báo số điểm có thể khôi phục.
 
 [P1114](P1114/README.md) · Với 89/137 và 82/136 ca ảnh nguồn đúng nhưng sketch sai, mọi phép cộng cố định theo từ sửa được từng ca đều làm hỏng ít nhất một sketch đang đúng. Cho phép hòa điểm. Chỉ có 56 / 56 cặp xung đột trực tiếp rời nhau, dưới ngưỡng 50% đặt trước. Không suy ra trần mAP.
+
+[P1115](P1115/README.md) · Trong 89 / 82 xung đột P1114, CLIP gốc chọn đúng 4 / 5, FP thuần 8 / 20, F49 chỉ 0 / 2. Có 78 / 61 ca sai với cả bốn cách đọc. Chưa xác định được tầng gây lỗi.
