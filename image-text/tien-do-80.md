@@ -1614,3 +1614,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1115](P1115/README.md) · Trong 89 / 82 xung đột P1114, CLIP gốc chọn đúng 4 / 5, FP thuần 8 / 20, F49 chỉ 0 / 2. Có 78 / 61 ca sai với cả bốn cách đọc. Chưa xác định được tầng gây lỗi.
 
 [P1116](P1116/README.md) · Trên 78 / 61 ca sai ở cả bốn cách đọc P1115, AUC tốt nhất trong 26 phép đọc tín hiệu trung gian P1095 đạt 55,01 ở patch09 Ext‑1 và 53,49 ở patch10 Ext‑2. Không đạt tiêu chí đã đặt trước trên cả hai tập.
+
+[P1117](P1117/README.md) · Trong 137 / 136 ca ảnh nguồn đúng và sketch sai, có 98 / 91 ca cả bốn cách đọc đều sai, 44 / 53 ca cùng chọn một tên sai. Mức trùng vượt đối chứng tráo trong lớp 28,80 / 27,72 điểm phần trăm.
