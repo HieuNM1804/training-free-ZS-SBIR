@@ -1612,3 +1612,5 @@ Chưa có cấu hình vượt 80 trên cả hai tập. Các phép dùng nhãn v�
 [P1114](P1114/README.md) · Với 89/137 và 82/136 ca ảnh nguồn đúng nhưng sketch sai, mọi phép cộng cố định theo từ sửa được từng ca đều làm hỏng ít nhất một sketch đang đúng. Cho phép hòa điểm. Chỉ có 56 / 56 cặp xung đột trực tiếp rời nhau, dưới ngưỡng 50% đặt trước. Không suy ra trần mAP.
 
 [P1115](P1115/README.md) · Trong 89 / 82 xung đột P1114, CLIP gốc chọn đúng 4 / 5, FP thuần 8 / 20, F49 chỉ 0 / 2. Có 78 / 61 ca sai với cả bốn cách đọc. Chưa xác định được tầng gây lỗi.
+
+[P1116](P1116/README.md) · Trên 78 / 61 ca sai ở cả bốn cách đọc P1115, AUC tốt nhất trong 26 phép đọc tín hiệu trung gian P1095 đạt 55,01 ở patch09 Ext‑1 và 53,49 ở patch10 Ext‑2. Không đạt tiêu chí đã đặt trước trên cả hai tập.
