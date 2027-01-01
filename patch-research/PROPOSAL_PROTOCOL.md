@@ -1,0 +1,11 @@
+# Có thể nhận ra một nhóm ảnh mới nhờ patch không?
+
+[Hậu kiểm đã có](patchstudy/ce_diag_2.json) cho thấy ở các sketch mà FP trừ trung bình tìm dưới 100 ảnh đúng trong top 200, có patch trong 12 ô gần FP cho P@200 trung bình tối đa 56,14 / 54,64. Chọn patch bằng chính nhóm photo của FP chỉ cho 13,63 / 21,44 trên nhóm này. [Đối chứng cặp gần hòa](PAIRED_RESULTS.md) cho thấy cần kiểm tra riêng phép trừ trung bình. [Bỏ phiếu thô của 49 vị trí](CORETRIEVAL_RESULTS.md) không hiệu quả. Đợt này xem mỗi vị trí như một đề xuất nhóm ảnh khác nhau.
+
+## Một giả thuyết
+
+Nếu patch đưa ra một cách hiểu đúng mà FP có xếp hạng chưa tốt, tâm các photo **do patch tự tìm** sẽ gần FP của sketch hơn nhóm sai, ngay cả khi FP không đưa chúng lên đầu. Bước dự đoán dùng patch. Bước xác nhận dùng FP trên biểu diễn của cả nhóm. [Total Recall, ICCV 2007](https://www.microsoft.com/en-us/research/publication/total-recall-automatic-query-expansion-with-a-generative-feature-model-for-object-retrieval/) là tiền lệ về mở rộng truy vấn, [Attention-Based Query Expansion](https://arxiv.org/abs/2007.08019) nghiên cứu việc chọn và gộp kết quả. Phép thử ở đây chỉ xem xét giá trị của việc thay nguồn đề xuất trước khi truy hồi bằng tâm. Chưa nhận đây là một phương pháp mới.
+
+Giữ 12 vị trí gần FP nhất theo cosine gốc. Trừ trung bình gallery ở sketch, patch và photo, chuẩn hóa từng vector. Mỗi vị trí tìm 200 photo theo cosine, lấy trung bình vector photo sau chuẩn hóa và chuẩn hóa lại thành tâm. Chọn tâm gần FP đã trừ trung bình nhất rồi xếp hạng toàn gallery bằng tâm. Kiểm tra FP gốc, bộ chọn cũ, QE cũ, QE với chuẩn hóa cả hai phía, trung bình các tâm patch, chỉ patch gần FP nhất, patch phản chiếu quanh FP giữ nguyên mọi góc nội bộ, và hướng trộn trực giao giữ FP cùng các góc nội bộ. Các mốc có cơ chế mở rộng dùng cùng số photo cho mỗi lần. Giữ cố định mọi chỉ số và hướng bằng seed 42.
+
+Chỉ dùng nhãn sau khi có dự đoán. Báo mAP, precision, chênh so với FP, hai QE, đối chứng phản chiếu và xoay. Kiểm tra P@200 ở bước đề xuất, tần suất có nhóm đúng chiếm đa số và tần suất chọn được nhóm đó. Báo riêng trên nhóm khó cố định ở trên. Nếu mất lợi thế so với QE hay đối chứng hình học trên một split, dừng cách dùng FP để chọn đề xuất. Báo các điểm thăm dò, chưa chọn theo TU-Berlin.
