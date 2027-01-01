@@ -1,15 +1,18 @@
 """Generate blind QG rankings and the ablation needed for the registered strata."""
 from cr_ballot import wait_for,file_hash,memfile,panels
-from ce_rivals import *
+from ce_rivals import dominant
+from ce_eval import load,post
+from selcore import Path,time,t,save,init
 from ce_matched import index
 
 @t.inference_mode()
 def baseline(j):
+    wait_for("cr_ballot",j)
     for _ in range(1200):
         path=Path('ce_language.log')
         log=path.read_text() if path.is_file() else ''
         if 'Traceback' in log:raise RuntimeError(log[-500:])
-        if f'p376_ce{j}.npz' in log or 'DONE' in log:break
+        if 'DONE' in log:break
         time.sleep(4)
     else:raise TimeoutError('QG cache')
     V,m,F,A,G,T,Q,B=load(j)
@@ -33,9 +36,11 @@ def baseline(j):
     out['native']=file_hash(f'native_ce{j}.npz')
     out['language']=file_hash(f'p376_ce{j}.npz')
     out['text']=file_hash('t_ce.npy')
-    save('cr_baseline',j,out)
+    save('cr_qgrank',j,out)
 
 if __name__=='__main__':
     init()
-    for j in '12':baseline(j)
+    for j in '12':
+        baseline(j)
+        t.cuda.empty_cache()
     print('DONE')
