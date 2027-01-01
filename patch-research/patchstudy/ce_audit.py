@@ -7,7 +7,8 @@ import math
 FOLDER = Path(__file__).resolve().parent
 JOBS = ("gallery_fp ce_cache ce_native ce_language ce_base ce_support ce_agreement "
         "ce_minimal ce_constrained ce_rivals ce_retract ce_decision ce_rivaleval "
-        "ce_rivalkd ce_locality ce_budget ce_pairauc ce_transfer ce_source ce_precision").split()
+        "ce_rivalkd ce_locality ce_budget ce_pairauc ce_transfer ce_source ce_precision "
+        "ce_reference ce_directmean").split()
 
 
 def read(name):
@@ -93,6 +94,7 @@ def audit(j):
             same(d["real"] - sum(d[name] for name in names) / len(names), row["vs_" + key][0], 2e-5)
     a, s = result("transfer"), result("source")
     precision = result("precision")
+    reference, direct = result("reference"), result("directmean")
     assert precision["same_scores_max_ap"] < 5e-5
     for panel in ("ab", "ba"):
         assert precision["rankings"] == s[panel]["ap_checks"]
@@ -102,6 +104,22 @@ def audit(j):
             for stat, left, right in [("retain_fp", 2, 1), ("extra_12", 3, 2),
                                       ("extra_49", 4, 3), ("extra_real", 4, 5)]:
                 same(v["ap"][left] - v["ap"][right], v[stat][0], 2e-5)
+        for key in ("source", "all"):
+            audit_ref = reference[panel][key]
+            compare = direct[panel][key]
+            assert audit_ref["n"] == compare["n"] == s[panel][key]["n"]
+            base, start, pos, neg, ceiling, purity = audit_ref["averages"]
+            assert 0 <= purity <= 100
+            same(base, s[panel][key]["ap"][1], .01)
+            for stat, expected in [("vs_start", pos - start), ("vs_wrong", pos - neg),
+                                   ("delta_ceiling", ceiling - start),
+                                   ("above_half", pos - start - .5 * (ceiling - start))]:
+                same(audit_ref[stat][0], expected, 2e-5)
+            same(audit_ref["fraction"], (pos - start) / (ceiling - start))
+            for method, expected in zip(("old", "true", "wrong"), (start, pos, neg)):
+                v = compare[method]
+                same(v["patch"], expected, .01)
+                same(v["patch"] - v["centroid"], v["patch_minus_centroid"][0])
     for key, name in [("all", "all"), ("miss_both", "both")]:
         g = a[key]
         assert g["n"] == (n if key == "all" else result("pairauc")[key]["n"])
