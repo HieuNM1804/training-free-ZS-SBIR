@@ -19,6 +19,7 @@ def transported(q,p,qa,pb,x,y,u,v):
 
 
 def expression(qf,bh,T,R,scale,inspect=False):
+    R=fn.normalize(R)
     q,f=qf.chunk(2,1)
     g,h=bh.chunk(2,1)
     x,y,f,h=map(fn.normalize,(q,g,f,h))
@@ -34,7 +35,7 @@ def expression(qf,bh,T,R,scale,inspect=False):
     closed=u@v.T-((u@y.T)*(x@v.T))/(1+x@y.T)
     err=[(manual-e).abs().max(),(ux.norm(dim=2)-1).abs().max(),(vy.norm(dim=2)-1).abs().max(),
          (ux*R).sum(2).abs().max(),(vy*R).sum(2).abs().max(),((direct*v).sum(2)-closed).abs().max()]
-    assert max(err)<1e-9
+    assert max(err)<1e-9,err
     return [float(k) for k in err]
 
 
@@ -57,17 +58,20 @@ def run(j):
     _,scale=basis(T)
     names,L,Y,pi=labels(j)
     perm=t.tensor(np.random.default_rng(42).permutation(len(T)),device=T.device)
-    R=T[perm]
+    anchor=fn.normalize(T)
+    R=anchor[perm]
     sf=t.cat([Q,F],1)
     bh=t.cat([B,H],1)
     check=independent(lambda x,y:expression(x,y,T,T,scale),sf,bh)
+    check['text_norm_before']=float((T.norm(dim=1)-1).abs().max())
+    check['text_norm_after']=float((anchor.norm(dim=1)-1).abs().max())
     assert max(check['max_abs'])<1e-9
     check['exact']=[expression(sf[:6],bh[:5],T,r,scale,True) for r in (T,R)]
     X,G,A,D=map(fn.normalize,(Q,B,F,H))
     S=move(X,A)
     V=move(G,D)
     p=post(B,T)
-    r=p*coeff(G,V,T)
+    r=p*coeff(G,V,anchor)
     sham=p*coeff(G,V,R)
     target,group=source_r1(j,pi)
     rows={}
@@ -78,7 +82,7 @@ def run(j):
         q=post(Q[sl],T)
         K=(q@p.T).log()
         fp=F[sl]@H.T
-        e=transported(q,p,q*coeff(x,u,T),r,x,G,u,V)
+        e=transported(q,p,q*coeff(x,u,anchor),r,x,G,u,V)
         fake=transported(q,p,q*coeff(x,u,R),sham,x,G,u,V)
         plain=u@V.T
         direct=plain-((u@G.T)*(x@V.T))/(1+x@G.T)
