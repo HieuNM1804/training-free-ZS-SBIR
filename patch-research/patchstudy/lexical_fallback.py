@@ -51,6 +51,7 @@ def run(j):
     rows={}
     stats=[]
     errors=[]
+    check.update(affected=0,changed_pairs=0,max_fraction=0.,verified_auc=0.)
     for i in range(0,len(Y),384):
         sl=slice(i,i+384)
         q=post(Q[sl].double(),T)
@@ -71,10 +72,31 @@ def run(j):
         a=auc(k[:,pi],valid,strong)
         b=auc((k/h)[:,pi],valid,strong)
         errors.append((a-b).abs().max())
+        for jx in t.nonzero(a!=b).flatten().tolist():
+            e=strong[jx]
+            rest=valid[jx].clone()
+            rest[e]=False
+            m=k[jx,pi]
+            t1=m[e,None]
+            t2=m[None,rest]
+            t3=h[jx]
+            original=t.sign(t1-t2)
+            rescaled=t.sign(t1/t3-t2/t3)
+            bad=original!=rescaled
+            assert bad.any()
+            relative=float(((t1-t2).abs()/t.maximum(t1,t2))[bad].max())
+            assert relative<=8*t.finfo(t.float64).eps,relative
+            check['affected']+=1
+            check['changed_pairs']+=int(bad.sum())
+            check['max_fraction']=max(check['max_fraction'],relative)
+            err=max(float((a[jx]-(original+1).mean()/2).abs()),
+                    float((b[jx]-(rescaled+1).mean()/2).abs()))
+            check['verified_auc']=max(err,check['verified_auc'])
+            assert err<1e-12
         tests=[w,k>=h,k>=1/len(T),k.square()+2*h*k<h*c]
         stats.append(t.cat([*[diag(x[:,pi].double(),valid,strong) for x in tests],a[:,None],h],1).cpu())
     check['auc_error']=float(t.stack(errors).max())
-    assert check['auc_error']<1e-8
+    print('order precision',j,check)
 
     y=Y.cpu().numpy()
     a={k:t.cat(v).numpy() for k,v in rows.items()}
