@@ -1,0 +1,5 @@
+# Đổi đúng một yếu tố, giữ biến đổi sketch và đổi baseline
+
+Ở [kết quả chẵn lẻ](NEGATIVE_SPACE_RESULTS.md), cả quy tắc giữ khoảng rỗng và tráo cùng mức xám trong patch đều chấm bằng P376. FP chỉ là mốc so sánh. Kiểm tra giả thuyết mức tăng mAP dưới P376 chuyển được sang đối sánh trực tiếp bằng cosine FP. Thiết kế 2 × 3 với cùng sketch, cùng photo, cùng mức xám, cùng seed 42. Hai hàng là cosine FP ở cả hai phía và P376 qua từ. Ba cột là sketch gốc, chẵn lẻ, tráo mức tô trong phần trắng có a>0 ở từng patch theo seed 42. Giữ toàn bộ gallery, ảnh trùng và quy tắc phá hòa. Không tham gia thử nghiệm chọn bản theo photo.
+
+Xếp hạng từng cặp, chạy KD-SBIR cho cả 6 ô ở độ sâu chuẩn. Kiểm tra khớp đặc trưng Q đã lưu khi tạo FP trên cùng ảnh và điểm P376 đã công bố. Tính chênh từng bản so gốc trên cùng baseline, chênh chẵn lẻ so tráo, hiệu của hai chênh giữa FP và P376, báo độ bất định bootstrap ghép lớp 10.000 lượt. Đo mAP, P@K, trắng top 200 và hạng đúng đầu. Kiểm tra thay đổi photo và sketch khác từ pixel trên mẫu cho cả 6 ô. Không mở TU-Berlin. Không dùng nhãn trong chấm cặp. Không suy ra thay đổi có nguyên nhân duy nhất từ text vì hai hàng còn thay đổi cách đọc ảnh.
