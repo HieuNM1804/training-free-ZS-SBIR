@@ -1,5 +1,7 @@
 # Chọn một patch sketch dựa vào gallery photo không nhãn
 
+[Thử nghiệm mở rộng với từ điển CLIP và lân cận photo](COUNTEREVIDENCE.md)
+
 Mỗi truy vấn là một sketch RGB. OpenAI CLIP ViT-B/32 đóng băng, không thêm mô hình, không dùng nhãn, tên lớp hay sketch khác khi chọn. Cần đọc gallery trước khi chọn patch. Kết quả dùng cùng cấu hình cho hai split phát triển Sketchy. Cấu hình được chọn sau khi khảo sát cả hai split.
 
 | Truy vấn | Ext-1 mAP@all | P@100 | Ext-2 mAP@200 | P@200 |
