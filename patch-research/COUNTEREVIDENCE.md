@@ -37,6 +37,21 @@ Cùng một bộ 32.875 token lấy từ CLIP được mã hoá một lần bằ
 
 - Dừng khi số cặp có cùng từ kỳ vọng đạt một dùng trung bình 25,80 và 24,96 ảnh. Điểm 82,40 và 77,64, so với 82,31 và 77,32 khi cố định 26 và 25 ảnh. Khoảng 95% của hai chênh lệch đều chứa 0. Chi phí tìm độ dài thích ứng có thể cao hơn dù số ảnh giữ lại ít hơn (`ce_stop`).
 
+## Độ sâu của bảng xếp hạng
+
+Giữ cùng 200 ảnh. Chiếu từng ảnh sang từ rồi lấy trung bình cho 84,05 / 77,65. Gộp vector trước khi chiếu cho 83,13 / 77,13. Chuẩn hóa vector trung bình rồi chiếu cho 83,20 / 76,91. Chỉ Ext-1 có chênh lệch rõ theo bootstrap lớp (`ce_order`).
+
+Một đối chứng bỏ chọn hàng xóm bằng phép chiếu trực giao bảng xác suất từ lên không gian cột của đặc trưng gallery có hệ số chặn. Loại tự đóng góp theo công thức leave-one-out, giữ phần dương rồi bình phương và chuẩn hóa. Cách này vẫn dùng toàn gallery, tương đương hồi quy tuyến tính đóng trên dữ liệu không nhãn.
+
+| Split và cách lập chỉ mục | mAP toàn bộ | mAP@200 | R@1000 | Hạng trung bình của ảnh đúng |
+|---|---:|---:|---:|---:|
+| Ext-1 · 200 ảnh gần | 84,05 | 83,98 | 85,02 | 848,24 |
+| Ext-1 · Phép chiếu | 80,07 | 84,17 | 81,38 | 1074,84 |
+| Ext-2 · 200 ảnh gần | 78,54 | 77,65 | 82,33 | 750,15 |
+| Ext-2 · Phép chiếu | 73,98 | 77,76 | 78,20 | 906,32 |
+
+Dù mAP@200 gần như ngang nhau, chênh lệch mAP toàn bộ là −3,98 và −4,56. Khoảng 95% tương ứng [−5,77, −2,43] và [−6,75, −2,65]. Hạng trung bình xấu đi ở toàn bộ 25 và 21 lớp. Xem [Ext-1](patchstudy/ce_depth_1.json) và [Ext-2](patchstudy/ce_depth_2.json). Các chỉ số bổ sung dùng để chẩn đoán, giữ nguyên chỉ số chính thức ở bảng đầu.
+
 ## Tái lập
 
 Dùng Linux, CUDA, libseccomp2, Python 3.11 trở lên, PyTorch, TorchMetrics, NumPy, Pillow và tqdm. Đặt `FP_ROOT` trỏ tới Sketchy và `FP_CLIP` tới checkpoint OpenAI ViT-B/32 dạng JIT. Bắt đầu trong `patch-research` với đường dẫn tuyệt đối. Khởi chạy từ thư mục trống để tách cache và kết quả.
@@ -49,7 +64,7 @@ mkdir -p "$HOME/ce-replay"
 cd "$HOME/ce-replay"
 python -Bu "$code/gallery_fp.py" > gallery_fp.log
 python -Bu "$code/ce_tokens.py" > ce_cache.log
-for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop
+for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth
 do
     python -Bu "$code/ce_${job}.py" > "ce_${job}.log"
 done
