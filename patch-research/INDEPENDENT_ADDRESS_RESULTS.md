@@ -2,7 +2,7 @@
 
 [Giao thức 447f4c69](INDEPENDENT_ADDRESS_PROTOCOL.md) · [Mã e089960e](patchstudy/independent_ties.py) · [Ext-1](patchstudy/independent_ties_1.json) · [Ext-2](patchstudy/independent_ties_2.json)
 
-**Có thể bỏ cả hai đồ thị và chỉ giữ hai ID.** Chọn từ theo trung bình xác suất trên từng photo gốc rồi lập bảng, không dùng ảnh lân cận, đạt 79,95 / 75,64 trên toàn gallery và 79,51 / 75,44 ở hai nửa chéo. Phương pháp chính chọn từ sau gộp ở nguồn rồi triển khai trên ảnh mới đạt 80,27 / 75,25 và 79,48 / 75,30. Hai lựa chọn không tách được qua khoảng ghép theo lớp. Khi loại hẳn đồ thị, không cần tìm ảnh gần nhau ngay cả lúc lập chỉ mục.
+**Có thể bỏ cả hai đồ thị và chỉ giữ hai ID.** Chọn từ theo trung bình xác suất trên từng photo gốc rồi lập bảng, không dùng ảnh lân cận, đạt 79,94 / 75,64 trên toàn gallery và 79,51 / 75,44 ở hai nửa chéo. Phương pháp chính chọn từ sau gộp ở nguồn rồi triển khai trên ảnh mới đạt 80,27 / 75,25 và 79,48 / 75,30. Hai lựa chọn không tách được qua khoảng ghép theo lớp. Khi loại hẳn đồ thị, không cần tìm ảnh gần nhau ngay cả lúc lập chỉ mục.
 
 | Quy tắc | Toàn Ext-1 | Toàn Ext-2 | Chéo Ext-1 | Chéo Ext-2 |
 |---|---:|---:|---:|---:|
