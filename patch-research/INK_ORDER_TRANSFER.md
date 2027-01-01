@@ -1,0 +1,9 @@
+# Hậu kiểm độ bền của lợi thế tại vị trí trắng
+
+Ghi sau khi thấy trần AP giảm 3,15 và 2,79 điểm trên nhóm khó khi bỏ ô trắng. Trần dùng chung photo để tìm vị trí và chấm. Một ô có thể thắng vì nhiễu của chính gallery, nhất là AP cắt ở 200. Cần xem điều đó có giải thích hết mức giảm không. Giữ nguyên quyết định dừng bộ chọn theo độ nhạy. Không đưa ra một cơ chế suy luận mới.
+
+Dùng đúng hai nửa gallery đã có. Chọn một vị trí bằng AP có nhãn trên nửa nguồn trong 49 ứng viên và riêng trong các ứng viên có nét. Chỉ chọn patch, không cho phép giữ FP. Nếu bằng AP, ưu tiên ô có nét rồi chỉ số nhỏ hơn trong cùng loại. Chỉ gọi là thắng bằng ô trắng khi AP tốt nhất ở ô trắng cao hơn nghiêm ngặt mọi ô có nét. Chấm hai vị trí trên nửa đích theo cosine với FP photo. Ext-1 dùng AP toàn nửa, Ext-2 dùng AP@100 như [phép kiểm tra chuyển nửa](RIVAL_RESULTS.md).
+
+Đo trên toàn bộ và trên nhóm trượt cả hai truy vấn QG được xác định chỉ bằng nửa nguồn. Báo thêm trên nhóm khó cố định theo toàn gallery để đối chiếu với số ban đầu. Mỗi chiều báo AP chuyển 49 trừ có nét và khoảng 95% ghép cặp theo lớp, kết quả trên nhóm có ô trắng thắng ở nguồn, tỷ lệ thắng / hòa / thua trên đích cho chính hai vị trí đó. Đối chiếu FP, tỷ lệ vị trí trắng thắng khi biết nhãn của đích. Kiểm tra lại khi loại photo đích có vector trùng từng byte với nguồn. Không bỏ ảnh nào khỏi kết quả chính. Dùng seed 42 cho 10.000 lần bootstrap. Hai chiều dùng chung sketch, không coi là lặp độc lập.
+
+Nếu ở nhóm trượt xác định từ nguồn cả hai chiều trên cả hai split đều có cận dưới dương, giữ đủ 49 vị trí làm tập ứng viên trong nghiên cứu sau. Nếu khác chiều hoặc bất định thì không kết luận. Phép so này không cân bằng số lượng ứng viên, chưa cho biết ô trắng tốt hơn ô có nét nói chung. Quyết định chỉ liên quan đến chi phí tiềm tàng khi loại tất cả ô trắng ngay từ đầu. Tất cả cách chọn bằng AP đều dùng nhãn và chỉ có giá trị chẩn đoán.
