@@ -52,6 +52,10 @@ Một đối chứng bỏ chọn hàng xóm bằng phép chiếu trực giao b�
 
 Dù mAP@200 gần như ngang nhau, chênh lệch mAP toàn bộ là −3,98 và −4,56. Khoảng 95% tương ứng [−5,77, −2,43] và [−6,75, −2,65]. Hạng trung bình xấu đi ở toàn bộ 25 và 21 lớp. Xem [Ext-1](patchstudy/ce_depth_1.json) và [Ext-2](patchstudy/ce_depth_2.json). Các chỉ số bổ sung dùng để chẩn đoán, giữ nguyên chỉ số chính thức ở bảng đầu.
 
+## Kiểm tra giả thuyết về từ chi phối
+
+[Phân tích theo lớp, theo từ và trên hai nửa gallery](RANK_STUDY.md) bác bỏ giả thuyết dùng hạng của từ để quyết định xóa từ.
+
 ## Tái lập
 
 Dùng Linux, CUDA, libseccomp2, Python 3.11 trở lên, PyTorch, TorchMetrics, NumPy, Pillow và tqdm. Đặt `FP_ROOT` trỏ tới Sketchy và `FP_CLIP` tới checkpoint OpenAI ViT-B/32 dạng JIT. Bắt đầu trong `patch-research` với đường dẫn tuyệt đối. Khởi chạy từ thư mục trống để tách cache và kết quả.
@@ -64,7 +68,7 @@ mkdir -p "$HOME/ce-replay"
 cd "$HOME/ce-replay"
 python -Bu "$code/gallery_fp.py" > gallery_fp.log
 python -Bu "$code/ce_tokens.py" > ce_cache.log
-for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth
+for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth dominant contest matched verify
 do
     python -Bu "$code/ce_${job}.py" > "ce_${job}.log"
 done
