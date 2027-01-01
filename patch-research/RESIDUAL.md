@@ -10,3 +10,18 @@ Với ảnh $i$ lớp $c$, đặt $z_i=p_i-\bar p_c$ là phần lệch khỏi ph
 2. Đo B bằng tích vô hướng giữa phân bố từ lân cận và hiệu hai trung bình phân bố từ sketch cùng lớp và khác lớp với ảnh đích. Nếu phần lặp làm suy yếu bằng chứng phân biệt theo sketch, B gốc phải thấp hơn sau hoán đổi.
 
 Tính hiệu gốc trừ trung bình năm hoán đổi cho từng ảnh. Bootstrap ghép cặp 10.000 lần theo lớp ảnh, seed 42. Chỉ giữ cả hai dự đoán khi khoảng 95% của A dương và B âm trên cả hai split. A dương đơn lẻ chưa chứng minh đây là nhiễu. B không đo AP, chưa xác lập trung gian nhân quả. Hai split đều đã được khảo sát trước.
+
+## Kết quả
+
+Kế hoạch ở `decb1c07`. Các số trong bảng nhân 1.000 cho dễ đọc, không phải điểm mAP. Khoảng bootstrap theo lớp trên chênh lệch giữa nhóm gốc và trung bình 5 hoán vị.
+
+| Split | Chỉ số | Gốc | Hoán đổi | Chênh lệch [95%] | Lớp tăng |
+|---|---|---:|---:|---:|---:|
+| Ext-1 | A | 2.096 | -0.016 | 2.112 [1.213, 3.231] | 25 |
+| Ext-1 | B | 6.479 | 4.664 | 1.816 [0.627, 3.691] | 25 |
+| Ext-2 | A | 1.175 | -0.003 | 1.178 [0.783, 1.662] | 21 |
+| Ext-2 | B | 4.532 | 3.637 | 0.894 [0.341, 1.818] | 21 |
+
+**Bác bỏ dự đoán thứ hai.** Ảnh gần chia sẻ phần lệch từ vựng sau khi kiểm soát lớp. Tuy nhiên tương phản theo sketch cũng cao hơn, trái dự đoán, ở toàn bộ 25 và 21 lớp. Không có căn cứ xem phần lặp là nhiễu cần xóa. B là trung bình theo photo trước bình phương. AP tính trên thứ hạng theo sketch sau bình phương. Hai đại lượng có thể khác chiều.
+
+[Ext-1](patchstudy/ce_residual_1.json) · [Ext-2](patchstudy/ce_residual_2.json) · [Mã](patchstudy/ce_residual.py)
