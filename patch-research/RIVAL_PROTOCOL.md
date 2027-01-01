@@ -41,3 +41,7 @@ Sau khi kiểm định chính cho kết quả âm, phân tích `ce_pairauc` phá
 2. Có bao nhiêu lợi thế mất ở bước lọc 12 vị trí gần FP? Giữ FP trong cả hai tập để cùng quyền từ chối. So AP thật trên nửa đích của chọn theo nhãn ở nửa nguồn giữa 49 và 12, cùng với trần có nhãn ngay trên đích. Đo thêm cách chọn cũ dùng 100 và 200 photo từ nửa nguồn không nhãn. Nếu cận dưới chênh 49 trừ 12 vượt 0 trên cả hai split trong nhóm trượt, ưu tiên nghiên cứu ứng viên ngoài 12. Nếu chênh nhỏ và cả hai đều vượt rõ bộ chọn hiện tại, ưu tiên nghiên cứu cách nhận biết ứng viên. Kiểm tra hướng chênh lệch trên toàn bộ truy vấn trước khi diễn giải kết quả theo nhóm.
 
 Các phép dùng nhãn ở nửa nguồn đều là chẩn đoán, không được dùng lúc truy hồi. Chia ngẫu nhiên photo kiểm tra việc dùng lại ảnh, không kiểm tra chuyển lớp hoặc chuyển bộ dữ liệu.
+
+### Kiểm tra độ nhạy của phân tích bổ sung
+
+Sau khi có kết quả chuyển nửa Ext-1, kiểm tra hai khả năng gây nhầm lẫn. Thứ nhất, việc xác định nhóm bằng top 200 toàn gallery đã dùng nhãn đích. Xác định lại nhóm bằng chính nửa nguồn, lập QG và xác định từ chỉ trên nửa đó, dùng hai top 100 cùng trượt rồi chấm các lựa chọn đã lưu ở nửa đích. Đảo chiều và báo riêng, không kỳ vọng cùng số lượng sketch. Thứ hai, bộ chọn cũ buộc chọn patch, còn các trần có quyền giữ FP. Dùng nhãn nguồn chọn giữa FP và kết quả bộ chọn cũ trên chính nguồn. So phần còn lại giữa cách đó và 12 vị trí, giữ cùng quyền dùng FP. Đây là đánh giá cơ chế đã lưu. Không thêm quy tắc không nhãn.
