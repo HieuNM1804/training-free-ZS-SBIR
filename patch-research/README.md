@@ -1,4 +1,12 @@
-# Chọn một patch sketch dựa vào gallery photo không nhãn
+# Đối sánh trực tiếp một sketch với từng photo
+
+[Mục tiêu cập nhật ngày 02/01/2027](GOAL.md) ưu tiên cải thiện điểm của chính cặp sketch–photo trên CLIP ViT-B/32 đóng băng. Dừng phát triển gallery diffusion và các cơ chế truyền thông tin từ ảnh khác để thay đổi điểm cặp. Dùng FP và P376 làm hai đối chứng trực tiếp.
+
+[Phân tích truy vấn không có ảnh đúng](MISSED_INTENTS_RESULTS.md) · [Kiểm tra evaluator](ADDRESS_METRIC_RESULTS.md) · [Đối chứng trực tiếp](WORD_GEOMETRY_RESULTS.md)
+
+## Lịch sử nghiên cứu chọn patch dựa vào gallery
+
+Các kết quả bên dưới được giữ theo giao thức tại thời điểm chạy. Xem [phân loại kết quả](GOAL.md#các-kết-quả-được-phân-loại-lại) trước khi sử dụng làm mốc so sánh.
 
 [CLS và các patch khác đóng góp ra sao vào truy hồi?](INPUT_PATHS_RESULTS.md) · [Giao thức](INPUT_PATHS_PROTOCOL.md) · [Tái lập](INPUT_PATHS_REPLAY.md). Khi xét mọi vị trí, thay CLS của ảnh trắng bằng CLS của sketch giúp ô có nét thêm 5,94 / 5,09 điểm AP và ô trắng thêm 1,51 / 1,21 điểm. Thứ tự đảo chiều trong nhóm chọn theo nhãn mà ô trắng thắng ở nửa gallery nguồn. Bộ chọn dựa vào giao hai danh sách photo chỉ đạt 16,27 / 13,63 mAP, thấp hơn chọn đều. Dừng bộ chọn này.
 

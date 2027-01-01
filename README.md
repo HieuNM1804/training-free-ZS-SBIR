@@ -1,5 +1,7 @@
 # Training-free zero-shot sketch-based image retrieval
 
+This branch follows the [direct sketch-to-photo research objective](patch-research/GOAL.md). Gallery diffusion and photo-neighbor aggregation are archived comparisons. The [experiment index](patch-research/README.md) separates these results from direct matching.
+
 Frozen OpenAI CLIP ViT-B/32 for category-level sketch-to-photo retrieval. The methods estimate gallery statistics or similarity scores without fitting a model. The two Sketchy unseen splits are the defaults. TU-Berlin and QuickDraw can be selected explicitly.
 
 ## Setup
