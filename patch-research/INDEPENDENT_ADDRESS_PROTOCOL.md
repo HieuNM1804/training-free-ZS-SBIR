@@ -1,0 +1,7 @@
+# Ảnh mới có cần tra hàng xóm để phát sinh ID không?
+
+[Phép chia đôi](LEXICAL_TRANSFER_RESULTS.md) đã cho thấy một tập từ rút từ nguồn chuyển được sang ảnh mới. [Mã hai phía](ADDRESS_CONTROLS_RESULTS.md) cho thấy có thể chọn một bảng xếp hạng dù không giữ sketch liên tục. Đo trực tiếp chuyển giao bộ mã, với từ điển, quy tắc tra và toàn bộ bảng điểm được đóng băng trước khi nhận ảnh đích.
+
+Giữ 256 từ theo tần suất sau gộp ở nguồn. Đặc trưng của mỗi ảnh mới là softmax trên 256 từ. Dựng ma trận tương quan và các nhóm photo bằng đặc trưng ảnh độc lập trên nguồn. Tách ở trung vị của từ thắng tại nhóm lớn nhất để đủ 256 địa chỉ. Mỗi nhóm con lưu ranh giới số thực. Ảnh đích được gán mã bằng từ thắng và ranh giới trong nhóm đó. Nếu ở nguồn một từ chưa dẫn đầu, chọn từ có điểm cao nhất trong tập đã từng dẫn đầu. Mọi hàng so sánh dùng cùng bảng từ. Kiểm tra ảnh nguồn nhận lại được cùng mã.
+
+Đối chứng một ID sketch theo từ mạnh nhất và đường chéo. Dùng nguyên vector ở từng phía để đo phần tổn thất. Xét thêm ma trận chọn sketch ước lượng từ QG nguồn thay vì photo đơn lẻ. So với 256 từ phổ biến ở nguồn trước gộp để loại cả bước tìm hàng xóm nguồn. Đối chứng mốc đầy đủ FP, P376 và QG có tìm hàng xóm đích tách riêng. Cả toàn gallery và trao đổi hai nửa seed 42. Năm seed phá hòa trên các mã rời rạc, seed 42 trên phép so liên tục. Đo mức tăng so với FP và tính cần thiết của từng đối chứng. Không dùng nhãn ngoài chấm điểm, không dùng TU-Berlin. Nếu thất bại, tách nguyên nhân là mất xếp hạng tại địa chỉ sketch hay mất độ phân giải phía photo.
