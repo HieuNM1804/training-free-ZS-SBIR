@@ -33,3 +33,9 @@ Nhánh đã khởi chạy việc tạo danh sách khi bổ sung chi tiết này.
 ## Kiểm tra độ nhạy với bản sao
 
 Khi kiểm tra trước lúc có điểm, có 5 và 25 giá trị vector FP photo khớp từng byte giữa hai nửa. Giữ nguyên split và phép chấm chính. Đo riêng mức D khi loại khỏi danh sách đích mọi photo có cùng chính xác vector FP với một photo ở nguồn rồi lấy bù cho đủ K theo thứ tự đã lưu. Áp dụng cả cho QG và các đối chứng. Không tạo lại nhóm và không thay thứ tự có sẵn. Giữ nguyên nhóm trượt xác định tại nguồn. Đây là kiểm tra tác động trực tiếp của việc tính hit trên bản sao, không loại bỏ tác động gián tiếp trong chỉ mục hoặc ảnh gần trùng. Không ảnh hưởng điều kiện quyết định chính.
+
+## Phân tích bổ sung sau khi có kết quả Ext-1
+
+Trong nhóm trượt ở Ext-1, ít nhất hai patch có lớp đúng dẫn đầu ở 44,46% sketch, nhưng lớp thật dẫn đầu theo số cặp khác ảnh chỉ ở 3,66%. Kiểm tra xem các patch thiểu số đó có tiếp tục chỉ về cùng lớp trên photo khác hay kết quả chỉ đến từ số lượng 49 ứng viên. Đây là phân tích sau khi biết kết quả, không thay đổi mốc dừng.
+
+Xác định lớp dẫn đầu duy nhất của từng patch trên mỗi nửa. Ghi tỷ lệ sketch có ít nhất một và ít nhất hai vị trí có lớp đúng dẫn đầu trên cả hai nửa. So với tráo vị trí giữa hai nửa của cùng sketch bằng kỳ vọng siêu bội có điều kiện trên số patch đúng ở từng nửa. Cách này giữ số lần mỗi nửa nhận ra lớp. Dùng cùng đối chứng cho token trộn. Đếm thêm số patch lặp đúng, lặp cùng một lớp sai, số lớp sai lặp trên ít nhất hai vị trí và tỷ lệ sketch mà tín hiệu đúng lặp ít nhất hai vị trí đồng thời có đối thủ sai lặp bằng hoặc mạnh hơn. Lặp trên nhóm xác định chỉ từ nguồn để tránh dùng nửa đích chọn nhóm. Không dùng nhãn ở suy luận, không dùng phép kiểm tra này làm bộ chọn hoặc thử thêm phương pháp.
