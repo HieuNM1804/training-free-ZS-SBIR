@@ -1,0 +1,23 @@
+# Nét trong một ô và nhận diện patch đúng
+
+Nhánh `research/sketch-patch-ink-order` từ `ff010381`. Ghi trước khi chạy. Đây là **một phép kiểm tra chẩn đoán** cho hướng mới. Đã dừng đếm phiếu của toàn bộ 49 patch.
+
+## Xuất phát từ dữ liệu
+
+[Phân rã trước](CORETRIEVAL_RESULTS.md) cho thấy 41,45% và 47,39% sketch khó có từ hai vị trí nhận ra lớp đúng trên cả hai nửa gallery. Trong các ca đó đối thủ sai có số vị trí lặp ít nhất bằng lớp thật ở 89,19% và 97,65%. Cặp đúng xuất hiện nhiều hơn kỳ vọng trong các vùng có nét. Ảnh hằng dẫn tới các lớp sai thường gặp. Đếm số vùng có nét hay dựa vào độ ổn định chung không giải thích được patch nào phân biệt đúng đối tượng bên trong các vùng có nét.
+
+[Zhong và cộng sự, ICCV 2023](https://openaccess.thecvf.com/content/ICCV2023/papers/Zhong_Contrastive_Learning_Relies_More_on_Spatial_Inductive_Bias_Than_Supervised_ICCV_2023_paper.pdf#page=3) dùng hoán vị pixel trong patch để nghiên cứu phụ thuộc cấu trúc cục bộ. [Thí nghiệm cũ của dự án](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/7b44cfd5d4d863836862398c14005aa2a823c39a/docs/results/one-sketch/decision03.md) không xác nhận tác dụng riêng của một biến đổi gần nét. [Theo dõi nét khi dịch lưới](patchstudy/strokegrid_report.md) thua cosine FP. Câu hỏi lần này là mức nhạy của token tại vị trí cố định có nhận ra token đúng giữa các đối thủ sai cùng ổn định không. Không huấn luyện, không trộn ảnh hoặc gộp điểm.
+
+## Phép can thiệp và các mốc
+
+Đọc sketch RGB như trước qua ViT-B/32 đóng băng. Sau khi về 224×224, hoán vị 1.024 pixel bên trong từng ô 32×32 bằng cùng hoán vị NumPy seed 42, giữ bộ ba RGB đi cùng nhau. Giữ mọi ô tại chỗ, đúng histogram, lượng mực, số pixel và tập vị trí có nét. Mã hóa lại chính sketch đó. Đối chứng xoay 180 độ từng ô tại chỗ, giữ các quan hệ láng giềng bên trong ô nhưng có thể làm đứt liên kết ở biên. Đối chứng không tách được mọi yếu tố nhiễu do thay đổi pixel. Cả 49 ô được thay đồng thời, nên độ nhạy của một token bao gồm ảnh hưởng ngữ cảnh từ các ô khác.
+
+Kiểm tra một điểm duy nhất là 1 trừ cosine giữa vector value đã chiếu của patch thật và cùng vị trí khi đảo pixel. Nếu token phụ thuộc vào hình học nét cục bộ, việc phá cấu trúc có thể làm nó dịch mạnh hơn những token lặp một phán đoán sai. Các mốc chấm độc lập gồm lượng mực, cosine của token gốc với FP toàn sketch, thay đổi khi xoay 180 độ và cùng điểm trên ba bộ trộn giữ hình học ở ngõ ra gốc. Với trộn, dùng **cùng phép quay 49 hàng** đã tính từ ảnh gốc cho cả hai ma trận, chuẩn hóa từng vector sau biến đổi để tính cosine. Các danh sách cho patch trộn dùng chính thứ tự trộn đã khóa. Đối chứng trộn không bảo toàn mọi góc sau can thiệp. Không dùng nhãn tính điểm. Mọi điểm và thứ hạng patch từ lần chạy trước được kiểm tra bằng hàm băm.
+
+## Đánh giá và điều kiện dừng
+
+Nhóm chính gồm những sketch trượt cả hai danh sách ngữ nghĩa của lần trước. Vị trí chỉ xét nếu có ít nhất một pixel khác trắng. Dương khi patch có cùng lớp đúng dẫn đầu duy nhất trong top 100 trên cả hai nửa A và B. Âm khi cả hai nửa cho cùng một lớp sai dẫn đầu duy nhất. Chấm AUC ghép trong từng sketch có ít nhất một dương và một âm. Hòa tính nửa. Trung bình đều giữa các sketch. Như vậy lọc trắng đơn giản là mốc 50 trên chính tập đó. Ghi số đủ điều kiện. So thêm với điểm trên vector trộn tại chính các vị trí được đánh nhãn theo patch thật, đồng thời báo kết quả khi nhãn vị trí cũng được xác định lại từ thứ hạng trộn trên giao các sketch đủ điều kiện. Giữ nguyên ba seed. Đo cả toàn bộ sketch và nhóm xác định bằng riêng nửa A, riêng nửa B. Tên lớp chỉ dùng sau xếp hạng để đánh giá.
+
+Kiểm tra phụ ghép các cặp dương âm có lượng mực gần nhất trên cùng sketch (mỗi dương ghép với âm có lượng mực gần nhất, cho phép dùng lại, hòa lấy chỉ số nhỏ). Báo cả xác suất trúng lớp đúng lặp khi dùng patch có điểm cao nhất trong các vị trí có nét. Đặt cạnh kỳ vọng chọn đều một vị trí có nét và các mốc toàn ảnh, mực và xoay. Không dùng nhãn để chọn vị trí, không dùng nhóm có điều kiện để triển khai.
+
+Chỉ phát triển cơ chế tiếp nếu trên cả hai split, AUC chính hơn 50 và hơn từng mốc với cận dưới 95% dương, giữ dấu khi nhóm trượt lấy từ từng nửa, và vị trí cao nhất thường đúng hơn các mốc. Dùng 10.000 bootstrap ghép theo lớp, seed 42. Kiểm tra tác động qua phép can thiệp bằng thay đổi tỷ lệ patch cho lớp đúng và lớp sai phổ biến dẫn đầu. Nếu phá cấu trúc gây giảm khả năng nhận diện nhưng độ nhạy không chọn được patch tốt, tách hai phát hiện và dừng quy tắc này. Không đổi dấu, chọn seed, dò ngưỡng hoặc đổi layer khi thất bại. Chỉ xét đánh giá phương pháp trên TU-Berlin khi có ứng viên đạt tiêu chí và cấu hình đã khóa. Cả hai split Sketchy là tập phát triển.
