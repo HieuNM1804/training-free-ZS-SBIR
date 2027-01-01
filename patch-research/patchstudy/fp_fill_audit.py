@@ -36,7 +36,7 @@ def replay(j,v,T,Q,H,P):
     c=pixels(iq[::-1]+iq[:2],high+ie[::-1]+ie)
     d=pixels(iq,high+ie)
     e=pixels(iq[::-1]+iq,ie)
-    err=[single-b.diagonal(dim1=0,dim2=2).T,b-scores[:,:,ie],
+    err=[(single-b.diagonal(dim1=0,dim2=2).T).unsqueeze(-1),b-scores[:,:,ie],
          b-c[:n,:,6*n:7*n].flip([0,2]),b-c[:n,:,7*n:].flip(0),
          b[:2]-c[n:,:,7*n:],b-d[:,:,6*n:],d-scores[:,:,high+ie],b-e[n:],b-e[:n].flip(0)]
     mx=t.stack([x.abs().amax((0,2)) for x in err])
