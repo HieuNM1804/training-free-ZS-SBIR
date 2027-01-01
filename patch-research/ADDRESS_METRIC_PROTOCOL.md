@@ -1,0 +1,5 @@
+# Vì sao P@200 và mAP@200 khác nhau khi bỏ cấu trúc?
+
+[Can thiệp bảng](TABLE_INTERVENTION_RESULTS.md) phát hiện xáo thứ hạng các ID khác làm giảm hơn 16 điểm P@200 nhưng rất ít mAP@200 ở Ext-2. Kiểm tra bằng hàm KD-SBIR lưu trong ab_src/tf_sbir/metrics.py và phép đếm từ thứ hạng. Giữ nguyên giao thức chính. Với mỗi query, gọi h số ảnh đúng trong 200 ảnh đầu, A tổng precision tại các vị trí đúng trong 200 ảnh đầu, R số đúng trong gallery. So A/max(1,h) với A/min(200,R) và AP@all. Đại lượng thứ hai chỉ là chẩn đoán về số ảnh đúng. Kiểm tra trường hợp số ảnh đúng tăng nhưng AP@200 giảm và chiều ngược lại. Đếm truy vấn không có ảnh đúng.
+
+Dùng cùng quy tắc đường chéo cho sketch, bảng thật, bảng xáo seed 42, chỉ trùng ID, tích hai hàng, đếm top 16. Đo FP và P376. Kiểm tra KD-SBIR cho mọi cặp địa chỉ và nhãn thực sự xuất hiện trong từng quy tắc dùng bảng, cùng thứ tự phá hòa seed 42, dùng điểm thứ tự đơn điệu và phân biệt để không phá hòa hai lần. Báo kiểm tra ở cả hai split. Báo chênh AP, P và độ phủ ở Ext-2. Không chọn phương pháp bằng chỉ số phụ. Không dùng TU-Berlin.
