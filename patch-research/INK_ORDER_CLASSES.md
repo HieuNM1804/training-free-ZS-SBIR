@@ -1,0 +1,5 @@
+# Phân rã kết quả chuyển nửa theo lớp
+
+Đây là hậu kiểm sau khi biết lợi thế giữ ô trắng không chắc chắn ở chiều B sang A trên Ext-2. Không đổi kết luận chính, tiêu chí dừng hoặc tập ứng viên. Phép kiểm tra [ảnh hằng](CORETRIEVAL_RESULTS.md) đã xác định hai lớp thường gặp khi đầu vào trắng là bell và door. Một khả năng là ô trắng đạt AP cao do thiên lệch sẵn có cho đúng hai lớp này.
+
+Giữ nguyên từng nửa nguồn và đích, thứ tự và lựa chọn bằng nhãn như [thử nghiệm chuyển nửa](INK_ORDER_TRANSFER.md). Tái tạo các lựa chọn, kiểm tra lại điểm của từng nhóm và phân rã hiệu số AP có dấu trên toàn bộ nhóm, theo từng lớp và khi chỉ mô tả các lớp còn lại ngoài lớp thường gặp đã biết. Đếm thắng, hòa, thua. Đối chiếu P@100 trên chính hai vị trí và nhất là trường hợp có ít nhất một đầu không có hit ở đích trên Ext-2, nơi AP@100 phụ thuộc vào số ảnh đúng lọt vào top 100. Không dùng việc loại lớp để báo điểm chính. Chỉ dùng kết quả để giải thích nguồn chênh lệch và giới hạn của phép đo. Không thay cách chấm KD-SBIR.
