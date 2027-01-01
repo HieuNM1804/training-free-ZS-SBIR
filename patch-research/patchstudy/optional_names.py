@@ -93,9 +93,13 @@ def run(j):
     y=Y.cpu().numpy()
     th=hypergeom.ppf(.95,len(L),np.bincount(L.cpu().numpy()),200)[y]
     a={k:v[:,[int(j)-1,int(j)+1,4,5,11]] for k,v in out.items()}
+    for z in a.values():
+        assert np.max(abs(z[:,4]-np.rint(z[:,4])))<1e-9
+        z[:,4]=np.rint(z[:,4])
     z=compare(a,y)
     high=(a['fp'][:,4]>th)&(a['p376'][:,4]==0)
     low=(a['p376'][:,4]>th)&(a['fp'][:,4]==0)
+    assert [int(high.sum()),int(low.sum())]==([217,51] if j=='1' else [161,91])
     z['groups']={k:[int(((v[:,4]>th)&m).sum()) for m in (high,low)] for k,v in a.items()}
     z['depth']={k:[interval((out['test']-v)[:,i],y) for i in [0,1,8,9]] for k,v in out.items() if k!='test'}
     mass=t.stack(totals)
