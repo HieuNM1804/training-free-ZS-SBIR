@@ -1,0 +1,7 @@
+# Thứ tự từ và phân bố cường độ
+
+Sau [phép giữ moment](WORD_GEOMETRY_RESULTS.md), thay thứ tự và độ lớn riêng rẽ tại sketch và photo. Giữ một sketch độc lập, không dùng trung bình sketch. Cơ sở là phép đưa hai mẫu về cùng các phân vị, áp dụng ở từng ảnh riêng lẻ giữa T thật và T trộn của chính ảnh đó. [P496](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/research/image-text/image-text/P496/README.md) từng hoán đổi hạng và khối lượng khi can thiệp MLP. Ở đây dùng đối chứng bảo toàn mọi tương quan logit trước softmax trên hai miền.
+
+Tại mỗi ảnh lưu thứ tự giảm dần và dãy xác suất đã sắp riêng cho từ thật R và từ trộn M. Sử dụng đúng T trộn seed 42 như thí nghiệm trên. Chữ cái đầu chỉ nguồn thứ tự, thứ hai chỉ nguồn xác suất. Báo tám điều kiện với thứ tự đồng bộ hai phía, cường độ từng phía thay độc lập. Bổ sung hai chiều lệch thứ tự. Tính thêm cùng thứ tự R hoặc M và một dãy xác suất giả định chuẩn Gaussian chuẩn hóa ở phân vị (i+0,5)/N, khớp độ lệch chuẩn từng ảnh. So riêng đối chứng có cùng một phân bố mẫu cho mọi ảnh bằng trọng số nghịch đảo hạng, không có ngưỡng top K. Đây là chẩn đoán cơ chế, không chọn nhiệt độ hay bộ từ mới.
+
+Dự đoán nếu sự trùng đúng thứ tự mang phần lớn lợi thế thì RM ở hai phía cao hơn MR ở cả hai split, gần RR hơn MM. Chỉ số thêm là tỷ phần khoảng cách RR và MM còn giữ khi thay đồng thời phân bố bằng M. Dùng float64 cho phần từ và nhân phân bố, bootstrap ghép theo lớp, hai tập phát triển và cùng cách chấm như lần trước.
