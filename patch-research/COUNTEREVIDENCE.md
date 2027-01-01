@@ -56,6 +56,8 @@ Dù mAP@200 gần như ngang nhau, chênh lệch mAP toàn bộ là −3,98 và 
 
 [Phân tích theo lớp, theo từ và trên hai nửa gallery](RANK_STUDY.md) bác bỏ giả thuyết dùng hạng của từ để quyết định xóa từ.
 
+[Hoán đổi ảnh cùng lớp](NEIGHBOR_IDENTITY.md) là chẩn đoán bổ sung có nhãn, tách khỏi các phương pháp trong bảng.
+
 ## Tái lập
 
 Dùng Linux, CUDA, libseccomp2, Python 3.11 trở lên, PyTorch, TorchMetrics, NumPy, Pillow và tqdm. Đặt `FP_ROOT` trỏ tới Sketchy và `FP_CLIP` tới checkpoint OpenAI ViT-B/32 dạng JIT. Bắt đầu trong `patch-research` với đường dẫn tuyệt đối. Khởi chạy từ thư mục trống để tách cache và kết quả.
@@ -68,7 +70,7 @@ mkdir -p "$HOME/ce-replay"
 cd "$HOME/ce-replay"
 python -Bu "$code/gallery_fp.py" > gallery_fp.log
 python -Bu "$code/ce_tokens.py" > ce_cache.log
-for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth dominant contest matched verify
+for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth dominant contest matched verify identity
 do
     python -Bu "$code/ce_${job}.py" > "ce_${job}.log"
 done
