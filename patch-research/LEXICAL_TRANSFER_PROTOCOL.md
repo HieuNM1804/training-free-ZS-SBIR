@@ -1,0 +1,11 @@
+# Gallery chỉ cho từ điển hay còn phải đổi từng photo?
+
+[Kiểm kê](CENSUS_RESULTS.md) cắt tọa độ ở phép chấm điểm cuối. Hai tác dụng khác của gallery vẫn còn nguyên. Thứ nhất, từ không bao giờ thắng có thể điều chỉnh trọng số tương đối của các photo trước phép gộp. Thứ hai, 200 láng giềng có thể giúp từng photo vượt qua lỗi nhận dạng dù danh mục đã đúng. Giả thuyết mạnh là chỉ cần gallery để tìm từ điển, sau đó mã hóa độc lập ảnh mới vẫn giữ phần lớn kết quả.
+
+## Thiết kế trước khi đo
+
+Dùng nguyên QG và P376 của [đợt trước](COUNTEREVIDENCE.md), text encoder và image encoder của cùng CLIP ViT-B/32. So cả full gallery và thí nghiệm chuyển giao hai chiều. Chia đôi photo theo hoán vị seed 42 không dùng nhãn. Mỗi lần lấy một nửa để phát hiện danh sách S gồm mọi từ từng dẫn đầu sau gộp của QG. Bỏ toàn bộ ảnh phát hiện khi truy hồi, đo mọi sketch trên nửa còn lại. Đổi vai, lấy trung bình hai lần theo từng sketch. Không trộn hai bảng thứ hạng. Tính lại FP và các đối chứng trên đúng gallery nhỏ hơn. Thử cả chọn cùng số từ theo xác suất QG trung bình, và lấy từ theo xác suất trung bình của chính các photo gốc chưa gộp. Đối chứng ngẫu nhiên có cùng số từ. Giữ độ dài từ điển như nhau cho phép so lựa chọn từ. Các ảnh khác lớp trong cùng gallery vẫn là ứng viên.
+
+**Phép thử chính** dùng sketch Q và photo G gốc, softmax ở 90 trên S, điểm tích vô hướng, không tìm láng giềng cho photo đích. Đối chứng bỏ gộp với cùng phép bình phương như QG và dùng cách đọc photo B của P376. Đánh giá sai khác khi cắt ở cuối so với trước softmax và khi phục hồi gộp trên chính nửa gallery đang truy hồi. Gộp luôn loại chính ảnh. Giữ FP, P376, QG đầy đủ. Xáo thứ tự gallery trước khi xếp ổn định cho tất cả cách. Khoảng 95% ghép theo lớp cho chênh lệch, 10.000 lượt seed 42. Kiểm tra độ phủ từ dẫn đầu khi đổi nửa.
+
+Đọc kết quả theo hai câu hỏi. Có giữ được +5 điểm so với FP ở cả hai split khi truy hồi độc lập? Nếu được, phần nào có lợi hơn đối chứng theo tần suất, P376 và QG? Nếu không tách được lợi ích khỏi chọn từ phổ biến thì không đề xuất chọn từ từng thắng như một đóng góp. Kết quả chuyển giao mô phỏng ảnh mới trong cùng phân bố, không đo chuyển lớp hay chuyển bộ dữ liệu. Các split Sketchy đã dùng nhiều lần. Không dùng TU-Berlin.
