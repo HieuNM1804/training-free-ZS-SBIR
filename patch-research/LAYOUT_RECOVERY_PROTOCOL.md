@@ -1,0 +1,9 @@
+# Khi bỏ bố cục của photo, ảnh đúng trở lại nhờ đổi từ hay trải xác suất?
+
+[Thí nghiệm bốn trạng thái](LAYOUT_ODDS_RESULTS.md) giảm trắng top 200 khi bỏ vị trí photo, nhưng cũng giảm mAP và tăng số lớp. [Giảm nhiệt độ nghịch đảo toàn cục](DIRECT_SCORE_LOSS_RESULTS.md) chưa giải quyết đồng thời hai chỉ số. Kiểm tra một cơ chế cụ thể trước khi xét có nên giữ thông tin từ ảnh mất vị trí.
+
+Giữ nguyên sketch Q. B là mã photo gốc, G là mã cùng photo khi thay vị trí patch bằng trung bình. Tách từng phân bố thành thứ tự ID và dãy xác suất giảm dần, đo đủ bốn tổ hợp BB, BG, GB, GG. Ký tự đầu chỉ nguồn thứ tự ID, ký tự sau chỉ nguồn dãy xác suất. BG thay độ tập trung mà giữ thứ tự toàn bộ từ của mỗi photo. GB làm ngược lại. Đây là đối chứng ghép đúng từng ảnh, khác phép trộn từ toàn cục của [thí nghiệm trước](WORD_ORDER_RESULTS.md). FP và B với nghịch nhiệt độ 45 là đối chứng. Đảo hoán vị khi hòa theo ID tăng dần, kiểm tra khôi phục phân bố gốc.
+
+**Dự đoán**. Nếu các từ được G xếp lại thực sự giải quyết lỗi liên quan tới bố cục, GB sẽ cứu nhiều truy vấn trắng của P376 lên trên ngưỡng ngẫu nhiên hơn BG ở cả hai split. Cần xem cùng lúc số phá ở chiều ngược và mAP toàn tập. Dừng phát triển G như một nguồn sửa lỗi riêng nếu phần lớn lượt cứu của GG vẫn chưa vượt ngưỡng hoặc thay đổi thứ tự từ làm mất mAP rõ rệt mà không cho lợi thế số cứu mạnh trên cả hai split.
+
+Chọn ngưỡng số trúng lớn hơn phân vị 95% của phân bố siêu bội lấy ngẫu nhiên 200 ảnh từ mỗi gallery với số ảnh đúng hiện có theo lớp. Đây là mốc mô tả độ lớn, chưa kiểm định độc lập khi có ảnh trùng. Với từng cấu hình báo tỷ lệ trắng, P@K, hạng đầu, mAP, số trúng, số lớp, lượt mới có trúng, lượt vượt mốc, số ảnh đúng trung vị khi có lại kết quả, số lần top 1 đúng trong nhóm P376 trắng. Kiểm tra giao với nhóm FP trúng mạnh, báo trên toàn tập và phần trăm trong nhóm, bootstrap ghép lớp 10.000 lần seed 42. Nhãn chỉ dùng sau khi có điểm. Không dùng thông tin giữa các ảnh hay TU-Berlin.
