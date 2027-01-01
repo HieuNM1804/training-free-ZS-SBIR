@@ -26,3 +26,9 @@ Kiểm tra phụ tách gallery theo hoán vị seed 42. Lập chỉ mục riêng
 ## Quyết định
 
 Chỉ đầu tư vào cơ chế này khi sửa được nhiều cặp hơn làm sai, mAP tăng ít nhất 1 điểm với cận dưới dương so với QG trên cả hai split, hơn các đối chứng toàn ảnh và trộn khớp hình học ở mức can thiệp tương đương, và giữ dấu dương khi tách gallery. Dùng bootstrap ghép cặp 10.000 lần, lấy mẫu lại theo lớp với seed 42, các khoảng mô tả không hiệu chỉnh cho nhiều so sánh. Không thay ngưỡng sau khi xem dữ liệu. +1 chỉ là mốc chọn hướng. Muốn đề xuất phương pháp cho bài báo vẫn cần tính mới, mức tăng thực chất và kiểm tra độc lập.
+
+## Khớp số can thiệp
+
+Chi tiết thực thi sau khi đo số cặp có sẵn ở `f64c7475`, trước khi chạy bất kỳ quy tắc đảo hạng nào. Cùng sketch và cùng tập cặp đã đảo sau xóa patch, đếm số quyết định đổi chỗ của phép kiểm tra bằng patch thật. Yêu cầu từng đối chứng chọn đúng số đó, theo hiệu cosine b trừ a từ lớn xuống nhỏ, hòa theo thứ tự cặp. Với đối chứng chỉ xóa, dùng log tỷ số b/a sau khi bỏ patch có ảnh hưởng lớn nhất. Hàng tráo vị trí dùng một hoán vị ngẫu nhiên không điểm cố định của 49 vị trí, seed 42, cố định trước khi chấm. Các hàng trộn dùng ba seed đã công bố. Báo điểm khi từng đối chứng tự quyết định theo dấu và khi khớp số lần can thiệp. Hàng khớp sử dụng số lần can thiệp của patch thật và là phép phân tích cơ chế.
+
+Đối chứng bổ sung để đo xem trùng vị trí có tác dụng không, giữ cả cặp đã đảo và vị trí patch được chọn theo tác động lên từ, thay vector chỉ ở khâu kiểm chứng cuối. Nếu patch thật vượt một đối chứng đã khớp mà vẫn thua QG, không dùng làm thuật toán mới.
