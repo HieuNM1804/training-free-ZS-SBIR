@@ -1,0 +1,5 @@
+# Kiểm tra nhạy cảm với bản gần trùng trước khi chấm
+
+[Thiết kế gốc](SOURCE_TEST_PROTOCOL.md) giữ nguyên. Đối chiếu [P1124](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/a9051386/image-text/P1124/README.md) trước đây chỉ chấm R@1 giữa toàn bộ photo cho FP và NP. Ở đây tách thứ hạng trong lớp, kiểm soát Q, B và bộ so qua từ. Dùng 100 ID nguồn thực xuất hiện trong tên sketch của từng lớp. Nếu có ID sketch thiếu photo thì báo riêng.
+
+Phát hiện trước khi chấm mới, một số lớp có 200 tệp ngoài nhóm ext_ trong khi chỉ có 100 ID nguồn. Có bản trông gần trùng theo RGB nhưng SHA khác. Một số cặp tên có dạng thêm chữ số 1 lại đều là ID nguồn độc lập. Bổ sung hậu kiểm sau chấm. Với mọi ảnh cùng lớp, xem là gần trùng nếu có cùng kích thước và sai lệch tuyệt đối trung bình tất cả kênh RGB không quá 5 trên thang 255, không dùng hậu tố để quyết định. Báo độ nhạy với ngưỡng 10 và khi chỉ đếm ảnh thuộc nhóm mở rộng ext_ trong 200 hạng có sẵn. Hai ngưỡng là mốc mô tả, không ước lượng tỷ lệ bản sao thật và không thay điểm hay loại bất cứ ảnh nào trong benchmark. Phép đo trên 100 ID gốc luôn dùng đúng tên. Không gộp đặc trưng, không dùng thông tin chéo khi truy hồi.
