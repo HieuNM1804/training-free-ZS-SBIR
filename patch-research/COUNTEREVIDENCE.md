@@ -60,6 +60,8 @@ Dù mAP@200 gần như ngang nhau, chênh lệch mAP toàn bộ là −3,98 và 
 
 [Thành phần từ vựng lặp lại](RESIDUAL.md) và [phân rã AP](AP_ACCOUNTING.md) giải thích giới hạn của phép hoán đổi có nhãn.
 
+[Kiểm tra thông tin riêng của từng patch](PATCH_IDENTITY.md) tách trần chọn token khỏi hiệu ứng có nhiều ứng viên.
+
 ## Tái lập
 
 Dùng Linux, CUDA, libseccomp2, Python 3.11 trở lên, PyTorch, TorchMetrics, NumPy, Pillow và tqdm. Đặt `FP_ROOT` trỏ tới Sketchy và `FP_CLIP` tới checkpoint OpenAI ViT-B/32 dạng JIT. Bắt đầu trong `patch-research` với đường dẫn tuyệt đối. Khởi chạy từ thư mục trống để tách cache và kết quả.
@@ -72,7 +74,7 @@ mkdir -p "$HOME/ce-replay"
 cd "$HOME/ce-replay"
 python -Bu "$code/gallery_fp.py" > gallery_fp.log
 python -Bu "$code/ce_tokens.py" > ce_cache.log
-for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth dominant contest matched verify identity residual account
+for job in native language base diag align word pairs factor support read agreement decomp replay rescue classes lost balance cross minimal plaincheck isolate stop order projection depth dominant contest matched verify identity residual account moments constrained headroom
 do
     python -Bu "$code/ce_${job}.py" > "ce_${job}.log"
 done
