@@ -25,8 +25,9 @@ def positions(v):
     gram=pos@pos.mT
     diff=float(t.max((gram[[0,1]]-gram[[3,2]]).abs()))
     assert diff<1e-10
-    data=dict(pe=pe,re=re,diff=diff,cosine=(fn.normalize(pos)*fn.normalize(p)).sum(2).mean(1).tolist(),
+    data=dict(pe=pe,re=re,diff=diff,cosine=(fn.normalize(pos,dim=2)*fn.normalize(p)).sum(2).mean(1).tolist(),
               norm=pos.norm(dim=2).mean(1).tolist(),max_change=float((p-r).abs().max()))
+    assert abs(data['cosine'][0]-1)<1e-10 and max(map(abs,data['cosine']))<1+1e-10
     return pos.float(),data
 
 
