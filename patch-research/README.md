@@ -1,5 +1,7 @@
 # Chọn một patch sketch dựa vào gallery photo không nhãn
 
+[Đợt mới về 49 patch cùng đề xuất photo](CORETRIEVAL_RESULTS.md) · [Giao thức](CORETRIEVAL_PROTOCOL.md) · [Tái lập](CORETRIEVAL_REPLAY.md). Trong nhóm khó, có ít nhất hai vị trí nhận ra cùng lớp đúng trên hai nửa gallery ở 41,45% và 47,39% sketch. Đối tượng sai cũng lặp mạnh. Dừng cách đếm phiếu vì độ phủ thấp hơn FP và đối chứng trộn.
+
 [Nghiên cứu đối tượng cạnh tranh](RIVAL_RESULTS.md) · [Giả thuyết và đối chứng](RIVAL_PROTOCOL.md). Dừng cách đổi từng cặp ảnh bằng kiểm chứng patch. Mức thay đổi so với QG là −0,084 và −0,056 điểm mAP. Phần cuối báo cáo phân tích tín hiệu còn lại khi cả hai top 200 đều bỏ lỡ lớp đúng.
 
 [Thử nghiệm mở rộng với từ điển CLIP và lân cận photo](COUNTEREVIDENCE.md)

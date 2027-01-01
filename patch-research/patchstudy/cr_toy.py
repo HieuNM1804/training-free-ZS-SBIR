@@ -1,6 +1,7 @@
 """Independent small-data checks for rank aggregation and post-hoc class counts."""
 from itertools import combinations
 from cr_minority import hyper,details
+from cr_partition import by_mask
 from collections import Counter
 from cr_classes import decompose
 from cr_grade import score_batch
@@ -13,6 +14,16 @@ def plurality(seq):
     c=Counter(seq).most_common()
     if len(c)<1 or (len(c)>1 and c[0][1]==c[1][1]):return -1
     return c[0][0]
+
+def explicit_by_mask(ix,labels,blank):
+    table=np.zeros((3,3),dtype=int)
+    for i,j in combinations(range(len(ix)),2):
+        part=2-int(blank[i])-int(blank[j])
+        for a in ix[i]:
+            for b in ix[j]:
+                if a!=b and labels[a]==labels[b]:
+                    table[labels[a],part]+=1
+    return table
 
 def reference(lists0,n,perm):
     mult=[];ranks=[]
@@ -78,6 +89,10 @@ def check():
         indices=t.stack(indexed,1)
         order,v=vote_order(indices,n,perm)
         parts=decompose(indices,gl,y,3).numpy()
+        empty=t.tensor(rng.integers(0,2,size=(len(y),49)),dtype=t.bool)
+        empty[0]=True
+        empty[1]=False
+        tables=by_mask(indices,gl,empty,3).numpy()
         extra=t.tensor(np.stack([rng.permutation(n) for _ in range(9)]).reshape(3,3,n))
         ranked=t.cat([order,extra],1)
         for h in range(3):
@@ -86,6 +101,8 @@ def check():
             for r in range(4):
                 want=pair_counts(aslist[r],gl.tolist(),int(y[h]))
                 assert np.allclose(want,parts[h,r],atol=2e-5)
+                wanted=explicit_by_mask(aslist[r],gl.tolist(),empty[h].tolist())
+                assert np.array_equal(wanted,tables[h,r])
                 nc+=1
         for j in '12':
             stats=score_batch(ranked,gl,y,j,k,3).numpy()
