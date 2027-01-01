@@ -1,0 +1,9 @@
+# Thay từ điển có làm hạng đầu và hạng sâu thay đổi ngược nhau?
+
+[Tách trên bốn lớp](COMMON_SPLIT_RESULTS.md) cho thấy khác biệt đáng kể do phạm vi tính AP. Kiểm tra ở mọi lớp đồng thời giữ nguyên cả gallery và thước đo chính. Không dùng thông tin xếp hạng khi chấm cặp.
+
+Với mỗi truy vấn có R ảnh đúng, h ảnh đúng trong 200 hạng đầu, viết S là tổng precision tại các vị trí đúng trong 200 hạng và T là tổng tương tự sau hạng 200. AP@all = S/R + T/R, AP@200 của KD = S/h khi h dương, bằng 0 khi h bằng 0. Để tránh việc cùng một ảnh đúng chuyển từ đầu xuống sau cutoff tự động làm tăng T, đo thêm kỳ vọng precision tại từng số thứ tự ảnh đúng. Tách m ảnh đúng đầu tiên và R−m ảnh sau với m = 100 (có ít nhất 100 ảnh đúng ở mọi lớp), mẫu số lần lượt m và R−m. Luôn đo đủ R ảnh đúng. Báo riêng từng thành phần, không thay cách tính benchmark.
+
+**Dự đoán**. Thu hẹp về tập C sẽ làm chênh lệch precision sau 100 ảnh đúng đầu cao hơn phần đầu trên cả hai split. Kiểm tra toàn bộ lớp, nhóm còn tên đã đo ở [thí nghiệm trước](CORE_COMPETITION_RESULTS.md) và loại bốn lớp chung khỏi thống kê sau chấm. Nếu chênh chỉ liên quan cách chia mẫu số, không theo đuổi hướng tách bằng chứng theo độ mạnh. Nếu hiệu ứng có cùng chiều khi giữ thứ tự hit và bỏ lớp chung, so sánh đóng góp của U và V bằng các cặp cùng sketch, từng ảnh đúng một, xem log tỷ lệ chuẩn hóa trên C so với không cắt có làm dịch ưu tiên từ các ảnh rất dễ đến những ảnh khác cùng lớp hay không.
+
+Chấm lại FP, P376, U, C, D chuẩn hóa trên hai gallery như [định nghĩa](CORE_COMPETITION_PROTOCOL.md). Tính mAP@all và mAP@200, P@100, P@200, tỷ lệ trắng top 200 và hạng đúng đầu tiên. Kiểm tra chỉ số KD gốc trên toàn truy vấn P376 và C, ảnh trùng giữ nguyên. Đo ghép lớp seed 42, 10.000 lượt. Đây là hậu kiểm, không dùng nhãn hay ngưỡng xếp hạng xây phương pháp. Không mở TU-Berlin.
