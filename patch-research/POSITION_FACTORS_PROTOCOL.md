@@ -1,0 +1,7 @@
+# Khi nội suy vị trí, hình học tương đối hay hướng trong không gian kênh quan trọng hơn?
+
+[Can thiệp canvas](CANVAS_RESULTS.md) giữ nguyên 49 mã nội dung nhưng mất 8,98 / 6,85 điểm mAP ở phần đổi vị trí. Cần xác định cụ thể yếu tố bị đổi. Tránh diễn giải rộng thành lỗi CLIP trên ảnh gốc khi chưa có bằng chứng.
+
+Gọi P và R là 49 hàng mã vị trí gốc và nội suy ở góc trên trái như trạng thái B. Trừ trung bình kênh của mỗi hàng vì LayerNorm đầu loại phần đó. Với ma trận X là P hoặc R, tính $D_X=(XX^\top)^{1/2}$ và $U_X=D_X^{-1}X$. Khi các hàng độc lập, $U_XU_X^\top=I$. Kiểm tra điều kiện số và đồng nhất thức. Thử bốn tổ hợp D và U để đổi riêng Gram giữa các vị trí hoặc hướng mã trong không gian kênh. Mọi ma trận giữ kích thước 49 × 768. Giữ ảnh gốc, photo B cố định, đầu đọc Q. Kiểm tra thêm thay đổi độ dài mỗi vector bằng chuẩn của mã bên kia khi giữ hướng từng hàng. Khác với đổi D, phép này giữ cosine từng cặp vị trí.
+
+Xác định phần thông tin bị mất theo trung bình hai thứ tự thay đổi. So ảnh hưởng đổi Gram, đổi hướng và chỉ đổi độ dài. Đo thay đổi mAP, tỷ lệ trắng, hạng ảnh đúng đầu tiên và độ lệch vector từ cùng sketch. Dùng cùng điểm gốc A và B đã kiểm tra để đối chiếu. Thực hiện trên cả hai split, kiểm tra từng ảnh, không mở TU-Berlin. Không dùng phản hồi từ photo khác. Chỉ xem xét phát triển tiếp nếu xác định được hiệu ứng lớn có cùng chiều cả hai tập và có lý do vì sao hình học gốc chưa tối ưu cho nét vẽ.
