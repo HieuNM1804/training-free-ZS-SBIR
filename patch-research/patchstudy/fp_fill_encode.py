@@ -42,12 +42,19 @@ def run(j,v):
         if n==0:
             err=float((z[0]-extract(v,*[x[:1] for x in args])[0]).abs().max())
             assert err<1e-4
+        sl=slice(n,n+len(z))
+        for i,(cur,ref0) in enumerate(((z[:,0,0],f[sl]),(z[:,0,1],q[sl]),(z[:,1,1],old[sl,0]),(z[:,2,1],old[sl,1]))):
+            eps=(cur-ref0).abs().amax(1)
+            if eps.max()>=1e-4:
+                k=int(eps.argmax())
+                print('mismatch',n,i,int((eps>=1e-4).sum()),float(eps.max()),n+k)
         out.append(z)
         n+=len(raw)
         if n%3072==0:print(j,n,round(time.monotonic()-start,1))
     z=t.cat(out)
     assert h.hexdigest() in Path('ce_tokens.log').read_text() and n==len(q)
     replay=[float((x-y).abs().max()) for x,y in ((z[:,0,0],f),(z[:,0,1],q),(z[:,1:,1],old))]
+    print('raw replay',replay)
     assert max(replay)<1e-4
     path='fp_fill'+j+'.npy'
     assert not Path(path).exists()
