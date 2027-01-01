@@ -12,6 +12,8 @@ Mỗi truy vấn là một sketch RGB. OpenAI CLIP ViT-B/32 đóng băng, không
 
 Mức tăng so với FP là +5,199 và +5,104 điểm. Khoảng 95% theo lớp là [4,00, 6,50] và [2,71, 7,35], dùng 10.000 lần bootstrap ghép cặp, seed 42. Cận dưới chưa đạt +5. Chạy lại từ RGB với bộ chấm KD-SBIR cho 14.179 và 12.694 sketch cho cùng chuỗi chỉ số patch với lần chấm từ vector. Xem [Ext-1](patchstudy/selrgb_1.json) và [Ext-2](patchstudy/selrgb_2.json).
 
+[Kiểm tra trần chọn patch](PATCH_IDENTITY.md) · [Kết quả và quyết định về quy tắc chuyển nhánh](PATCH_SKEW.md)
+
 ## Cách chọn
 
 1. Mỗi photo có một vector FP đơn vị g. Lưu trung bình μ, hiệp phương sai mẫu C của gallery và các hướng h = normalize(g − μ).
