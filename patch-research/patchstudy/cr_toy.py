@@ -1,5 +1,6 @@
 """Independent small-data checks for rank aggregation and post-hoc class counts."""
 from itertools import combinations
+from cr_minority import hyper,details
 from collections import Counter
 from cr_classes import decompose
 from cr_grade import score_batch
@@ -112,4 +113,22 @@ def check():
         assert np.array_equal(project(order,s,d,k).numpy(),np.argsort(-sim,axis=2,kind='stable'))
     print('Independent checks passed',nr,'patch lists,',nc,'pair decompositions,',ng,'retrieval metrics')
 
-if __name__=='__main__': check()
+def check_overlap():
+    tests=0
+    for n in range(2,8):
+        lut=hyper(n)
+        for a in range(n+1):
+            for b in range(n+1):
+                vals=np.array([sum(i<a for i in s) for s in combinations(range(n),b)])
+                assert np.allclose(lut[a,b],[(vals>=1).mean(),(vals>=2).mean()])
+                tests+=1
+    # Three repeated positives, two repeated rivals, a tie and a switched patch.
+    a=np.array([[[0,0,0,1,1,-1,0]]])
+    b=np.array([[[0,0,0,1,1,-1,1]]])
+    z=details(a,b,np.array([0]),2)[0,0]
+    assert z[4]==3 and z[5]==2 and z[6]==1 and z[9]==2 and z[11]==100
+    assert z[7]==0 and z[8]==0
+    print('Overlap expectations checked',tests)
+if __name__=='__main__':
+    check()
+    check_overlap()
