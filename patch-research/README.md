@@ -1,5 +1,7 @@
 # Chọn một patch sketch dựa vào gallery photo không nhãn
 
+[CLS và các patch khác đóng góp ra sao vào truy hồi?](INPUT_PATHS_RESULTS.md) · [Giao thức](INPUT_PATHS_PROTOCOL.md) · [Tái lập](INPUT_PATHS_REPLAY.md). Khi xét mọi vị trí, thay CLS của ảnh trắng bằng CLS của sketch giúp ô có nét thêm 5,94 / 5,09 điểm AP và ô trắng thêm 1,51 / 1,21 điểm. Thứ tự đảo chiều trong nhóm chọn theo nhãn mà ô trắng thắng ở nửa gallery nguồn. Bộ chọn dựa vào giao hai danh sách photo chỉ đạt 16,27 / 13,63 mAP, thấp hơn chọn đều. Dừng bộ chọn này.
+
 [Cấu trúc nét và lựa chọn patch](INK_ORDER_RESULTS.md) · [Giao thức](INK_ORDER_PROTOCOL.md) · [Tái lập](INK_ORDER_REPLAY.md). Xáo pixel làm giảm mạnh tỷ lệ nhận đúng lớp. Chọn ô nhạy nhất chỉ đạt 50,45 / 50,41 mAP. Bỏ mọi ô trắng làm mất một số vị trí tốt trên Ext-1. Khi dùng nhãn để chọn ở một nửa gallery rồi chấm trên nửa còn lại, hiệu quả giữ ô trắng ở Ext-2 còn bất định. Dừng bộ chọn theo độ nhạy.
 
 [49 patch cùng đề xuất photo](CORETRIEVAL_RESULTS.md) · [Giao thức](CORETRIEVAL_PROTOCOL.md) · [Tái lập](CORETRIEVAL_REPLAY.md). Trong nhóm khó, có ít nhất hai vị trí nhận ra cùng lớp đúng trên hai nửa gallery ở 41,45% và 47,39% sketch. Đối tượng sai cũng lặp mạnh. Dừng cách đếm phiếu vì độ phủ thấp hơn FP và đối chứng trộn.
