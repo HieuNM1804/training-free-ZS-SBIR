@@ -1,5 +1,7 @@
 # Chọn một patch sketch dựa vào gallery photo không nhãn
 
+[Nghiên cứu đối tượng cạnh tranh](RIVAL_RESULTS.md) · [Giả thuyết và đối chứng](RIVAL_PROTOCOL.md). Dừng cách đổi từng cặp ảnh bằng kiểm chứng patch. Mức thay đổi so với QG là −0,084 và −0,056 điểm mAP. Phần cuối báo cáo phân tích tín hiệu còn lại khi cả hai top 200 đều bỏ lỡ lớp đúng.
+
 [Thử nghiệm mở rộng với từ điển CLIP và lân cận photo](COUNTEREVIDENCE.md)
 
 Mỗi truy vấn là một sketch RGB. OpenAI CLIP ViT-B/32 đóng băng, không thêm mô hình, không dùng nhãn, tên lớp hay sketch khác khi chọn. Cần đọc gallery trước khi chọn patch. Kết quả dùng cùng cấu hình cho hai split phát triển Sketchy. Cấu hình được chọn sau khi khảo sát cả hai split.

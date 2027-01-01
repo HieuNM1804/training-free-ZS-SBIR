@@ -8,7 +8,7 @@ FOLDER = Path(__file__).resolve().parent
 JOBS = ("gallery_fp ce_cache ce_native ce_language ce_base ce_support ce_agreement "
         "ce_minimal ce_constrained ce_rivals ce_retract ce_decision ce_rivaleval "
         "ce_rivalkd ce_locality ce_budget ce_pairauc ce_transfer ce_source ce_precision "
-        "ce_reference ce_directmean").split()
+        "ce_reference ce_directmean ce_purity").split()
 
 
 def read(name):
@@ -34,6 +34,15 @@ def manifests():
                         compile(data, str(path), "exec")
                 assert checked[path] == sha, filename
     print("Manifests verified", len(JOBS), "source files verified", len(checked))
+    hashes = read("ce_run_hashes")
+    jobs = JOBS[JOBS.index("ce_rivals"):]
+    assert set(hashes) == set(jobs)
+    for tag in jobs:
+        for j in "12":
+            name = f"{tag}_{j}"
+            raw = json.dumps(read(name), allow_nan=False).encode()
+            assert hashlib.sha256(raw).hexdigest() == hashes[tag][name + ".json"], name
+    print("Original report hashes verified", 2 * len(jobs))
 
 
 def audit(j):
@@ -95,10 +104,12 @@ def audit(j):
     a, s = result("transfer"), result("source")
     precision = result("precision")
     reference, direct = result("reference"), result("directmean")
+    purity = result("purity")
     assert precision["same_scores_max_ap"] < 5e-5
     for panel in ("ab", "ba"):
         assert precision["rankings"] == s[panel]["ap_checks"]
         same(precision["separate_gemm_max_ap"], s[panel]["max_cpu_error"], 1e-7)
+        assert purity[panel]["m"] == reference[panel]["m"]
         for key in ("source", "both", "all"):
             v = s[panel][key]
             for stat, left, right in [("retain_fp", 2, 1), ("extra_12", 3, 2),
@@ -108,8 +119,20 @@ def audit(j):
             audit_ref = reference[panel][key]
             compare = direct[panel][key]
             assert audit_ref["n"] == compare["n"] == s[panel][key]["n"]
-            base, start, pos, neg, ceiling, purity = audit_ref["averages"]
-            assert 0 <= purity <= 100
+            curves = purity[panel][key]
+            assert curves["n"] == compare["n"]
+            same(curves["fp"], s[panel][key]["ap"][0])
+            if key == "all":
+                same(curves["qg"], ev[panel][0])
+            for pct in ["0", "25", "50", "75", "100", "natural"]:
+                patch, center, dfp, dc, dqg = curves[pct]
+                for a0, b0 in [(curves["fp"], dfp), (center, dc), (curves["qg"], dqg)]:
+                    same(patch - a0, b0[0])
+            for pct, grp in [("natural", "old"), ("0", "wrong"), ("100", "true")]:
+                for col, label in enumerate(["patch", "centroid"]):
+                    same(curves[pct][col], compare[grp][label], .01)
+            base, start, pos, neg, ceiling, percent = audit_ref["averages"]
+            assert 0 <= percent <= 100
             same(base, s[panel][key]["ap"][1], .01)
             for stat, expected in [("vs_start", pos - start), ("vs_wrong", pos - neg),
                                    ("delta_ceiling", ceiling - start),
