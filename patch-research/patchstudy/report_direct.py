@@ -13,6 +13,8 @@ STUDIES={
     'stroke_spacing_grade':('6b530046',None,None),
     'one_rival':('d32ce3e1',None,None),
     'shared_occlusion':('36b9bb26','raw_base',None),
+    'matched_grade':('df057b9c',None,None),
+    'canvas_span':('526bdb9b','fp_raw','fp_four'),
 }
 COMMON={'fp_raw','fp_two','fp_four','p376_raw','p376_four'}
 HEADER=['experiment','revision','split','queries','mAP_cutoff','P_at','row','status','mAP','P_at_K_pct',
@@ -23,6 +25,13 @@ HEADER=['experiment','revision','split','queries','mAP_cutoff','P_at','row','sta
 def row_info(name,k,base,ctrl):
     if k in COMMON:
         return ('baseline',k.split('_')[0]+'_raw',None)
+    if name=='matched_grade':
+        family=k.split('_')[0]
+        return ('test' if k=='p376_cross' else 'control',family+'_raw',
+                'p376_four' if k in ('p376_cross','p376_even') else None)
+    if name=='canvas_span':
+        if k=='p376_log':return ('baseline',None,None)
+        return ('test' if k.startswith('span_') else 'control',base,'fp_raw' if k=='span_raw' else ctrl)
     if name=='gap_bound':return ('baseline','raw',None)
     if name=='one_rival':
         if k in ('raw','four'):return ('baseline','raw',None)
