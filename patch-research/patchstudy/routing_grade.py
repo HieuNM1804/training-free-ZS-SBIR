@@ -80,12 +80,18 @@ def run(j):
     prev=earlier(j,sha,'coalition_grade')
     sk,src=(np.load(k) for k in list(files)[:2])
     assert list(KEYS)==enc['keys']
-    source=np.array([i for i,v in enumerate(g) if not v.stem.startswith('ext_')])
+    # Non-ext also includes RGB images that were never a drawing reference.
+    # Select the actual source IDs here in the evaluator after independent encoding.
+    pool=np.array([i for i,v in enumerate(g) if not v.stem.startswith('ext_')])
+    keys={(v.parent.name,v.stem.rsplit('-',1)[0]) for v in q}
+    which=np.array([i for i,a in enumerate(pool) if (g[a].parent.name,g[a].stem) in keys])
+    source=pool[which]
     ns=len(source)
-    assert len(src['p'])==ns==len(names)*100 and len(sk['p'])==len(q)
+    print(j,'non_ext',len(pool),'paired',ns,flush=True)
+    assert len(src['p'])==len(pool) and ns==len(names)*100 and len(sk['p'])==len(q)
     h=t.tensor(np.load('photo'+j+'.npy').T.copy(),device='cuda')
     old=t.tensor(np.load('ce_tokens'+j+'.npy'),device='cuda')
-    codes,p,w=[t.tensor(np.concatenate([sk[k],src[k]]),device=h.device) for k in ('c','p','w')]
+    codes,p,w=[t.tensor(np.concatenate([sk[k],src[k][which]]),device=h.device) for k in ('c','p','w')]
     assert float((codes[:len(q),0]-old[:,0]).abs().max())<2.e-4
     assert float((codes[-ns:,0]-h[source]).abs().max())<2.e-4
     codes[:len(q),0]=old[:,0]
@@ -127,7 +133,7 @@ def run(j):
     diff={k:deltas(z-maps['fp'],Y.cpu().numpy()) for k,z in maps.items() if k!='fp'}
     kd=replay(j,rows,ranks,L,Y)
     save('routing_grade',j,dict(metrics=main,kd=kd,vs_fp=diff,inputs=sha,
-          extension_diagnostic=dict(rows=len(ext),min_class=int(t.bincount(G).min()),sources=ns,
+          extension_diagnostic=dict(encoded_non_ext=len(pool),rows=len(ext),min_class=int(t.bincount(G).min()),sources=ns,
           sketch=len(q),paired=audit_groups,kd=audit,patch_kd=more),seed=42,workers=len(KEYS),
           seconds=time.monotonic()-start,device=t.cuda.get_device_name(),peak=t.cuda.max_memory_allocated()))
 
