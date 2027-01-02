@@ -30,7 +30,8 @@ SOURCES=[
  ('canvas_controls','3a70d7de','fp',('fp','p376','white','black','gray','position','noise','permuted')),
  ('sketch_reconstruction','55378a32','fp',('fp','p376','sketch','value','photo','rotated')),
  ('tail_weight_limit','02522715','p376',('fp','p376','head','tail')),
- ('fp_projection_loss','b9779c31','fp',('fp','p376','complete','random','pre','null','flat'))]
+ ('fp_projection_loss','b9779c31','fp',('fp','p376','complete','random','pre','null','flat')),
+ ('patch_agreement','a611cf12','fp',('fp','p376','local','full','shuffled','norm','near'))]
 
 
 def report():

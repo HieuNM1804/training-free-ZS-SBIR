@@ -15,4 +15,4 @@ KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi l�
 
 [Hạng thấp](TAIL_CAPACITY_RESULTS.md) · [Lọc chung](SHARED_VOCABULARY_RESULTS.md) · [Đọc chéo](CROSS_TASK.md) · [Hình dạng](SHAPE_TRACE_RESULTS.md) · [Hai phía](PATCH_COVARIANCE_RESULTS.md) · [Nét](INK_WORD_SOURCE_RESULTS.md) · [Ghép điểm](INK_CONDITIONAL_RESULTS.md) · [Nền](CANVAS_CONTROLS_RESULTS.md)
 
-[AUC](PATCH_OBJECTIVE_RESULTS.md) · [Tên](PATCH_WORD_AUC_RESULTS.md) · [Chiếu](FP_PROJECTION_LOSS_RESULTS.md) · [Đối thủ](SHARED_RIVAL_LIMIT_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/f16bd3e0/patch-research/README.md)
+[Tầng](PATCH_ONSET_RESULTS.md) · [MLP](PATCH_WRITE_RESULTS.md) · [Chọn](PATCH_AGREEMENT_RESULTS.md) · [AUC](PATCH_OBJECTIVE_RESULTS.md) · [Tên](PATCH_WORD_AUC_RESULTS.md) · [Chiếu](FP_PROJECTION_LOSS_RESULTS.md) · [Đối thủ](SHARED_RIVAL_LIMIT_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/f16bd3e0/patch-research/README.md)
