@@ -121,7 +121,7 @@ def reference(j,x,H,S,pick,pi,Y,L,hard):
         # Same FP cosine, different category. A separate control for semantic alignment.
         a=x[z,0]@r
         pos=same.nonzero()[:,1].view(len(vals),100)
-        neg,perm=a.masked_fill(same,t.inf).sort(1,stable=True)
+        neg,perm=a.masked_fill(same,t.inf).sort(dim=1,stable=True)
         gap=a.gather(1,pos)
         hi=t.searchsorted(neg,gap).clamp(max=len(source)-101)
         lo=(hi-1).clamp(min=0)
