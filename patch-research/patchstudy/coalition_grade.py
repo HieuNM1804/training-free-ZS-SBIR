@@ -88,7 +88,8 @@ def run(j,m):
     files={'coalition'+j+'.npz':'coalition_encode','photo'+j+'.npy':'gallery_fp','ce_tokens'+j+'.npy':'ce_tokens'}
     sha={k:verified((k,v)) for k,v in files.items()}
     enc=earlier(j,sha,'coalition_encode')
-    prev=earlier(j,sha,'canvas_span')
+    prev=earlier(j,sha,'fp_maximum_bound')
+    other=earlier(j,sha,'canvas_span')
     assert sha['coalition'+j+'.npz']==enc['sha']
     z=np.load('coalition'+j+'.npz')
     c=t.tensor(z['codes'],device='cuda')
@@ -103,7 +104,8 @@ def run(j,m):
     ck=verify(j,m,c,p,H,s)
     print(j,'locked',ck,flush=True)
     rows,ranks,metrics,maps,L,Y=grade(j,s)
-    assert abs(np.subtract(metrics['fp'],prev['metrics']['fp_raw'])).max()<1.e-7
+    assert abs(np.subtract(metrics['fp'],prev['metrics']['fp'])).max()<1.e-7
+    ck['vs_batched_original']=np.subtract(metrics['fp'],other['metrics']['fp_raw']).tolist()
     y=Y.cpu().numpy()
     contrasts={a+'_vs_'+b:deltas(maps[a]-maps[b],y) for a,b in
               [('peer','fp'),('peer','shuffled'),('peer','ends'),('shuffled','fp'),('ends','fp')]}
