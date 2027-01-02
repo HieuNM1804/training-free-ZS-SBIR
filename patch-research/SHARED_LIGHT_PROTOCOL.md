@@ -1,0 +1,17 @@
+# Một hướng sáng chung có làm rõ quan hệ giữa các phần trong sketch?
+
+[Hạng đầu](EARLY_COVERAGE_RESULTS.md) cho thấy dùng cả hình gốc và bản tô đưa lớp đúng lên sớm hơn dù số lớp trong 200 kết quả giảm. [Tráo vị trí](OPEN_DISTANCE_RESULTS.md) cho thấy chỉ thay cách xác định vùng xám có ít dư địa. [Phép kiểm tra ở photo](COHERENT_SHIFT_RESULTS.md) ghép cùng trung điểm không mang lợi thế. Lần này giữ đúng tập pixel và độ tối trung bình của từng pixel trên sketch. Kiểm tra sự đồng bộ về hướng sáng giữa các vùng. Không đổi vị trí nét, không thêm màu từ photo. Chỉ kiểm định một cơ chế.
+
+## Giả thuyết và phép tính
+
+Dùng trường a của [bản tô](patchstudy/fp_fill_check.py), chỉ cho phép thay các pixel trắng tuyệt đối có a>0. Trên miền này giải phương trình Poisson rời rạc −Δh=4, h ngoài miền bằng 0, bốn láng giềng. Tạo cao độ z=√h, theo [Baran và Lehtinen, Notes on Inflating Curves](https://alecjacobson.com/weblog/media/notes-on-inflating-curves-2009-baran.pdf). Lấy pháp tuyến (−∂ₓz,−∂ᵧz,1) chuẩn hóa, đạo hàm sai phân trung tâm một pixel. Đây là bề mặt giả định của từng miền, không phải ước lượng độ sâu thật. Vẽ bốn lần bằng cùng một hướng chiếu cho tất cả miền của mỗi bản. Lần lượt lấy b bằng nₓ, nᵧ, −nₓ, −nᵧ. Hệ số nhân RGB của giấy là 1−a(1−b)/2. Tương ứng với thành phần sáng nền và đáp ứng tuyến tính theo hướng, không mô phỏng bóng đổ. Đối với pixel được tô, trung bình chính xác bằng ảnh tô xám 1−a/2 và không có giá trị ngoài thang màu.
+
+Gọi q là phân bố từ P376 trên sketch gốc. Chấm một cặp bằng p của chính photo nhân vô hướng với (q + E q_sáng)/2. Giữ nguyên trọng số của bản gốc trong [đối chứng hai bản](FILL_CHOICE_RESULTS.md). Khi không có pixel cần tô giữ q. Dùng cùng β=90 và 32.875 từ, không huấn luyện, không thêm model. Vấn đề cần kiểm chứng là liệu một biến ẩn dùng chung cho tất cả các phần vẽ có đưa lớp đúng lên trước hay chỉ có lợi do thay đổi pixel. Không nhận công thức Poisson, phép tô và trung bình là mới.
+
+## Bác bỏ bằng đối chứng ghép
+
+Ở cả hai đối chứng chính, mỗi pixel nhận đúng cùng bốn giá trị, chỉ đổi bản nhận nó theo hoán vị vòng. Một đối chứng quay hệ hướng độc lập từng thành phần liên thông bốn phía, giữ đúng ánh sáng cục bộ trong vùng, một đối chứng quay riêng từng pixel. Sinh độ lệch 0–3 từ seed 42, mỗi sketch khởi tạo cùng quy tắc, không phụ thuộc vị trí trong tập. Đo tỷ lệ pixel thực sự lệch hướng tương đối so vùng lớn nhất, cả nhóm có nhiều vùng và nhóm một vùng. Kiểm tra mọi trung điểm, đa tập từng pixel và sai số giải phương trình. Đối chứng phụ dùng gốc cộng lật ngang của cả gốc và tô, chỉ biến đổi ánh sáng không gốc, FP và P376 chuẩn.
+
+Để tiếp tục cần hơn P376, trung bình gốc và tô, đối chứng từng vùng và từng pixel trên cả hai split, có bằng chứng ghép theo lớp về lợi riêng trên đối chứng vùng và giảm J như [chẩn đoán trước](EARLY_COVERAGE_PROTOCOL.md). Nếu chỉ thắng nhiễu từng pixel, nếu chênh chỉ ở mức vài phần mười hoặc J tốt hơn nhưng mAP không tăng rõ, không dò đèn hay đổi miền. Báo trần chọn tốt nhất trong bốn hướng riêng của từng sketch khi được xem AP, chỉ như hậu kiểm. So với trần tương ứng của quay theo miền để tách lợi chung của nhiều bản. Không dùng nhãn trong chấm điểm.
+
+Chạy A100 qua training-free.ipynb, đầu vào KD-SBIR như trước, giữ mọi ảnh. Chấm từ pixel khi thay các photo khác và sketch khác, lệch tuyệt đối dưới 2×10⁻⁴. Đối chiếu KD-SBIR đầy đủ cho các hàng thực, báo mAP, P@K, trắng, hạng đầu, J, bootstrap ghép lớp 10.000 lần và phá hòa seed 42. Hai split dùng cho phát triển. Không chạy TU-Berlin.
