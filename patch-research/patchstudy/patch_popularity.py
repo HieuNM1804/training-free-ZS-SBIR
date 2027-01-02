@@ -139,7 +139,11 @@ def run(j,m):
         rank=t.cat([v.cuda().argsort(dim=1,descending=True)[:,:1000].contiguous() for v in key.split(384)])
         hit=L[rank]==Y[:,None]
         order=pi[rank]
-        assert (hit[:,:200].sum(1).cpu().numpy()==maps[k][:,4]).all()
+        # The paired metric table stores (hits / 100) * 100 in float64.
+        err=float(abs(hit[:,:200].sum(1).cpu().numpy()-maps[k][:,4]).max())
+        print(j,k,'hit roundoff',err,flush=True)
+        assert err<1.e-10
+        ck[k+'_hit_roundoff']=err
         z[k]={str(lo+1):audit(Y,order,hit,c,winner,lo,hi) for lo,hi in [(0,200),(200,1000)]}
         print(j,k,[(l,v['metrics']['words']['win'],v['metrics']['rotated']['gap']) for l,v in z[k].items()],flush=True)
     record('patch_popularity',j,sha,ck,metrics,rows,ranks,L,Y,start,diagnostic_only=z,
