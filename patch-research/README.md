@@ -1,6 +1,8 @@
 # Training-free ZS-SBIR · CLIP ViT-B/32
 
-Một sketch, một photo, không học thêm và không dùng hàng xóm. [Mục tiêu](GOAL.md) là tăng 5 điểm mAP trên cả hai split và chứng minh đóng góp mới. **Chưa đạt.**
+Một sketch, một photo, CLIP đóng băng. [Mục tiêu +5 và tính mới](GOAL.md) **chưa đạt**.
+
+[Điểm 8 thí nghiệm](patchstudy/direct_scores.csv) · [Cận loại một nhóm khi có nhãn](patchstudy/one_rival_oracles.csv) · [Xuất lại bảng](patchstudy/report_direct.py)
 
 | Mốc | Ext-1 @all | Ext-2 @200 |
 |---|---:|---:|
