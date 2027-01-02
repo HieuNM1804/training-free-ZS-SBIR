@@ -15,4 +15,4 @@ KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi l�
 
 [Hạng thấp](TAIL_CAPACITY_RESULTS.md) · [Lọc chung](SHARED_VOCABULARY_RESULTS.md) · [Đọc chéo](CROSS_TASK.md) · [Hình dạng](SHAPE_TRACE_RESULTS.md) · [Hai phía](PATCH_COVARIANCE_RESULTS.md) · [Nét](INK_WORD_SOURCE_RESULTS.md) · [Ghép điểm](INK_CONDITIONAL_RESULTS.md) · [Nền](CANVAS_CONTROLS_RESULTS.md)
 
-[Đối thủ](TARGET_AMBIGUITY_RESULTS.md) · [Độ phủ patch](PATCH_RIVALS_RESULTS.md) · [Trừ patch](SKETCH_CONTRAST_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/d8bb55d4/patch-research/README.md)
+[Cận](TAIL_WEIGHT_LIMIT_RESULTS.md) · [Phiếu](TAIL_SPECIFICITY_RESULTS.md) · [Lớp](TARGET_AMBIGUITY_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/8d648a34/patch-research/README.md)
