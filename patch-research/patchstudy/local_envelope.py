@@ -24,8 +24,9 @@ def score(f,Q,v,h,B,T):
 def run(j,m):
     start=time.monotonic()
     f,h,Q,B,T,V,sha=features(j)
+    frozen=sha.copy()
     old=earlier(j,sha,'error_triad')
-    assert all(old['inputs'][k]==v for k,v in sha.items())
+    assert all(old['inputs'][k]==v for k,v in frozen.items())
     T=T.double()
     V=V[:,1:].contiguous().cuda()
     p=post(B.double(),T)
