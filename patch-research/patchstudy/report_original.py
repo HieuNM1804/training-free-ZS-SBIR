@@ -27,7 +27,8 @@ SOURCES=[
  ('sketch_contrast','2effbcfe','p376',('fp','p376','contrast','sharp','shuffle','fp_control','order')),
  ('signed_cap','1900bb99','fp',('fp','p376','cap','original','reverse','shuffled','mean','g')),
  ('canvas_source','06f1f19f','fp',('fp','p376','axis','space','both','norm','axis_norm','space_norm','full')),
- ('canvas_controls','3a70d7de','fp',('fp','p376','white','black','gray','position','noise','permuted'))]
+ ('canvas_controls','3a70d7de','fp',('fp','p376','white','black','gray','position','noise','permuted')),
+ ('sketch_reconstruction','55378a32','fp',('fp','p376','sketch','value','photo','rotated'))]
 
 
 def report():
