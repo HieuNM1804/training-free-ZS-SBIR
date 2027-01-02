@@ -128,5 +128,14 @@ if __name__=='__main__':
     cv2.setNumThreads(1)
     v=load()
     with threadpool_limits(limits=1):
-        for j in '12':run(j,v)
+        from pathlib import Path
+        for j in '12':
+            start=time.monotonic()
+            while True:
+                log=Path('shared_light_encode.log').read_text()
+                if 'shared_light_encode_'+j+'.json' in log:break
+                if 'Traceback' in log or 'DONE' in log or time.monotonic()-start>600:
+                    raise RuntimeError(log[-256:])
+                time.sleep(3)
+            run(j,v)
     print('DONE')
