@@ -8,6 +8,7 @@ Một sketch, một photo, không học thêm và không dùng hàng xóm. [Mụ
 | FP bốn bản | 70,77 (+1,61) | 67,84 (+3,15) |
 | P376 gốc | 76,44 | 75,32 |
 | P376 bốn bản | 78,62 (+2,18) | 78,90 (+3,58) |
+| [Thêm độ nhạy từng từ](SHARED_OCCLUSION_RESULTS.md) | 79,58 (+3,14) | 79,21 (+3,89) |
 
 [Mốc so sánh](MATCHED_BASELINES_RESULTS.md) · [Sketch khó](FP_COMPLEMENT_RESULTS.md) · [Chọn bằng hình](FP_PROBE_RESULTS.md) · [Chọn bằng từ](FP_WORD_PROBE_RESULTS.md)
 
@@ -15,4 +16,4 @@ Một sketch, một photo, không học thêm và không dùng hàng xóm. [Mụ
 
 [Kích thước hình](INK_SCALE_RESULTS.md) · [Giãn khe](STROKE_SPACING_RESULTS.md) · [Lớp gây nhầm](ONE_RIVAL_RESULTS.md)
 
-KD-SBIR, P@100 / P@200, seed 42, giữ ảnh trùng. Nhãn chỉ dùng để đánh giá. [Mã và JSON](patchstudy/) · [Thử nghiệm trước](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/4c61957f/patch-research/README.md).
+Chênh lệch so với mốc gốc từng nhánh. KD-SBIR, seed 42, giữ ảnh trùng. [Mã và JSON](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/4c61957f/patch-research/README.md).
