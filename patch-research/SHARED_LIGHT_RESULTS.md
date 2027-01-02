@@ -2,7 +2,7 @@
 
 [Thiết kế 8ac671e2](SHARED_LIGHT_PROTOCOL.md) · [Tạo bề mặt 2121b7f9](patchstudy/shared_light_encode.py) · [Đánh giá d5bf0bd9](patchstudy/shared_light_grade.py) · Mã hóa [1](patchstudy/shared_light_encode_1.json), [2](patchstudy/shared_light_encode_2.json) · Xếp hạng [1](patchstudy/shared_light_grade_1.json), [2](patchstudy/shared_light_grade_2.json)
 
-**Dừng giả thuyết ánh sáng chung.** Hiệu so xoay theo vùng là +0,0014 [−0,121, +0,119] / −0,176 [−0,554, +0,113] điểm mAP. So với gốc và tô phẳng −0,53 [−1,33, 0,16] / −0,65 [−1,53, 0,22]. So với đối chứng đơn giản lật cả hai −1,29 [−2,14, −0,56] / −1,45 [−2,41, −0,52]. Dù hơn FP +8,17 [5,71, 10,77] / +12,76 [8,29, 17,46], không có lý do giữ phép tạo bề mặt.
+**Dừng giả thuyết ánh sáng chung.** Hiệu so xoay theo vùng là +0,0014 [−0,121, +0,119] / −0,176 [−0,554, +0,113] điểm mAP. So với gốc và tô phẳng −0,53 [−1,33, 0,16] / −0,65 [−1,53, 0,22]. So với đối chứng đơn giản lật cả hai −1,29 [−2,14, −0,56] / −1,45 [−2,41, −0,52]. Các đối chứng trên cùng nền P376 chưa cho thấy lý do giữ phép tạo bề mặt.
 
 ## Thiết kế
 

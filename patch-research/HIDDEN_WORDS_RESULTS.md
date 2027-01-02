@@ -2,7 +2,7 @@
 
 [Thiết kế e1cd6851](HIDDEN_WORDS_PROTOCOL.md) · [Phục hồi 6b8395d8](patchstudy/hidden_words.py) · [Chấm](patchstudy/hidden_grade.py) · [Ext-1](patchstudy/hidden_grade_1.json) · [Ext-2](patchstudy/hidden_grade_2.json)
 
-**Dừng khôi phục bằng nghiệm chuẩn nhỏ nhất.** Với bốn bản, so với chia đều phần sau 16 từ, ΔmAP −0,03 [−0,44, 0,42] / −0,20 [−0,65, 0,29] điểm. Với sketch gốc là −0,24 [−0,60, 0,13] / −0,28 [−0,71, 0,20]. Điểm với bốn bản cao hơn FP +8,07 [5,26, 11,05] / +14,36 [9,70, 19,09]. So với chính bốn bản chấm đủ thay đổi −1,39 [−2,04, −0,83] / +0,15 [−0,38, 0,74]. Tăng so với FP không chứng minh giá trị của phép suy ra từ thiếu.
+**Dừng khôi phục bằng nghiệm chuẩn nhỏ nhất.** Với bốn bản, so với chia đều phần sau 16 từ, ΔmAP −0,03 [−0,44, 0,42] / −0,20 [−0,65, 0,29] điểm. Với sketch gốc là −0,24 [−0,60, 0,13] / −0,28 [−0,71, 0,20]. So với chính bốn bản chấm đủ thay đổi −1,39 [−2,04, −0,83] / +0,15 [−0,38, 0,74]. Xem thêm [mức tăng theo từng bước trong nhánh P376](MATCHED_BASELINES_RESULTS.md).
 
 ## Đối chứng
 

@@ -2,7 +2,7 @@
 
 [Thiết kế d7b339f2](COHERENT_SHIFT_PROTOCOL.md) · [Mã hóa 29ea47e9](patchstudy/coherent_encode.py) · [Đánh giá c5074187](patchstudy/coherent_grade.py) · Mã hóa [1](patchstudy/coherent_encode_1.json), [2](patchstudy/coherent_encode_2.json) · Kết quả [1](patchstudy/coherent_grade_1.json), [2](patchstudy/coherent_grade_2.json)
 
-**Dừng lọc tên bằng lệch pha.** So với chỉ dịch C, phép lọc chênh −0,31 [−0,89, 0,18] / −0,23 [−0,68, 0,32] điểm mAP. So với P376 +0,20 [−0,48, 0,77] / −0,12 [−0,76, 0,55]. So với hai bản −1,22 [−2,55, −0,02] / −2,90 [−4,45, −1,42]. Cả hai điểm vẫn hơn FP, +7,48 [4,90, 10,17] / +10,51 [6,56, 14,69], nhưng chưa cho thấy phần mới đóng góp vào mức tăng đó.
+**Dừng lọc tên bằng lệch pha.** So với chỉ dịch C, phép lọc chênh −0,31 [−0,89, 0,18] / −0,23 [−0,68, 0,32] điểm mAP. So với P376 +0,20 [−0,48, 0,77] / −0,12 [−0,76, 0,55]. So với hai bản −1,22 [−2,55, −0,02] / −2,90 [−4,45, −1,42].
 
 ## Phép thử
 

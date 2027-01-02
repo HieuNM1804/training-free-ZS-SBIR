@@ -2,7 +2,7 @@
 
 [Thiết kế 5596f53a](VIEW_AGREEMENT_PROTOCOL.md) · [Mã e0ed4629](patchstudy/view_agreement.py) · [Ext-1](patchstudy/view_agreement_1.json) · [Ext-2](patchstudy/view_agreement_2.json)
 
-**Dừng quy tắc bắt cùng từ khi lật, cùng photo khi tô.** So với đảo vai, chênh +0,06 [−0,00, 0,13] / −0,03 [−0,26, 0,16]. So với trung bình cộng bốn bản −0,45 [−0,71, −0,20] / −0,29 [−0,73, 0,21]. Mức tăng +9,01 [6,31, 11,84] / +13,92 [9,38, 18,59] so FP và +1,73 [0,58, 3,15] / +3,29 [1,58, 5,16] so P376 bao gồm tác dụng của tô và lật vốn có ở đối chứng.
+**Dừng quy tắc bắt cùng từ khi lật, cùng photo khi tô.** So với đảo vai, chênh +0,06 [−0,00, 0,13] / −0,03 [−0,26, 0,16]. So với trung bình cộng bốn bản −0,45 [−0,71, −0,20] / −0,29 [−0,73, 0,21]. Mức tăng +1,73 [0,58, 3,15] / +3,29 [1,58, 5,16] so P376 bao gồm tác dụng của tô và lật vốn có ở đối chứng.
 
 ## Trùng ở đâu?
 

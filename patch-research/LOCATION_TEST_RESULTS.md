@@ -2,7 +2,7 @@
 
 [Giao thức fc494bb0](LOCATION_TEST_PROTOCOL.md) · [Điều kiện 46e021fa](patchstudy/location_test.py) · [Chấm a880458c](patchstudy/location_grade.py) · [Ext-1](patchstudy/location_grade_1.json) · [Ext-2](patchstudy/location_grade_2.json)
 
-**Dừng cách xác nhận này.** Chọn một từ yếu của sketch mà ô cho xác suất cao nhất cũng là ô gây giảm xác suất lớn nhất khi xóa. Trong các từ được xác nhận, một photo chỉ được nâng một hạng tử theo [giới hạn cũ](PROPOSAL_BOUNDS_RESULTS.md). So với P376, mAP giảm 1,59 [1,30, 1,90] / 1,15 [0,62, 1,68] điểm, kém cả tráo nơi xóa và giữ cùng số tên rồi chọn theo q. Tăng so FP +5,69 [3,36, 8,06] / +9,48 [5,65, 13,56] không thể nhận là đóng góp vì P376 có sẵn lợi thế lớn hơn.
+**Dừng cách xác nhận này.** Chọn một từ yếu của sketch mà ô cho xác suất cao nhất cũng là ô gây giảm xác suất lớn nhất khi xóa. Trong các từ được xác nhận, một photo chỉ được nâng một hạng tử theo [giới hạn cũ](PROPOSAL_BOUNDS_RESULTS.md). So với P376, mAP giảm 1,59 [1,30, 1,90] / 1,15 [0,62, 1,68] điểm, kém cả tráo nơi xóa và giữ cùng số tên rồi chọn theo q.
 
 ## Độ phủ của từ đích ở phía sketch
 

@@ -2,7 +2,7 @@
 
 [Thiết kế cd43f34a](FP_ADMISSION_PROTOCOL.md) · [Mã c2d6d691](patchstudy/fp_admission.py) · [Ext-1](patchstudy/fp_admission_1.json) · [Ext-2](patchstudy/fp_admission_2.json)
 
-**Dừng nâng tên theo danh sách FP.** So P376, ΔmAP −0,28 [−0,96, 0,43] / +0,15 [−1,27, 1,63] điểm trên hai split. Mức tăng so FP +7,00 [4,47, 9,63] / +10,78 [6,82, 14,80] bao gồm phần lớn lợi thế đã có của P376. So với hai bản gốc và tô −1,70 [−3,03, −0,52] / −2,63 [−5,18, −0,21]. Mốc điểm của goal không đủ để nhận đây là đóng góp.
+**Dừng nâng tên theo danh sách FP.** So P376, ΔmAP −0,28 [−0,96, 0,43] / +0,15 [−1,27, 1,63] điểm trên hai split. FP chỉ đề cử từ ở đây, điểm nền là P376. So với hai bản gốc và tô −1,70 [−3,03, −0,52] / −2,63 [−5,18, −0,21]. Mốc điểm của goal không đủ để nhận đây là đóng góp.
 
 ## Đối chứng cùng gallery
 

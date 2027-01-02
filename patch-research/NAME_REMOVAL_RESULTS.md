@@ -6,7 +6,7 @@
 
 ## Đối chứng trực tiếp
 
-P376 dùng một sketch Q và một photo B. Bốn bản lấy trung bình đều các phân bố từ của sketch gốc, bản tô, cùng hai bản lật ngang. Đọc ảnh từ đúng checkpoint, từ điển 32.875 từ, hệ số 90. Lưu một vector mỗi photo và không dùng photo khác để tạo chỉ mục hay chấm điểm. Bốn bản là đối chứng mạnh đã thấy trong [thử hướng sáng](SHARED_LIGHT_RESULTS.md). So FP mức tăng +9,46 [6,80, 12,22] / +14,21 [9,81, 18,78]. Không nhận việc lấy trung bình làm đóng góp mới.
+P376 dùng một sketch Q và một photo B. Bốn bản lấy trung bình đều các phân bố từ của sketch gốc, bản tô, cùng hai bản lật ngang. Đọc ảnh từ đúng checkpoint, từ điển 32.875 từ, hệ số 90. Lưu một vector mỗi photo và không dùng photo khác để tạo chỉ mục hay chấm điểm. Bốn bản là đối chứng mạnh đã thấy trong [thử hướng sáng](SHARED_LIGHT_RESULTS.md). Mức tăng trên nhánh P376 tính từ P376 gốc. [Đối chứng trên FP thuần](MATCHED_BASELINES_RESULTS.md) được chấm riêng. Không nhận việc lấy trung bình làm đóng góp mới.
 
 | Cách chấm | Ext-1 mAP@all / P@100 / trắng % / hạng đầu TB | Ext-2 mAP@200 / P@200 / trắng % / hạng đầu TB |
 |---|---|---|
