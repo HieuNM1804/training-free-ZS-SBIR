@@ -39,9 +39,9 @@ def run(j):
     assert lut[lut>=0].unique().numel()==int((lut>=0).sum())
     r=lut[y]
     c=lut[l]
-    s=s[:,pi]
-    fp=fp[:,pi]
-    p=p[pi]
+    s=s[:,pi].contiguous()
+    fp=fp[:,pi].contiguous()
+    p=p[pi].contiguous()
     # Labels of individual images are consumed only by the following analysis.
     qf=t.cat([post(x.double(),T) for x in f.split(512)])
     ph=t.cat([post(x.double(),T) for x in h[pi].split(512)])
@@ -51,6 +51,7 @@ def run(j):
     ph[~ip]=p[~ip]
     out={'fp':fp,'p376':s,'better_named_sketch':qf@p.T,'better_named_photo':q@ph.T,'better_named_both':qf@ph.T}
     del ph,qf
+    for k in ['better_named_sketch','better_named_photo','better_named_both']:out[k]=out[k].cpu()
     keepq,keepp=r>=0,c>=0
     ids=lut[lut>=0]
     qs,ps=q[:,ids],p[:,ids]
@@ -59,20 +60,25 @@ def run(j):
     tq=q.gather(1,r.clamp_min(0)[:,None])
     tp=p.gather(1,c.clamp_min(0)[:,None]).T
     valid=keepq[:,None]&keepp[None]
-    for key,v in [('sketch_name',p[:,r.clamp_min(0)].T),('photo_name',q[:,c.clamp_min(0)]),
-                  ('closed_names',qq@pp.T),('closed_raw',qs@ps.T)]:
+    for key,fn in [('sketch_name',lambda:p[:,r.clamp_min(0)].T),('photo_name',lambda:q[:,c.clamp_min(0)]),
+                   ('closed_names',lambda:qq@pp.T),('closed_raw',lambda:qs@ps.T)]:
+        v=fn()
         # Never mix different score scales across named/unnamed photos in the restricted evaluation.
-        out[key]=t.where(valid,v,s)
+        out[key]=t.where(valid,v,s).cpu()
         if key in ('sketch_name','photo_name'):
-            out[key+'_raw']=t.where(valid,v*(tq if key=='sketch_name' else tp),s)
+            out[key+'_raw']=t.where(valid,v*(tq if key=='sketch_name' else tp),s).cpu()
+        del v
     del p,q
     rows,ranks={},{}
     restricted={}
-    for key,d in out.items():
+    for key in list(out):
+        d=out.pop(key).cuda()
         full=[measure(a,l,b,True) for a,b in zip(d.split(384),y.split(384))]
         rows[key],ranks[key]=[t.cat(items) for items in zip(*full)]
         restricted[key]=t.cat([measure(a[mask][:,keepp],l[keepp],b[mask],False)[0] for a,b,mask in zip(
              d.split(384),y.split(384),keepq.split(384)) if mask.any()])
+        del d,full
+        print(j,key,'checked',flush=True)
     for key in ('p376','fp'):
         a=rows[key].mean(0)[[int(j)-1,int(j)+1,4,5,11]]
         assert np.max(abs(a.numpy()-prev['metrics'][key]))<1.e-6
