@@ -1,14 +1,5 @@
-# Trần patch có bổ sung cho những sketch mà cả hai cách đọc đều bỏ sót?
+# Patch còn hữu ích ở sketch khó không?
 
-Đánh giá lại hướng nghiên cứu sau [kiểm tra chuyển patch](FP_REFLECTION_RESULTS.md), [chấm chéo khi không biết đáp án](FP_CROSS_CHECK_RESULTS.md) và [cận trộn](FP_ORDER_BOUND_RESULTS.md). Câu hỏi là lợi ích chọn patch bằng nhãn tập trung vào các sketch mà P376 đã giải được, hay còn cơ hội trên chính nhóm cả hai cách đọc đều trượt. [P1063](https://github.com/HieuNM1804/training-free-ZS-SBIR/tree/research/image-text/image-text/P1063) đã dùng mốc 50 AP để xác định truy vấn khó của nhiều cách đọc. Giữ mốc này, không dò ngưỡng.
+Sau chấm, tách những sketch có AP dưới 50 ở cả bốn mốc FP và P376, mỗi cách dùng ảnh gốc hoặc bốn bản. Chấm 49 patch gốc với photo FP. So độ phủ khi biết nhãn với cách chọn gần FP nhất. Tính cả phần đóng góp trên toàn tập.
 
-## Phép đo
-
-Dùng cùng đặc trưng [lần chấm đối chứng](MATCHED_BASELINES_RESULTS.md), cùng ảnh, seed 42, cùng phá hòa. FP và P376 gốc, FP và P376 bốn bản, thêm AP của 49 patch gốc chiếu theo FP với photo FP toàn ảnh. Kiểm mã băm và đối chiếu các kết quả lặp, xác nhận điểm độc lập từ pixel ở hai lượt đã lưu. Không đề xuất thay đổi điểm, không dùng nhãn để truy hồi. Giữ trùng và kiểm bằng KD-SBIR trên cả bốn mốc, 16 sketch cho từng patch. A100 qua training-free.ipynb.
-
-1. Cột mAP thật báo riêng với FP và P376 gốc. Trong mỗi nhánh, tính AP tốt nhất nếu được chọn giữa hình gốc và bốn bản. Lấy AP cao nhất của bốn mốc cho từng sketch để kiểm tra riêng trần của một bộ chuyển giữa chúng.
-2. Chia thành bốn nhóm sau khi chấm theo FP gốc và P376 gốc có AP dưới 50 hay không. Thêm nhóm con cả bốn mốc đều dưới 50. Tính phần mAP có thể thu lại trên **toàn bộ truy vấn** khi chỉ thay ở từng nhóm, khi được dùng nhãn chọn patch bất kỳ trong 49 hoặc giữ mốc. Tách phần bổ sung ngoài mốc tốt nhất trong bốn cách so với lợi của trần 49 trên FP gốc. Đếm số có patch ≥50, ≥80, tốt hơn mốc ≥10 và số cả 49 vẫn dưới 50. Không coi AP dưới 50 là không có ảnh đúng.
-3. So với cận chọn tốt nhất, báo kỳ vọng lấy đều một trong ba patch tốt nhất theo AP và điểm một patch gần FP nhất theo cosine. Tách vai trò của lựa chọn có đáp án với một tín hiệu thực. Trong nhóm cả bốn dưới 50, đo mức tăng nếu được chọn patch hoặc giữ riêng FP và nếu được chọn patch hoặc giữ riêng P376 bốn bản. Đây là phân tích tập con sau chấm, không kết hợp FP và P376 trong suy luận.
-4. Nếu phần tăng khi cho phép chọn cả bốn mốc và 49 patch so với chỉ bốn mốc dưới 5 trên ít nhất một split, không theo đuổi bộ chuyển thuần với mục đích thêm 5 ngoài cả bốn. So mức tăng khi thêm patch trên nhóm khó với khoảng thiếu 5 điểm của từng nhánh trên cả hai split. Không diễn giải khoảng trống lý thuyết là khả năng đạt điểm. Nếu trần lớn mà tín hiệu gần FP kém, cần nguồn thông tin khác trước khi đầu tư tiếp. Không thay mục tiêu ban đầu hoặc coi thử nghiệm chẩn đoán là điều kiện hoàn tất.
-
-Tính mAP@all và P@100 trên Sketchy Ext-1, mAP@200 và P@200 trên Ext-2, trắng top 200 và hạng đầu các hàng hợp lệ. Khoảng 95% bootstrap ghép cặp theo lớp 10.000 lượt, seed 42. Không đánh giá TU-Berlin.
+[Thiết kế đã khóa](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/2b0541ae/patch-research/FP_COMPLEMENT_PROTOCOL.md) · [Kết quả](FP_COMPLEMENT_RESULTS.md)

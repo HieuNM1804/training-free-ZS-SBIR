@@ -1,21 +1,5 @@
-# Patch tốt có đi theo nét vẽ khi lật ngang sketch?
+# Patch tốt có đi theo nét khi lật ngang?
 
-## Câu hỏi
+Lật cùng sketch, kiểm tra vị trí thật, cùng tọa độ và cùng hạng gần FP. Thử chọn patch có thành phần vuông góc FP giống nhất giữa hai hướng. Dừng nếu thua FP hai hướng. Chỉ dùng AP để hậu kiểm vị trí.
 
-Trong [đối chứng xoay giữ góc và chuẩn](PATCH_IDENTITY.md), khi biết đáp án để chọn patch tốt nhất hoặc giữ FP, 49 hàng thật hơn hàng trộn 4,13 / 4,20 điểm. Chưa rõ một vị trí có giá trị truy hồi riêng hay chỉ thừa hưởng tín hiệu toàn ảnh. [Đo độ ổn định toàn ảnh](MIRROR_RELIABILITY_RESULTS.md) và [đổi hướng theo attention](FOCUS_TRANSFER_RESULTS.md) chưa trả lời câu hỏi về từng patch.
-
-Một phép lật ngang 224 × 224 hoán vị chính xác lưới 7 × 7. Theo ý tưởng kiểm tra tính đồng biến của bản đồ khi đổi hình học trong [Wang và cộng sự, CVPR 2020](https://openaccess.thecvf.com/content_CVPR_2020/papers/Wang_Self-Supervised_Equivariant_Attention_Mechanism_for_Weakly_Supervised_Semantic_Segmentation_CVPR_2020_paper.pdf), kiểm tra giá trị truy hồi của từng vị trí có di chuyển theo nét vẽ hay không. Không huấn luyện hoặc dùng loss của bài đó. Đây là phép chẩn đoán một giả thuyết, chưa phải đóng góp mới.
-
-## Bố trí khóa trước khi chấm
-
-Mã hóa hai hướng của **một** sketch qua OpenAI CLIP ViT-B/32 đóng băng. Ở mỗi hướng, đọc FP và 49 hàng value của block cuối theo phép chiếu FP. Tất cả chấm từng photo bằng cosine với FP gốc của photo. Không dùng từ, không dùng ảnh khác khi tạo đặc trưng hay điểm. Không thay đổi FP photo giữa các hàng. Chốt đặc trưng, phép ánh xạ và các lựa chọn không nhãn trước khi dùng nhãn. Kiểm tra chỉ số ảnh, pixel, thứ tự, giá trị đối chiếu và tính độc lập của điểm khi thêm bớt, lặp, đảo, chèn ảnh mạnh và thay sketch khác từ pixel.
-
-Chẩn đoán chỉ trong evaluator. Ở hướng nguồn, dùng nhãn chọn patch có AP cao nhất trong 49 patch. Chuyển lựa chọn này sang hướng đích theo ba cách đã định trước, không cho giữ FP khi chuyển. Chuyển theo nội dung dùng phép đảo chỉ số cột. Chuyển theo vị trí giữ nguyên chỉ số. Chuyển theo hạng lấy patch có cùng hạng cosine với FP toàn hình của chính hướng tương ứng. Thực hiện cả hai chiều, lấy trung bình hai AP chuyển cho mỗi sketch. Tính cả số lần chọn trúng top 1 và top 3 ở hướng đích, hòa AP tính đồng hạng. Công bố thêm trên trường hợp hai phép chuyển khác vị trí. Không gọi điểm chuyển có nhãn là điểm phương pháp.
-
-Nếu chuyển theo nội dung hơn cả hai đối chứng, kiểm tra xem lợi thế còn lại sau khi khống chế độ gần FP. Ở mỗi hướng, ghép các vị trí liền hạng trong 12 vị trí gần FP nhất, lệch cosine không quá 0,01 và cùng trạng thái có nét hoặc trống trong ảnh gốc của hướng đang xét. Một ô có nét nếu có ít nhất một pixel mức xám dưới 128. Kiểm tra AP ở bản lật có dự báo patch nào thắng ở bản đang xét không. Đối chứng là cùng tọa độ và cùng hạng. Cân bằng hai chiều dự báo, chia đều ca hòa. Lặp trên toàn bộ cặp trong 12 nếu đủ và báo số mẫu. Nhãn dùng đánh giá.
-
-## Điều kiện đi tiếp
-
-- Chỉ xem đồng biến của vị trí có cơ sở khi hiệu AP chuyển theo nội dung trừ theo vị trí và trừ theo hạng đều có cận dưới 95% trên 0 ở cả hai split, và tỷ lệ dự báo đúng có cận dưới trên 50% ở các cặp gần nhau. Để đầu tư vào bộ chọn trực tiếp chỉ dựa trên tính lặp lại, yêu cầu lợi của chuyển theo nội dung khi cho phép chọn FP ở hướng nguồn đạt ít nhất 5 điểm trên mỗi split so với trung bình AP hai hướng FP. Phép dùng nhãn này là tham chiếu về độ lặp, không phải cận trên của mọi cơ chế không nhãn.
-- Thử đúng một tín hiệu không nhãn để biết khoảng cách còn lại. Tách mỗi patch thành thành phần dọc FP của chính hướng và phần vuông góc. Nếu phần đặc thù lặp lại giữa hai hướng, hướng đơn vị của phần vuông góc ở hai ô tương ứng sẽ có cosine cao. Chọn cặp có cosine phần dư lớn nhất trong 49 vị trí. Dùng trung bình hai điểm patch, không chỉnh trọng số. Đối chứng chọn cặp có trung bình cosine với FP lớn nhất, chọn theo độ tương đồng hai vector chưa tách FP, và chọn theo phần dư khi ghép cùng tọa độ. Kiểm tra đóng góp riêng so FP hai hướng và toàn cấu hình so FP gốc. Dừng tín hiệu nếu không vượt FP hai hướng. Trục giải thích là độ lặp của phần riêng so với độ lặp của nội dung chung. Không thay đổi quy tắc sau khi xem nhãn.
-- Báo mAP, P@K, trắng top 200 và hạng photo đúng đầu tiên của các quy tắc không nhãn. Đặt các kết quả P376 kế thừa ở [bảng đối chứng](MATCHED_BASELINES_RESULTS.md) riêng, không trừ P376 để tính phần tăng của nhánh FP. KD-SBIR toàn bộ truy vấn cho các hàng không nhãn, kiểm lại AP từng patch bằng evaluator KD trên mẫu cố định. Giữ mọi ảnh trùng và phá hòa seed 42, bootstrap theo lớp ghép cặp 10.000 lượt seed 42. Sketchy Ext-1 mAP@all / P@100 và Ext-2 mAP@200 / P@200 trên A100 ở training-free.ipynb. Không dùng TU-Berlin.
+[Thiết kế đã khóa](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/39d223f4/patch-research/FP_REFLECTION_PROTOCOL.md) · [Kết quả](FP_REFLECTION_RESULTS.md)
