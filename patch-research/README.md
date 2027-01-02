@@ -8,6 +8,7 @@
 | [FP bỏ hướng giấy trắng](CANVAS_SPAN_RESULTS.md) | 70,29 (+1,14) | 66,60 (+1,91) |
 | [Đổi theo phiếu](PATCH_COALITION_RESULTS.md) | 66,70 (−2,46) | 62,83 (−1,86) |
 | [Chọn cặp giống nhau](PATCH_QUARTETS_RESULTS.md) | 65,99 (−3,17) | 62,41 (−2,28) |
+| [FP + VV hai phía](SELF_SELF_RESULTS.md) | 68,36 (−0,80) | 63,76 (−0,93) |
 | P376 | 76,44 | 75,32 |
 
 KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi làm tròn.
