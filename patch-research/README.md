@@ -13,6 +13,6 @@
 
 KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi làm tròn.
 
-[Chẩn đoán từ hạng thấp](TAIL_CAPACITY_RESULTS.md) · [Đọc chéo](CROSS_TASK.md) · [Gọi tên bằng patch](PATCH_NAMING_RESULTS.md) · [Từ qua patch](LOCAL_ENVELOPE_RESULTS.md)
+[Hạng thấp](TAIL_CAPACITY_RESULTS.md) · [Lọc chung](SHARED_VOCABULARY_RESULTS.md) · [Đọc chéo](CROSS_TASK.md) · [Gọi tên bằng patch](PATCH_NAMING_RESULTS.md) · [Từ qua patch](LOCAL_ENVELOPE_RESULTS.md)
 
-[Đối chứng patch](TRANSFER_CONTROL_RESULTS.md) · [Self-self](SELF_SELF_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/d6095d03/patch-research/README.md)
+[Đối thủ](TARGET_AMBIGUITY_RESULTS.md) · [Độ phủ patch](PATCH_RIVALS_RESULTS.md) · [Trừ patch](SKETCH_CONTRAST_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Mã](patchstudy/) · [Lịch sử](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/d6095d03/patch-research/README.md)
