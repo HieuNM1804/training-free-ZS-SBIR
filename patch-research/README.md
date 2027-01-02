@@ -13,6 +13,6 @@ Một sketch, một photo, không học thêm và không dùng hàng xóm. [Mụ
 
 [Photo chọn từ](PATCH_CONDITIONING_RESULTS.md) · [Lỗi sát điểm](GAP_BOUND_RESULTS.md) · [Cận trộn điểm](FP_MAXIMUM_BOUND_RESULTS.md)
 
-[Kích thước hình](INK_SCALE_RESULTS.md) · [Giãn khe](STROKE_SPACING_RESULTS.md)
+[Kích thước hình](INK_SCALE_RESULTS.md) · [Giãn khe](STROKE_SPACING_RESULTS.md) · [Lớp gây nhầm](ONE_RIVAL_RESULTS.md)
 
 KD-SBIR, P@100 / P@200, seed 42, giữ ảnh trùng. Nhãn chỉ dùng để đánh giá. [Mã và JSON](patchstudy/) · [Thử nghiệm trước](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/4c61957f/patch-research/README.md).
