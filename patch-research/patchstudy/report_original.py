@@ -18,6 +18,7 @@ SOURCES=[
     'vv_sketch','vv_photo','vv_both','diag_vv',
     'qk_sum_sketch','qk_sum_photo','qk_sum_both','diag_qk_sum')),
  ('reciprocal_grade','cb223c4c','fp',('fp','reciprocal','all_sketch','shift','photo','count')),
+ ('heldout_grade','45e85620','fp',('fp','max_patch','self','in_sample','heldout')),
  ('marginal_grade','65fc5930','fp',('fp','most','least','near'))]
 
 
