@@ -19,7 +19,10 @@ SOURCES=[
     'qk_sum_sketch','qk_sum_photo','qk_sum_both','diag_qk_sum')),
  ('reciprocal_grade','cb223c4c','fp',('fp','reciprocal','all_sketch','shift','photo','count')),
  ('heldout_grade','45e85620','fp',('fp','max_patch','self','in_sample','heldout')),
- ('marginal_grade','65fc5930','fp',('fp','most','least','near'))]
+ ('marginal_grade','65fc5930','fp',('fp','most','least','near')),
+ ('visual_codes','c0c72b6c','fp',('fp','visual','sign','linear','rotation','fixed_text','p376')),
+ ('local_envelope','0eca4b98','p376',('fp','p376','envelope','fp_only','patch_only','max_logit','mean')),
+ ('term_ranks','d6095d03','p376',('fp','p376','product','fp_rank','shuffle','logit','tail'))]
 
 
 def report():
@@ -37,10 +40,10 @@ def report():
                 kd=d['kd'][key]
                 assert len(a)==5 and kd['n']==n and kd['err']<.001
                 assert max(abs(x-y) for x,y in zip(kd['mean'],a[:2]))<.001
-                change='' if key==base or key=='p376' else round(a[0]-m[base][0],6)
+                change='' if key in (base,'p376','fp') else round(a[0]-m[base][0],6)
                 label='mean_four_patches' if key=='four' else key
                 yield [tag,rev,'Ext-'+j,n,'all' if j=='1' else 200,100*int(j),label,
-                       *[round(x,6) for x in a],change,round(kd['err'],9),src]
+                       *[round(x,6) for x in a],base,change,round(kd['err'],9),src]
 
 
 if __name__=='__main__':
@@ -48,7 +51,7 @@ if __name__=='__main__':
     with (HERE/'original_scores.csv').open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow(['study','revision','split','queries','mAP_cutoff','K','method','mAP','P_at_K_pct',
-                    'no_hit_at_200_pct','mean_first_hit_rank','mean_hits_at_200','delta_vs_study_FP',
+                    'no_hit_at_200_pct','mean_first_hit_rank','mean_hits_at_200','baseline','delta_vs_study_baseline',
                     'max_KD_error','source'])
         w.writerows(rows)
     print(len(rows),'full-gallery rows')
