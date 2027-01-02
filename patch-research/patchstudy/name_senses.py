@@ -66,4 +66,4 @@ if __name__=='__main__':
     out={j:run(j,wn) for j in '12'}
     out.update(url=URL,sha=ARCHIVE,index=INDEX,keys=['synset_count','baseline','gain','gain_removed','difference'],
                omitted=EXCLUDE,seed=42)
-    (ROOT/'name_senses.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    (ROOT/'name_senses.json').write_bytes((json.dumps(out,indent=2,allow_nan=False)+'\n').encode('utf8'))
