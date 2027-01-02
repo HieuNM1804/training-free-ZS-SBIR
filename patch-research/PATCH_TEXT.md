@@ -4,4 +4,4 @@
 
 [Thứ tự](PATCH_TEXT_FACTOR_RESULTS.md) · [Thành viên](PATCH_TEXT_SUPPORT_RESULTS.md) · [Từ mới](PATCH_TEXT_MIGRATION_RESULTS.md) · [Chia từ](PATCH_VOCABULARY_HALVES_RESULTS.md) · [Bỏ một từ](PATCH_WORD_REMOVAL_RESULTS.md)
 
-[Phiếu FP](PATCH_WORD_PAIRS_RESULTS.md) thất bại. [Tráo giữa các ô](PATCH_WORD_GROUPS_RESULTS.md) làm mất hơn 5 điểm khi có nhãn. Nên kiểm tra khả năng nhận ra nhóm từ đúng từ chính sketch và một photo. [Mục tiêu](GOAL.md) chưa đạt.
+[Phiếu FP](PATCH_WORD_PAIRS_RESULTS.md) thất bại. [Tráo giữa các ô](PATCH_WORD_GROUPS_RESULTS.md) làm mất hơn 5 điểm khi có nhãn. [Khớp hai từ cùng ô](PATCH_WORD_LOCATION_RESULTS.md) kém P376. [Biết tên thật](PATCH_NAME_INFORMATION_RESULTS.md) cho lợi thế lớn, đoán bằng FP vẫn thua P376. [Mục tiêu](GOAL.md) chưa đạt.
