@@ -11,7 +11,7 @@
 | [Độ bền photo](PHOTO_RETENTION_RESULTS.md) | 75,56 (−0,88) | 75,62 (+0,30) |
 | [Tích hạng từ](TERM_RANKS_RESULTS.md) | 76,58 (+0,14) | 74,56 (−0,76) |
 
-KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi làm tròn.
+KD-SBIR, seed 42, giữ ảnh trùng. [Mức cắt](FP_WRITE_CUTOFF_RESULTS.md) · [Phiếu](PATCH_POPULARITY_RESULTS.md).
 
 [Hạng thấp](TAIL_CAPACITY_RESULTS.md) · [Lọc chung](SHARED_VOCABULARY_RESULTS.md) · [Đọc chéo](CROSS_TASK.md) · [Hình dạng](SHAPE_TRACE_RESULTS.md) · [Tái dựng](SKETCH_RECONSTRUCTION_RESULTS.md) · [Hai phía](PATCH_COVARIANCE_RESULTS.md) · [Nét](INK_WORD_SOURCE_RESULTS.md) · [Ghép điểm](INK_CONDITIONAL_RESULTS.md) · [Nền](CANVAS_CONTROLS_RESULTS.md)
 
