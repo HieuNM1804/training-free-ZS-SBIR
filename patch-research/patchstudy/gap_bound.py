@@ -102,7 +102,7 @@ def run(j,v,tests):
             data[str(r)]=dict(upper=float(bound.mean()),early=float(fixed.mean()),
                 delta=interval(gain,y),over_raw=interval(bound-nums['raw'][:,0],y),
                 by5=int((gain>=5).sum()),blank_gain=interval(gain*blank,y),
-                blanks=int(blank.sum()),still_blank=int((high==0).sum()),
+                blanks=int(blank.sum()),still_blank=int((high==0).sum()) if j=='2' else None,
                 count_varies=int((low!=high).sum()))
         result[k]=data
         print(j,k,'gain',{round(float(a),4):round(d['delta'][0],4) for a,d in data.items()},flush=True)
