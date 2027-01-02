@@ -2,7 +2,7 @@
 
 [Thiết kế 603c0332](OPTIONAL_NAMES_PROTOCOL.md) · [Mã 662c3530](patchstudy/optional_names.py) · [Ext-1](patchstudy/optional_names_1.json) · [Ext-2](patchstudy/optional_names_2.json)
 
-**Loại cơ chế chọn một tên ngoài danh sách theo phép thử này.** So FP, mức tăng +10,30 [7,56, 13,20] / +8,97 [3,87, 14,18] điểm. So P376, chênh +3,01 [1,46, 4,67] / −1,66 [−4,36, 1,70]. Đối chứng giữ tổng khối lượng ngoài C rồi chia theo bình phương xác suất gốc đạt gần như bằng nhau, chênh phương pháp trừ đối chứng chỉ +0,020 [−0,007, +0,058] / −0,046 [−0,171, +0,038]. Bootstrap lớp 10.000 lần seed 42, khoảng 95% trên hai tập phát triển.
+**Loại cơ chế chọn một tên ngoài danh sách theo phép thử này.** So P376, chênh +3,01 [1,46, 4,67] / −1,66 [−4,36, 1,70]. Đối chứng giữ tổng khối lượng ngoài C rồi chia theo bình phương xác suất gốc đạt gần như bằng nhau, chênh phương pháp trừ đối chứng chỉ +0,020 [−0,007, +0,058] / −0,046 [−0,171, +0,038]. Bootstrap lớp 10.000 lần seed 42, khoảng 95% trên hai tập phát triển.
 
 | Điểm | Ext-1 mAP / P@100 / trắng / hạng đầu | Ext-2 mAP / P@200 / trắng / hạng đầu |
 |---|---|---|

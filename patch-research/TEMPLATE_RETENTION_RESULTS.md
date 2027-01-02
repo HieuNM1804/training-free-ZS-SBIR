@@ -40,13 +40,13 @@ Thử nghiệm chính giữ q của sketch và thay p của mỗi photo bằng p
 
 | Chênh lệch | Ext-1 và CI 95% | Ext-2 và CI 95% |
 |---|---:|---:|
-| mAP chuẩn so FP | +8,55 [5,98, 11,17] | +10,57 [6,69, 14,75] |
+| mAP chuẩn so P376 | +1,26 [0,76, 1,80] | −0,06 [−0,64, 0,50] |
 | mAP@all so P376 | +1,26 [0,76, 1,80] | +1,36 [0,61, 2,09] |
 | mAP@200 so P376 | +0,01 [−0,29, 0,30] | −0,06 [−0,64, 0,50] |
 | Precision tại hạng 100 ảnh đúng đầu so P376 | −0,22 [−0,52, 0,06] | −0,18 [−0,75, 0,38] |
 | Precision tại hạng ảnh đúng còn lại so P376 | +1,52 [0,96, 2,13] | +1,68 [0,86, 2,47] |
 
-Ở độ sâu chuẩn, thắng P376 trên 21/25 và 9/21 lớp. Chỉ 2/217 và 1/161 sketch nhóm FP mạnh nhưng P376 trắng quay lại mức mạnh. Chiều đối diện giữ 45/51 và 85/91. Có tín hiệu ở ảnh đúng thứ 101 trở đi nhưng thiếu bằng chứng về lợi ích ở đầu bảng. Phần lớn chênh lệch so FP đã có ở P376.
+Ở độ sâu chuẩn, thắng P376 trên 21/25 và 9/21 lớp. Chỉ 2/217 và 1/161 sketch nhóm FP mạnh nhưng P376 trắng quay lại mức mạnh. Chiều đối diện giữ 45/51 và 85/91. Có tín hiệu ở ảnh đúng thứ 101 trở đi nhưng thiếu bằng chứng về lợi ích ở đầu bảng.
 
 ## Tái lập và giới hạn
 

@@ -2,7 +2,7 @@
 
 [Thiết kế 01d7e75d](SPELLING_PROTOCOL.md) · [Mã tạo ID](patchstudy/spelling_ids.py) · [Mã hóa 160e385c](patchstudy/spelling_bank.py) · [Đánh giá 77ab5854](patchstudy/spelling_grade.py) · [Kiểm tra](patchstudy/direct_verify.py) · [Bảng chữ](patchstudy/spelling_bank_text.json) · [Ext-1](patchstudy/spelling_grade_1.json) · [Ext-2](patchstudy/spelling_grade_2.json)
 
-**Loại giả thuyết.** Giữ nguyên văn bản nhưng hoàn tác lần ghép BPE cuối rồi lấy trung bình logit với bản gốc ở phía sketch cho 73,71 / 74,21. So FP +4,56 [0,89, 8,02] / +9,52 [3,20, 15,63], thiếu mức tăng 5 điểm ở Ext-1. So P376 −2,73 [−5,62, −0,21] / −1,11 [−6,08, 3,70]. Không có bằng chứng ổn định hơn phép tráo hậu tố cùng độ dài, chênh +2,26 [−0,36, 5,29] / +2,49 [−1,34, 6,62].
+**Loại giả thuyết.** Giữ nguyên văn bản nhưng hoàn tác lần ghép BPE cuối rồi lấy trung bình logit với bản gốc ở phía sketch cho 73,71 / 74,21. So P376 −2,73 [−5,62, −0,21] / −1,11 [−6,08, 3,70]. Không có bằng chứng ổn định hơn phép tráo hậu tố cùng độ dài, chênh +2,26 [−0,36, 5,29] / +2,49 [−1,34, 6,62].
 
 | Mã hóa | Ext-1 mAP@all / P@100 / trắng % / hạng đầu TB | Ext-2 mAP@200 / P@200 / trắng % / hạng đầu TB |
 |---|---|---|

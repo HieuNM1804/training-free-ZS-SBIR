@@ -2,7 +2,7 @@
 
 [Giao thức 8a557c7d](DUAL_LOOKUP_PROTOCOL.md) · [Chỉ mục 58fd1d45](patchstudy/dual_lookup.py) · [Kiểm tra 92529a3a](patchstudy/dual_lookup_check.py) · [Chấm 24110545](patchstudy/dual_lookup_grade.py) · Kiểm tra [1](patchstudy/dual_lookup_check_1.json), [2](patchstudy/dual_lookup_check_2.json) · Điểm [1](patchstudy/dual_lookup_grade_1.json), [2](patchstudy/dual_lookup_grade_2.json)
 
-**Không chọn phiên bản này làm phương pháp chính.** Chấm theo hợp hai danh sách đạt 76,594 / 75,509, hơn P376 +0,151 [−0,095, 0,406] / +0,187 [−0,009, 0,386]. Chênh so FP +7,435 [4,962, 9,931] / +10,817 [6,891, 15,022]. Chỉ mục giảm dung lượng so với lưu phân bố đầy đủ nhưng chậm hơn cả nhân FP16 đầy đủ và đọc 273 từ đơn phương cùng số byte.
+**Không chọn phiên bản này làm phương pháp chính.** Chấm theo hợp hai danh sách đạt 76,594 / 75,509, hơn P376 +0,151 [−0,095, 0,406] / +0,187 [−0,009, 0,386]. Chỉ mục giảm dung lượng so với lưu phân bố đầy đủ nhưng chậm hơn cả nhân FP16 đầy đủ và đọc 273 từ đơn phương cùng số byte.
 
 ## Cách chấm
 

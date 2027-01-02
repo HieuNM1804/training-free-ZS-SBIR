@@ -2,7 +2,7 @@
 
 [Thiết kế ada48bb5](LEXICAL_FALLBACK_PROTOCOL.md) · [Mã b67a70e3](patchstudy/lexical_fallback.py) · [Ext-1](patchstudy/lexical_fallback_1.json) · [Ext-2](patchstudy/lexical_fallback_2.json)
 
-**Loại cơ chế nội suy dựa trên H.** So FP, mức tăng +9,95 [6,95, 13,04] / +8,22 [2,95, 13,65] điểm mAP. So P376, chênh +2,67 [0,58, 4,60] / −2,41 [−5,53, 1,36]. So trung bình đều, chênh −0,31 [−1,02, +0,20] / −1,25 [−2,08, −0,41]. CI 95% ghép theo lớp 10.000 lần seed 42 trên hai tập phát triển.
+**Loại cơ chế nội suy dựa trên H.** So P376, chênh +2,67 [0,58, 4,60] / −2,41 [−5,53, 1,36]. So trung bình đều, chênh −0,31 [−1,02, +0,20] / −1,25 [−2,08, −0,41]. CI 95% ghép theo lớp 10.000 lần seed 42 trên hai tập phát triển.
 
 | Quy tắc | Ext-1 mAP / P@100 / trắng / hạng đầu | Ext-2 mAP / P@200 / trắng / hạng đầu |
 |---|---|---|

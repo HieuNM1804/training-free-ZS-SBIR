@@ -2,7 +2,7 @@
 
 [Thiết kế c0928b76](PHOTO_COMPLETION_PROTOCOL.md) · [Mã 18b1cfc9](patchstudy/photo_completion.py) · [Ext-1](patchstudy/photo_completion_1.json) · [Ext-2](patchstudy/photo_completion_2.json)
 
-**Dừng thay xác suất ngoài 16 từ đầu của B bằng xác suất FP có trần.** So P376, chênh −0,60 [−1,25, +0,04] / −1,26 [−1,89, −0,61] điểm mAP. So FP, +6,69 [4,66, 8,80] / +9,37 [5,44, 13,52]. Lợi ích so FP đã có từ đối chứng P376.
+**Dừng thay xác suất ngoài 16 từ đầu của B bằng xác suất FP có trần.** So P376, chênh −0,60 [−1,25, +0,04] / −1,26 [−1,89, −0,61] điểm mAP.
 
 | Phép chấm | Ext-1 mAP@all / P@100 / trắng % / hạng đầu TB | Ext-2 mAP@200 / P@200 / trắng % / hạng đầu TB |
 |---|---|---|

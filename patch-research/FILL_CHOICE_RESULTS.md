@@ -22,7 +22,7 @@ Trong [thí nghiệm trước về khoảng rỗng](NEGATIVE_SPACE_RESULTS.md), 
 | FP chọn bản gốc hoặc lật |77,40 / 83,54 / 6,51 / 68,73|76,25 / 74,24 / 4,65 / 35,79|
 | Trung bình bản gốc và lật |77,37 / 83,32 / 6,74 / 69,96|76,25 / 74,28 / 4,84 / 36,11|
 
-Trắng là tỷ lệ phần trăm truy vấn không có kết quả đúng trong 200 ảnh đầu. Hạng đầu báo trung bình. So FP, bộ chọn hơn 8,23 [5,66, 10,89] / 13,04 [8,73, 17,53]. So P376, hơn 0,95 [−0,17, 2,38] / 2,41 [0,84, 4,12]. So điểm cao hơn, kém 0,41 [0,20, 0,64] / 0,11 [0,02, 0,21]. Tác dụng riêng của chọn theo FP chưa đủ bằng chứng. Trung bình cộng là đối chứng hai bản đơn giản, chưa xác lập đóng góp mới.
+Trắng là tỷ lệ phần trăm truy vấn không có kết quả đúng trong 200 ảnh đầu. Hạng đầu báo trung bình. So P376, hơn 0,95 [−0,17, 2,38] / 2,41 [0,84, 4,12]. So điểm cao hơn, kém 0,41 [0,20, 0,64] / 0,11 [0,02, 0,21]. Tác dụng riêng của chọn theo FP chưa đủ bằng chứng. Trung bình cộng là đối chứng hai bản đơn giản, chưa xác lập đóng góp mới.
 
 ## Ảnh gần hòa khi hai bản xếp thứ tự ngược nhau
 

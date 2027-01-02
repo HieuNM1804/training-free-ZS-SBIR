@@ -2,7 +2,7 @@
 
 [Đặt trước 5299a9d4](PAIRED_NAMES_PROTOCOL.md) · [CUDA 8a90c6d5](patchstudy/paired_names.py) · [Chấm a3f49898](patchstudy/paired_grade.py) · [Ext-1](patchstudy/paired_grade_1.json) · [Ext-2](patchstudy/paired_grade_2.json)
 
-**Dừng score này.** Mỗi ảnh đề cử một từ theo phân bố trên 32 từ đầu của riêng ảnh đó. Tính xác suất hai ảnh chọn giống nhau khi được hỏi cùng hai từ. So với P376 +0,39 [−0,47, 1,31] / −2,24 [−3,81, −0,76]. So với đối chứng hai bản −1,03 [−2,47, 0,37] / −5,01 [−7,04, −2,97]. So FP +7,67 [5,11, 10,30] / +8,39 [4,48, 12,45]. Không đạt yêu cầu về đóng góp mới.
+**Dừng score này.** Mỗi ảnh đề cử một từ theo phân bố trên 32 từ đầu của riêng ảnh đó. Tính xác suất hai ảnh chọn giống nhau khi được hỏi cùng hai từ. So với P376 +0,39 [−0,47, 1,31] / −2,24 [−3,81, −0,76]. So với đối chứng hai bản −1,03 [−2,47, 0,37] / −5,01 [−7,04, −2,97]. Không đạt yêu cầu về đóng góp mới.
 
 | Phương pháp | Ext-1 mAP@all / P@100 / trắng % / hạng đầu TB | Ext-2 mAP@200 / P@200 / trắng % / hạng đầu TB |
 |---|---|---|

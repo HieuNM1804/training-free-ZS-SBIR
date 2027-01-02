@@ -2,7 +2,7 @@
 
 [Giao thức e477cfa3](SECOND_ORDER_PROTOCOL.md) · [Mã 4745e000](patchstudy/second_order.py) · [Ext-1](patchstudy/second_order_1.json) · [Ext-2](patchstudy/second_order_2.json)
 
-**Loại giả thuyết thay thành phần bậc hai.** Mức tăng so với FP là +7,21 [4,75, 9,76] / +9,54 [5,87, 13,39], song chênh so P376 là −0,07 [−1,02, 0,82] / −1,09 [−2,08, −0,13]. So với cộng FP trực tiếp cùng hệ số, chênh −0,42 [−1,25, 0,41] / −0,60 [−1,55, 0,33]. Không đủ bằng chứng cho đóng góp riêng của phép trừ bậc hai.
+**Loại giả thuyết thay thành phần bậc hai.** Chênh so P376 là −0,07 [−1,02, 0,82] / −1,09 [−2,08, −0,13]. So với cộng FP trực tiếp cùng hệ số, chênh −0,42 [−1,25, 0,41] / −0,60 [−1,55, 0,33]. Không đủ bằng chứng cho đóng góp riêng của phép trừ bậc hai.
 
 | Quy tắc | Ext-1 mAP@all | Trắng 200 (%) | Ext-2 mAP@200 | Trắng 200 (%) |
 |---|---:|---:|---:|---:|

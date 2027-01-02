@@ -2,7 +2,7 @@
 
 [Giao thức e79ad75b](INK_LIKELIHOOD_PROTOCOL.md) · [Mã 1d1f717e](patchstudy/ink_likelihood.py) · [Ext-1](patchstudy/ink_likelihood_1.json) · [Ext-2](patchstudy/ink_likelihood_2.json)
 
-**Dừng hiệu chỉnh bằng mẫu số giữ lượng mực và xóa vị trí.** So với P376, chênh −2,07 [−3,02, −1,10] / +0,20 [−1,63, 2,06]. So với ảnh trắng giữ vị trí, −0,24 [−1,24, 0,78] / −0,20 [−1,96, 1,58]. So với FP, +5,21 [2,54, 7,81] / +10,83 [6,12, 15,91]. Mốc điểm được vượt nhờ đối chứng đã mạnh từ trước.
+**Dừng hiệu chỉnh bằng mẫu số giữ lượng mực và xóa vị trí.** So với P376, chênh −2,07 [−3,02, −1,10] / +0,20 [−1,63, 2,06]. So với ảnh trắng giữ vị trí, −0,24 [−1,24, 0,78] / −0,20 [−1,96, 1,58].
 
 | Mẫu dùng cho mẫu số, trừ các mốc | Ext-1 mAP@all | Trắng 200 (%) | Ext-2 mAP@200 | Trắng 200 (%) |
 |---|---:|---:|---:|---:|

@@ -22,7 +22,6 @@ Trắng là không có ảnh đúng trong 200 kết quả. Phân vị 50% hạng
 
 | Chênh mAP của phép lặp lần hai | Ext-1 và khoảng 95% | Ext-2 và khoảng 95% |
 |---|---:|---:|
-| So FP | +9,77 [7,13, 12,53] | +9,84 [5,36, 14,50] |
 | So P376 | +2,49 [1,38, 3,79] | −0,79 [−2,64, 1,62] |
 | So chia theo p | −0,02 [−0,55, 0,74] | +0,56 [−0,33, 1,50] |
 | So chia theo p² | +0,072 [0,045, 0,106] | +0,066 [0,001, 0,144] |
@@ -33,4 +32,4 @@ Bootstrap ghép theo lớp 10.000 lượt seed 42, hai split phát triển, khô
 
 Từ thư mục đệm có đặc trưng [trực tiếp](patchstudy/direct_core.py) và [ID THINGS](patchstudy/things_ids.py), chạy `python -Bu ../patchstudy/challenger_encode.py > challenger_encode.log` rồi `python -Bu ../patchstudy/challenger.py > challenger.log` với PYTHONPATH trỏ vào ab_src. A100, double, 48 điểm Gauss–Legendre. So với liệt kê chuỗi trên ví dụ 6 từ, sai số dưới 5e−14. Tăng gấp đôi số điểm trên mẫu, sai số L1 dưới 1,4e−13. Xác suất chưa dừng cuối miền dưới 1,8e−16. Thêm, bớt, đảo và nhân bản đặc trưng hai phía rồi tính lại từ Q và B làm đổi điểm tối đa 3,7e−15. Chưa kiểm lại từ pixel. Không dùng TU-Berlin.
 
-Kết luận giới hạn ở quy tắc dừng này. Khoảng cách rất nhỏ với p² và kết quả ở Ext-2 không biện minh cho chi phí tích phân. Mức tăng lớn so FP bao gồm lợi thế từ vựng đã có của P376.
+Kết luận giới hạn ở quy tắc dừng này. Khoảng cách rất nhỏ với p² và kết quả ở Ext-2 không biện minh cho chi phí tích phân.

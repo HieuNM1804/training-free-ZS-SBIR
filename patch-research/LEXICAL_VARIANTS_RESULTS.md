@@ -17,7 +17,7 @@
 | Tráo tên phụ | 76,23 / 78,80 / 8,04 / 73,99 | 67,87 / 66,01 / 7,02 / 54,34 |
 | Ghép tên cùng dòng | 78,14 / 80,18 / 7,54 / 72,14 | 70,57 / 69,00 / 6,14 / 50,53 |
 
-So FP, ghép cùng dòng tăng 8,98 [4,79, 12,92] / 5,88 [0,58, 11,23] điểm. So P376, chênh +1,69 [−1,78, 4,54] / −4,76 [−9,38, −0,20]. Hiệu dương ở 20/25 và 6/21 lớp. Bỏ lần lượt từng lớp, hiệu so P376 nằm trong [1,08, 2,73] và [−6,02, −3,38]. Các khoảng bỏ một lớp là cực trị, còn CI 95% lấy bootstrap ghép theo lớp 10.000 lần seed 42. Cả hai split đã dùng phát triển. Hạng đúng đầu tiên tính từ 1, trắng đo trong top 200.
+Ghép cùng dòng so với P376, chênh +1,69 [−1,78, 4,54] / −4,76 [−9,38, −0,20]. Hiệu dương ở 20/25 và 6/21 lớp. Bỏ lần lượt từng lớp, hiệu so P376 nằm trong [1,08, 2,73] và [−6,02, −3,38]. Các khoảng bỏ một lớp là cực trị, còn CI 95% lấy bootstrap ghép theo lớp 10.000 lần seed 42. Cả hai split đã dùng phát triển. Hạng đúng đầu tiên tính từ 1, trắng đo trong top 200.
 
 ## Khác cách gọi
 

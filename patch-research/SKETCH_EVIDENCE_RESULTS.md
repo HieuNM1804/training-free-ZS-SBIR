@@ -45,7 +45,7 @@ So với đĩa cố định, chênh đóng góp +0,06 [−0,04, 0,18] / +0,12 [�
 
 Bỏ riêng phần tăng ngoài K ở điểm cuối mất 0,80 [0,16, 1,58] / 1,62 [0,54, 2,82]. Giữ phổ tăng ngoài K nhưng ưu tiên thứ tự cũ mất 0,98 [0,28, 1,86] / 1,93 [0,76, 3,26]. Tráo phần tăng mất 1,12 [0,47, 1,93] / 1,98 [0,85, 3,25]. Có bằng chứng danh tính từ nhận quan trọng ngoài khối lượng xác suất. Cả ba phép này đều có thể đổi phân bố cuối. Đây là đo sự phụ thuộc của phép chấm vào thành phần, không chứng minh đã nhận ra đúng đối tượng.
 
-Với nhóm FP mạnh và P376 trắng, đủ hai bản khôi phục mức mạnh ở 54/217 và 26/161, bỏ tăng ngoài K còn 16 và 2. Chiều ngược, hai bản giữ 42/51 và 82/91, bỏ tăng ngoài K còn 45 và 88. Mức cải thiện mAP so FP của hai bản +8,70 / +13,41 gồm sẵn lợi thế +7,28 / +10,63 của P376. Tỷ lệ trắng và hạng ảnh đúng đầu vẫn kém FP.
+Với nhóm FP mạnh và P376 trắng, đủ hai bản khôi phục mức mạnh ở 54/217 và 26/161, bỏ tăng ngoài K còn 16 và 2. Chiều ngược, hai bản giữ 42/51 và 82/91, bỏ tăng ngoài K còn 45 và 88. So với P376, hai bản tăng 1,42 / 2,78 điểm mAP. Tỷ lệ trắng và hạng ảnh đúng đầu vẫn kém FP.
 
 ## Giới hạn và quyết định
 

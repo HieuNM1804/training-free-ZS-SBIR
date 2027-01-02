@@ -34,7 +34,7 @@ Khi ghép tuyến tính, đổi vai hai điểm tương đương thay λ bằng 
 | λ = 2,8249 | 76,79 / 82,33 / 6,62 / 68,59 | 74,83 / 72,93 / 4,90 / 34,43 |
 | λ = 15,8203 | 75,17 / 81,14 / 4,79 / 50,59 | 71,74 / 69,65 / 3,29 / 23,98 |
 
-Hệ số thứ hai đạt +6,01 [4,64, 7,49] / +7,05 [4,82, 9,41] so FP nhưng −1,27 [−2,49, −0,01] / −3,58 [−5,60, −1,65] so P376. Dừng tìm hệ số cố định cho mục tiêu giữ cả hai nhóm.
+Với hệ số thứ hai, chênh lệch là −1,27 [−2,49, −0,01] / −3,58 [−5,60, −1,65] so P376. Dừng tìm hệ số cố định cho mục tiêu giữ cả hai nhóm.
 
 ## Giới hạn
 

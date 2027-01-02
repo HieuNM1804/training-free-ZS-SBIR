@@ -2,7 +2,7 @@
 
 [Giao thức f6e158cf](LAYOUT_ODDS_PROTOCOL.md) · [Mã hóa photo 4b493471](patchstudy/layout_photo.py) · [Chấm 87e4fc0a](patchstudy/layout_odds.py) · [Ext-1](patchstudy/layout_odds_1.json) · [Ext-2](patchstudy/layout_odds_2.json)
 
-**Loại điểm tương tác log bốn trạng thái.** So với P376, mAP giảm 32,30 [25,69, 39,27] / 13,02 [7,72, 19,24] điểm. So với FP, chênh −25,02 [−32,03, −18,15] / −2,39 [−10,50, +5,08]. Mỗi ô dưới đây ghi mAP, P@K, phần trăm truy vấn trắng top 200 và hạng trung bình photo đúng đầu tiên. K lần lượt 100 và 200. Mọi hạng bắt đầu từ 1.
+**Loại điểm tương tác log bốn trạng thái.** So với P376, mAP giảm 32,30 [25,69, 39,27] / 13,02 [7,72, 19,24] điểm. Mỗi ô dưới đây ghi mAP, P@K, phần trăm truy vấn trắng top 200 và hạng trung bình photo đúng đầu tiên. K lần lượt 100 và 200. Mọi hạng bắt đầu từ 1.
 
 | Cách chấm | Ext-1 @all | Ext-2 @200 |
 |---|---|---|

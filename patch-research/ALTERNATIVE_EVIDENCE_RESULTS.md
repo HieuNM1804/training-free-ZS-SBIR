@@ -2,7 +2,7 @@
 
 [Giao thức 5540f1ea](ALTERNATIVE_EVIDENCE_PROTOCOL.md) · [Mã 35f31bd7](patchstudy/alternative_evidence.py) · [Ext-1](patchstudy/alternative_evidence_1.json) · [Ext-2](patchstudy/alternative_evidence_2.json)
 
-**Dừng trộn đều L và V.** Chênh mAP +1,48 [1,01, 2,01] / +1,64 [0,68, 2,80] so FP và −5,80 [−8,01, −3,65] / −8,99 [−12,55, −5,63] so P376. Trong top 200 đã xếp theo điểm này, phía FP có V lớn hơn L ở 95,07% / 93,57% cặp, chiếm trung bình 91,59% / 90,83% tổng điểm. Không dùng trung bình đó để hiệu chuẩn.
+**Dừng trộn đều L và V.** Chênh mAP −5,80 [−8,01, −3,65] / −8,99 [−12,55, −5,63] so P376. Trong top 200 đã xếp theo điểm này, phía FP có V lớn hơn L ở 95,07% / 93,57% cặp, chiếm trung bình 91,59% / 90,83% tổng điểm. Không dùng trung bình đó để hiệu chuẩn.
 
 | Điểm | Ext-1 mAP / P@100 / trắng / hạng đầu | Ext-2 mAP / P@200 / trắng / hạng đầu |
 |---|---|---|

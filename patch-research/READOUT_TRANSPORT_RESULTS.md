@@ -2,7 +2,7 @@
 
 [Giao thức a779bdac](READOUT_TRANSPORT_PROTOCOL.md) · [Mã 302d7819](patchstudy/readout_transport.py) · [Ext-1](patchstudy/readout_transport_1.json) · [Ext-2](patchstudy/readout_transport_2.json)
 
-**Loại phương pháp.** Chuyển về từ chung đạt mức tăng mAP +7,61 [5,43, 9,87] / +10,22 [6,58, 14,11] so FP. So với P376, chênh chỉ +0,33 [−0,04, 0,71] / −0,41 [−0,96, 0,11]. So với cộng thẳng FP, còn −0,02 [−0,21, 0,15] / +0,09 [−0,19, 0,37]. Dữ liệu chưa ủng hộ một đóng góp mới từ việc chọn từ chung. CI 95% ghép lớp 10.000 lần, seed 42.
+**Loại phương pháp.** Chuyển về từ chung so với P376, chênh chỉ +0,33 [−0,04, 0,71] / −0,41 [−0,96, 0,11]. So với cộng thẳng FP, còn −0,02 [−0,21, 0,15] / +0,09 [−0,19, 0,37]. Dữ liệu chưa ủng hộ một đóng góp mới từ việc chọn từ chung. CI 95% ghép lớp 10.000 lần, seed 42.
 
 Từng ô ghi mAP, P@100 hoặc P@200, tỷ lệ trắng top 200, hạng đúng đầu tiên trung bình từ 1 và R@1 theo ID trong [100 nguồn cùng lớp](SOURCE_TEST_RESULTS.md). Các hàng cộng đều dùng hệ số 2,8249133 và log điểm P376.
 

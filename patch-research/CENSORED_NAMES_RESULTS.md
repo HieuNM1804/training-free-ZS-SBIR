@@ -2,7 +2,7 @@
 
 [Giao thức 8aa372a9](CENSORED_NAMES_PROTOCOL.md) · [Cận 18371bde](patchstudy/censored_names.py) · [Chấm 92e97bb0](patchstudy/censored_grade.py) · [Ext-1](patchstudy/censored_grade_1.json) · [Ext-2](patchstudy/censored_grade_2.json)
 
-**Loại phép trung điểm log.** Khi biết 16 ID photo và xác suất gốc của chúng, log điểm có khoảng khả dĩ quá rộng và lệch. Với cùng 16 tên, phương pháp kém phép bù đều 1,01 [0,21, 1,87] / 0,70 [−0,17, 1,54] điểm. Chênh so FP +4,969 [2,39, 7,61] / +10,409 [6,26, 14,80]. So với P376 −2,31 [−3,58, −1,24] / −0,22 [−0,93, 0,56]. Ext-1 thiếu 0,031 điểm cho mục tiêu +5. Lý do dừng chính là hiệu quả trước các đối chứng.
+**Loại phép trung điểm log.** Khi biết 16 ID photo và xác suất gốc của chúng, log điểm có khoảng khả dĩ quá rộng và lệch. Với cùng 16 tên, phương pháp kém phép bù đều 1,01 [0,21, 1,87] / 0,70 [−0,17, 1,54] điểm. So với P376 −2,31 [−3,58, −1,24] / −0,22 [−0,93, 0,56]. Lý do dừng chính là hiệu quả trước các đối chứng.
 
 ## Khoảng điểm
 
