@@ -1,12 +1,11 @@
 # Training-free zero-shot sketch-based image retrieval
 
-Frozen OpenAI CLIP ViT-B/32 scores each sketch–photo pair independently. Training, gallery statistics and query expansion are excluded from the [current study](patch-research/GOAL.md).
+Frozen OpenAI CLIP ViT-B/32 scores each original sketch–photo pair independently. The [current study](patch-research/GOAL.md) excludes training, test-time augmentation, gallery statistics and query expansion.
 
 | Sketchy | Ext-1 mAP@all | Ext-2 mAP@200 |
 |---|---:|---:|
 | FP | 69.16 | 64.69 |
 | P376 | 76.44 | 75.32 |
-| P376 with four sketch views | 78.62 | 78.90 |
 
 Both splits are development sets. The target of a new method gaining five points on both splits remains open.
 

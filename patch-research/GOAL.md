@@ -4,6 +4,7 @@ Cập nhật ngày 02/01/2027 theo quyết định loại gallery diffusion. M�
 
 ## Điều kiện để tính kết quả chính
 
+- **Bỏ TTA.** Chỉ dùng một đầu vào gốc cho mỗi sketch và mỗi photo sau tiền xử lý chuẩn. Không tạo thêm bản lật, tô, crop, che hay biến đổi ảnh để kết hợp khi suy luận. Chỉ tính mức tăng của phương pháp trên cùng đầu vào. Các lượt dùng TTA trước đây chỉ lưu làm lịch sử.
 - Một cấu hình duy nhất phải tăng ít nhất **5 điểm mAP tuyệt đối so với FP trên từng split**, Sketchy Ext-1 mAP@all và Ext-2 mAP@200. Tính chênh lệch từ điểm chưa làm tròn trên cùng gallery và cùng evaluator KD-SBIR. Không đặt ngưỡng 80. Giữ tất cả ảnh, kể cả bản trùng.
 - Dùng OpenAI CLIP ViT-B/32 đóng băng. Có thể dùng thông tin ảnh, patch và text encoder của cùng checkpoint. Không thêm mô hình, không huấn luyện, không dùng gradient. Xử lý từng sketch độc lập. Chỉ dùng nhãn khi đánh giá, kể cả khi phân tích lỗi.
 - Phương pháp chính chấm trực tiếp bằng `s(sketch, photo; tài nguyên cố định)`. Ảnh khác trong gallery đích chỉ là ứng viên cạnh tranh khi sắp hạng. Có thể lập chỉ mục độc lập cho từng photo và cho hai ảnh trong cặp tương tác. Không dùng sketch khác, tên lớp đích hoặc phản hồi từ danh sách kết quả.
@@ -12,7 +13,7 @@ Cập nhật ngày 02/01/2027 theo quyết định loại gallery diffusion. M�
 
 ## Báo cáo theo đúng baseline
 
-Với thay đổi trên FP, tính ΔmAP so với FP gốc. Với thay đổi trên P376, tính ΔmAP so với P376 gốc. Để đo riêng một thành phần, giữ các bước khác như nhau và trừ cấu hình ngay trước khi thêm thành phần đó. Ghi rõ tên baseline, điểm tuyệt đối và chênh lệch trên từng split, dùng cùng evaluator và cùng dữ liệu. Nếu một phương pháp đã dùng bốn bản P376 thì đo phần mới trên nền P376 bốn bản.
+Với thay đổi trên FP, tính ΔmAP so với FP gốc. Với thay đổi trên P376, tính ΔmAP so với P376 gốc. Để đo riêng một thành phần, giữ các bước khác như nhau và trừ cấu hình ngay trước khi thêm thành phần đó. Ghi rõ tên baseline, điểm tuyệt đối và chênh lệch trên từng split, dùng cùng evaluator và cùng dữ liệu.
 
 Mốc FP gốc trong mục tiêu ban đầu dùng để theo dõi toàn dự án. Phần lợi thế P376 vốn có không được tính vào mức cải thiện của nhánh P376. Chỉ báo tăng 5 điểm trên một nhánh khi phương pháp hơn đúng baseline của nhánh ấy ít nhất 5 điểm trên từng split.
 
