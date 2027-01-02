@@ -1,0 +1,7 @@
+# Hai cách chọn ô và câu hỏi còn lại
+
+[Dùng nhãn chọn ô](ORACLE_PATCH_TEXT_RESULTS.md) rồi đọc qua text đạt 87,21 / 77,32 khi tối ưu ảnh–ảnh và 90,62 / 93,06 khi tối ưu text. Đổi nửa photo còn 87,23 / 78,99 và 90,60 / 86,69. P376 cùng nửa 76,47 / 74,68.
+
+[Thứ tự](PATCH_TEXT_FACTOR_RESULTS.md) · [Thành viên](PATCH_TEXT_SUPPORT_RESULTS.md) · [Từ mới](PATCH_TEXT_MIGRATION_RESULTS.md) · [Chia từ](PATCH_VOCABULARY_HALVES_RESULTS.md) · [Bỏ một từ](PATCH_WORD_REMOVAL_RESULTS.md)
+
+[Phiếu FP](PATCH_WORD_PAIRS_RESULTS.md) thất bại. [Tráo giữa các ô](PATCH_WORD_GROUPS_RESULTS.md) làm mất hơn 5 điểm khi có nhãn. Nên kiểm tra khả năng nhận ra nhóm từ đúng từ chính sketch và một photo. [Mục tiêu](GOAL.md) chưa đạt.
