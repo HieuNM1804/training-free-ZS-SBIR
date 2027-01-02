@@ -42,7 +42,7 @@ def verify(j,v,T,P,F,H,features,n=12):
     errors=[a-b.diagonal(dim1=0,dim2=2).T,b-ref[:,:,ig],b-c[:n,:,count:count+n].flip([0,2]),
             b-c[:n,:,count+n:].flip(0),b[:4]-c[n:,:,count+n:],b-d[:,:,count:],d-ref[:,:,best+ig],
             b-e[n:],b-e[:n].flip(0)]
-    mx=t.stack([q.abs().amax((0,2)) for q in errors]).amax(0)
+    mx=t.stack([q.abs().amax(0) if q.ndim==2 else q.abs().amax((0,2)) for q in errors]).amax(0)
     assert float(mx.max())<2.e-4
     return dict(max_abs=mx.tolist(),strict_higher=(ref.amax(2)>ref[:,:,ig].diagonal(dim1=0,dim2=2).T).sum(0).tolist(),
          pairs=n,tol=2e-4)
