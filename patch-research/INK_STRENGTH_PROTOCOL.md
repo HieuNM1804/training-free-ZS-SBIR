@@ -1,0 +1,15 @@
+# Lợi thế của bản nhiều cạnh đến từ đường biên hay độ tương phản?
+
+[Hậu kiểm theo ảnh nguồn](FOCUS_TRANSFER_RESULTS.md) cho chênh AP khi tổng lượng cạnh cao hơn +3,28 / +5,69 với FP và +3,22 / +4,68 với P376. Tương quan này nhất quán hơn độ trải attention. [Tô vùng trắng](FILL_BALANCE_RESULTS.md) sửa nền, giữ nguyên nét. [Thử thay kích thước](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/6bd65461/docs/TOKEN_GRID_RESULTS_VI.md) trước đây không tách được thông tin ở độ phân giải gốc. Lần này kiểm tra ngay trên pixel 224 × 224 xem thay độ tương phản khi giữ mặt nạ mực có giúp đọc cùng một bản vẽ hay không.
+
+## Tách hai yếu tố
+
+s là độ đen 1 − trung bình RGB / 255. B = 1 khi s ≥ 1/2. Xét mọi cạnh ngang dọc nối hai pixel kề nhau trong khung. T là tổng |Δs| đã đo trước đây. P đếm số cạnh có B khác nhau, C là tổng |Δs| trên các cạnh này chia P. T = P C + W với W là biến thiên trên các cạnh cùng B. Nếu P bằng 0 ghi C=0 và loại khỏi phân tích cặp liên quan P, C, giữ nguyên khi chấm. P là chu vi raster ở một ngưỡng. Kích thước, độ dày và răng cưa cũng thay đổi P. Không coi nó là số chi tiết ngữ nghĩa. C là tương phản ngay biên nhị phân, không đo được tất cả độ nét. Phân tích liên hệ với [biến phân toàn phần rời rạc](https://ww3.math.ucla.edu/camreport/cam08-19.pdf), dùng đúng tổng chênh hữu hạn chứ không dùng mô hình làm mịn.
+
+Sau khi xếp hạng, ghép các bản gốc cùng ảnh nguồn. So AP ở bản có P cao hơn và bản có C cao hơn. Quan tâm chính các cặp P và C ngược chiều. Đối chiếu chênh AP theo C nếu tỷ số P lớn / nhỏ ≤1,05 và theo P nếu |ΔC| ≤0,05, bỏ hòa yếu tố phân nhóm. Trung bình theo cặp trong nguồn, mỗi nguồn một phiếu. Kiểm tra thêm mức giảm tập trung ở sketch dưới hay trên trung vị C, chỉ hậu kiểm.
+
+## Một can thiệp lên nét
+
+Mỗi sketch độc lập, tính A = tổng (1−s) trên B và D = tổng s trên nền. Chuyển min(A,D) đơn vị mực từ nền vào B theo tỷ lệ s ở nền và 1−s trong B. A hoặc D bằng 0 thì giữ nguyên. Đây là mức chuyển lớn nhất cùng tỷ lệ trên từng phía, bảo toàn tổng độ đen và tập B, làm tăng hoặc giữ C. Ảnh có màu nếu có sẽ dùng gốc nguyên vẹn và báo số lượng. Xác minh số học và dạng biến thiên. Nếu C thấp là nguyên nhân giới hạn chính và tăng C hữu ích, AP phải tăng trên FP cũng như P376 cả hai split. Đo thêm đối chứng nhị phân B và làm mờ theo ánh xạ ngược chiều s → s/2 + 1/4 trên pixel trung gian, giữ đen và trắng tuyệt đối. Phép sau không giữ tổng và có thể tạo cạnh mới trong vùng cùng B. Thêm đối chứng chỉ san theo tỷ lệ nửa hành trình tới B mà không ép tổng và P376 hai bản có tô xám từ trước. Các đối chứng không phải ứng viên để chọn mức mạnh sau khi xem điểm.
+
+Chạy trên training-free.ipynb. Giữ nguyên mọi photo và các bản trùng. KD-SBIR, seed 42, mAP chính, P@K, tỷ lệ trắng top 200 và hạng đầu. Kiểm tra từ pixel cho can thiệp khi thay sketch khác hoặc thêm, bớt, đảo, nhân bản photo và kiểm tra băm dữ liệu. Chênh ghép lớp bootstrap 10.000 lượt seed 42. Dừng can thiệp nếu kém gốc trên một split hay không vượt đối chứng đơn giản. Đây là thí nghiệm phân biệt cơ chế, không coi nhị phân hóa là đóng góp. Không chấm TU-Berlin.
