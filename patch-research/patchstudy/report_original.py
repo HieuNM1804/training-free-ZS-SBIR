@@ -1,0 +1,46 @@
+"""Export verified full-gallery scores on unmodified inputs. Exclude all label-based oracle rows."""
+from pathlib import Path
+import csv,json
+
+HERE=Path(__file__).resolve().parent
+# Explicit rows only. 'four' in patch_quartets denotes four patches from the original sketch.
+SOURCES=[
+ ('error_triad','65de2665','fp',('fp','p376')),
+ ('canvas_span','526bdb9b','fp_raw',('fp_raw','span_raw')),
+ ('routing_grade','9c2416aa','fp',('fp','native_q','uniform','fp_one','native_one','near')),
+ ('coalition_grade','173a0c1e','fp',('fp','peer','shuffled','ends')),
+ ('patch_quartets','0e59a836','fp',('fp','near_two','four','cohesive','opposite')),
+ ('patch_orientation','aecdf382','fp',('fp','real','rotate','reverse')),
+ ('marginal_grade','65fc5930','fp',('fp','most','least','near'))]
+
+
+def report():
+    for j,n in [('1',14179),('2',12694)]:
+        common={}
+        for tag,rev,base,names in SOURCES:
+            src=f'{tag}_{j}.json'
+            d=json.loads((HERE/src).read_bytes())
+            for h in ('photo'+j+'.npy','ce_tokens'+j+'.npy'):
+                now=d['inputs'][h]
+                assert now==common.setdefault(h,now)
+            m=d['metrics']
+            for key in names:
+                a=m[key]
+                kd=d['kd'][key]
+                assert len(a)==5 and kd['n']==n and kd['err']<.001
+                assert max(abs(x-y) for x,y in zip(kd['mean'],a[:2]))<.001
+                change='' if key==base or key=='p376' else round(a[0]-m[base][0],6)
+                label='mean_four_patches' if key=='four' else key
+                yield [tag,rev,'Ext-'+j,n,'all' if j=='1' else 200,100*int(j),label,
+                       *[round(x,6) for x in a],change,round(kd['err'],9),src]
+
+
+if __name__=='__main__':
+    rows=list(report())
+    with (HERE/'original_scores.csv').open('w',encoding='utf8',newline='') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow(['study','revision','split','queries','mAP_cutoff','K','method','mAP','P_at_K_pct',
+                    'no_hit_at_200_pct','mean_first_hit_rank','mean_hits_at_200','delta_vs_study_FP',
+                    'max_KD_error','source'])
+        w.writerows(rows)
+    print(len(rows),'full-gallery rows')
