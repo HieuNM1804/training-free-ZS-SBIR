@@ -9,3 +9,4 @@ A100 40 GB, seed 42, chạy trong môi trường FP.
 - [Self-self](../SELF_SELF_RESULTS.md) dùng `self_encode.py`, `self_grade.py`. `qk_sum` là (AQQ+AKK)/2.
 - [Chẩn đoán](../BILATERAL_RESULTS.md) dùng `bilateral_encode.py`, `bilateral_diag.py`. `drop` là giảm cosine × 1.000.
 - [Ghép](../RECIPROCAL_RESULTS.md) dùng `reciprocal_grade.py`, hậu kiểm `side_bound.py`. Nhánh `research/direct-reciprocal-influence` kế thừa `research/direct-bilateral-patches` và `research/direct-self-self`.
+- [Hậu kiểm](../TRANSFER_CONTROL_RESULTS.md) dùng `patch_transfer.py` và `transfer_control.py`, nhánh `research/direct-patch-transfer`. Các phép chọn bằng nhãn chỉ phục vụ phân tích.

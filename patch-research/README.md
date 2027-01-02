@@ -13,4 +13,4 @@
 
 KD-SBIR, seed 42, giữ ảnh trùng. Đo Δ theo từng nhánh, trước khi làm tròn.
 
-[Self-self](SELF_SELF_RESULTS.md) · [Chẩn đoán](BILATERAL_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Query](PAIRED_ROUTING_RESULTS.md) · [Mức cắt](ROUTING_CUTOFF_RESULTS.md) · [Bỏ patch](PATCH_MARGINAL_RESULTS.md) · [Đối chứng xoay](PATCH_ORIENTATION_RESULTS.md) · [Mã](patchstudy/) · [Lịch sử gồm TTA](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/dcae52ce/patch-research/README.md)
+[Đổi tập ảnh](PATCH_TRANSFER_RESULTS.md) · [Đổi lớp](TRANSFER_CONTROL_RESULTS.md) · [Self-self](SELF_SELF_RESULTS.md) · [Chẩn đoán](BILATERAL_RESULTS.md) · [Bảng gốc](patchstudy/original_scores.csv) · [Query](PAIRED_ROUTING_RESULTS.md) · [Mức cắt](ROUTING_CUTOFF_RESULTS.md) · [Bỏ patch](PATCH_MARGINAL_RESULTS.md) · [Đối chứng xoay](PATCH_ORIENTATION_RESULTS.md) · [Mã](patchstudy/) · [Lịch sử gồm TTA](https://github.com/HieuNM1804/training-free-ZS-SBIR/blob/dcae52ce/patch-research/README.md)
