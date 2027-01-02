@@ -24,7 +24,8 @@ SOURCES=[
  ('local_envelope','0eca4b98','p376',('fp','p376','envelope','fp_only','patch_only','max_logit','mean')),
  ('term_ranks','d6095d03','p376',('fp','p376','product','fp_rank','shuffle','logit','tail')),
  ('photo_retention','b4c410e0','p376',('fp','p376','retain','fp_words','common','shuffle','order')),
- ('sketch_contrast','2effbcfe','p376',('fp','p376','contrast','sharp','shuffle','fp_control','order'))]
+ ('sketch_contrast','2effbcfe','p376',('fp','p376','contrast','sharp','shuffle','fp_control','order')),
+ ('signed_cap','1900bb99','fp',('fp','p376','cap','original','reverse','shuffled','mean','g'))]
 
 
 def report():
