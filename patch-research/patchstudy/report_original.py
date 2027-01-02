@@ -11,6 +11,12 @@ SOURCES=[
  ('coalition_grade','173a0c1e','fp',('fp','peer','shuffled','ends')),
  ('patch_quartets','0e59a836','fp',('fp','near_two','four','cohesive','opposite')),
  ('patch_orientation','aecdf382','fp',('fp','real','rotate','reverse')),
+ ('self_grade','c9919a8a','fp',(
+    'fp','qk_sketch','qk_photo','qk_both','diag_qk',
+    'qq_sketch','qq_photo','qq_both','diag_qq',
+    'kk_sketch','kk_photo','kk_both','diag_kk',
+    'vv_sketch','vv_photo','vv_both','diag_vv',
+    'qk_sum_sketch','qk_sum_photo','qk_sum_both','diag_qk_sum')),
  ('marginal_grade','65fc5930','fp',('fp','most','least','near'))]
 
 
