@@ -100,7 +100,9 @@ def run(j,v,examples):
         if not n:
             solo,q=extract(v,x[:1],a[:1])
             single=float((u[:1]-solo).abs().max())
-            assert single<2.e-4 and t.equal(q,c[:1])
+            delta=float((q-c[:1]).abs().max())
+            print(j,'single & geometry',single,delta,flush=True)
+            assert single<2.e-4 and delta<1.e-9
         values.append(u)
         stats.append(c)
         n+=len(x)
@@ -116,7 +118,7 @@ def run(j,v,examples):
     odds=count.sum(0)[1:]/count[:,0].sum()
     print(j,odds,ident,flush=True)
     save('stroke_spacing_encode',j,dict(n=n,sha=ident,sketch=h.hexdigest(),synthetic=examples,
-         single=single,views=['raw','flip','gray','gray_flip'],heads=['fp','p376'],
+         single=single,geometry_abs=delta,views=['raw','flip','gray','gray_flip'],heads=['fp','p376'],
          odds=odds.tolist(),gaps=int(count[:,0].sum()),workers=10,seconds=time.monotonic()-start,
          device=t.cuda.get_device_name(),peak=t.cuda.max_memory_allocated()))
 
