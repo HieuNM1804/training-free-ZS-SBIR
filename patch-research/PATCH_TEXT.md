@@ -4,4 +4,4 @@
 
 [Thứ tự](PATCH_TEXT_FACTOR_RESULTS.md) · [Thành viên](PATCH_TEXT_SUPPORT_RESULTS.md) · [Từ mới](PATCH_TEXT_MIGRATION_RESULTS.md) · [Chia từ](PATCH_VOCABULARY_HALVES_RESULTS.md) · [Bỏ một từ](PATCH_WORD_REMOVAL_RESULTS.md)
 
-[Phiếu FP](PATCH_WORD_PAIRS_RESULTS.md) thất bại. [Tráo giữa các ô](PATCH_WORD_GROUPS_RESULTS.md) làm mất hơn 5 điểm khi có nhãn. [Khớp hai từ cùng ô](PATCH_WORD_LOCATION_RESULTS.md) kém P376. [Biết tên thật](PATCH_NAME_INFORMATION_RESULTS.md) cho lợi thế lớn, đoán bằng FP vẫn thua P376. [Mục tiêu](GOAL.md) chưa đạt.
+[Phiếu FP](PATCH_WORD_PAIRS_RESULTS.md) thất bại. [Tráo giữa các ô](PATCH_WORD_GROUPS_RESULTS.md) làm mất hơn 5 điểm khi có nhãn. [Khớp hai từ cùng ô](PATCH_WORD_LOCATION_RESULTS.md) kém P376. [Biết tên thật](PATCH_NAME_INFORMATION_RESULTS.md) cho lợi thế lớn, đoán bằng FP vẫn thua P376. [Chỉ đổi xác suất tên đúng](PATCH_NAME_CONTROL_RESULTS.md) còn hơn thay cả ô. Ưu tiên kiểm tra liệu patch phân biệt được hai khái niệm mà toàn ảnh phân vân. [Mục tiêu](GOAL.md) chưa đạt.
