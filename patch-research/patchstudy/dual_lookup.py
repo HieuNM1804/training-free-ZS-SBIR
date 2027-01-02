@@ -52,7 +52,7 @@ def join(q,idx,T,random_ids=None,terms=False):
     w=low[:,y]
     values=idx.p.to(q.dtype)
     s=(w*values).sum(-1)
-    z=w==0
+    z=t.zeros_like(q,dtype=t.bool).scatter_(1,x,True)[:,y]
     # Second access: reconstruct requested photo probabilities from that photo alone.
     text=T[x.flatten()]
     v=(90*idx.image.to(q.dtype))@text.T
