@@ -53,7 +53,7 @@ def audit(m,y,threshold,col,ref):
         first=b[np.arange(n),4+j.astype(int)]
         assert np.array_equal(j==0,first==1)
         stats=[ap.mean(),p.mean()/(2 if col else 1),100.*np.mean(first>200),first.mean(),h.mean(),np.median(first)]
-        assert np.max(abs(np.array(stats)-ref['metrics'][k]))<1.e-7
+        assert np.max(abs(np.array(stats)-ref['metrics'][k]))<1.e-7,(k,stats,ref['metrics'][k])
         assert np.max(abs(np.array(stats[:2])-ref['kd'][k]['mean']))<1.e-4
         c=(b[:,4:]<=200).sum(1)
         x=(h>threshold)&failed
@@ -96,14 +96,15 @@ def run(j):
     names,L,Y,pi=labels(j)
     col=int(j)-1
     m={k:[] for k in KEYS}
-    for i in range(0,len(Q),256):
-        sl=slice(i,i+256)
+    # Use the exact same FP GEMM batches as coherent_grade.py, including the final block.
+    for i in range(0,len(Q),384):
+        sl=slice(i,i+384)
         q=post(Q[sl].double(),T)
         z=post(Z[sl].double(),T)
         scores=dict(fp=F[sl]@H.T,p376=q@P.T,two=((q+z)*.5)@P.T,shift=q@C.T,broken=q@D.T,null=q@N.T)
         for k,s in scores.items():
             m[k].append(after(s[:,pi],L,Y[sl],len(names),col))
-        if i%4096==0:print(j,i,round(time.monotonic()-start,1))
+        if i%3840==0:print(j,i,round(time.monotonic()-start,1))
     y=Y.cpu().numpy()
     threshold=hypergeom.ppf(.95,len(L),np.bincount(L.cpu().numpy()),200)[y]
     out=audit({k:t.cat(v).numpy() for k,v in m.items()},y,threshold,col,ref)
